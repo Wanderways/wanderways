@@ -21,11 +21,11 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 | # | Problème | Origine |
 |---|---|---|
-| F3 | Aucun chemin vers le jeu : le bouton « Jouer » des tuiles n'a pas de lien. | `27fcb4a` (21 juin 2023) |
-| F4 | Accueil et page Cartes vides quand l'API ne répond pas. | Dépendance à `/map/list` |
-| F5 | Drapeaux des groupes de cartes introuvables, et titres `[object Object]`, sur la page d'une carte (`/sightseeing`). | `maps_groups.json`, pas encore dans `geo-data` |
-| F9 | En jeu, sur un écran de 900 px de haut, le champ de saisie est en partie sous le bas de la fenêtre et le message « déjà trouvé » le recouvre. | Mise en page de 2023 |
-| F7 | Build de 153 Mo (474 avant le retrait des photos sources) : les images restent copiées dans les 5 langues. | Assets copiés 5 fois |
+| [#8](https://github.com/Wanderways/wanderways/issues/8) | Aucun chemin vers le jeu : le bouton « Jouer » des tuiles n'a pas de lien. | `27fcb4a` (21 juin 2023) |
+| [#7](https://github.com/Wanderways/wanderways/issues/7) | Accueil et page Cartes vides quand l'API ne répond pas. | Dépendance à `/map/list` |
+| [#15](https://github.com/Wanderways/wanderways/issues/15) | Drapeaux des groupes de cartes introuvables, et titres `[object Object]`, sur la page d'une carte (`/sightseeing`). | `maps_groups.json`, pas encore dans `geo-data` |
+| [#12](https://github.com/Wanderways/wanderways/issues/12) | En jeu, sur un écran de 900 px de haut, le champ de saisie est en partie sous le bas de la fenêtre et le message « déjà trouvé » le recouvre. | Mise en page de 2023 |
+| [#17](https://github.com/Wanderways/wanderways/issues/17) | Build de 153 Mo (474 avant le retrait des photos sources) : les images restent copiées dans les 5 langues. | Assets copiés 5 fois |
 
 ### API
 
@@ -58,11 +58,13 @@ Aucun travail important hors de `main`. Restent `origin/WAN-45` (3 commits de st
 1. ✅ Contexte dans `main`, ancienne CI retirée.
 2. ✅ Monorepo et données.
 3. ✅ Règles du jeu extraites et réparées (`packages/game-core`), avec le contrôle du sens des dépendances en CI.
-4. Une partie complète sur les départements : accueil et page Cartes sur `geo-data`, abandon (y compris en changeant de page dans le site), écran de fin, « Voir la carte », partie jouée dans un vrai navigateur en CI.
-5. Les 8 cartes, les crédits, la mise en ligne.
-6. Mise à jour d'Angular.
-7. Référencement et domaine.
-8. Taux de connaissance, puis contenus préparés avec l'IA.
+4. Une partie complète sur les départements : [milestone 1](https://github.com/Wanderways/wanderways/milestone/1).
+5. Les 8 cartes, les crédits, la mise en ligne : [milestone 2](https://github.com/Wanderways/wanderways/milestone/2).
+6. Mise à jour d'Angular : [milestone 3](https://github.com/Wanderways/wanderways/milestone/3).
+7. Référencement et domaine : [milestone 4](https://github.com/Wanderways/wanderways/milestone/4).
+8. Après la V1 : cartes de régions, meilleur résultat, taux de connaissance, contenus préparés avec l'IA : [milestone 5](https://github.com/Wanderways/wanderways/milestone/5).
+
+Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wanderways/wanderways/issues), en anglais. Ce fichier garde l'état général, les décisions et le journal.
 
 ## Décisions de cadrage (2026-12-23)
 
@@ -101,3 +103,4 @@ Aucun travail important hors de `main`. Restent `origin/WAN-45` (3 commits de st
   - Script des tracés réparé : il perdait les 42 archipels de la carte du monde.
   - 11 tests générés par Angular, tous en échec et sans vraie vérification, supprimés ; ceux de l'accueil réécrits. Seuil de couverture de 80 % retiré : il n'était pas atteint (39 %).
 - **2026-12-23** : règles du contre la montre cadrées (`REGLES.md`), puis étape 3. Moteur `game-core`, ADR 0006, écran de jeu et page d'une carte branchés sur `geo-data`, anciennes données du site supprimées. Partie de 101 départements jouée dans Chrome. Kaboul n'accepte plus « Pachtou » ni « Dari ».
+- **2026-12-23** : pull requests #4, #5 et #6 fusionnées. Reste du travail découpé en 5 milestones et 24 issues.

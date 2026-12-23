@@ -50,4 +50,5 @@ npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
 
 - Code, commits, pull requests et README en anglais ; glossaire, ADR et docs de travail en français. Utilise les termes de `GLOSSARY.md`.
 - Une feature se cadre avant de se coder, avec `/grill-with-docs` : c'est `/grill-me`, plus l'écriture du glossaire (`GLOSSARY.md`) et des décisions (`docs/adr/`). Seul Arno peut lancer ces deux commandes.
+- Le travail restant est dans les issues GitHub, rangées par milestone. Une pull request ferme son issue avec `Closes #n`.
 - En fin de session, mets à jour `docs/STATUS.md`.
