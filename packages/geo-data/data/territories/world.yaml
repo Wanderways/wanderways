@@ -272,7 +272,7 @@
 
 - id: BH
   name:
-    fr: [Bahrain]
+    fr: [Bahreïn, Bahrain]
     en: [Bahrain]
     de: [Bahrain]
     es: [Baréin]
@@ -1056,7 +1056,7 @@
 
 - id: SV
   name:
-    fr: [El Salvardor, Salvador]
+    fr: [Salvador, El Salvador]
     en: [El Salvador]
     de: [El Salvador]
     es: [El Salvador]
@@ -1552,7 +1552,7 @@
 
 - id: HM
   name:
-    fr: [Ïles Heard-et-MacDonald]
+    fr: [Îles Heard-et-MacDonald]
     en: [Heard Island and McDonald Islands]
     de: [Heard und McDonaldinseln]
     es: [Islas Heard y McDonald]
@@ -2976,7 +2976,7 @@
 
 - id: BL
   name:
-    fr: [Saint-Barthélémy]
+    fr: [Saint-Barthélemy]
     en: [Saint Barthélemy]
     de: [Saint-Barthélemy]
     es: [San Bartolomé]
