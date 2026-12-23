@@ -1,77 +1,151 @@
 @import "/src/app/theming/breakpoints";
-@import "/src/app/theming/gradients";
+
+$title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-primary) 100%);
 
 :host {
+  --progress-color: #76ceff;
   display: grid;
   // The field must stay visible, so the game never exceeds the window.
   height: calc(100vh - var(--header-height));
   height: calc(100dvh - var(--header-height));
-  max-width: min(1392px, 100vw);
-  margin: 0 auto;
 
   @media screen and (max-width: $large-screen) {
-    grid-template-rows: auto auto minmax(0, 1fr);
-    grid-template-areas: "title" "progress" "map";
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "panel" "map";
+    gap: 1rem;
     padding: 0 1rem 1rem;
-
-    .panel {
-      display: contents;
-    }
   }
 
   @media screen and (min-width: $large-screen) {
-    grid-template-columns: minmax(0, 1fr) 18rem;
+    grid-template-columns: minmax(0, 1fr) 22rem;
     grid-template-areas: "map panel";
-    gap: 1.5rem;
-    padding: 0 2rem 2rem;
+    gap: 2rem;
+    padding-left: 2rem;
+  }
+}
 
-    .panel {
-      grid-area: panel;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      padding: 1.5rem;
-      border-radius: 0.5rem;
-      background-color: var(--panel-background);
-      text-align: center;
-    }
+.panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  font-family: 'Outfit', sans-serif;
+
+  // A column from the top to the bottom of the window, on the right.
+  @media screen and (min-width: $large-screen) {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    height: 100dvh;
+    margin-top: calc(-1 * var(--header-height));
+    padding: 44px 36px 36px;
+    gap: 2rem;
+    border-left: 1px solid #ffffff1f;
+    background-color: #2e4a6b8c;
+  }
+
+  // A card above the map.
+  @media screen and (max-width: $large-screen) {
+    --timer-size: 56px;
+    --timer-font-size: 0.875rem;
+    --progress-bar-height: 5px;
+    gap: 0.75rem;
+    padding: 14px 18px 12px;
+    border: 1px solid #ffffff24;
+    border-radius: 12px;
+    background-color: #2a4563f5;
   }
 }
 
 .title-tile {
-  grid-area: title;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-
-  div {
-    flex-grow: 1;
-  }
+  align-items: flex-start;
+  gap: 1rem;
 
   h1 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.25rem;
-    text-transform: uppercase;
+    width: fit-content;
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.25;
     color: transparent;
-    background-image: $gradient-candy;
+    background-image: $title-gradient;
     -webkit-background-clip: text;
     background-clip: text;
+
+    @media screen and (max-width: $large-screen) {
+      font-size: 1.375rem;
+    }
   }
 
   p {
-    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    font-size: 1.125rem;
+    color: #ffffffcc;
+
+    @media screen and (max-width: $large-screen) {
+      margin-top: 0;
+      font-size: 0.875rem;
+    }
+  }
+
+  .open-results {
+    flex: none;
+    padding: 0.5rem;
+    border: 1px solid #ffffff66;
+    border-radius: 50%;
   }
 }
 
 .progress-tile {
-  grid-area: progress;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1rem;
-  margin: 1rem 0;
+  row-gap: 18px;
+
+  @media screen and (max-width: $large-screen) {
+    row-gap: 8px;
+  }
 
   app-progress-bar {
-    flex-grow: 1;
+    grid-column: 1 / -1;
+  }
+}
+
+.score {
+  .count {
+    line-height: 1;
+  }
+
+  #current-found {
+    font-size: 3.25rem;
+    font-weight: 500;
+  }
+
+  .total {
+    font-size: 1.625rem;
+    font-weight: 300;
+    color: #ffffffbf;
+  }
+
+  .label {
+    margin-top: 2px;
+    font-size: 1rem;
+    color: #ffffffbf;
+  }
+
+  @media screen and (max-width: $large-screen) {
+    #current-found {
+      font-size: 2.25rem;
+    }
+
+    .total {
+      font-size: 1.2rem;
+    }
+
+    .label {
+      display: none;
+    }
   }
 }
 
@@ -82,6 +156,10 @@
   align-items: center;
   gap: 1rem;
   min-height: 0;
+
+  @media screen and (min-width: $large-screen) {
+    padding-bottom: 2rem;
+  }
 
   .map {
     flex: 1;
@@ -99,6 +177,16 @@
   }
 }
 
+.close-results {
+  align-self: flex-start;
+  margin-bottom: 1.5rem;
+  padding: 0.25rem;
+
+  img {
+    filter: invert(1);
+  }
+}
+
 .results {
   display: flex;
   flex: 1;
@@ -106,14 +194,32 @@
   gap: 0.75rem;
   min-height: 0;
   max-height: 100%;
-  text-align: left;
+  font-family: 'Outfit', sans-serif;
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
 
   app-data-list {
     flex: 1;
     min-height: 0;
   }
+}
 
-  .button-primary {
-    align-self: center;
+.button-outline {
+  margin-top: 1.25rem;
+  padding: 0.6rem 1rem;
+  border: 1.5px solid #ffffff73;
+  border-radius: 10px;
+  font-size: 1.125rem;
+  font-weight: 500;
+
+  &:hover:not(:disabled) {
+    background-color: #ffffff14;
+  }
+
+  &:disabled {
+    opacity: 0.5;
   }
 }

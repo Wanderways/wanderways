@@ -4,9 +4,9 @@
       <th class="col-id" i18n="@@territory-code">Code</th>
       <th class="col-name" i18n="@@name">Name</th>
     </tr>
-    @for (territory of territories; track territory) {
+    @for (territory of territories; track territory.id) {
       <tr id="data-list-row-{{territory.id}}" class="data-row"
-        [class.displayed-row]="isRowDisplayable(territory)"
+        [class.displayed-row]="isRowDisplayable(territory)" [class.selected]="territory.id === selected?.id"
         (click)="isRowDisplayable(territory) && selectedChange.emit(territory)">
         <td class="col-id">{{isRowDisplayable(territory) ? territory.id : '--'}}</td>
         <td class="col-name">{{isRowDisplayable(territory) ? territory.answers[0] : '--'}}</td>

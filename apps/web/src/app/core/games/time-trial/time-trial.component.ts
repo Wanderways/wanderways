@@ -141,7 +141,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.dialog.open<EndScreenComponent, FinishedGame, EndScreenChoice>(EndScreenComponent, {
       data: { game, territories },
       ariaLabelledBy: 'end-screen-title',
-      backdropClass: 'blurred-backdrop'
+      panelClass: 'end-screen-panel',
+      backdropClass: 'end-screen-backdrop'
     }).afterClosed().subscribe(choice => {
       if (choice === 'play-again') this.playAgain();
       if (choice === 'back-to-maps') this.backToMaps();
