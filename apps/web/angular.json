@@ -69,6 +69,11 @@
                 "output": "/assets"
               },
               {
+                "glob": "*/preview.jpg",
+                "input": "src/assets/thumbnails",
+                "output": "/assets/thumbnails"
+              },
+              {
                 "glob": "*.svg.json",
                 "input": "external/geo-data-outlines",
                 "output": "/assets/geo-data/outlines"

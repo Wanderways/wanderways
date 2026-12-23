@@ -68,6 +68,15 @@ Allow: /
 Sitemap: ${origin}/sitemap.xml
 `);
 
+// Each page's preview picture must exist, or sites would show none when it is shared.
+for (const language of languages) {
+  for (const address of ['', ...addressesIn(language)]) {
+    const file = address ? join(SITE, language, `${address}.html`) : join(SITE, language, 'index.html');
+    const image = readFileSync(file, 'utf8').match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    if (!image || !existsSync(join(SITE, image.replace(origin, '')))) throw new Error(`No preview picture for ${file}: ${image}`);
+  }
+}
+
 const links = Object.entries({ en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español', pt: 'Português' })
   .map(([language, name]) => `<li><a href="/${language}/" lang="${language}">${name}</a></li>`)
   .join('');

@@ -10,6 +10,10 @@ test('a page tells search engines what it is about, in its HTML', async ({ reque
   expect(html).toContain(`<link rel="canonical" href="${ORIGIN}/fr/cartes/departements-francais">`);
   expect(html).toContain(`<link rel="alternate" hreflang="de" href="${ORIGIN}/de/karten/franzoesische-departements">`);
   expect(html).toContain(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}/">`);
+
+  const image = html.match(/<meta property="og:image" content="([^"]+)"/)![1];
+  expect(image).toBe(`${ORIGIN}/assets/thumbnails/FRANCE_DEPARTMENTS/preview.jpg`);
+  expect((await request.get(image.replace(ORIGIN, ''))).headers()['content-type']).toBe('image/jpeg');
 });
 
 test('every address of the sitemap leads to a page', async ({ request }) => {

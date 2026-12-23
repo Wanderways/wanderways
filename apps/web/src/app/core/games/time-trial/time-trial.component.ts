@@ -153,7 +153,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   private startOn(loaded: ExportedMap) {
-    this.pageMeta.describe({ section: 'maps', title: loaded.name, description: describeGame(loaded), slugs: loaded.slugs });
+    this.pageMeta.describe({ section: 'maps', title: loaded.name, description: describeGame(loaded), slugs: loaded.slugs, mapId: loaded.id });
     this.map = loaded;
     this.selected = undefined;
     this.missed = [];

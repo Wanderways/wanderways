@@ -22,7 +22,7 @@ export class MapGroupPageComponent implements OnInit, OnDestroy {
 
   readonly group$: Observable<ExportedMapGroup | undefined> = this.route.paramMap.pipe(
     switchMap(params => this.mapCatalogService.getGroup$(params.get('slug') ?? '')),
-    tap(group => group && this.pageMeta.describe({ section: 'maps', title: group.name, description: group.description, slugs: group.slugs })),
+    tap(group => group && this.pageMeta.describe({ section: 'maps', title: group.name, description: group.description, slugs: group.slugs, mapId: group.maps[0]?.id })),
     shareReplay(1)
   );
 
