@@ -8,7 +8,7 @@ import { AboutComponent } from './about/about.component';
 import { CreditsComponent } from './credits/credits.component';
 import { MapsPageComponent } from './maps-page/maps-page.component';
 import { RouterModule } from '@angular/router';
-import { SightseeingComponent } from './sightseeing/sightseeing.component';
+import { MapGroupPageComponent } from './map-group-page/map-group-page.component';
 import { ComponentsModule } from '../shared/components/components.module';
 import { TimeTrialComponent } from './games/time-trial/time-trial.component';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -21,7 +21,7 @@ const components  = [
   MapsPageComponent,
   CreditsComponent,
   AboutComponent,
-  SightseeingComponent,
+  MapGroupPageComponent,
   TimeTrialComponent,
   GiveUpDialogComponent,
   EndScreenComponent

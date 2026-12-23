@@ -11,8 +11,9 @@ const sections = read('../src/app/shared/addresses/addresses.json');
 
 const addressesIn = language => {
   // Maps that are not listed can be opened too, so read the folder rather than the catalogue.
-  const slugs = readdirSync(join(SITE, 'assets/geo-data', language, 'maps')).map(file => file.replace('.json', ''));
-  return [...Object.values(sections).map(section => section[language]), 'sightseeing', ...slugs.map(slug => `${sections.maps[language]}/${slug}`)];
+  const maps = readdirSync(join(SITE, 'assets/geo-data', language, 'maps')).map(file => file.replace('.json', ''));
+  const groups = JSON.parse(readFileSync(join(SITE, 'assets/geo-data', language, 'map-groups.json'), 'utf8')).map(({ slug }) => slug);
+  return [...Object.values(sections).map(section => section[language]), ...[...maps, ...groups].map(slug => `${sections.maps[language]}/${slug}`)];
 };
 
 // Angular copies the same images and data into each language: keep one, at an address they all share.

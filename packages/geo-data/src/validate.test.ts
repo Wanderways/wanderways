@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { GeoData, MapDefinition, Territory } from './schema.js';
+import type { GeoData, MapDefinition, MapGroup, Territory } from './schema.js';
 import { validate } from './validate.js';
 
 const everywhere = <T>(value: T) => ({ fr: value, en: value, de: value, es: value, pt: value });
@@ -28,9 +28,18 @@ const map = (extra: object = {}): MapDefinition => ({
   ...extra,
 }) as MapDefinition;
 
+const group = (extra: Partial<MapGroup> = {}): MapGroup => ({
+  id: 'GROUP',
+  slug: everywhere('group'),
+  name: everywhere('Group'),
+  description: everywhere('A group'),
+  ...extra,
+});
+
 const data = (extra: Partial<GeoData> = {}): GeoData => ({
   territories: [territory('A'), territory('B')],
   maps: [map()],
+  mapGroups: [group()],
   tags: { groups: [], tags: [] },
   outlines: { outline: ['A', 'B'] },
   ...extra,
@@ -44,6 +53,26 @@ describe('validate', () => {
   it('reports an address used by two maps', () => {
     const other = map({ id: 'OTHER', slug: { ...everywhere('other'), fr: 'map' } });
     expect(validate(data({ maps: [map(), other] }))).toEqual(['slug map (fr) is used twice']);
+  });
+
+  it('reports a group and a map sharing an address', () => {
+    const groups = [group({ slug: { ...everywhere('group'), en: 'map' } })];
+    expect(validate(data({ mapGroups: groups }))).toEqual(['slug map (en) is used twice']);
+  });
+
+  it('reports unknown groups, groups defined twice and groups without a listed map', () => {
+    const problems = validate(
+      data({
+        maps: [map({ group: 'NOWHERE' })],
+        mapGroups: [group(), group({ slug: everywhere('other') })],
+      }),
+    );
+    expect(problems).toEqual([
+      'group GROUP is defined twice',
+      'group GROUP has no listed map',
+      'group GROUP has no listed map',
+      'MAP: unknown group NOWHERE',
+    ]);
   });
 
   it('reports a territory listed twice', () => {

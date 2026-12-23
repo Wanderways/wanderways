@@ -53,6 +53,19 @@ export const mapSchema = z.union([
   z.object({ ...mapBase, territoriesFrom: text }).strict(),
 ]);
 
+/** The maps about the same place, presented together on one page. */
+export const mapGroupSchema = z
+  .object({
+    id: z.string().regex(/^[A-Z0-9_]+$/),
+    /** Its address on the site, among those of the maps. Never change a published one. */
+    slug: perLanguage(slug),
+    name: translation,
+    description: translation,
+    /** The territory whose flag represents the group. */
+    flag: text.optional(),
+  })
+  .strict();
+
 const labelled = z.object({ id: text, name: translation });
 
 export const tagsSchema = z
@@ -65,10 +78,12 @@ export const tagsSchema = z
 export type Territory = z.infer<typeof territorySchema>;
 export type MapDefinition = z.infer<typeof mapSchema>;
 export type Tags = z.infer<typeof tagsSchema>;
+export type MapGroup = z.infer<typeof mapGroupSchema>;
 
 export interface GeoData {
   territories: Territory[];
   maps: MapDefinition[];
+  mapGroups: MapGroup[];
   tags: Tags;
   /** Ids of the drawable areas of each outline. */
   outlines: Record<string, string[]>;

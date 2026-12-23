@@ -1,60 +1,62 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { MatDialog as MatDialog } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ExportedMap, ExportedMapGroup, ExportedTerritory, MapSummary } from '@wanderways/geo-data';
+import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
+import { distinctUntilChanged, map, shareReplay, switchMap, tap } from 'rxjs/operators';
 
 import { mapLink } from 'src/app/shared/addresses/addresses';
 import { HeaderDisplayService } from 'src/app/shared/services/header-display.service';
-import { ExportedMap, ExportedTerritory, MapSummary } from '@wanderways/geo-data';
-import { MapGroup } from 'src/app/shared/interfaces/map-group.interface';
-import { MapGroupService } from 'src/app/shared/services/map-group/map-group.service';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
-import { Observable, of, Subject } from 'rxjs';
-import { map, tap, switchMap } from 'rxjs/operators';
+import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
 
+/** The maps about the same place, such as France: choose one, explore it, and start a game. */
 @Component({
-  selector: 'app-sightseeing',
-  templateUrl: './sightseeing.component.html',
-  styleUrls: ['./sightseeing.component.scss']
+  selector: 'app-map-group-page',
+  templateUrl: './map-group-page.component.html',
+  styleUrls: ['./map-group-page.component.scss']
 })
-export class SightseeingComponent implements OnInit, OnDestroy {
+export class MapGroupPageComponent implements OnInit, OnDestroy {
 
-  mapGroup$: Observable<MapGroup | undefined> = of(undefined);
-  maps$: Observable<MapSummary[]> = of([]);
-  selectedSlug$ = new Subject<string>();
-  selectedMap$: Observable<ExportedMap> = this.selectedSlug$.pipe(
-    tap(() => this.areaSelected = undefined),
-    switchMap(slug => this.mapCatalogService.getMap$(slug))
+  readonly group$: Observable<ExportedMapGroup | undefined> = this.route.paramMap.pipe(
+    switchMap(params => this.mapCatalogService.getGroup$(params.get('slug') ?? '')),
+    shareReplay(1)
   );
 
-  areaSelected: ExportedTerritory | undefined = undefined;
+  /** The slug of the map chosen by the player, if any: otherwise, the first map of the group. */
+  readonly chosenSlug$ = new BehaviorSubject<string | undefined>(undefined);
 
+  readonly chosenMap$: Observable<MapSummary | undefined> = combineLatest([this.group$, this.chosenSlug$]).pipe(
+    map(([group, slug]) => group?.maps.find(summary => summary.slug === slug) ?? group?.maps[0]),
+    distinctUntilChanged(),
+    tap(() => this.selected = undefined),
+    shareReplay(1)
+  );
 
+  /** The territories of the chosen map, to explore. */
+  readonly loadedMap$: Observable<ExportedMap> = this.chosenMap$.pipe(
+    switchMap(summary => summary ? this.mapCatalogService.getMap$(summary.slug) : [])
+  );
 
-  constructor(public dialog: MatDialog,
-    private mapGroupService: MapGroupService,
+  selected: ExportedTerritory | undefined = undefined;
+
+  constructor(
     private mapCatalogService: MapCatalogService,
     private headerDisplayService: HeaderDisplayService,
-    private route: ActivatedRoute,
-    private router: Router) { }
+    private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     setTimeout(() => this.headerDisplayService.setPosition("fixed"));
-    this.mapGroup$ = this.route.queryParams.pipe(
-      switchMap(queryParameter => this.mapGroupService.getEntryIfExists(queryParameter["map"]))
-    );
-    this.maps$ = this.mapGroup$.pipe(
-      switchMap(group => this.mapCatalogService.getMaps$().pipe(
-        map(maps => maps.filter(map => map.group === group?.mapGroupId.toUpperCase()))
-      )),
-      tap(([first]) => first && this.selectedSlug$.next(first.slug))
-    );
   }
 
   ngOnDestroy(): void {
     this.headerDisplayService.setPosition("sticky");
   }
 
-  onPlay({ slug }: MapSummary): void {
-    this.router.navigate(mapLink(slug));
+  flagOf(group: ExportedMapGroup): string {
+    return groupFlagUrl(group.flag);
+  }
+
+  linkTo(summary: MapSummary): string[] {
+    return mapLink(summary.slug);
   }
 }

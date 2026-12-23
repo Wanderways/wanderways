@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ExportedMap, MapSummary } from './contract.js';
+import type { ExportedMap, ExportedMapGroup, MapSummary } from './contract.js';
 import { exportFiles } from './export.js';
 import { loadGeoData } from './load.js';
 import type { Language } from './schema.js';
@@ -104,6 +104,17 @@ describe('published data', () => {
         "paises-do-mundo-onu",
       ]
     `);
+  });
+
+  it('presents the listed maps of each group, those asking for names first', () => {
+    const groups = files['fr/map-groups.json'] as ExportedMapGroup[];
+    expect(groups.map(({ slug, maps }) => [slug, maps.map(({ id }) => id)])).toEqual([
+      ['france', ['FRANCE_DEPARTMENTS', 'FRANCE_DEPARTMENTS_CAPITAL']],
+      ['japon', ['JAPAN_PREFECTURES', 'JAPAN_PREFECTURES_CAPITAL']],
+      ['monde', [
+        'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_UN', 'WORLD_COUNTRIES_ISO3166_CAPITAL', 'WORLD_COUNTRIES_UN_CAPITAL',
+      ]],
+    ]);
   });
 
   it('expects the capital on capital maps, for the same territory', () => {

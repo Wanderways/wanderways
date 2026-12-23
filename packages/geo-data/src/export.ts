@@ -1,5 +1,5 @@
 import { Atlas } from './atlas.js';
-import type { ExportedMap, MapSummary } from './contract.js';
+import type { ExportedMap, ExportedMapGroup, MapSummary } from './contract.js';
 import { LANGUAGES, type GeoData, type Language, type MapDefinition } from './schema.js';
 
 function exportMap(atlas: Atlas, map: MapDefinition, language: Language): ExportedMap {
@@ -27,7 +27,24 @@ function exportMap(atlas: Atlas, map: MapDefinition, language: Language): Export
   };
 }
 
-/** Files to write, by relative path: one catalogue and one file per map, named by its slug, for each language. */
+function exportGroups(data: GeoData, catalogue: MapSummary[], language: Language): ExportedMapGroup[] {
+  return data.mapGroups.map((group) => ({
+    id: group.id,
+    slug: group.slug[language],
+    slugs: group.slug,
+    name: group.name[language],
+    description: group.description[language],
+    flag: group.flag,
+    maps: catalogue
+      .filter((map) => map.group === group.id)
+      .sort((a, b) => Number(a.answer === 'capital') - Number(b.answer === 'capital')),
+  }));
+}
+
+/**
+ * Files to write, by relative path, for each language: the catalogue of listed maps,
+ * the map groups, and one file per map, named by its slug.
+ */
 export function exportFiles(data: GeoData): Record<string, unknown> {
   const atlas = new Atlas(data);
   const files: Record<string, unknown> = {};
@@ -40,6 +57,7 @@ export function exportFiles(data: GeoData): Record<string, unknown> {
       if (map.listed) catalogue.push(summary);
     }
     files[`${language}/maps.json`] = catalogue;
+    files[`${language}/map-groups.json`] = exportGroups(data, catalogue, language);
   }
   return files;
 }
