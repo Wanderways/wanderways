@@ -3,8 +3,8 @@ import { flagUrl, mapFlagUrl } from './flag-url';
 describe('flags', () => {
   it('should tell countries from the territories inside them', () => {
     expect(flagUrl('FR')).toBe('./assets/flags/fr.svg');
-    expect(flagUrl('FR-2A')).toContain('flag_FR-2A.svg');
-    expect(flagUrl('JP-01')).toContain('flag_JP-01.svg');
+    expect(flagUrl('FR-2A')).toBe('./assets/flags/FR-2A.svg');
+    expect(flagUrl('JP-01')).toBe('./assets/flags/JP-01.svg');
   });
 
   it('should give each map a flag', () => {

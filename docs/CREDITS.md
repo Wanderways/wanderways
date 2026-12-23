@@ -1,6 +1,6 @@
 # Origine des images et des tracés
 
-Recherche du 2026-12-23 pour la page de crédits ([#16](https://github.com/Wanderways/wanderways/issues/16)), obligatoire avant la mise en ligne.
+Recherche du 2026-12-23 pour la page de crédits ([#16](https://github.com/Wanderways/wanderways/issues/16)).
 
 ## Origine connue
 
@@ -13,16 +13,17 @@ Recherche du 2026-12-23 pour la page de crédits ([#16](https://github.com/Wande
 | Tracé du monde | [SimpleMaps](https://simplemaps.com/resources/svg-world) : le début du tracé est identique pour 83 des 160 identifiants communs | [Usage libre](https://simplemaps.com/resources/svg-license), à confirmer sur la page de la licence |
 | Tracé des départements | IGN, Admin Express COG 2018, via [france-geojson](https://github.com/gregoiredavid/france-geojson) | Licence Ouverte : source à citer |
 | Tracé des préfectures | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
-| 34 drapeaux de départements | Wikimedia Commons, fichiers identiques | 33 en CC BY-SA 3.0 ou 4.0, auteurs à citer ; 1 du domaine public |
-| 5 drapeaux de préfectures | Wikimedia Commons, fichiers identiques | Domaine public |
+| Drapeaux des départements et préfectures | Wikimedia Commons, liste dans `apps/web/src/assets/flags/credits.json` | Domaine public, CC0 ou CC BY-SA : auteurs à citer |
 | Drapeaux des pays et de l'ONU | [flag-icons](https://github.com/lipis/flag-icons) | MIT |
 | Fond défilant de l'accueil | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
 
 Les noms des photos viennent des fichiers sources retirés du dépôt, encore dans l'historique git (`thumbnails/source`). Les vignettes finales sont supposées être montées à partir de ces photos.
 
-## Origine inconnue
+## À savoir
 
-- Les autres drapeaux de départements et de préfectures. Des versions sous licence claire existent sur Wikimedia Commons (`SVG flags of departments of France`, `SVG flags of prefectures of Japan`).
-- Carte défilante de l'accueil (`world.png`), et les 3 photos de la page d'une carte (`map_illustrative_picture`).
+- La page « Sources et crédits » du site affiche tout cela. Un nouveau visuel s'y ajoute (`apps/web/src/app/core/credits/credits.ts`, ou `credits.json` pour un drapeau).
+- Hiroshima : le fichier du drapeau n'indique aucune licence, on montre l'emblème seul, qui est du domaine public. Haute-Savoie : drapeau de la Savoie. Guadeloupe, Guyane et La Réunion : drapeau français.
+- Origine non retrouvée : les icônes du menu et la photo de la vignette « NO THUMBNAIL », à remplacer avec #33.
+- Les pages d'Unsplash et de SimpleMaps refusent les robots : leurs liens et la licence de SimpleMaps sont à vérifier à la main.
 
 Les anciens tracés de la France et du Japon, d'origine inconnue, ont été redessinés avec `npm run outlines:draw -w @wanderways/geo-data` (accord d'Arno, 2026-12-23).
