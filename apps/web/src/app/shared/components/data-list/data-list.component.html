@@ -4,7 +4,7 @@
     <th class="col-name">Label</th>
   </tr>
 </table>
-<div #dataContainer class="data-container custom-scrollbar" [style.maxHeight]="maxHeight">
+<div #dataContainer class="data-container custom-scrollbar">
   <table #dataTable>
     <tr id="data-list-row-{{territory.id}}" class="data-row" *ngFor="let territory of territories"
       [class.displayed-row]="isRowDisplayable(territory)"

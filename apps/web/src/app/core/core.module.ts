@@ -9,15 +9,16 @@ import { RouterModule } from '@angular/router';
 import { SightseeingComponent } from './sightseeing/sightseeing.component';
 import { ComponentsModule } from '../shared/components/components.module';
 import { TimeTrialComponent } from './games/time-trial/time-trial.component';
-import { MatExpansionModule } from '@angular/material/expansion';
-import { ReactiveFormsModule } from '@angular/forms';
+import { MatDialogModule } from '@angular/material/dialog';
+import { GiveUpDialogComponent } from './games/time-trial/give-up-dialog/give-up-dialog.component';
 import { MapTileComponent } from '../shared/components/map-tile/map-tile.component';
 
 const components  = [
   HomeComponent,
   MapsPageComponent,
   SightseeingComponent,
-  TimeTrialComponent
+  TimeTrialComponent,
+  GiveUpDialogComponent
 ]
 
 const matModules  =[
@@ -31,8 +32,7 @@ const matModules  =[
     CommonModule,
     RouterModule,
     ComponentsModule,
-    MatExpansionModule,
-    ReactiveFormsModule,
+    MatDialogModule,
     MapTileComponent,
     ...matModules
   ]

@@ -1,13 +1,14 @@
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, discardPeriodicTasks, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { MatExpansionModule } from '@angular/material/expansion';
+import { MatDialogModule } from '@angular/material/dialog';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { ExportedMap } from '@wanderways/geo-data';
 import { of } from 'rxjs';
 
 import { ComponentsModule } from 'src/app/shared/components/components.module';
 import { SnackbarService } from 'src/app/shared/services/snackbar.service';
+import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { TimeTrialComponent } from './time-trial.component';
 
 const territory = (id: string, name: string) => ({ id, name, answers: [name], areas: [id] });
@@ -34,8 +35,8 @@ describe('TimeTrialComponent', () => {
   beforeEach(() => {
     snackbar.addMessage.calls.reset();
     TestBed.configureTestingModule({
-      declarations: [TimeTrialComponent],
-      imports: [ComponentsModule, HttpClientTestingModule, MatExpansionModule, NoopAnimationsModule],
+      declarations: [TimeTrialComponent, GiveUpDialogComponent],
+      imports: [ComponentsModule, HttpClientTestingModule, MatDialogModule, NoopAnimationsModule],
       providers: [
         { provide: SnackbarService, useValue: snackbar },
         { provide: Router, useValue: router },
@@ -116,6 +117,61 @@ describe('TimeTrialComponent', () => {
     expect(timer()).toBe('00:00');
     expect(page.querySelector('input')!.disabled).toBeTrue();
   }));
+
+  describe('giving up', () => {
+    const button = () => page.querySelector<HTMLButtonElement>('#give-up')!;
+    const question = () => document.querySelector('app-give-up-dialog');
+    const click = (selector: string) => {
+      document.querySelector<HTMLButtonElement>(selector)!.click();
+      fixture.detectChanges();
+      tick(1000);
+      fixture.detectChanges();
+    };
+
+    it('should only be possible while playing', fakeAsync(() => {
+      load();
+      expect(button().disabled).toBeTrue();
+      enter('x');
+      expect(button().disabled).toBeFalse();
+      discardPeriodicTasks();
+    }));
+
+    it('should end the game once confirmed', fakeAsync(() => {
+      load();
+      enter('x');
+      click('#give-up');
+      click('#give-up-confirm');
+      expect(fixture.componentInstance.timeTrial.game.status).toBe('given-up');
+    }));
+
+    it('should let the time go on during the question', fakeAsync(() => {
+      load();
+      enter('x');
+      click('#give-up');
+      expect(question()).not.toBeNull();
+      tick(12_000);
+      fixture.detectChanges();
+      tick(1000);
+      expect(question()).toBeNull();
+      expect(fixture.componentInstance.timeTrial.game.status).toBe('timed-out');
+    }));
+
+    it('should be asked before leaving the page', fakeAsync(() => {
+      load();
+      let canLeave: boolean | undefined;
+      fixture.componentInstance.canLeave().subscribe(answer => canLeave = answer);
+      expect(canLeave).toBeTrue();
+
+      enter('x');
+      fixture.componentInstance.canLeave().subscribe(answer => canLeave = answer);
+      fixture.detectChanges();
+      tick(1000);
+      click('#give-up-cancel');
+      expect(canLeave).toBeFalse();
+      expect(fixture.componentInstance.timeTrial.game.status).toBe('playing');
+      discardPeriodicTasks();
+    }));
+  });
 
   it('should go back to the maps when the map does not exist', () => {
     fixture.detectChanges();

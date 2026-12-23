@@ -1,45 +1,43 @@
-<div class="title-tile">
-  <h1>
-    <span class="map-name">{{ map?.name }}</span>
-    <span class="game-name" i18n="@@game-time-trial">Time trial</span>
-  </h1>
-  <button *ngIf="mobileDisplay" type="button" (click)="displaySideMenu=true" i18n-aria-label="@@open-results"
-    aria-label="Show the results">
-    <img src="assets/icons/open-sidemenu.svg" alt="">
-  </button>
-</div>
-
-<div class="map-tile">
+<section class="map-tile">
   <app-map-generic class="map" *ngIf="map" [visibleBorder]="true" [outline]="map.outline"
     [territories]="map.territories" [inGame]="true" [found]="timeTrial.game.found" [blinking]="blinking"
     [(selected)]="selected"></app-map-generic>
-  <input #field *ngIf="map" title="response" type="text" autocomplete="off" autocapitalize="off"
-    spellcheck="false" [disabled]="isOver" (input)="onInput(field)" class="{{mobileDisplay?'outside':'inside'}}" />
-</div>
+  <input #field *ngIf="map" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+    i18n-aria-label="@@answer" aria-label="Your answer" [disabled]="isOver" (input)="onInput(field)" />
+</section>
 
-<div class="progress-tile">
-  <app-progress-bar [currentFound]="timeTrial.game.found.length" [objective]="map?.territoryCount ?? 0"
-    [progressBarWidth]="mobileDisplay?'200px':'100px'"></app-progress-bar>
-  <app-timer [durationMs]="timeTrial.game.durationMs" [remainingMs]="timeTrial.remainingMs"></app-timer>
-</div>
+<aside class="panel">
+  <header class="title-tile">
+    <div>
+      <h1 i18n="@@game-time-trial">Time trial</h1>
+      <p>{{ map?.name }}</p>
+    </div>
+    <button *ngIf="mobileDisplay" type="button" (click)="displaySideMenu=true" i18n-aria-label="@@open-results"
+      aria-label="Show the results">
+      <img src="assets/icons/open-sidemenu.svg" alt="">
+    </button>
+  </header>
 
-<ng-container *ngIf="!mobileDisplay then datalist"></ng-container>
+  <div class="progress-tile">
+    <app-timer [durationMs]="timeTrial.game.durationMs" [remainingMs]="timeTrial.remainingMs"></app-timer>
+    <app-progress-bar [currentFound]="timeTrial.game.found.length" [objective]="map?.territoryCount ?? 0"
+      [progressBarWidth]="mobileDisplay?'200px':'100%'"></app-progress-bar>
+  </div>
 
-<app-side-menu #app_side_menu id="sidemenu" *ngIf="mobileDisplay" [displaySideMenu]="displaySideMenu"
+  <ng-container *ngIf="!mobileDisplay" [ngTemplateOutlet]="results"></ng-container>
+</aside>
+
+<app-side-menu id="sidemenu" *ngIf="mobileDisplay" [displaySideMenu]="displaySideMenu"
   (displaySideMenuChange)="displaySideMenu = !displaySideMenu" [behavior]="'fixed'" [direction]="'right'">
-  <ng-container *ngIf="mobileDisplay then datalist"></ng-container>
+  <ng-container [ngTemplateOutlet]="results"></ng-container>
 </app-side-menu>
 
-<ng-template #datalist>
-  <mat-accordion class="miscellaneous-tile" [style.width]="mobileDisplay?'100%':''">
-    <mat-expansion-panel [expanded]="true">
-      <mat-expansion-panel-header>
-        <mat-panel-title i18n="@@results"><img src="assets/icons/datalist.svg"
-            style="height: 0.75rem; filter: brightness(25);margin-right: 0.5rem;" alt=""> Results </mat-panel-title>
-      </mat-expansion-panel-header>
-      <app-data-list [territories]="map?.territories ?? []" [found]="timeTrial.game.found" [inGame]="true"
-        [maxHeight]="'10rem'" [(selected)]="selected"></app-data-list>
-    </mat-expansion-panel>
-  </mat-accordion>
-
+<ng-template #results>
+  <div class="results">
+    <h2 i18n="@@results">Results</h2>
+    <app-data-list [territories]="map?.territories ?? []" [found]="timeTrial.game.found" [inGame]="true"
+      [(selected)]="selected"></app-data-list>
+    <button type="button" class="button-primary" id="give-up" [disabled]="timeTrial.game.status !== 'playing'"
+      (click)="onGiveUp()" i18n="@@give-up">Give up</button>
+  </div>
 </ng-template>

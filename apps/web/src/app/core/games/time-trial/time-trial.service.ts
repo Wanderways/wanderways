@@ -1,14 +1,20 @@
 import { Injectable, OnDestroy } from '@angular/core';
-import { enterText, newTimeTrial, Reaction, remainingMs, TerritoryToFind, tick, TimeTrial } from '@wanderways/game-core';
-import { interval, Subscription } from 'rxjs';
+import { enterText, giveUp, newTimeTrial, Reaction, remainingMs, TerritoryToFind, tick, TimeTrial } from '@wanderways/game-core';
+import { interval, Subject, Subscription } from 'rxjs';
 
 const REFRESH_MS = 250;
+
+export function isOver({ status }: TimeTrial): boolean {
+  return status !== 'ready' && status !== 'playing';
+}
 
 /** Runs one time trial: keeps its current state and gives the real time to the rules. */
 @Injectable()
 export class TimeTrialService implements OnDestroy {
   game: TimeTrial = newTimeTrial([]);
   remainingMs = 0;
+  /** Emits once per game, when it is won or lost. */
+  readonly ended$ = new Subject<TimeTrial>();
 
   private clock?: Subscription;
 
@@ -23,11 +29,18 @@ export class TimeTrialService implements OnDestroy {
     return reaction;
   }
 
+  giveUp(): void {
+    const now = Date.now();
+    this.update(giveUp(this.game, now), now);
+  }
+
   ngOnDestroy(): void {
     this.clock?.unsubscribe();
+    this.ended$.complete();
   }
 
   private update(game: TimeTrial, now: number): void {
+    const wasPlaying = this.game.status === 'playing';
     this.game = game;
     this.remainingMs = remainingMs(game, now);
 
@@ -40,5 +53,7 @@ export class TimeTrialService implements OnDestroy {
         this.update(tick(this.game, time), time);
       });
     }
+
+    if (wasPlaying && isOver(game)) this.ended$.next(game);
   }
 }
