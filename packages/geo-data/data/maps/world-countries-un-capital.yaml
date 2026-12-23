@@ -2,6 +2,12 @@ id: WORLD_COUNTRIES_UN_CAPITAL
 group: WORLD
 answer: capital
 outline: world-country-iso
+slug:
+  fr: capitales-du-monde-onu
+  en: world-capitals-un
+  de: hauptstaedte-der-welt-un
+  es: capitales-del-mundo-onu
+  pt: capitais-do-mundo-onu
 name:
   fr: Capitales des pays du monde - ONU
   en: World countries' capital - UN

@@ -2,6 +2,12 @@ id: FRANCE_DEPARTMENTS
 group: FRANCE
 answer: name
 outline: france-departments
+slug:
+  fr: departements-francais
+  en: french-departments
+  de: franzoesische-departements
+  es: departamentos-franceses
+  pt: departamentos-franceses
 name:
   fr: Départements français
   en: Departments of France

@@ -2,6 +2,12 @@ id: FRANCE_DEPARTMENTS_CAPITAL
 group: FRANCE
 answer: capital
 outline: france-departments
+slug:
+  fr: chefs-lieux-departements-francais
+  en: french-department-capitals
+  de: hauptstaedte-franzoesische-departements
+  es: capitales-departamentos-franceses
+  pt: capitais-departamentos-franceses
 name:
   fr: Chefs-lieux des départements français
   en: Chief towns of the French departments

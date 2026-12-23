@@ -17,6 +17,7 @@ const map = (extra: object = {}): MapDefinition => ({
   group: 'GROUP',
   answer: 'name',
   outline: 'outline',
+  slug: everywhere('map'),
   name: everywhere('Map'),
   description: everywhere('A map'),
   tags: [],
@@ -38,6 +39,11 @@ const data = (extra: Partial<GeoData> = {}): GeoData => ({
 describe('validate', () => {
   it('accepts consistent data', () => {
     expect(validate(data())).toEqual([]);
+  });
+
+  it('reports an address used by two maps', () => {
+    const other = map({ id: 'OTHER', slug: { ...everywhere('other'), fr: 'map' } });
+    expect(validate(data({ maps: [map(), other] }))).toEqual(['slug map (fr) is used twice']);
   });
 
   it('reports a territory listed twice', () => {

@@ -3,6 +3,12 @@ group: FRANCE
 listed: false
 answer: capital
 outline: france-departments
+slug:
+  fr: capitales-regions-francaises
+  en: french-region-capitals
+  de: hauptstaedte-franzoesische-regionen
+  es: capitales-regiones-francesas
+  pt: capitais-regioes-francesas
 name:
   fr: Capitale des régions de France
   en: France regions' capital

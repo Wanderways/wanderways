@@ -3,6 +3,12 @@ group: FRANCE
 listed: false
 answer: name
 outline: france-departments
+slug:
+  fr: regions-francaises
+  en: french-regions
+  de: franzoesische-regionen
+  es: regiones-francesas
+  pt: regioes-francesas
 name:
   fr: Régions françaises
   en: French regions

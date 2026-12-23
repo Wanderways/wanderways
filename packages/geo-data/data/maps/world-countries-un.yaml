@@ -2,6 +2,12 @@ id: WORLD_COUNTRIES_UN
 group: WORLD
 answer: name
 outline: world-country-iso
+slug:
+  fr: pays-du-monde-onu
+  en: world-countries-un
+  de: laender-der-welt-un
+  es: paises-del-mundo-onu
+  pt: paises-do-mundo-onu
 name:
   fr: Pays du monde - ONU
   en: World countries - UN

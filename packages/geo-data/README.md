@@ -10,4 +10,6 @@ Source of truth for the maps and territories of the game.
 
 `npm run build` validates everything, then writes one catalogue and one file per map and language to `dist/`.
 
+The `slug` of a map is its address on the site, in each language, such as `/fr/cartes/departements-francais`. Never change a published one: links to it would break.
+
 Validation rejects duplicates, unknown references, territories that cannot be drawn, and answers designating two territories of the same map. When two places really share a name, like the two Kingstons, declare it in `sharedAnswers`.

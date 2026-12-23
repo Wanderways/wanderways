@@ -14,7 +14,7 @@ export class MapCatalogService {
     return this.http.get<MapSummary[]>(`${this.path}/maps.json`);
   }
 
-  getMap$(id: string): Observable<ExportedMap> {
-    return this.http.get<ExportedMap>(`${this.path}/maps/${encodeURIComponent(id)}.json`);
+  getMap$(slug: string): Observable<ExportedMap> {
+    return this.http.get<ExportedMap>(`${this.path}/maps/${encodeURIComponent(slug)}.json`);
   }
 }

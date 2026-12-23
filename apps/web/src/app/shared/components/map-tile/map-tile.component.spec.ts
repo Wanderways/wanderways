@@ -5,8 +5,8 @@ import { MapSummary } from '@wanderways/geo-data';
 import { RouterTestingModule } from '@angular/router/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 
-const map = { id: "FRANCE_DEPARTMENTS", name: "French departments" } as MapSummary;
-const empty_map = { id: "", name: "" } as MapSummary;
+const map = { id: "FRANCE_DEPARTMENTS", slug: "french-departments", name: "French departments" } as MapSummary;
+const empty_map = { id: "", slug: "", name: "" } as MapSummary;
 
 describe('MapTileComponent', () => {
   let component: MapTileComponent;
@@ -45,7 +45,7 @@ describe('MapTileComponent', () => {
 
     it('a link to the game', () => {
       const link = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
-      expect(link.getAttribute('href')).toBe('/game/time-trial?mapId=FRANCE_DEPARTMENTS');
+      expect(link.getAttribute('href')).toBe('/maps/french-departments');
     });
 
     it('with a calculated color', () => {

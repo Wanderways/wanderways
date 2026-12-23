@@ -1,26 +1,36 @@
 // Completes the built site for a static host: home page of the root, page of each address, and headers.
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 
 const SITE = fileURLToPath(new URL('../dist/wanderways', import.meta.url));
-const LANGUAGES = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', pt: 'pt-PT' };
+const LOCALES = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', pt: 'pt-PT' };
 
-/** Keep in step with the routes of the application. */
-const ADDRESSES = ['maps', 'credits', 'sightseeing', 'game/time-trial'];
+const read = path => JSON.parse(readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8'));
+const { maps, credits } = read('../src/app/shared/addresses/addresses.json');
 
-for (const folder of Object.values(LANGUAGES)) {
-  const page = join(SITE, folder, 'index.html');
-  // The host answers /fr-FR/maps with maps.html, and any unknown address with the closest 404.html.
-  for (const address of [...ADDRESSES, '404']) {
-    const copy = join(SITE, folder, `${address}.html`);
+const addressesIn = language => {
+  // Maps that are not listed can be opened too, so read the folder rather than the catalogue.
+  const slugs = readdirSync(join(SITE, language, 'assets/geo-data', language, 'maps')).map(file => file.replace('.json', ''));
+  return [maps[language], credits[language], 'sightseeing', ...slugs.map(slug => `${maps[language]}/${slug}`)];
+};
+
+for (const [language, locale] of Object.entries(LOCALES)) {
+  // Angular names the folders after its locales.
+  rmSync(join(SITE, language), { recursive: true, force: true });
+  renameSync(join(SITE, locale), join(SITE, language));
+
+  const page = join(SITE, language, 'index.html');
+  // The host answers /fr/cartes with cartes.html, and any unknown address with the closest 404.html.
+  for (const address of [...addressesIn(language), '404']) {
+    const copy = join(SITE, language, `${address}.html`);
     mkdirSync(dirname(copy), { recursive: true });
     copyFileSync(page, copy);
   }
 }
 
 const links = Object.entries({ en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español', pt: 'Português' })
-  .map(([language, name]) => `<li><a href="/${LANGUAGES[language]}/" lang="${language}">${name}</a></li>`)
+  .map(([language, name]) => `<li><a href="/${language}/" lang="${language}">${name}</a></li>`)
   .join('');
 
 const root = `<!DOCTYPE html>
@@ -30,9 +40,9 @@ const root = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wanderways</title>
 <script>
-  const folders = ${JSON.stringify(LANGUAGES)};
-  const language = navigator.languages.map(name => name.slice(0, 2).toLowerCase()).find(name => folders[name]) || 'en';
-  location.replace('/' + folders[language] + '/');
+  const languages = ${JSON.stringify(Object.keys(LOCALES))};
+  const language = navigator.languages.map(name => name.slice(0, 2).toLowerCase()).find(name => languages.includes(name)) || 'en';
+  location.replace('/' + language + '/');
 </script>
 </head>
 <body><h1>Wanderways</h1><ul>${links}</ul></body>

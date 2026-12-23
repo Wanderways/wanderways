@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-for (const [language, home] of Object.entries({ 'en-US': 'Home', 'fr-FR': 'Accueil', 'de-DE': 'Startseite', 'es-ES': 'Inicio', 'pt-PT': 'Início' })) {
+for (const [language, maps, home] of [
+  ['en', 'maps', 'Home'], ['fr', 'cartes', 'Accueil'], ['de', 'karten', 'Startseite'], ['es', 'mapas', 'Inicio'], ['pt', 'mapas', 'Início']
+]) {
   test(`map tiles and menu in ${language}`, async ({ page }) => {
-    await page.goto(`/${language}/maps`);
+    await page.goto(`/${language}/${maps}`);
     await expect(page.getByText(home, { exact: true })).toBeVisible();
 
     const tiles = page.locator('article[app-map-tile]');

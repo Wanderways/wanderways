@@ -13,4 +13,6 @@ La CI publie le site sur Cloudflare Pages (`adr/0002-cloudflare-pages.md`) une f
 
 ## Comment le site répond
 
-`apps/web/scripts/prepare-hosting.mjs` complète le site construit : la racine envoie vers la langue du navigateur, chaque adresse a sa page, et les moteurs de recherche sont tenus à l'écart. Une nouvelle route de l'application s'ajoute dans ce script.
+`apps/web/scripts/prepare-hosting.mjs` complète le site construit : la racine envoie vers la langue du navigateur, chaque adresse a sa page, et les moteurs de recherche sont tenus à l'écart. Les adresses viennent de deux endroits, à ne plus changer une fois publiés : `apps/web/src/app/shared/addresses/addresses.json` pour les rubriques, et le `slug` de chaque carte dans `packages/geo-data/data/maps`.
+
+L'adresse du site lui-même n'est écrite que dans `.github/workflows/ci.yml` et dans le README.

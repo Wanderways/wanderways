@@ -66,6 +66,9 @@ export function validate(data: GeoData): string[] {
   const structural = [
     ...duplicates(data.territories.map(({ id }) => id)).map((id) => `territory ${id} is defined twice`),
     ...duplicates(data.maps.map(({ id }) => id)).map((id) => `map ${id} is defined twice`),
+    ...LANGUAGES.flatMap((language) =>
+      duplicates(data.maps.map(({ slug }) => slug[language])).map((slug) => `slug ${slug} (${language}) is used twice`),
+    ),
     ...data.territories
       .filter(({ parent }) => parent && !atlas.territory(parent))
       .map(({ id, parent }) => `territory ${id} has an unknown parent ${parent}`),

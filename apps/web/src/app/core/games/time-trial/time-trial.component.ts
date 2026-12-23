@@ -6,6 +6,7 @@ import { ExportedMap, ExportedTerritory } from '@wanderways/geo-data';
 import { Observable, of, Subscription } from 'rxjs';
 import { map, switchMap, takeUntil } from 'rxjs/operators';
 
+import { MAPS_PATH } from 'src/app/shared/addresses/addresses';
 import { HeaderDisplayService } from 'src/app/shared/services/header-display.service';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { SnackbarService } from 'src/app/shared/services/snackbar.service';
@@ -52,8 +53,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     setTimeout(() => this.headerDisplayService.setPosition("relative"));
     this.subscriptions.add(this.timeTrial.ended$.subscribe(game => this.showEndScreen(game)));
-    this.subscriptions.add(this.route.queryParamMap.pipe(
-      switchMap(params => this.mapCatalogService.getMap$(params.get("mapId") ?? ""))
+    this.subscriptions.add(this.route.paramMap.pipe(
+      switchMap(params => this.mapCatalogService.getMap$(params.get("slug") ?? ""))
     ).subscribe({
       next: loaded => this.startOn(loaded),
       error: () => this.backToMaps()
@@ -143,7 +144,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   private backToMaps() {
-    this.router.navigate(["/maps"]);
+    this.router.navigate(["/", MAPS_PATH]);
   }
 
   private startOn(loaded: ExportedMap) {

@@ -4,7 +4,7 @@
   <img [src]="flagUrl" alt="">
   <span>{{map?.name}}</span>
 </h1>
-<a routerLink="/game/time-trial" [queryParams]="{ mapId: map?.id }">
+<a [routerLink]="link">
   <img src="./assets/icons/pin.svg" alt="">
   <span i18n="@@play">Play</span>
 </a>

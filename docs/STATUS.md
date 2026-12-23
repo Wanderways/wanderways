@@ -112,3 +112,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-23** : déploiement sur Cloudflare Pages prêt dans la CI (#20) : `main` en production, une adresse d'essai par pull request, indexation refusée. Mode d'emploi dans `MISE-EN-LIGNE.md`.
 - **2026-12-23** : premier déploiement, le site est en ligne sur https://wanderways.pages.dev. Les tests de parties y passent aussi.
 - **2026-12-23** : vignettes des cartes de capitales, noms entiers sur les tuiles et menu traduit (#33). Un test Chrome le vérifie dans les 5 langues.
+- **2026-12-23** : adresses stables et traduites, comme `/fr/cartes/departements-francais` (#14). Changer de langue garde la page et la carte. Les adresses de la première mise en ligne (`/fr-FR/…`) ne sont pas redirigées.

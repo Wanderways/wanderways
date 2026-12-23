@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MatDialog as MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 
+import { mapLink } from 'src/app/shared/addresses/addresses';
 import { HeaderDisplayService } from 'src/app/shared/services/header-display.service';
 import { ExportedMap, ExportedTerritory, MapSummary } from '@wanderways/geo-data';
 import { MapGroup } from 'src/app/shared/interfaces/map-group.interface';
@@ -19,10 +20,10 @@ export class SightseeingComponent implements OnInit, OnDestroy {
 
   mapGroup$: Observable<MapGroup | undefined> = of(undefined);
   maps$: Observable<MapSummary[]> = of([]);
-  selectedMapId$ = new Subject<string>();
-  selectedMap$: Observable<ExportedMap> = this.selectedMapId$.pipe(
+  selectedSlug$ = new Subject<string>();
+  selectedMap$: Observable<ExportedMap> = this.selectedSlug$.pipe(
     tap(() => this.areaSelected = undefined),
-    switchMap(id => this.mapCatalogService.getMap$(id))
+    switchMap(slug => this.mapCatalogService.getMap$(slug))
   );
 
   areaSelected: ExportedTerritory | undefined = undefined;
@@ -45,7 +46,7 @@ export class SightseeingComponent implements OnInit, OnDestroy {
       switchMap(group => this.mapCatalogService.getMaps$().pipe(
         map(maps => maps.filter(map => map.group === group?.mapGroupId.toUpperCase()))
       )),
-      tap(([first]) => first && this.selectedMapId$.next(first.id))
+      tap(([first]) => first && this.selectedSlug$.next(first.slug))
     );
   }
 
@@ -53,7 +54,7 @@ export class SightseeingComponent implements OnInit, OnDestroy {
     this.headerDisplayService.setPosition("sticky");
   }
 
-  onPlay({ id }: MapSummary): void {
-    this.router.navigate(["/game/time-trial"], { queryParams: { mapId: id } })
+  onPlay({ slug }: MapSummary): void {
+    this.router.navigate(mapLink(slug));
   }
 }

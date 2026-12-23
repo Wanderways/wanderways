@@ -2,6 +2,12 @@ id: JAPAN_PREFECTURES_CAPITAL
 group: JAPAN
 answer: capital
 outline: japan-prefectures
+slug:
+  fr: capitales-prefectures-japon
+  en: japan-prefecture-capitals
+  de: hauptstaedte-japanische-praefekturen
+  es: capitales-prefecturas-japon
+  pt: capitais-prefeituras-japao
 name:
   fr: Capitales des préfectures du Japon
   en: Japan prefectures' capital
