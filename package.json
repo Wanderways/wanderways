@@ -19,6 +19,7 @@
     "lint": "npm run lint:code && npm run lint:architecture",
     "lint:code": "eslint . --max-warnings 0",
     "lint:architecture": "depcruise apps/web/src packages/*/src",
+    "e2e": "npm run e2e -w @wanderways/web",
     "test": "npm run test --workspaces --if-present"
   },
   "devDependencies": {

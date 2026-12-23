@@ -11,7 +11,8 @@
     "de": "ng serve --configuration=de-De --port 4202",
     "es": "ng serve --configuration=es-ES --port 4203",
     "pt": "ng serve --configuration=pt-PT --port 4204",
-    "test": "ng test --watch=false --browsers=ChromeHeadless"
+    "test": "ng test --watch=false --browsers=ChromeHeadless",
+    "e2e": "playwright test"
   },
   "private": true,
   "dependencies": {
@@ -37,6 +38,7 @@
     "@angular/cli": "^15.1.6",
     "@angular/compiler-cli": "^15.1.5",
     "@angular/localize": "^15.1.5",
+    "@playwright/test": "~1.55.0",
     "@types/jasmine": "~3.8.0",
     "@types/node": "^12.11.1",
     "@wanderways/geo-data": "*",
