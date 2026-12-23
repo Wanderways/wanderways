@@ -2,6 +2,7 @@ import { Component, HostBinding, Input } from '@angular/core';
 import { ImgLoaderComponent } from '../img-loader/img-loader.component';
 import { RouterModule } from '@angular/router';
 import { MapSummary } from '@wanderways/geo-data';
+import { mapFlagUrl } from '../../utils/flag-url';
 
 @Component({
   standalone: true,
@@ -17,6 +18,10 @@ export class MapTileComponent {
   @Input() map?: MapSummary;
   @HostBinding("style.backgroundColor") get backgroundColor(): string {
     return `hsl(${this.currentHue}, 75%, 50%)`;
+  }
+
+  get flagUrl(): string {
+    return mapFlagUrl(this.map?.id ?? '');
   }
 
   get currentHue(): number {

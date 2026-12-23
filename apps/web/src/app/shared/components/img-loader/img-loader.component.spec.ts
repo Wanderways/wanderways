@@ -25,12 +25,12 @@ describe('ImgLoaderComponent', () => {
 
   describe("when the image url exists", () => {
     beforeEach(() => {
-      component.src = "/assets/tests/S.jpg";
+      component.src = "/assets/thumbnails/FRANCE_DEPARTMENTS/S.jpg";
       fixture.detectChanges();
     });
 
     it('should set the input url', () => {
-      expect(component.full_img.nativeElement.src).toContain("/assets/tests/S.jpg");
+      expect(component.full_img.nativeElement.src).toContain("/assets/thumbnails/FRANCE_DEPARTMENTS/S.jpg");
       expect(component.smallBackgroundImage).toContain("XS.jpg");
       expect(fixture.nativeElement.style.backgroundImage).toContain("XS.jpg");
 

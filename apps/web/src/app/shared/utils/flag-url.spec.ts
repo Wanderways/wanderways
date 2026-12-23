@@ -1,0 +1,16 @@
+import { flagUrl, mapFlagUrl } from './flag-url';
+
+describe('flags', () => {
+  it('should tell countries from the territories inside them', () => {
+    expect(flagUrl('FR')).toBe('./assets/flags/fr.svg');
+    expect(flagUrl('FR-2A')).toContain('flag_FR-2A.svg');
+    expect(flagUrl('JP-01')).toContain('flag_JP-01.svg');
+  });
+
+  it('should give each map a flag', () => {
+    expect(mapFlagUrl('FRANCE_DEPARTMENTS_CAPITAL')).toBe('./assets/flags/fr.svg');
+    expect(mapFlagUrl('JAPAN_PREFECTURES')).toBe('./assets/flags/jp.svg');
+    expect(mapFlagUrl('WORLD_COUNTRIES_UN')).toBe('./assets/flags/un.svg');
+    expect(mapFlagUrl('WORLD_COUNTRIES_ISO3166')).toBe('./assets/icons/globe.svg');
+  });
+});
