@@ -4,7 +4,7 @@
 
 ## En bref (23 décembre 2026)
 
-Étapes 1 à 4 du plan faites. **On peut jouer une partie du début à la fin** dans les 5 langues : abandon, écran de fin, exploration de la carte. La page de crédits est faite (#16). Il reste la mise en ligne (#20).
+Étapes 1 à 4 du plan faites. **On peut jouer une partie du début à la fin** dans les 5 langues : abandon, écran de fin, exploration de la carte. La page de crédits est faite (#16). Le site est en ligne (#20).
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -109,4 +109,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-23** : écran de fin (#10) et exploration de la carte après la partie (#11). Les territoires manqués ont leur couleur, et on peut recommencer depuis la carte.
 - **2026-12-23** : la CI joue des parties complètes dans Chrome (victoire, abandon, temps écoulé, une réponse par langue) sur le site construit (#13). La milestone « A complete game » est terminée. Suite : page de crédits (#16), puis mise en ligne (#20).
 - **2026-12-23** : tracés de la France et du Japon, drapeaux et fond de l'accueil remplacés par des versions sous licence claire, et page « Sources et crédits » (#16). Détail dans `CREDITS.md`.
-- **2026-12-23** : déploiement sur Cloudflare Pages prêt dans la CI (#20) : `main` en production, une adresse d'essai par pull request, indexation refusée. Il attend le compte Cloudflare d'Arno (`MISE-EN-LIGNE.md`).
+- **2026-12-23** : déploiement sur Cloudflare Pages prêt dans la CI (#20) : `main` en production, une adresse d'essai par pull request, indexation refusée. Mode d'emploi dans `MISE-EN-LIGNE.md`.
+- **2026-12-23** : premier déploiement, le site est en ligne sur https://wanderways.pages.dev. Les tests de parties y passent aussi.

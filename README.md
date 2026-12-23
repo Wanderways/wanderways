@@ -2,7 +2,9 @@
 
 A free, open source game to learn maps: type the names of countries or departments from memory and watch the map fill up.
 
-> **Status**: being revived. The project stopped in 2023 and is not finished yet: a time trial can be played, without an end screen. Progress is tracked in [docs/STATUS.md](docs/STATUS.md) (in French).
+**[Play Wanderways](https://wanderways.pages.dev)**, in English, French, German, Spanish or Portuguese.
+
+> **Status**: being revived after a stop in 2023. The time trial can be played on eight maps. Progress is tracked in [docs/STATUS.md](docs/STATUS.md) (in French).
 
 ## Repository
 
