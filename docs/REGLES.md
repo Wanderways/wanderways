@@ -1,0 +1,38 @@
+# Règles du contre la montre
+
+Règles validées par Arno. Elles remplacent `archive/games-2023.md`. Vocabulaire : `../GLOSSARY.md`.
+
+## Temps
+
+- Le minuteur affiche la durée complète et part à la première lettre tapée.
+- Durée : exactement 6 s par territoire, sans arrondi (départements : 10 min 06 s). Une carte pourra avoir sa propre durée si les essais le justifient.
+- Pas de pause. Le temps continue quand on change d'onglet.
+- Quitter ou recharger la page en cours de partie : le navigateur demande confirmation, puis la partie est perdue. Rien n'est sauvegardé.
+
+## Réponses
+
+- Une réponse est acceptée dès sa dernière lettre, sans Entrée. Une saisie fausse n'est ni signalée ni pénalisée.
+- Majuscules et accents sont ignorés, et « St » vaut « Saint ». Espaces, tirets et apostrophes peuvent manquer (« cotedor »), mais pas être ajoutés : sans cela, « Loir et Cher » validerait « Loiret » en chemin. Les fautes d'orthographe ne passent pas.
+- Une nouvelle réponse vide toujours le champ : après « Loire », il faut retaper « Loiret » en entier. Garder le texte serait un indice.
+- Une réponse commune à plusieurs territoires (Kingston) les trouve tous d'un coup.
+- Si un territoire a plusieurs capitales, une seule suffit ; toutes s'affichent ensuite avec leur rôle.
+- Réponse déjà trouvée : si un nom plus long qui commence pareil reste à trouver (« Loire », puis « Loiret »), le jeu ne réagit pas et laisse taper. Sinon, le champ se vide et le territoire clignote, avec un message discret et neutre.
+
+## Aide
+
+- Un seul indice, volontaire : la liste des résultats montre une ligne « -- » par territoire manquant, à sa place dans l'ordre de la carte.
+- Cliquer sur un territoire pas encore trouvé ne fait rien.
+- Un territoire trouvé affiche son nom, son drapeau et sa capitale ou son chef-lieu.
+
+## Fin de partie
+
+- **Victoire** : tout est trouvé. **Défaite** : temps écoulé ou abandon, même écran avec une phrase différente. Une réponse complète avant 0:00 compte, pas une réponse en cours de frappe.
+- Abandonner demande confirmation, et le temps continue pendant la question. Si le temps s'écoule alors, la partie se termine normalement. Le bouton est inactif avant la première lettre.
+- L'écran de fin montre le nombre trouvé sur le total, le temps utilisé, et un tableau : nom, trouvé ou non, les manqués en premier.
+- Trois boutons : « Recommencer », « Retour aux cartes », « Voir la carte ».
+- « Voir la carte » ferme l'écran : les territoires manqués ont leur propre couleur, et cliquer dessus affiche leurs informations. On peut recommencer depuis cette vue.
+- Recommencer relance tout de suite : carte vide, minuteur plein, champ prêt.
+
+## Après la première version
+
+- Garder le meilleur résultat de chaque carte dans le navigateur du joueur.

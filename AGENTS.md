@@ -10,8 +10,9 @@ Wanderways est un jeu web gratuit et open source pour apprendre les cartes : on 
 
 1. Lis `docs/STATUS.md` : ce qui marche, ce qui est cassé, ce qui reste à faire, les questions ouvertes.
 2. Lis `docs/CONTEXT.md` pour le produit, l'architecture et l'histoire.
-3. Pour toute interface, lis `docs/DESIGN.md` (maquettes Figma, quota limité).
-4. Ne repose pas une question tranchée dans `docs/adr/`.
+3. Pour le jeu, lis `docs/REGLES.md`.
+4. Pour toute interface, lis `docs/DESIGN.md` (maquettes Figma, quota limité).
+5. Ne repose pas une question tranchée dans `docs/adr/`.
 
 ## Organisation
 

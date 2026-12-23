@@ -91,7 +91,7 @@ Aucun travail important hors de `main`. Restent `origin/WAN-45` (3 commits de st
 - **Architecture, adresses et référencement** : voir `adr/0004-architecture.md` et `adr/0005-adresses-et-referencement.md`.
 - **Langue du dépôt** : code, commits, pull requests et README en anglais ; glossaire, ADR et docs de travail en français.
 
-Reste à cadrer : les règles du jeu (départ du minuteur, durée par carte, contenu de l'écran de fin).
+- **Règles du contre la montre** : voir `REGLES.md`.
 
 ## Journal
 
