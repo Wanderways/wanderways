@@ -90,6 +90,7 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 
 - **Règles du contre la montre** : voir `REGLES.md`.
 - **Groupes de cartes** (2026-12-23) : chaque lieu (France, Japon, Monde) a sa page, comme `/fr/cartes/france`, dans la même rubrique que les cartes. Les tuiles mènent toujours directement au jeu ; la page Cartes mène aux groupes. Sur la page d'un groupe, un bouton par mode de jeu remplace la fenêtre de lancement de la maquette, tant qu'il n'y a qu'un mode.
+- **Durée** (2026-12-23) : 6 s par territoire sur toutes les cartes, à revoir après des essais de vrais joueurs.
 - **Maquettes** : les captures de `docs/design/`, choisies par Arno, font référence (voir `DESIGN.md`).
 
 ## Journal
@@ -120,3 +121,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-23** : la CI envoie le code et la couverture des tests à SonarQube Cloud (#37), sur `main` et chaque pull request. Réglages dans `sonar-project.properties`.
 - **2026-12-23** : page « En savoir plus » (règles, données, participation), et mesure d'audience par Cloudflare Web Analytics (#21). Polices hébergées par le site : un test vérifie que le site construit ne contacte aucun autre serveur et n'enregistre rien (Cloudflare ajoute sa mesure au déploiement). Si le jeu garde un jour des résultats (#28), cette page est à mettre à jour.
 - **2026-12-23** : page d'un groupe de cartes, d'après la maquette `Consultation-1` (#15). Les groupes passent dans `geo-data` (`map-groups.yaml`), l'ancienne page `/sightseeing` et `maps_groups.json` sont supprimés. Chaque groupe montre ses cartes, la carte à explorer et la source de sa liste de territoires. Arno a choisi dans Figma les maquettes de référence, rangées dans `docs/design/`. **Textes de présentation des groupes écrits par l'agent, à relire** avec les traductions (#18).
+- **2026-12-23** : les 8 cartes vérifiées (#19). Chacune se gagne dans les 5 langues en tapant les réponses affichées, et colore tous ses territoires ; la CI le vérifie à chaque pull request (une minute de plus). Les 36 territoires invisibles sur la carte du monde (Vatican, Monaco, Singapour, Antilles…) ont un cercle pointillé cliquable, généré à leur centre. Corrigés en français : Bahreïn, Salvador, Îles Heard-et-MacDonald, Saint-Barthélemy.
