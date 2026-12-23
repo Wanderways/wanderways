@@ -31,7 +31,7 @@ export class MapTileComponent {
 
   get currentHue(): number {
     if (!this.map?.id) return 0;
-    const ascii_sum = [...this.map.id].map(e => e.charCodeAt(0)).reduce((sum, value) => sum += value);
+    const ascii_sum = [...this.map.id].map(e => e.charCodeAt(0)).reduce((sum, value) => sum + value, 0);
     return ascii_sum ^ ascii_sum % 360; // trying to make it somewhat determinist but avoid same color
   }
 }

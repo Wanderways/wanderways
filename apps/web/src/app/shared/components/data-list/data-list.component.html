@@ -1,11 +1,9 @@
-<table>
-  <tr class="table-header">
-    <th class="col-id">Id</th>
-    <th class="col-name">Label</th>
-  </tr>
-</table>
 <div #dataContainer class="data-container custom-scrollbar">
   <table #dataTable>
+    <tr class="table-header">
+      <th class="col-id">Id</th>
+      <th class="col-name">Label</th>
+    </tr>
     <tr id="data-list-row-{{territory.id}}" class="data-row" *ngFor="let territory of territories"
       [class.displayed-row]="isRowDisplayable(territory)"
       (click)="isRowDisplayable(territory) && selectedChange.emit(territory)">

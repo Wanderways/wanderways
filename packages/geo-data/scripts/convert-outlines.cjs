@@ -9,7 +9,7 @@ const ID_MATCHER = /id="([\w -]*)"/gm;
 const CLASS_MATCHER = /class="([\w -]*)"/gm;
 const D_MATCHER = / d="([\w ,.-]*)"/gm;
 
-const PATH_MATCHER = /^.*<path.*(\/path> || \/>).*$/gm;
+const PATH_MATCHER = /^.*<path.*$/gm;
 const GROUP_MATCHER = /<g.*class.*>\r?\n(.*path.*\r?\n)*.*\/g>/gm
 
 fs.readdir(DIRECTORY_PATH + "/source", (err, files) => {

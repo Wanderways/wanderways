@@ -45,6 +45,18 @@ test('giving up, exploring the map, then playing again', async ({ page }) => {
   await expect(page.getByText('Aurillac')).toBeHidden();
 });
 
+test('the list shows the last territory found', async ({ page }) => {
+  await page.goto(DEPARTMENTS);
+  await enter(page, 'lozere');
+  const row = page.locator('#data-list-row-FR-48');
+  await expect(row).toContainText('Lozère');
+  // What is drawn at the middle of the row is the row itself, neither hidden by the header nor out of sight.
+  await expect.poll(() => row.evaluate(element => {
+    const { x, y, width, height } = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+  })).toBe(true);
+});
+
 test('running out of time', async ({ page }) => {
   await page.clock.install();
   await page.goto(DEPARTMENTS);
