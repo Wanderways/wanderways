@@ -1,5 +1,7 @@
 .cdk-overlay-container .mat-mdc-dialog-container {
   --mdc-dialog-container-color: var(--panel-background);
+  // Since Angular Material 19, the shadow comes from the theme, which the site does not apply.
+  --mat-dialog-container-elevation-shadow: 0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12);
   --mdc-dialog-container-shape: 0.5rem;
 
   .mdc-dialog__surface {

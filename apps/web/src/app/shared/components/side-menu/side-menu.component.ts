@@ -3,7 +3,8 @@ import { Component, EventEmitter, HostBinding, HostListener, Input, OnInit, Outp
 @Component({
   selector: 'app-side-menu',
   templateUrl: './side-menu.component.html',
-  styleUrls: ['./side-menu.component.scss']
+  styleUrls: ['./side-menu.component.scss'],
+  standalone: false
 })
 export class SideMenuComponent implements OnInit {
 

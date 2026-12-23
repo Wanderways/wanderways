@@ -4,7 +4,8 @@ import { ExportedTerritory } from '@wanderways/geo-data';
 @Component({
   selector: 'app-data-list[territories]',
   templateUrl: './data-list.component.html',
-  styleUrls: ['./data-list.component.scss']
+  styleUrls: ['./data-list.component.scss'],
+  standalone: false
 })
 export class DataListComponent implements OnChanges {
   @ViewChild('dataContainer') dataContainer?: ElementRef<HTMLElement>;

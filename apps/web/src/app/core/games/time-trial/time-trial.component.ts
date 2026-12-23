@@ -20,7 +20,8 @@ const BLINK_MS = 1200;
   selector: 'app-time-trial',
   templateUrl: './time-trial.component.html',
   styleUrls: ['./time-trial.component.scss'],
-  providers: [TimeTrialService]
+  providers: [TimeTrialService],
+  standalone: false
 })
 export class TimeTrialComponent implements OnInit, OnDestroy {
   /** The field only exists during a game, and is ready to type in as soon as it appears. */

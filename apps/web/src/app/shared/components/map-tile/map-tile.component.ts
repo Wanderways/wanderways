@@ -6,10 +6,9 @@ import { mapLink } from '../../addresses/addresses';
 import { mapFlagUrl } from '../../utils/flag-url';
 
 @Component({
-  standalone: true,
   imports: [
-    ImgLoaderComponent,
-    RouterModule
+        ImgLoaderComponent,
+        RouterModule
   ],
   selector: 'article[app-map-tile][map]',
   templateUrl: './map-tile.component.html',

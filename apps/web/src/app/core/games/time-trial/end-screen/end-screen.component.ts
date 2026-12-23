@@ -16,7 +16,8 @@ export type EndScreenChoice = 'play-again' | 'back-to-maps' | 'see-map';
 @Component({
   selector: 'app-end-screen',
   templateUrl: './end-screen.component.html',
-  styleUrls: ['./end-screen.component.scss']
+  styleUrls: ['./end-screen.component.scss'],
+  standalone: false
 })
 export class EndScreenComponent {
   readonly status = this.finished.game.status;
