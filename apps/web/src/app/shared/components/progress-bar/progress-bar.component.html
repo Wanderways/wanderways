@@ -1,9 +1,3 @@
-<div class="progress-bar">
-    <img src="/assets/icons/flag.svg" alt="Flag icon">
-    <span id="current-found">{{currentFound}}</span>
-    /
-    <span id="objective">{{objective}}</span>
-</div>
-<div class="progress-bar-container" [style.width]="progressBarWidth">
- <div class="current-progress-bar {{currentStage}}" [style.width]="currentPercentage+'%'"></div>
+<div class="bar" role="progressbar" [attr.aria-valuenow]="currentFound" aria-valuemin="0" [attr.aria-valuemax]="objective">
+  <div class="current-progress-bar" [style.width]="currentPercentage + '%'"></div>
 </div>

@@ -1,10 +1,10 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { minutesAndSeconds } from '../../utils/minutes-and-seconds';
 
+/** Yellow, then orange for the last 30 % of the time. */
 const STAGES = [
-  { upTo: 30, color: "red" },
-  { upTo: 60, color: "orange" },
-  { upTo: 100, color: "var(--map-land-found)" }
+  { upTo: 30, color: 'var(--map-land-missed)' },
+  { upTo: 100, color: 'var(--candy-secondary)' }
 ];
 
 /** Displays the remaining time, without measuring it. */
@@ -19,8 +19,7 @@ export class TimerComponent {
   @Input() durationMs = 0;
   @Input() remainingMs = 0;
 
-  readonly RAYON = 90;
-  readonly CIRCUMFERENCE = Math.PI * 2 * this.RAYON;
+  readonly CIRCUMFERENCE = Math.PI * 2 * 46;
 
   /** Rounded up, so that 00:00 only shows once the time is over. */
   get readableValue(): string {

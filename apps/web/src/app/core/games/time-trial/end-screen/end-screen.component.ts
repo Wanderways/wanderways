@@ -18,7 +18,8 @@ export type EndScreenChoice = 'play-again' | 'back-to-maps' | 'see-map';
   templateUrl: './end-screen.component.html',
   styleUrls: ['./end-screen.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
+  host: { '[class.won]': "status === 'won'" }
 })
 export class EndScreenComponent {
   readonly status = this.finished.game.status;

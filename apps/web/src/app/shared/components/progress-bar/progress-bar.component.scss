@@ -1,52 +1,19 @@
 :host {
-  .progress-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-
-    img {
-      filter: brightness(25);
-      align-self: flex-start;
-      margin-right: 0.5rem;
-    }
-
-    #current-found {
-      font-size: 1.125rem;
-      line-height: 1.75rem;
-      font-weight: 500;
-    }
-
-    #objective {
-      font-size: 0.875rem;
-      line-height: 1.25rem;
-      font-weight: 100;
-    }
-  }
-
-  .progress-bar-container {
-    position: relative;
-    background-color: #FFFFFF1A;
-    overflow: hidden;
-    height: 6px;
-    border-radius: 0.25rem;
-
-    .current-progress-bar {
-      position: absolute;
-      left: 0;
-      height: 100%;
-      transition: width .2s ease-in;
-    }
-  }
+  display: block;
 }
 
-.high {
-  background-color: green;
+.bar {
+  position: relative;
+  overflow: hidden;
+  height: var(--progress-bar-height, 6px);
+  border-radius: 3px;
+  background-color: #ffffff29;
 }
 
-.medium {
-  background-color: orange;
-}
-
-.low {
-  background-color: red;
+.current-progress-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background-color: var(--progress-color);
+  transition: width 0.2s ease-in;
 }

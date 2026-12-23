@@ -8,64 +8,24 @@ describe('ProgressBarComponent', () => {
   let fixture: ComponentFixture<ProgressBarComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ProgressBarComponent]
-    })
-      .compileComponents();
-  });
-
-  beforeEach(() => {
+    await TestBed.configureTestingModule({ declarations: [ProgressBarComponent] }).compileComponents();
     fixture = TestBed.createComponent(ProgressBarComponent);
     component = fixture.componentInstance;
-    fixture.autoDetectChanges();
   });
 
-
-  describe("state tests", () => {
-    it('should create', () => {
-      expect(component).toBeTruthy();
-    });
-
-    it("should start with 0 and be in low state", () => {
-      component.currentFound = 0;
-      expect(component.currentStage).toEqual("low")
-    })
-
-
-    it("should be in medium when above 31% and below 60%", () => {
-      component.objective = 10;
-      component.currentFound = 4;
-      expect(component.currentStage).toEqual("medium")
-    })
-
-
-    it("should be in found when above 60%", () => {
-      component.objective = 10;
-      component.currentFound = 7;
-      expect(component.currentStage).toEqual("found")
-    })
-
-
-    it("should be in found when 100%", () => {
-      component.objective = 10;
-      component.currentFound = 10;
-      expect(component.currentStage).toEqual("found")
-    })
-
-    it("should be in ERROR when more than 100%", () => {
-      component.objective = 10;
-      component.currentFound = 100;
-      expect(component.currentStage).toEqual("error")
-    })
-  })
-
-
-  describe("template tests", () => {
-    it("should have a correct width according to current percentage", () => {
+  it('should fill as much as the share of territories found', () => {
     component.objective = 10;
     component.currentFound = 7;
     fixture.detectChanges();
-    expect(fixture.debugElement.query(By.css(".current-progress-bar")).nativeElement.style.width).toEqual("70%")
-  })
-  })
+
+    expect(fixture.debugElement.query(By.css('.current-progress-bar')).nativeElement.style.width).toBe('70%');
+    expect(fixture.debugElement.query(By.css('[role="progressbar"]')).nativeElement.getAttribute('aria-valuenow')).toBe('7');
+  });
+
+  it('should stay empty without territories, and never overflow', () => {
+    expect(component.currentPercentage).toBe(0);
+    component.objective = 10;
+    component.currentFound = 12;
+    expect(component.currentPercentage).toBe(100);
+  });
 });

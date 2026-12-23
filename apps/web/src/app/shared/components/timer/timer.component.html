@@ -1,24 +1,7 @@
 <span>{{ readableValue }}</span>
-<svg
-  id="svg"
-  viewBox="0 0 200 200"
-  width="200px"
-  height="200px"
-  version="1.1"
-  xmlns="http://www.w3.org/2000/svg"
->
-  <circle
-    #timerCircle
-    id="bar"
-    [attr.r]="RAYON"
-    cx="100"
-    cy="100"
-    fill="transparent"
-    transform="rotate(-90) translate(-200 0)"
-    [style.stroke]="color"
-    [style.stroke-dasharray]="CIRCUMFERENCE"
-    [style.stroke-dashoffset]="
-      ((100 - percentage) / 100) * CIRCUMFERENCE
-    "
-  ></circle>
+<svg viewBox="0 0 100 100" aria-hidden="true">
+  <circle class="track" r="46" cx="50" cy="50"></circle>
+  <circle class="remaining" r="46" cx="50" cy="50" transform="rotate(-90 50 50)" [style.stroke]="color"
+    [style.stroke-dasharray]="CIRCUMFERENCE" [style.stroke-dashoffset]="((100 - percentage) / 100) * CIRCUMFERENCE">
+  </circle>
 </svg>

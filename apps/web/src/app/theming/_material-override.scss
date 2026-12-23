@@ -62,3 +62,48 @@ mat-select {
   background-color: #243b5599;
   backdrop-filter: blur(6px);
 }
+
+// End of a game: a wide see-through night blue panel with a gradient border, the map blurred behind it.
+.cdk-overlay-pane.end-screen-panel {
+  --mat-dialog-container-max-width: min(1392px, calc(100vw - 3rem));
+  --mat-dialog-container-small-max-width: calc(100vw - 3rem);
+  width: min(1392px, calc(100vw - 3rem));
+
+  .mat-mdc-dialog-container {
+    --mat-dialog-container-color: #263d59c9;
+    --mat-dialog-container-elevation-shadow: none;
+    --mat-dialog-container-shape: 10px;
+  }
+
+  .mat-mdc-dialog-surface {
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  .mdc-dialog__surface {
+    padding: 3rem 2rem;
+
+    @media screen and (max-width: 600px) {
+      padding: 2rem 1rem;
+    }
+
+    // A gradient border, around a see-through inside.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding: 2px;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-primary) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  }
+}
+
+.end-screen-backdrop {
+  background-color: #141e3066;
+}

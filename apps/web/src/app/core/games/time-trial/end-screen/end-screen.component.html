@@ -1,66 +1,73 @@
-<header>
-  <img [src]="status === 'won' ? '/assets/icons/smiley-won.svg' : '/assets/icons/smiley-lost.svg'" alt="" width="64"
-    height="64">
-  <div>
-    @switch (status) {
-      @case ('won') {
-        <h2 id="end-screen-title" i18n="@@victory">Victory!</h2>
-        <p i18n="@@victory-message">You found every territory.</p>
-      }
-      @default {
-        <h2 id="end-screen-title" i18n="@@defeat">Not this time…</h2>
-        @if (status === 'timed-out') {
-          <p i18n="@@timed-out-message">Time is up.</p>
+<div class="content">
+  <header>
+    <img [src]="status === 'won' ? '/assets/icons/smiley-won.svg' : '/assets/icons/smiley-lost.svg'" alt="">
+    <div>
+      @switch (status) {
+        @case ('won') {
+          <h2 id="end-screen-title" i18n="@@victory">Victory!</h2>
+          <p i18n="@@victory-message">You found every territory.</p>
         }
-        @if (status === 'given-up') {
-          <p i18n="@@given-up-message">You gave up.</p>
+        @default {
+          <h2 id="end-screen-title" i18n="@@defeat">Not this time…</h2>
+          @if (status === 'timed-out') {
+            <p i18n="@@timed-out-message">Time is up.</p>
+          }
+          @if (status === 'given-up') {
+            <p i18n="@@given-up-message">You gave up.</p>
+          }
         }
       }
-    }
-  </div>
-</header>
+    </div>
+  </header>
 
-<dl>
-  <div>
-    <dt i18n="@@found-territories">Territories found</dt>
-    <dd id="end-screen-score">{{ foundCount }} / {{ total }}</dd>
-  </div>
-  <div>
-    <dt i18n="@@time-used">Time used</dt>
-    <dd id="end-screen-time">{{ timeUsed }}</dd>
-  </div>
-</dl>
+  <dl>
+    <div>
+      <dt i18n="@@found-territories">Territories found</dt>
+      <dd id="end-screen-score"><span class="found-count">{{ foundCount }}</span> / {{ total }}</dd>
+    </div>
+    <div>
+      <dt i18n="@@time-used">Time used</dt>
+      <dd id="end-screen-time">{{ timeUsed }}</dd>
+    </div>
+  </dl>
 
-<div class="actions">
-  <button type="button" id="back-to-maps" class="button-secondary" [mat-dialog-close]="'back-to-maps'"
-    i18n="@@back-to-maps">Back to the maps</button>
-  <button type="button" id="see-map" class="button-secondary" [mat-dialog-close]="'see-map'"
-    i18n="@@see-map">See the map</button>
-  <button type="button" id="play-again" class="button-primary" cdkFocusInitial [mat-dialog-close]="'play-again'"
-    i18n="@@play-again">Play again</button>
-</div>
+  <div class="actions">
+    <button type="button" id="play-again" class="filled" cdkFocusInitial [mat-dialog-close]="'play-again'">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" /></svg>
+      <ng-container i18n="@@play-again">Play again</ng-container>
+    </button>
+    <button type="button" id="see-map" class="outlined" [mat-dialog-close]="'see-map'">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>
+      <ng-container i18n="@@see-map">See the map</ng-container>
+    </button>
+    <button type="button" id="back-to-maps" class="outlined" [mat-dialog-close]="'back-to-maps'">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h7" /></svg>
+      <ng-container i18n="@@back-to-maps">Back to the maps</ng-container>
+    </button>
+  </div>
 
-<div class="table-container custom-scrollbar">
-  <table>
-    <thead>
-      <tr>
-        <th i18n="@@name">Name</th>
-        <th class="result" i18n="@@result">Result</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (row of rows; track row) {
+  <div class="table-container custom-scrollbar">
+    <table>
+      <thead>
         <tr>
-          <td>{{ row.name }}@if (row.answer) {<span class="answer">{{ row.answer }}</span>}</td>
-          <td class="result" [class.missed]="!row.found">
-            @if (row.found) {
-              <ng-container i18n="@@found">Found</ng-container>
-            } @else {
-              <ng-container i18n="@@missed">Missed</ng-container>
-            }
-          </td>
+          <th i18n="@@name">Name</th>
+          <th class="result" i18n="@@result">Result</th>
         </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        @for (row of rows; track row.id) {
+          <tr>
+            <td>{{ row.name }}@if (row.answer) {<span class="answer">{{ row.answer }}</span>}</td>
+            <td class="result" [class.missed]="!row.found">
+              @if (row.found) {
+                <ng-container i18n="@@found">Found</ng-container>
+              } @else {
+                <ng-container i18n="@@missed">Missed</ng-container>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 </div>

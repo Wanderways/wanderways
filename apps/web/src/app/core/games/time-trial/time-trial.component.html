@@ -21,7 +21,7 @@
       <p>{{ map?.name }}</p>
     </div>
     @if (mobileDisplay) {
-      <button type="button" (click)="displaySideMenu=true" i18n-aria-label="@@open-results"
+      <button type="button" class="open-results" (click)="displaySideMenu=true" i18n-aria-label="@@open-results"
         aria-label="Show the results">
         <img src="/assets/icons/open-sidemenu.svg" alt="">
       </button>
@@ -29,9 +29,14 @@
   </header>
 
   <div class="progress-tile">
+    <div class="score">
+      <p class="count">
+        <span id="current-found">{{ timeTrial.game.found.length }}</span><span class="total"> / {{ map?.territoryCount ?? 0 }}</span>
+      </p>
+      <p class="label" i18n="@@found-territories">Territories found</p>
+    </div>
     <app-timer [durationMs]="timeTrial.game.durationMs" [remainingMs]="timeTrial.remainingMs"></app-timer>
-    <app-progress-bar [currentFound]="timeTrial.game.found.length" [objective]="map?.territoryCount ?? 0"
-      [progressBarWidth]="mobileDisplay?'200px':'100%'"></app-progress-bar>
+    <app-progress-bar [currentFound]="timeTrial.game.found.length" [objective]="map?.territoryCount ?? 0"></app-progress-bar>
   </div>
 
   @if (!mobileDisplay) {
@@ -42,6 +47,10 @@
 @if (mobileDisplay) {
   <app-side-menu id="sidemenu" [displaySideMenu]="displaySideMenu"
     (displaySideMenuChange)="displaySideMenu = !displaySideMenu" [behavior]="'fixed'" [direction]="'right'">
+    <button type="button" class="close-results" (click)="displaySideMenu = false" i18n-aria-label="@@close-results"
+      aria-label="Hide the results">
+      <img src="/assets/icons/close.svg" alt="">
+    </button>
     <ng-container [ngTemplateOutlet]="results"></ng-container>
   </app-side-menu>
 }
@@ -52,7 +61,7 @@
     <app-data-list [territories]="map?.territories ?? []" [found]="timeTrial.game.found" [inGame]="!isOver"
       [(selected)]="selected"></app-data-list>
     @if (!isOver) {
-      <button type="button" class="button-primary" id="give-up"
+      <button type="button" class="button-outline" id="give-up"
         [disabled]="timeTrial.game.status !== 'playing'" (click)="onGiveUp()" i18n="@@give-up">Give up</button>
     }
   </div>

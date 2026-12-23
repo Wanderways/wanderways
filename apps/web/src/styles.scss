@@ -20,9 +20,12 @@ $app-theme: app.define-light-theme((color: (primary: $app-primary, accent: $app-
 @tailwind components;
 @tailwind utilities;
 
+// Variable font: every weight from 100 to 900 in one file.
 @font-face {
   font-family: 'Outfit';
-  src: url('assets/fonts/Outfit-Medium.ttf');
+  src: url('assets/fonts/Outfit.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 $svg-invert-white: 1;
