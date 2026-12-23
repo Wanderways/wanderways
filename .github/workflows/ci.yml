@@ -22,7 +22,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run check:dependencies
+      - run: npm run lint
       - run: npm run typecheck
       - run: npm run test -w @wanderways/game-core
       - run: npm run test -w @wanderways/geo-data

@@ -8,8 +8,8 @@ import { MapGroup } from '../../interfaces/map-group.interface';
   providedIn: 'root'
 })
 export class MapGroupService {
-  private PATH: string = "./assets/maps/";
-  private FILE_NAME: string = "maps_groups";
+  private PATH = "./assets/maps/";
+  private FILE_NAME = "maps_groups";
   private FILE_EXTENSION = ".json";
 
   constructor(private http: HttpClient) { }

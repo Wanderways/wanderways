@@ -8,7 +8,7 @@ import { Coordinates } from "./coordinates";
  * @returns The processed coordinates
  */
 export function convertScreenCoordsToSvgCoords( container : SVGSVGElement, zoomedElement : SVGGElement, coordinates : Coordinates) : Coordinates {
-    var pt = container.createSVGPoint();  // An SVGPoint SVG DOM object
+    let pt = container.createSVGPoint();  // An SVGPoint SVG DOM object
     pt.x = coordinates.x;
     pt.y = coordinates.y;
     // getScreenCTM tells us the combined transform that determines where 

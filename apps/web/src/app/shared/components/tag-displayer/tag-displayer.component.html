@@ -8,9 +8,9 @@
           <!-- Go throug tag list -->
           <ng-container *ngFor="let tagObj of tagList">
             <ng-container *ngIf="tagObj.tagGroupId === tagGroup.id">
-              <div class="tag" matRipple [class.selected]="isSelected(tagObj)" (click)="updateTag(tagObj)">
+              <button type="button" class="tag" matRipple [class.selected]="isSelected(tagObj)" (click)="updateTag(tagObj)">
                 {{tagObj.displayName}}
-              </div>
+              </button>
             </ng-container>
           </ng-container>
         </div>

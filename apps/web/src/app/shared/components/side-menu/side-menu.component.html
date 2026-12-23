@@ -1,6 +1,6 @@
 <!-- isSmallDevice is only computed when reactive behavior -->
-<div *ngIf="displaySideMenu && (isSmallDevice || behavior === 'fixed' )" id="side-menu-backdrop"
-  [class.backdrop-show]="displaySideMenu" (click)="displaySideMenuEvent()"></div>
+<button type="button" tabindex="-1" aria-hidden="true" *ngIf="displaySideMenu && (isSmallDevice || behavior === 'fixed' )" id="side-menu-backdrop"
+  [class.backdrop-show]="displaySideMenu" (click)="displaySideMenuEvent()"></button>
 <div *ngIf="displaySideMenu!==undefined"
   id="side-menu-container" class="{{direction}} slide-sidemenu-{{displaySideMenu ? 'show':'hide' }}">
   <ng-content></ng-content>

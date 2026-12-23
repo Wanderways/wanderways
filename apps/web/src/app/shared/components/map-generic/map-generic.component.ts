@@ -12,12 +12,12 @@ import { pan, zoom, resetTransform, Coordinates } from './mapTransformUtils/inde
 })
 export class MapGenericComponent implements OnChanges {
 
-  @Input() outline: string = "";
+  @Input() outline = "";
   @Input() territories: readonly ExportedTerritory[] = [];
-  @Input() visibleBorder: boolean = true;
+  @Input() visibleBorder = true;
 
   /** In game, territories that are not found yet reveal nothing. */
-  @Input() inGame: boolean = false;
+  @Input() inGame = false;
   @Input() found: readonly string[] = [];
   /** Territories to blink, because the player has just entered them again. */
   @Input() blinking: readonly string[] = [];
@@ -29,7 +29,7 @@ export class MapGenericComponent implements OnChanges {
   @ViewChild('groupRef') groupRef: ElementRef<SVGGElement> | undefined;
 
   loadedMap: MapSvg | undefined = undefined;
-  flagMissing: boolean = false;
+  flagMissing = false;
 
   private areas: Record<AreaState, Set<string>> = {
     found: new Set(), blinking: new Set(), selected: new Set(), neighbour: new Set()
@@ -141,24 +141,24 @@ export class MapGenericComponent implements OnChanges {
     // If on mobile device
     if (mouseMove instanceof PointerEvent) {
       // Find this event in the cache and update its record with this event
-      this.mouseStates.pointerDownEvents[this.mouseStates.pointerDownEvents.findIndex(e => mouseMove.pointerId == e.pointerId)] = mouseMove;
+      this.mouseStates.pointerDownEvents[this.mouseStates.pointerDownEvents.findIndex(e => mouseMove.pointerId === e.pointerId)] = mouseMove;
     }
     // If two pointer at a time, then check if should try to zoom
-    if (this.mouseStates.pointerDownEvents.length == 2) {
+    if (this.mouseStates.pointerDownEvents.length === 2) {
       if (!this.pinchingTimeoutId) {
         // Set a timeout to debounce pinch event that can trigger many events at a time
         this.pinchingTimeoutId = window.setTimeout(() => { this.pinchingTimeoutId = undefined }, 50);
-        let firstPointer = this.mouseStates.pointerDownEvents[0],
+        const firstPointer = this.mouseStates.pointerDownEvents[0],
           secondPointer = this.mouseStates.pointerDownEvents[1];
         // Origin distance between pointers
-        let originDist = Math.sqrt((firstPointer.clientX - secondPointer.clientX) ** 2
+        const originDist = Math.sqrt((firstPointer.clientX - secondPointer.clientX) ** 2
           + (firstPointer.clientY - secondPointer.clientY) ** 2);
         // Distance between pointers after mov
-        let newDist = Math.sqrt(((firstPointer.x + firstPointer.movementX) - (secondPointer.x + secondPointer.movementX)) ** 2
+        const newDist = Math.sqrt(((firstPointer.x + firstPointer.movementX) - (secondPointer.x + secondPointer.movementX)) ** 2
           + ((firstPointer.y + firstPointer.movementY) - (secondPointer.y + secondPointer.movementY)) ** 2);
         this.zoom((newDist - originDist) / window.devicePixelRatio * 15, { x: (secondPointer.clientX + firstPointer.clientX) / 2, y: (secondPointer.clientY + firstPointer.clientY) / 2 });
       }
-    } else if (this.mouseStates.pointerDownEvents.length == 1) {
+    } else if (this.mouseStates.pointerDownEvents.length === 1) {
       // if first move on panning, then do not move (else you'll get a X - 0 which makes the map take your thumb as origin)
       if (this.mouseStates.lastX !== 0 && this.mouseStates.lastY !== 0) {
 
@@ -200,7 +200,7 @@ export class MapGenericComponent implements OnChanges {
    */
   wheelEvent(event: WheelEvent) {
     event.preventDefault();
-    let coordinates = {
+    const coordinates = {
       x: event.x,
       y: event.y
     };
@@ -213,8 +213,8 @@ export class MapGenericComponent implements OnChanges {
     // If no current scalling loop, then do nothing
     if (!this.scallingIntervalId) {
       this.scallingIntervalId = window.setInterval(() => {
-        let element: DOMRect = this.mapRef!.nativeElement.getBoundingClientRect();
-        let coordinates = {
+        const element: DOMRect = this.mapRef!.nativeElement.getBoundingClientRect();
+        const coordinates = {
           x: element.width / 2 + element.x,
           y: element.height / 2 + element.y
         };

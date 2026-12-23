@@ -4,13 +4,6 @@ export interface MapSvg{
     contentPath : MapSvgPath[],
     contentGroup : MapSvgGroupe[]
 }
-interface MapSvgCircle {
-    id : string,
-    class : string,
-    cx:number,
-    cy:number,
-    r:number
-}
 interface MapSvgGroupe {
     id : string,
     class : string,

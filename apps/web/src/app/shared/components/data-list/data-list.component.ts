@@ -11,7 +11,7 @@ export class DataListComponent implements OnChanges {
   @Input() maxHeight: string | undefined;
   @Input() territories: readonly ExportedTerritory[] = [];
   /** In game, territories that are not found yet are shown as blank rows. */
-  @Input() inGame: boolean = false;
+  @Input() inGame = false;
   @Input() found: readonly string[] = [];
   @Input() selected: ExportedTerritory | undefined = undefined;
   @Output() selectedChange = new EventEmitter<ExportedTerritory>();

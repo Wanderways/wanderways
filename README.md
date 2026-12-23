@@ -23,6 +23,7 @@ Requires Node 18 (see `.nvmrc`).
 npm ci
 npm start           # French version on http://localhost:4201
 npm test            # every workspace; the web tests need Chrome
+npm run lint        # code and direction of dependencies
 npm run validate    # check the geographic data
 npm run build
 ```

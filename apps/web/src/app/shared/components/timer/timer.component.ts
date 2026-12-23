@@ -13,8 +13,8 @@ const STAGES = [
   styleUrls: ['./timer.component.scss']
 })
 export class TimerComponent {
-  @Input() durationMs: number = 0;
-  @Input() remainingMs: number = 0;
+  @Input() durationMs = 0;
+  @Input() remainingMs = 0;
 
   readonly RAYON = 90;
   readonly CIRCUMFERENCE = Math.PI * 2 * this.RAYON;

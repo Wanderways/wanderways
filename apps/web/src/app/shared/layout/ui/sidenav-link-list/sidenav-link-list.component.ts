@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { NavLink } from '../../utils/NavLink.interface';
 
 
@@ -7,13 +7,8 @@ import { NavLink } from '../../utils/NavLink.interface';
   templateUrl: './sidenav-link-list.component.html',
   styleUrls: ['./sidenav-link-list.component.scss']
 })
-export class SidenavLinkListComponent implements OnInit {
+export class SidenavLinkListComponent {
 
   @Input() linkList : NavLink[] = [];
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
 
 }

@@ -21,11 +21,9 @@ export class SideMenuComponent implements OnInit {
 
 
   @Input() displaySideMenu: boolean | undefined = undefined;
-  @Output() displaySideMenuChange = new EventEmitter<never>();
+  @Output() displaySideMenuChange = new EventEmitter<void>();
 
-  isSmallDevice: boolean = false;
-
-  constructor() { }
+  isSmallDevice = false;
 
   ngOnInit(): void {
     if (this.behavior === 'reactive') {// Depends on size

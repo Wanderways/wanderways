@@ -1,4 +1,4 @@
-import { Component, Input, HostBinding, ElementRef, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, Input, HostBinding, ElementRef, ViewChild } from '@angular/core';
 
 @Component({
   standalone: true,
@@ -11,14 +11,16 @@ import { Component, Input, HostBinding, ElementRef, ViewChild, ViewEncapsulation
 })
 
 export class ImgLoaderComponent {
-  protected src!: string;
-  @Input("src") set setSrc(src: string) {
-    this.src = src;
-    this.smallBackgroundImage = `url("${this.generateSmallUrl(this.src)}")`;
-    this.full_img.nativeElement.addEventListener("load", (() => { this.imageLoaded = true }).bind(this))
-  };
-  @Input() srcset: string = "";
-  @Input() alt: string = "";
+  @Input() set src(src: string) {
+    this.currentSrc = src;
+    this.smallBackgroundImage = `url("${this.generateSmallUrl(src)}")`;
+    this.full_img.nativeElement.addEventListener("load", () => { this.imageLoaded = true });
+  }
+  get src(): string {
+    return this.currentSrc;
+  }
+  @Input() srcset = "";
+  @Input() alt = "";
 
   @ViewChild("full_img", { static: true }) full_img!: ElementRef<HTMLImageElement>;
 
@@ -27,7 +29,7 @@ export class ImgLoaderComponent {
 
   imageLoaded = false;
 
-  constructor() { }
+  private currentSrc = '';
 
   /**
    * Take an url such as ./assets/test.jpg and returns ./assets/small-test.jpg

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MatDialog as MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -15,7 +15,7 @@ import { map, tap, switchMap } from 'rxjs/operators';
   templateUrl: './sightseeing.component.html',
   styleUrls: ['./sightseeing.component.scss']
 })
-export class SightseeingComponent implements OnInit {
+export class SightseeingComponent implements OnInit, OnDestroy {
 
   mapGroup$: Observable<MapGroup | undefined> = of(undefined);
   maps$: Observable<MapSummary[]> = of([]);
