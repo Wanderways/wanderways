@@ -1,5 +1,10 @@
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { EMPTY, Observable, of } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
+
+import { SITE_LANGUAGES, slugIn, translateAddress } from '../../addresses/addresses';
+import { MapCatalogService } from '../../services/map-catalog/map-catalog.service';
 import { Language } from './language.interface';
 
 @Component({
@@ -39,14 +44,28 @@ export class LanguageSelectorComponent implements OnInit {
   ];
 
   currentLanguage! : Language;
+  /** Addresses of the current page in each language, ready once the list is open. */
+  links$: Observable<Record<string, string>> = EMPTY;
 
-  constructor(@Inject(LOCALE_ID) public locale: string, private router : Router) {}
+  constructor(@Inject(LOCALE_ID) public locale: string, private router: Router, private mapCatalogService: MapCatalogService) {}
 
   ngOnInit(): void {
     this.currentLanguage = this.supportedLanguages.find(e => e.localeId === this.locale)!;
   }
-  getCurrentUrl(){
-    return this.router.url.replace(/\/[a-z]{2}-[A-Z]{2}\//,'');
+
+  toggle(): void {
+    this.displayLanguageSelector = !this.displayLanguageSelector;
+    if (this.displayLanguageSelector) this.links$ = this.linksTo(this.router.url);
+  }
+
+  private linksTo(url: string): Observable<Record<string, string>> {
+    const slug = slugIn(url);
+    const slugs$: Observable<Record<string, string>> = slug
+      ? this.mapCatalogService.getMap$(slug).pipe(map(({ slugs }) => slugs), catchError(() => of({})))
+      : of({});
+    return slugs$.pipe(map(slugs => Object.fromEntries(
+      SITE_LANGUAGES.map(language => [language, translateAddress(url, language, slugs[language])])
+    )));
   }
 }
 

@@ -2,6 +2,12 @@ id: WORLD_COUNTRIES_ISO3166_CAPITAL
 group: WORLD
 answer: capital
 outline: world-country-iso
+slug:
+  fr: capitales-du-monde-iso-3166
+  en: world-capitals-iso-3166
+  de: hauptstaedte-der-welt-iso-3166
+  es: capitales-del-mundo-iso-3166
+  pt: capitais-do-mundo-iso-3166
 name:
   fr: Capitales des pays du monde - ISO-3166
   en: World countries' capital - ISO-3166

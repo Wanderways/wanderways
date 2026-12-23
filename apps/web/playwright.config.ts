@@ -15,7 +15,7 @@ export default defineConfig({
   },
   webServer: {
     command: `node e2e/serve.mjs ${PORT}`,
-    url: `http://127.0.0.1:${PORT}/fr-FR/`,
+    url: `http://127.0.0.1:${PORT}/fr/`,
     reuseExistingServer: false
   }
 });

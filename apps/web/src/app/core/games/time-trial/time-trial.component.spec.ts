@@ -15,7 +15,7 @@ import { TimeTrialComponent } from './time-trial.component';
 const territory = (id: string, name: string) => ({ id, name, answers: [name], areas: [id] });
 
 const map: ExportedMap = {
-  id: 'LOIRES', group: 'FRANCE', answer: 'name', outline: 'loires', name: 'Loires', description: '',
+  id: 'LOIRES', slug: 'loires', slugs: { en: 'loires' }, group: 'FRANCE', answer: 'name', outline: 'loires', name: 'Loires', description: '',
   tags: [], sources: [], territoryCount: 2,
   territories: [territory('FR-42', 'Loire'), territory('FR-45', 'Loiret')]
 };
@@ -41,7 +41,7 @@ describe('TimeTrialComponent', () => {
       providers: [
         { provide: SnackbarService, useValue: snackbar },
         { provide: Router, useValue: router },
-        { provide: ActivatedRoute, useValue: { queryParamMap: of(convertToParamMap({ mapId: 'LOIRES' })) } }
+        { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'loires' })) } }
       ]
     });
     http = TestBed.inject(HttpTestingController);
@@ -51,7 +51,7 @@ describe('TimeTrialComponent', () => {
 
   const load = () => {
     fixture.detectChanges();
-    http.expectOne('./assets/geo-data/en/maps/LOIRES.json').flush(map);
+    http.expectOne('./assets/geo-data/en/maps/loires.json').flush(map);
     fixture.detectChanges();
     http.expectOne('./assets/geo-data/outlines/loires.svg.json').flush(outline);
     fixture.detectChanges();
@@ -249,13 +249,13 @@ describe('TimeTrialComponent', () => {
     it('should lead back to the maps', fakeAsync(() => {
       giveUpAfterLoire();
       click('#back-to-maps');
-      expect(router.navigate).toHaveBeenCalledWith(['/maps']);
+      expect(router.navigate).toHaveBeenCalledWith(['/', 'maps']);
     }));
   });
 
   it('should go back to the maps when the map does not exist', () => {
     fixture.detectChanges();
-    http.expectOne('./assets/geo-data/en/maps/LOIRES.json').flush('', { status: 404, statusText: 'Not Found' });
-    expect(router.navigate).toHaveBeenCalledWith(['/maps']);
+    http.expectOne('./assets/geo-data/en/maps/loires.json').flush('', { status: 404, statusText: 'Not Found' });
+    expect(router.navigate).toHaveBeenCalledWith(['/', 'maps']);
   });
 });

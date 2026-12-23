@@ -2,6 +2,12 @@ id: JAPAN_PREFECTURES
 group: JAPAN
 answer: name
 outline: japan-prefectures
+slug:
+  fr: prefectures-japon
+  en: japan-prefectures
+  de: japanische-praefekturen
+  es: prefecturas-japon
+  pt: prefeituras-japao
 name:
   fr: Préfectures du Japon
   en: Japan prefectures

@@ -17,19 +17,26 @@
         }
       },
       "i18n": {
-        "sourceLocale": "en-US",
+        "sourceLocale": {
+          "code": "en-US",
+          "baseHref": "/en/"
+        },
         "locales": {
           "fr-FR": {
-            "translation": "src/locale/messages.fr-FR.json"
+            "translation": "src/locale/messages.fr-FR.json",
+            "baseHref": "/fr/"
           },
           "de-DE": {
-            "translation": "src/locale/messages.de-DE.json"
+            "translation": "src/locale/messages.de-DE.json",
+            "baseHref": "/de/"
           },
           "es-ES": {
-            "translation": "src/locale/messages.es-ES.json"
+            "translation": "src/locale/messages.es-ES.json",
+            "baseHref": "/es/"
           },
           "pt-PT": {
-            "translation": "src/locale/messages.pt-PT.json"
+            "translation": "src/locale/messages.pt-PT.json",
+            "baseHref": "/pt/"
           }
         }
       },
@@ -109,26 +116,22 @@
             "fr-FR": {
               "localize": [
                 "fr-FR"
-              ],
-              "baseHref": "/fr-FR/"
+              ]
             },
             "de-DE": {
               "localize": [
                 "de-DE"
-              ],
-              "baseHref": "/de-DE/"
+              ]
             },
             "es-ES": {
               "localize": [
                 "es-ES"
-              ],
-              "baseHref": "/es-ES/"
+              ]
             },
             "pt-PT": {
               "localize": [
                 "pt-PT"
-              ],
-              "baseHref": "/pt-PT/"
+              ]
             }
           },
           "defaultConfiguration": "production"

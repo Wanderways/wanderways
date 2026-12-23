@@ -3,6 +3,12 @@ group: JAPAN
 listed: false
 answer: name
 outline: japan-prefectures
+slug:
+  fr: regions-japon
+  en: japan-regions
+  de: japanische-regionen
+  es: regiones-japon
+  pt: regioes-japao
 name:
   fr: Régions du Japon
   en: Japan regions

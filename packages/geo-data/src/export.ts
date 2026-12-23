@@ -13,6 +13,8 @@ function exportMap(atlas: Atlas, map: MapDefinition, language: Language): Export
   }));
   return {
     id: map.id,
+    slug: map.slug[language],
+    slugs: map.slug,
     group: map.group,
     answer: map.answer,
     outline: map.outline,
@@ -25,7 +27,7 @@ function exportMap(atlas: Atlas, map: MapDefinition, language: Language): Export
   };
 }
 
-/** Files to write, by relative path: one catalogue and one file per map, for each language. */
+/** Files to write, by relative path: one catalogue and one file per map, named by its slug, for each language. */
 export function exportFiles(data: GeoData): Record<string, unknown> {
   const atlas = new Atlas(data);
   const files: Record<string, unknown> = {};
@@ -33,8 +35,8 @@ export function exportFiles(data: GeoData): Record<string, unknown> {
     const catalogue: MapSummary[] = [];
     for (const map of data.maps) {
       const exported = exportMap(atlas, map, language);
-      files[`${language}/maps/${map.id}.json`] = exported;
-      const { territories, ...summary } = exported;
+      files[`${language}/maps/${exported.slug}.json`] = exported;
+      const { territories, slugs, ...summary } = exported;
       if (map.listed) catalogue.push(summary);
     }
     files[`${language}/maps.json`] = catalogue;

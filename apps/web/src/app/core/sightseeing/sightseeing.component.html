@@ -31,7 +31,7 @@
         <p><span i18n="@@selected-map">Selected map</span> :</p>
         <div class="selectable-maps-container">
           <div *ngFor="let map of observables.maps" class="button-select-map">
-            <input type="radio" id="{{map.id}}" name="selection" value="{{map.id}}" (click)="selectedMapId$.next(map.id)"
+            <input type="radio" id="{{map.id}}" name="selection" value="{{map.id}}" (click)="selectedSlug$.next(map.slug)"
               [checked]="observables.selectedMap.id === map.id">
             <label for="{{map.id}}" [class.selected]="observables.selectedMap.id === map.id">{{map.name}}</label>
           </div>

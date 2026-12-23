@@ -2,6 +2,12 @@ id: WORLD_COUNTRIES_ISO3166
 group: WORLD
 answer: name
 outline: world-country-iso
+slug:
+  fr: pays-du-monde-iso-3166
+  en: world-countries-iso-3166
+  de: laender-der-welt-iso-3166
+  es: paises-del-mundo-iso-3166
+  pt: paises-do-mundo-iso-3166
 name:
   fr: Pays du monde - ISO-3166
   en: World countries - ISO-3166

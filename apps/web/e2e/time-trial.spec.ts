@@ -1,6 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
 
-const DEPARTMENTS = '/fr-FR/game/time-trial?mapId=FRANCE_DEPARTMENTS';
+const DEPARTMENTS = '/fr/cartes/departements-francais';
 
 const field = (page: Page) => page.getByRole('textbox', { name: 'Votre réponse' });
 const endScreen = (page: Page) => page.getByRole('dialog', { name: /Victoire|Pas cette fois/ });
@@ -12,9 +12,9 @@ async function enter(page: Page, answer: string) {
 
 test('from the home page to victory', async ({ page, request }) => {
   test.slow(); // 101 answers, typed letter by letter
-  const { territories } = await (await request.get('/fr-FR/assets/geo-data/fr/maps/FRANCE_DEPARTMENTS.json')).json();
+  const { territories } = await (await request.get('/fr/assets/geo-data/fr/maps/departements-francais.json')).json();
 
-  await page.goto('/fr-FR/');
+  await page.goto('/fr/');
   await page.getByText('Cartes', { exact: true }).click();
   const departments = page.getByText('Départements français', { exact: true });
   await page.getByRole('article').filter({ has: departments }).getByText('Jouer').click();
@@ -57,14 +57,15 @@ test('running out of time', async ({ page }) => {
   await expect(endScreen(page)).toContainText('10:06');
 });
 
-for (const [address, language, answer] of [
-  ['en-US', 'en', 'Name'], ['fr-FR', 'fr', 'Nom'], ['de-DE', 'de', 'Name'], ['es-ES', 'es', 'Nombre'], ['pt-PT', 'pt', 'Nome']
+for (const [language, address, answer] of [
+  ['en', 'maps/world-countries-un', 'Name'], ['fr', 'cartes/pays-du-monde-onu', 'Nom'], ['de', 'karten/laender-der-welt-un', 'Name'],
+  ['es', 'mapas/paises-del-mundo-onu', 'Nombre'], ['pt', 'mapas/paises-do-mundo-onu', 'Nome']
 ]) {
-  test(`finding a country in ${address}`, async ({ page, request }) => {
-    const { territories } = await (await request.get(`/${address}/assets/geo-data/${language}/maps/WORLD_COUNTRIES_UN.json`)).json();
+  test(`finding a country in ${language}`, async ({ page, request }) => {
+    const { territories } = await (await request.get(`/${language}/assets/geo-data/${language}/maps/${address.split('/')[1]}.json`)).json();
     const [country] = territories;
 
-    await page.goto(`/${address}/game/time-trial?mapId=WORLD_COUNTRIES_UN`);
+    await page.goto(`/${language}/${address}`);
     await page.getByRole('textbox').pressSequentially(country.answers[0]);
     await expect(page.locator('.consultation')).toContainText(answer);
     await expect(page.locator('.consultation')).toContainText(country.name);

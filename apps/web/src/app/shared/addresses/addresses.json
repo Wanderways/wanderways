@@ -1,0 +1,4 @@
+{
+  "maps": { "en": "maps", "fr": "cartes", "de": "karten", "es": "mapas", "pt": "mapas" },
+  "credits": { "en": "credits", "fr": "credits", "de": "quellen", "es": "creditos", "pt": "creditos" }
+}

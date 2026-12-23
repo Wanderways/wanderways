@@ -14,6 +14,7 @@ const perLanguage = <T extends z.ZodTypeAny>(value: T) =>
 /** Every accepted spelling, the first one being displayed to the player. */
 const spellings = perLanguage(z.array(text).nonempty());
 const translation = perLanguage(text);
+const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must only have lowercase letters, digits and hyphens');
 
 export const territorySchema = z
   .object({
@@ -30,6 +31,8 @@ const mapBase = {
   group: text,
   answer: z.enum(['name', 'capital']),
   outline: text,
+  /** Its address on the site. Never change a published one: it would break links. */
+  slug: perLanguage(slug),
   name: translation,
   description: translation,
   tags: z.array(text),

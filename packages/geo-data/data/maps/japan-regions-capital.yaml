@@ -3,6 +3,12 @@ group: JAPAN
 listed: false
 answer: capital
 outline: japan-prefectures
+slug:
+  fr: capitales-regions-japon
+  en: japan-region-capitals
+  de: hauptstaedte-japanische-regionen
+  es: capitales-regiones-japon
+  pt: capitais-regioes-japao
 name:
   fr: Capitales des régions du Japon
   en: Japan regions' capital

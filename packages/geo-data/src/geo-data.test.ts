@@ -2,11 +2,15 @@ import { describe, expect, it } from 'vitest';
 import type { ExportedMap, MapSummary } from './contract.js';
 import { exportFiles } from './export.js';
 import { loadGeoData } from './load.js';
+import type { Language } from './schema.js';
 import { validate } from './validate.js';
 
 const data = loadGeoData();
 const files = exportFiles(data);
-const exported = (language: string, id: string) => files[`${language}/maps/${id}.json`] as ExportedMap;
+const exported = (language: Language, id: string) => {
+  const slug = data.maps.find((map) => map.id === id)?.slug[language];
+  return files[`${language}/maps/${slug}.json`] as ExportedMap;
+};
 const find = (map: ExportedMap, id: string) => map.territories.find((territory) => territory.id === id);
 
 describe('published data', () => {
@@ -38,6 +42,70 @@ describe('published data', () => {
     expect(listed.filter((id) => id.includes('REGIONS'))).toEqual([]);
   });
 
+  it('keeps the published addresses', () => {
+    const addresses = (language: Language) => (files[`${language}/maps.json`] as MapSummary[]).map(({ slug }) => slug);
+    expect(addresses('fr')).toMatchInlineSnapshot(`
+      [
+        "chefs-lieux-departements-francais",
+        "departements-francais",
+        "capitales-prefectures-japon",
+        "prefectures-japon",
+        "capitales-du-monde-iso-3166",
+        "pays-du-monde-iso-3166",
+        "capitales-du-monde-onu",
+        "pays-du-monde-onu",
+      ]
+    `);
+    expect(addresses('en')).toMatchInlineSnapshot(`
+      [
+        "french-department-capitals",
+        "french-departments",
+        "japan-prefecture-capitals",
+        "japan-prefectures",
+        "world-capitals-iso-3166",
+        "world-countries-iso-3166",
+        "world-capitals-un",
+        "world-countries-un",
+      ]
+    `);
+    expect(addresses('de')).toMatchInlineSnapshot(`
+      [
+        "hauptstaedte-franzoesische-departements",
+        "franzoesische-departements",
+        "hauptstaedte-japanische-praefekturen",
+        "japanische-praefekturen",
+        "hauptstaedte-der-welt-iso-3166",
+        "laender-der-welt-iso-3166",
+        "hauptstaedte-der-welt-un",
+        "laender-der-welt-un",
+      ]
+    `);
+    expect(addresses('es')).toMatchInlineSnapshot(`
+      [
+        "capitales-departamentos-franceses",
+        "departamentos-franceses",
+        "capitales-prefecturas-japon",
+        "prefecturas-japon",
+        "capitales-del-mundo-iso-3166",
+        "paises-del-mundo-iso-3166",
+        "capitales-del-mundo-onu",
+        "paises-del-mundo-onu",
+      ]
+    `);
+    expect(addresses('pt')).toMatchInlineSnapshot(`
+      [
+        "capitais-departamentos-franceses",
+        "departamentos-franceses",
+        "capitais-prefeituras-japao",
+        "prefeituras-japao",
+        "capitais-do-mundo-iso-3166",
+        "paises-do-mundo-iso-3166",
+        "capitais-do-mundo-onu",
+        "paises-do-mundo-onu",
+      ]
+    `);
+  });
+
   it('expects the capital on capital maps, for the same territory', () => {
     expect(find(exported('fr', 'FRANCE_DEPARTMENTS'), 'FR-23')?.answers).toEqual(['Creuse']);
     expect(find(exported('fr', 'FRANCE_DEPARTMENTS_CAPITAL'), 'FR-23')?.answers).toEqual(['Guéret']);
@@ -50,7 +118,7 @@ describe('published data', () => {
   });
 
   it('translates capitals', () => {
-    const capital = (language: string, id: string) =>
+    const capital = (language: Language, id: string) =>
       find(exported(language, 'WORLD_COUNTRIES_UN_CAPITAL'), id)?.answers[0];
     expect(capital('de', 'CH')).toBe('Bern');
     expect(capital('fr', 'PK')).toBe('Islamabad');

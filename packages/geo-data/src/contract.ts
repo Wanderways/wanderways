@@ -4,6 +4,8 @@
  */
 export interface MapSummary {
   id: string;
+  /** Last part of the address of the map, in the language of the file. */
+  slug: string;
   group: string;
   answer: 'name' | 'capital';
   outline: string;
@@ -27,5 +29,7 @@ export interface ExportedTerritory {
 }
 
 export interface ExportedMap extends MapSummary {
+  /** The slug of the map in each language. */
+  slugs: Record<string, string>;
   territories: ExportedTerritory[];
 }

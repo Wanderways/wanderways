@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { SidenavService } from '../../data-access/sidenav.service';
 import { NavLink } from '../../utils/NavLink.interface';
+import { CREDITS_PATH, MAPS_PATH } from 'src/app/shared/addresses/addresses';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -26,7 +27,7 @@ const navLink: NavLink[] = [
   },
   {
     icon: "./assets/icons/binoculars.svg",
-    link: "/maps",
+    link: `/${MAPS_PATH}`,
     label: $localize`:@@sidenav-maps:Maps`,
     disabled: false,
   },
@@ -74,7 +75,7 @@ const navLink: NavLink[] = [
 
 const footerLinks: NavLink[] = [
   {
-    link: "/credits",
+    link: `/${CREDITS_PATH}`,
     label: $localize`:@@credits-title:Sources and credits`,
     disabled: false
   },
