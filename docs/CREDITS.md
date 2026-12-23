@@ -15,13 +15,14 @@ Recherche du 2026-12-23 pour la page de crédits ([#16](https://github.com/Wande
 | Tracé des préfectures | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
 | 34 drapeaux de départements | Wikimedia Commons, fichiers identiques | 33 en CC BY-SA 3.0 ou 4.0, auteurs à citer ; 1 du domaine public |
 | 5 drapeaux de préfectures | Wikimedia Commons, fichiers identiques | Domaine public |
+| Drapeaux des pays et de l'ONU | [flag-icons](https://github.com/lipis/flag-icons) | MIT |
+| Fond défilant de l'accueil | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
 
 Les noms des photos viennent des fichiers sources retirés du dépôt, encore dans l'historique git (`thumbnails/source`). Les vignettes finales sont supposées être montées à partir de ces photos.
 
 ## Origine inconnue
 
 - Les autres drapeaux de départements et de préfectures. Des versions sous licence claire existent sur Wikimedia Commons (`SVG flags of departments of France`, `SVG flags of prefectures of Japan`).
-- Les 250 drapeaux de pays : pas trouvés, la recherche a été trop limitée par Wikimedia pour conclure.
 - Carte défilante de l'accueil (`world.png`), et les 3 photos de la page d'une carte (`map_illustrative_picture`).
 
 Les anciens tracés de la France et du Japon, d'origine inconnue, ont été redessinés avec `npm run outlines:draw -w @wanderways/geo-data` (accord d'Arno, 2026-12-23).

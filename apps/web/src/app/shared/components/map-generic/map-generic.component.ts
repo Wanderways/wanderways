@@ -83,7 +83,7 @@ export class MapGenericComponent implements OnChanges {
   }
 
   get selectedFlagUrl(): string {
-    return this.selected ? flagUrl(this.outline, this.selected.id) : "";
+    return this.selected ? flagUrl(this.selected.id) : "";
   }
 
   areaClick(areaId: string): void {

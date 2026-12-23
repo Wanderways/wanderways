@@ -22,7 +22,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 | # | Problème | Origine |
 |---|---|---|
 | [#15](https://github.com/Wanderways/wanderways/issues/15) | Drapeaux des groupes de cartes introuvables, et titres `[object Object]`, sur la page d'une carte (`/sightseeing`). | `maps_groups.json`, pas encore dans `geo-data` |
-| [#17](https://github.com/Wanderways/wanderways/issues/17) | Build de 153 Mo (474 avant le retrait des photos sources) : les images restent copiées dans les 5 langues. | Assets copiés 5 fois |
+| [#17](https://github.com/Wanderways/wanderways/issues/17) | Build de 101 Mo (474 en 2023) : les images restent copiées dans les 5 langues. | Assets copiés 5 fois |
 
 ### API
 

@@ -2,16 +2,14 @@
   (click)="displayLanguageSelector = false" class="backdrop"></button>
 <button type="button" matRipple class="proposition-line" [attr.aria-expanded]="displayLanguageSelector" [class.selected]="displayLanguageSelector"
   (click)="displayLanguageSelector = !displayLanguageSelector">
-  <img src="./assets/locale_flag/w20/{{currentLanguage.iso3166}}.png"
-    srcset="./assets/locale_flag/w40/{{currentLanguage.iso3166}}.png 2x" width="20"
+  <img src="./assets/flags/{{currentLanguage.iso3166}}.svg" width="20"
     alt="{{currentLanguage.displayName}}">
   {{currentLanguage.iso3166}}
 </button>
 <div *ngIf="displayLanguageSelector" id="proposition-container" class="custom-scrollbar">
   <a *ngFor="let language of supportedLanguages | filterLanguage:currentLanguage" matRipple
     href="/{{language.localeId}}/{{getCurrentUrl()}}" class="proposition-line">
-    <img src="./assets/locale_flag/w20/{{language.iso3166}}.png"
-      srcset="./assets/locale_flag/w40/{{language.iso3166}}.png 2x" width="20" alt="{{language.displayName}}">
+    <img src="./assets/flags/{{language.iso3166}}.svg" width="20" alt="{{language.displayName}}">
     {{language.iso3166}}
   </a>
 </div>

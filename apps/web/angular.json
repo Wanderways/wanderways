@@ -51,8 +51,7 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "ignore": [
-                  "thumbnails/source/**",
-                  "tests/**"
+                  "thumbnails/source/**"
                 ],
                 "output": "/assets"
               },
@@ -65,6 +64,11 @@
                 "glob": "**/*.json",
                 "input": "../../packages/geo-data/dist",
                 "output": "/assets/geo-data"
+              },
+              {
+                "glob": "*.svg",
+                "input": "../../node_modules/flag-icons/flags/4x3",
+                "output": "/assets/flags"
               }
             ],
             "styles": [
