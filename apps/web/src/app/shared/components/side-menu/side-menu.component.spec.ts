@@ -125,7 +125,7 @@ describe('SideMenuComponent', () => {
       component.behavior = "fixed";
       component.ngOnInit();
       fixture.detectChanges();
-      const mobileResponsiveSidemenu = fixture.debugElement.query(By.css("div#side-menu-backdrop"));
+      const mobileResponsiveSidemenu = fixture.debugElement.query(By.css("#side-menu-backdrop"));
       expect(mobileResponsiveSidemenu).not.toBeTruthy()
     })
 
@@ -140,7 +140,7 @@ describe('SideMenuComponent', () => {
         component.behavior = "reactive";
         component.ngOnInit();
         fixture.detectChanges();
-        const mobileResponsiveSidemenu = fixture.debugElement.query(By.css("div#side-menu-backdrop"));
+        const mobileResponsiveSidemenu = fixture.debugElement.query(By.css("#side-menu-backdrop"));
         expect(mobileResponsiveSidemenu).toBeTruthy()
       })
 
@@ -149,7 +149,7 @@ describe('SideMenuComponent', () => {
         component.behavior = "reactive";
         component.ngOnInit();
         fixture.detectChanges();
-        const mobileResponsiveSidemenu = fixture.debugElement.query(By.css("div#side-menu-backdrop"));
+        const mobileResponsiveSidemenu = fixture.debugElement.query(By.css("#side-menu-backdrop"));
         expect(mobileResponsiveSidemenu).not.toBeTruthy()
       })
 
@@ -158,7 +158,7 @@ describe('SideMenuComponent', () => {
         component.behavior = "fixed";
         component.ngOnInit();
         fixture.detectChanges();
-        const mobileResponsiveSidemenu = fixture.debugElement.query(By.css("div#side-menu-backdrop"));
+        const mobileResponsiveSidemenu = fixture.debugElement.query(By.css("#side-menu-backdrop"));
         expect(mobileResponsiveSidemenu).toBeTruthy()
       })
     })
@@ -173,7 +173,7 @@ describe('SideMenuComponent', () => {
     component.ngOnInit();
     fixture.detectChanges();
 
-    spyOn<any,any>(component.displaySideMenuChange, 'emit');
+    spyOn(component.displaySideMenuChange, 'emit');
     component.displaySideMenuEvent()
 
     expect(component.displaySideMenuChange.emit).toHaveBeenCalled();

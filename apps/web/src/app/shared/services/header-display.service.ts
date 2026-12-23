@@ -8,8 +8,6 @@ export class HeaderDisplayService {
 
   private position$ = new BehaviorSubject<"sticky"|"relative"|"fixed">("sticky");
 
-  constructor() { }
-
   public setPosition(position : "sticky"|"relative"|"fixed"): void {
     if(this.position$.value !== position)
       this.position$.next(position);

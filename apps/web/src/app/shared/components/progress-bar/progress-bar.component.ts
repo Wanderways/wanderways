@@ -7,9 +7,9 @@ import { Component, Input } from '@angular/core';
 })
 export class ProgressBarComponent {
 
-  @Input("currentFound") currentFound: number = 0;
-  @Input("objective") objective: number = 0;
-  @Input('progressBarWidth') progressBarWidth: string = "100px"
+  @Input() currentFound = 0;
+  @Input() objective = 0;
+  @Input() progressBarWidth = "100px"
   stages = [
     {
       range: [0, 30],

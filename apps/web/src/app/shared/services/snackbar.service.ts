@@ -44,5 +44,5 @@ export class SnackbarService {
 interface Message {
   message: string,
   acceptButton: string,
-  options?: MatSnackBarConfig<any>
+  options?: MatSnackBarConfig
 }

@@ -4,9 +4,10 @@
     <div matRipple class="logo-and-title" [routerLink]="['/']">
       <img id="logo-with-brand" src="./assets/brand/logo_with_brand.svg" alt="menu button icon" />
     </div>
-    <div id="close-sidenav-button" matRipple (click)="sidenavService.toggleDisplayed()">
-      <img id="close-button" src="./assets/icons/close.svg" alt="close button icon" class="svg-current-color mx-0" />
-    </div>
+    <button type="button" id="close-sidenav-button" matRipple (click)="sidenavService.toggleDisplayed()"
+      i18n-aria-label="@@close-menu" aria-label="Close the menu">
+      <img id="close-button" src="./assets/icons/close.svg" alt="" class="svg-current-color mx-0" />
+    </button>
   </header>
   <nav>
     <app-sidenav-link-list [linkList]="navLinks"></app-sidenav-link-list>

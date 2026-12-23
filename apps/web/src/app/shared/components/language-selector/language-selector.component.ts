@@ -9,7 +9,7 @@ import { Language } from './language.interface';
 })
 export class LanguageSelectorComponent implements OnInit {
 
-  displayLanguageSelector : boolean = false;
+  displayLanguageSelector  = false;
   supportedLanguages : Language[] = [
     {
       displayName:"English",
@@ -58,6 +58,6 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class FilterLanguagePipe implements PipeTransform {
   transform( languages : Language[], language: Language): Language[] {
-    return  languages.filter(e=>e.localeId!= language.localeId)
+    return  languages.filter(e=>e.localeId !== language.localeId)
   }
 }

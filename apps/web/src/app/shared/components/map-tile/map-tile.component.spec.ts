@@ -23,7 +23,7 @@ describe('MapTileComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(MapTileComponent);
     component = fixture.componentInstance;
-    component.setMap=map;
+    component.map = map;
     fixture.detectChanges();
   });
 
@@ -54,7 +54,7 @@ describe('MapTileComponent', () => {
     });
 
     it('with a default color', () => {
-      component.setMap=empty_map;
+      component.map = empty_map;
       fixture.detectChanges();
       const mapTileElement: HTMLElement = fixture.nativeElement;
       expect(mapTileElement.style.backgroundColor).toEqual("rgb(223, 32, 32)");

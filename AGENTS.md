@@ -33,7 +33,7 @@ Node 18 (`.nvmrc`), depuis la racine.
 npm ci
 npm start           # site en français, port 4201
 npm test            # tous les paquets ; ceux du site demandent Chrome
-npm run check:dependencies
+npm run lint        # code (ESLint) et sens des dépendances (dependency-cruiser)
 npm run validate    # contrôle des données géographiques
 npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
 ```

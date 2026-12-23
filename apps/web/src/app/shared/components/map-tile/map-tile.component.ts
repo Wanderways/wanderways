@@ -1,4 +1,4 @@
-import { Component, HostBinding, Input, OnInit } from '@angular/core';
+import { Component, HostBinding, Input } from '@angular/core';
 import { ImgLoaderComponent } from '../img-loader/img-loader.component';
 import { RouterModule } from '@angular/router';
 import { MapSummary } from '@wanderways/geo-data';
@@ -14,13 +14,10 @@ import { MapSummary } from '@wanderways/geo-data';
   styleUrls: ['./map-tile.component.scss']
 })
 export class MapTileComponent {
-  @HostBinding("style.backgroundColor") backgroundColor: string = `hsl(0%, 100%, 50%)`;
-  protected map?: MapSummary
-  @Input("map") set setMap(map: MapSummary){
-    this.map = map;
-    this.backgroundColor = `hsl(${this.currentHue}, 75%, 50%)`;
-  };
-  constructor() { }
+  @Input() map?: MapSummary;
+  @HostBinding("style.backgroundColor") get backgroundColor(): string {
+    return `hsl(${this.currentHue}, 75%, 50%)`;
+  }
 
   get currentHue(): number {
     if (!this.map?.id) return 0;

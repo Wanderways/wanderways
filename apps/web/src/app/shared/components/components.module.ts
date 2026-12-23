@@ -9,7 +9,7 @@ import { TimerComponent } from './timer/timer.component';
 import { MapGenericComponent } from './map-generic/map-generic.component';
 import { DataListComponent } from './data-list/data-list.component';
 
-const components: any[] = [
+const components = [
   LanguageSelectorComponent,
   SideMenuComponent,
   TagDisplayerComponent,

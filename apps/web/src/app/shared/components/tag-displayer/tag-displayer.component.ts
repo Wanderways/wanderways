@@ -1,4 +1,4 @@
-import { Component, EventEmitter, HostBinding, Input, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, HostBinding, Input, OnInit, Output, SimpleChanges, OnChanges } from '@angular/core';
 import { Tag } from '../../interfaces/tag.interface';
 import { TagGroup } from '../../interfaces/tag-group.interface';
 
@@ -8,23 +8,21 @@ import { TagGroup } from '../../interfaces/tag-group.interface';
   templateUrl: './tag-displayer.component.html',
   styleUrls: ['./tag-displayer.component.scss']
 })
-export class TagDisplayerComponent implements OnInit {
+export class TagDisplayerComponent implements OnInit, OnChanges {
 
-  @Input('rtl') rtl: boolean = false;
+  @Input() rtl = false;
   @HostBinding('class.rtl') isRtl = false;
   @HostBinding('class.displayed') isDisplayed = false;
 
-  @Input('saveFilterId') saveFilterId: string | undefined = undefined;
-  @Input('displayed') displayed: boolean = false;
-  @Input('tagGroupList') tagGroupList!: TagGroup[];
-  @Input('tagList') tagList!: Tag[];
+  @Input() saveFilterId: string | undefined = undefined;
+  @Input() displayed = false;
+  @Input() tagGroupList!: TagGroup[];
+  @Input() tagList!: Tag[];
 
-  @Output('currentTagList') currentTagList: EventEmitter<Tag[]> = new EventEmitter<Tag[]>();
+  @Output() currentTagList: EventEmitter<Tag[]> = new EventEmitter<Tag[]>();
 
-  isFilterSaveActive: boolean = false;
+  isFilterSaveActive = false;
   tagFilterList: Tag[] = [];
-
-  constructor() { }
 
   /**
    * On init, if component has a local storage save id, check if any tag list is saved
@@ -55,10 +53,10 @@ export class TagDisplayerComponent implements OnInit {
    */
   setTagFilterList(tagList: Tag[]): void {
     if (this.saveFilterId && this.isFilterSaveActive) {
-      let savedFilter: string[] = JSON.parse(localStorage.getItem(this.saveFilterId)!);
+      const savedFilter: string[] = JSON.parse(localStorage.getItem(this.saveFilterId)!);
       // For each value in local storage, find the associated tag in given list if it exists, then set it as active filter
       savedFilter.forEach(e => {
-        let foundTag = tagList.find(tag => tag.id === e);
+        const foundTag = tagList.find(tag => tag.id === e);
         if (foundTag) {
           this.tagFilterList.push(foundTag);
         }
@@ -76,7 +74,7 @@ export class TagDisplayerComponent implements OnInit {
    */
   updateTag(tagObj: Tag): void {
     if (this.isSelected(tagObj)) {
-      this.tagFilterList = this.tagFilterList.filter(e => e.id != tagObj.id);
+      this.tagFilterList = this.tagFilterList.filter(e => e.id !== tagObj.id);
     } else {
       this.tagFilterList.push(tagObj);
     }
@@ -89,7 +87,7 @@ export class TagDisplayerComponent implements OnInit {
    */
   updateTagList() {
     if (this.saveFilterId && this.isFilterSaveActive) {
-      let savedFiltered: string[] = [];
+      const savedFiltered: string[] = [];
       this.tagFilterList.map(e => savedFiltered.push(e.id));
       localStorage.setItem(this.saveFilterId, JSON.stringify(savedFiltered));
     }

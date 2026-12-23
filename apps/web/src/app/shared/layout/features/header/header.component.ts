@@ -12,7 +12,7 @@ export class HeaderComponent implements OnInit {
 
 
   position$ : Observable<"sticky" | "relative" | "fixed"> = of("sticky");
-  isScrolled: boolean = false;
+  isScrolled = false;
 
   constructor(private headerDisplayService: HeaderDisplayService,
     public sidenavService : SidenavService) { }

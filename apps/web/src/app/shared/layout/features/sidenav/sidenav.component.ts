@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { SidenavService } from '../../data-access/sidenav.service';
 import { NavLink } from '../../utils/NavLink.interface';
 import { environment } from 'src/environments/environment';
@@ -8,15 +8,12 @@ import { environment } from 'src/environments/environment';
   templateUrl: './sidenav.component.html',
   styleUrls: ['./sidenav.component.scss']
 })
-export class SidenavComponent implements OnInit {
+export class SidenavComponent {
   current_version = environment.version;
   navLinks: NavLink[] = navLink;
   footerLinks: NavLink[] = footerLinks;
 
   constructor(public sidenavService: SidenavService) { }
-
-  ngOnInit(): void {
-  }
 
 }
 

@@ -15,7 +15,7 @@ export function pan({ currentTransform, containerElement, toPanElement, deltaCoo
         (deltaCoordinates.y / currentTransform.a) *((containerElementViewBox.height * currentTransform.a)/ toPanRect.height),
         );
     // Now we need to update the group's transform
-    var transform = containerElement.createSVGTransform()!;        // An SVGTransform DOM object...
+    const transform = containerElement.createSVGTransform()!;        // An SVGTransform DOM object...
     applyTransformMatrix(transform, toPanElement, currentTransform);
     return currentTransform;
 }

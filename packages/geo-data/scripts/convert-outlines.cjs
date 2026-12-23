@@ -35,7 +35,7 @@ fs.readdir(DIRECTORY_PATH + "/source", (err, files) => {
             // Assigns viewbox values
             [result.viewBox.x, result.viewBox.y,result.viewBox.width, result.viewBox.height] = viewBoxValues;
             // gets the groups
-            groupValues = [...data.matchAll(GROUP_MATCHER)]
+            const groupValues = [...data.matchAll(GROUP_MATCHER)]
             // removes the groups to avoid disturbances
             data = data.replace(GROUP_MATCHER, '');
             // for each group
@@ -76,7 +76,7 @@ fs.readdir(DIRECTORY_PATH + "/source", (err, files) => {
                 result.contentGroup.push(groupObject);
             });
             
-            pathValues = [...data.matchAll(PATH_MATCHER)]
+            const pathValues = [...data.matchAll(PATH_MATCHER)]
             pathValues.forEach(path=>{
                 // Create empty json object to fill
                 let pathObject = { id:"", class:"", d:"" }

@@ -106,3 +106,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - La sélection de la semaine tourne chaque lundi. « Les plus populaires » est retiré : rien ne mesure la popularité.
   - Les filtres et la recherche, qui n'ont jamais marché, sont retirés (#32).
   - Les 4 cartes de régions restent jouables par leur adresse, mais ne sont pas proposées (`listed: false`, #27).
+- **2026-12-23** : ESLint (code, Angular, accessibilité) et dependency-cruiser (architecture) sur chaque pull request (#36). Le menu et le choix de la langue sont devenus de vrais boutons. SonarQube Cloud prévu (#37), cartes populaires aussi (#35).

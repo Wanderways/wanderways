@@ -13,8 +13,6 @@ export class SidenavService {
 
   private displayed$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(window.innerWidth > 1024);
 
-  constructor() { }
-
   toggleDisplayed(){
     this.displayed$.next(!this.displayed$.value);
   }

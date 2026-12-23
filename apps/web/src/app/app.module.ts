@@ -13,7 +13,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBarModule as MatSnackBarModule } from '@angular/material/snack-bar';
 import { LayoutModule } from './shared/layout/layout.module';
 
-let matModules: any[] = [
+const matModules = [
   MatRippleModule,
   MatDialogModule,
   MatSelectModule,

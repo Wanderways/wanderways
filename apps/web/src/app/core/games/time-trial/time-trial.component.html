@@ -3,15 +3,17 @@
     <span class="map-name">{{ map?.name }}</span>
     <span class="game-name" i18n="@@game-time-trial">Time trial</span>
   </h1>
-  <img *ngIf="mobileDisplay" (click)="displaySideMenu=true" src="assets/icons/open-sidemenu.svg" alt="Open sidemenu"
-    class="cursor-pointer">
+  <button *ngIf="mobileDisplay" type="button" (click)="displaySideMenu=true" i18n-aria-label="@@open-results"
+    aria-label="Show the results">
+    <img src="assets/icons/open-sidemenu.svg" alt="">
+  </button>
 </div>
 
 <div class="map-tile">
   <app-map-generic class="map" *ngIf="map" [visibleBorder]="true" [outline]="map.outline"
     [territories]="map.territories" [inGame]="true" [found]="timeTrial.game.found" [blinking]="blinking"
     [(selected)]="selected"></app-map-generic>
-  <input #field *ngIf="map" title="response" type="text" autofocus autocomplete="off" autocapitalize="off"
+  <input #field *ngIf="map" title="response" type="text" autocomplete="off" autocapitalize="off"
     spellcheck="false" [disabled]="isOver" (input)="onInput(field)" class="{{mobileDisplay?'outside':'inside'}}" />
 </div>
 
