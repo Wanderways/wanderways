@@ -10,7 +10,7 @@ export default tseslint.config(
     languageOptions: { globals: { console: 'readonly', module: 'writable', process: 'readonly', require: 'readonly', __dirname: 'readonly' } },
   },
   {
-    files: ['**/*.cjs', '**/karma.conf.js', '**/tailwind.config.js'],
+    files: ['**/*.cjs', '**/tailwind.config.js'],
     languageOptions: { sourceType: 'commonjs' },
   },
   {

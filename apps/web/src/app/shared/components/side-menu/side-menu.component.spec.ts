@@ -1,8 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SideMenuComponent } from './side-menu.component';
-import { Viewport } from 'karma-viewport/dist/adapter/viewport';
 import { By } from '@angular/platform-browser';
-declare const viewport: Viewport;
+
+const WIDTHS = { mobile: 320, screen: 1440 };
+const initialWidth = window.innerWidth;
+
+/** Gives the window the width of a device, as the component reads it. */
+const viewport = {
+  set: (device: keyof typeof WIDTHS) => setWidth(WIDTHS[device]),
+  reset: () => setWidth(initialWidth)
+};
+
+function setWidth(width: number) {
+  Object.defineProperty(window, 'innerWidth', { value: width, configurable: true });
+}
 
 describe('SideMenuComponent', () => {
   let component: SideMenuComponent;
@@ -40,7 +51,7 @@ describe('SideMenuComponent', () => {
       const sideMenuComponentDom: HTMLElement = fixture.debugElement.nativeElement;
 
       expect(sideMenuComponentDom.classList).toContain("fixed")
-      expect(component.isSmallDevice).toBeTrue()
+      expect(component.isSmallDevice).toBe(true)
     })
 
     it("should have 'sticky' on desktop (>1024)", () => {
@@ -49,7 +60,7 @@ describe('SideMenuComponent', () => {
       fixture.detectChanges();
       const sideMenuComponentDom: HTMLElement = fixture.debugElement.nativeElement;
       expect(sideMenuComponentDom.classList).toContain("sticky")
-      expect(component.isSmallDevice).toBeFalse()
+      expect(component.isSmallDevice).toBe(false)
     })
 
     afterEach(() => {
@@ -173,7 +184,7 @@ describe('SideMenuComponent', () => {
     component.ngOnInit();
     fixture.detectChanges();
 
-    spyOn(component.displaySideMenuChange, 'emit');
+    vi.spyOn(component.displaySideMenuChange, 'emit');
     component.displaySideMenuEvent()
 
     expect(component.displaySideMenuChange.emit).toHaveBeenCalled();

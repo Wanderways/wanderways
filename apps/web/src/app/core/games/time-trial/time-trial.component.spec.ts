@@ -1,5 +1,5 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ComponentFixture, discardPeriodicTasks, fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
@@ -12,6 +12,10 @@ import { EndScreenComponent } from './end-screen/end-screen.component';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { TimeTrialComponent } from './time-trial.component';
 import { provideHttpClient, withXhr } from '@angular/common/http';
+
+/** The clock is faked for every test: tick() moves it forward and runs what was due. */
+const tick = (ms = 0) => vi.advanceTimersByTime(ms);
+const discardPeriodicTasks = () => vi.clearAllTimers();
 
 const territory = (id: string, name: string) => ({ id, name, answers: [name], areas: [id] });
 
@@ -31,11 +35,14 @@ describe('TimeTrialComponent', () => {
   let fixture: ComponentFixture<TimeTrialComponent>;
   let http: HttpTestingController;
   let page: HTMLElement;
-  const snackbar = jasmine.createSpyObj<SnackbarService>('SnackbarService', ['addMessage']);
-  const router = jasmine.createSpyObj<Router>('Router', ['navigate']);
+  const snackbar = { addMessage: vi.fn() };
+  const router = { navigate: vi.fn() };
+
+  afterEach(() => vi.useRealTimers());
 
   beforeEach(() => {
-    snackbar.addMessage.calls.reset();
+    vi.useFakeTimers();
+    snackbar.addMessage.mockClear();
     TestBed.configureTestingModule({
       declarations: [TimeTrialComponent, GiveUpDialogComponent, EndScreenComponent],
       imports: [ComponentsModule, MatDialogModule, NoopAnimationsModule],
@@ -84,7 +91,7 @@ describe('TimeTrialComponent', () => {
 
   const timer = () => page.querySelector('app-timer span')!.textContent;
 
-  it('should start the timer at the first letter', fakeAsync(() => {
+  it('should start the timer at the first letter', () => {
     load();
     tick(5000);
     fixture.detectChanges();
@@ -94,9 +101,9 @@ describe('TimeTrialComponent', () => {
     fixture.detectChanges();
     expect(timer()).toBe('00:09');
     discardPeriodicTasks();
-  }));
+  });
 
-  it('should colour a found territory, list it and empty the field', fakeAsync(() => {
+  it('should colour a found territory, list it and empty the field', () => {
     load();
     expect(enter('loire').value).toBe('');
     expect(page.querySelector('path#FR-42')!.classList).toContain('found');
@@ -105,27 +112,27 @@ describe('TimeTrialComponent', () => {
     expect(page.querySelector('#data-list-row-FR-45')!.textContent).not.toContain('Loiret');
     expect(page.querySelector('#current-found')!.textContent).toBe('1');
     discardPeriodicTasks();
-  }));
+  });
 
-  it('should let the player reach Loiret through Loire', fakeAsync(() => {
+  it('should let the player reach Loiret through Loire', () => {
     load();
     enter('loire');
     expect(enter('loire').value).toBe('loire');
     expect(snackbar.addMessage).not.toHaveBeenCalled();
     expect(enter('loiret').value).toBe('');
     expect(page.querySelectorAll('path.found').length).toBe(2);
-  }));
+  });
 
-  it('should reveal nothing about a territory that is not found', fakeAsync(() => {
+  it('should reveal nothing about a territory that is not found', () => {
     load();
     enter('loire');
     page.querySelector('path#FR-45')!.dispatchEvent(new Event('click'));
     fixture.detectChanges();
     expect(page.querySelector('.consultation .value')!.textContent).toBe('Loire');
     discardPeriodicTasks();
-  }));
+  });
 
-  it('should close the field once the time is over', fakeAsync(() => {
+  it('should close the field once the time is over', () => {
     load();
     enter('x');
     tick(12_000);
@@ -133,29 +140,29 @@ describe('TimeTrialComponent', () => {
     expect(timer()).toBe('00:00');
     expect(page.querySelector('input')).toBeNull();
     settle();
-  }));
+  });
 
   describe('giving up', () => {
     const button = () => page.querySelector<HTMLButtonElement>('#give-up')!;
     const question = () => document.querySelector('app-give-up-dialog');
 
-    it('should only be possible while playing', fakeAsync(() => {
+    it('should only be possible while playing', () => {
       load();
-      expect(button().disabled).toBeTrue();
+      expect(button().disabled).toBe(true);
       enter('x');
-      expect(button().disabled).toBeFalse();
+      expect(button().disabled).toBe(false);
       discardPeriodicTasks();
-    }));
+    });
 
-    it('should end the game once confirmed', fakeAsync(() => {
+    it('should end the game once confirmed', () => {
       load();
       enter('x');
       click('#give-up');
       click('#give-up-confirm');
       expect(fixture.componentInstance.timeTrial.game.status).toBe('given-up');
-    }));
+    });
 
-    it('should let the time go on during the question', fakeAsync(() => {
+    it('should let the time go on during the question', () => {
       load();
       enter('x');
       click('#give-up');
@@ -165,23 +172,23 @@ describe('TimeTrialComponent', () => {
       tick(1000);
       expect(question()).toBeNull();
       expect(fixture.componentInstance.timeTrial.game.status).toBe('timed-out');
-    }));
+    });
 
-    it('should be asked before leaving the page', fakeAsync(() => {
+    it('should be asked before leaving the page', () => {
       load();
       let canLeave: boolean | undefined;
       fixture.componentInstance.canLeave().subscribe(answer => canLeave = answer);
-      expect(canLeave).toBeTrue();
+      expect(canLeave).toBe(true);
 
       enter('x');
       fixture.componentInstance.canLeave().subscribe(answer => canLeave = answer);
       fixture.detectChanges();
       tick(1000);
       click('#give-up-cancel');
-      expect(canLeave).toBeFalse();
+      expect(canLeave).toBe(false);
       expect(fixture.componentInstance.timeTrial.game.status).toBe('playing');
       discardPeriodicTasks();
-    }));
+    });
   });
 
   describe('the end screen', () => {
@@ -195,18 +202,18 @@ describe('TimeTrialComponent', () => {
       click('#give-up-confirm');
     };
 
-    beforeEach(() => router.navigate.calls.reset());
+    beforeEach(() => router.navigate.mockClear());
 
-    it('should show a victory', fakeAsync(() => {
+    it('should show a victory', () => {
       load();
       enter('loire');
       enter('loiret');
       settle();
       expect(text('h2')).toBe('Victory!');
       expect(text('#end-screen-score')).toBe('2 / 2');
-    }));
+    });
 
-    it('should tell a game out of time from one given up', fakeAsync(() => {
+    it('should tell a game out of time from one given up', () => {
       load();
       enter('x');
       tick(12_000);
@@ -218,25 +225,25 @@ describe('TimeTrialComponent', () => {
       click('#give-up');
       click('#give-up-confirm');
       expect(text('header p')).toBe('You gave up.');
-    }));
+    });
 
-    it('should list the missed territories first', fakeAsync(() => {
+    it('should list the missed territories first', () => {
       giveUpAfterLoire();
       const rows = Array.from(screen()!.querySelectorAll('tbody tr'), 
         row => Array.from(row.querySelectorAll('td'), cell => cell.textContent!.trim()));
       expect(rows).toEqual([['Loiret', 'Missed'], ['Loire', 'Found']]);
-    }));
+    });
 
-    it('should start again with an empty map and all the time', fakeAsync(() => {
+    it('should start again with an empty map and all the time', () => {
       giveUpAfterLoire();
       click('#play-again');
       expect(screen()).toBeNull();
       expect(timer()).toBe('00:12');
       expect(page.querySelectorAll('path.found, path.missed').length).toBe(0);
       expect(document.activeElement).toBe(page.querySelector('input'));
-    }));
+    });
 
-    it('should let the player explore the map, then start again', fakeAsync(() => {
+    it('should let the player explore the map, then start again', () => {
       giveUpAfterLoire();
       click('#see-map');
       const loiret = page.querySelector('path#FR-45')!;
@@ -247,13 +254,13 @@ describe('TimeTrialComponent', () => {
       click('#play-again-from-map');
       expect(page.querySelector('input')).not.toBeNull();
       expect(fixture.componentInstance.timeTrial.game.status).toBe('ready');
-    }));
+    });
 
-    it('should lead back to the maps', fakeAsync(() => {
+    it('should lead back to the maps', () => {
       giveUpAfterLoire();
       click('#back-to-maps');
       expect(router.navigate).toHaveBeenCalledWith(['/', 'maps']);
-    }));
+    });
   });
 
   it('should go back to the maps when the map does not exist', () => {

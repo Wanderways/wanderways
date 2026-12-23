@@ -10,7 +10,7 @@ describe('weeklySelection', () => {
 
   it('should show other maps the next week', () => {
     const thisWeek = on('2026-12-27T23:59:59Z');
-    expect(on('2026-12-28T00:00:00Z').some(map => thisWeek.includes(map))).toBeFalse();
+    expect(on('2026-12-28T00:00:00Z').some(map => thisWeek.includes(map))).toBe(false);
   });
 
   it('should never repeat a map', () => {
