@@ -1,5 +1,7 @@
 # Wanderways
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=Wanderways_wanderways&metric=alert_status)](https://sonarcloud.io/summary/overall?id=Wanderways_wanderways)
+
 A free, open source game to learn maps: type the names of countries or departments from memory and watch the map fill up.
 
 **[Play Wanderways](https://wanderways.pages.dev)**, in English, French, German, Spanish or Portuguese.
