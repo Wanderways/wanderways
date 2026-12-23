@@ -1,5 +1,5 @@
-<ng-container *ngIf="group$ | async as group">
-  <ng-container *ngIf="chosenMap$ | async as chosen">
+@if (group$ | async; as group) {
+  @if (chosenMap$ | async; as chosen) {
     <div class="hero">
       <div class="banner" [style.backgroundImage]="'url(/assets/thumbnails/' + chosen.id + '/XL.webp)'"></div>
       <header class="page-flow">
@@ -7,8 +7,10 @@
         <div>
           <h1>{{ group.name }}</h1>
           <div class="maps" role="group" i18n-aria-label="@@selected-map" aria-label="Selected map">
-            <button *ngFor="let summary of group.maps" type="button" [attr.aria-pressed]="summary.id === chosen.id"
-              (click)="chosenSlug$.next(summary.slug)">{{ summary.name }}</button>
+            @for (summary of group.maps; track summary) {
+              <button type="button" [attr.aria-pressed]="summary.id === chosen.id"
+                (click)="chosenSlug$.next(summary.slug)">{{ summary.name }}</button>
+            }
           </div>
         </div>
       </header>
@@ -27,11 +29,15 @@
       <p>{{ group.description }}</p>
       <p class="sources">
         <span i18n="@@territory-sources">List of territories:</span>
-        <ng-container *ngFor="let source of chosen.sources; last as last"><a [href]="source.url">{{ source.label }}</a>{{ last ? '' : ', ' }}</ng-container>
+        @for (source of chosen.sources; track source; let last = $last) {
+          <a [href]="source.url">{{ source.label }}</a>{{ last ? '' : ', ' }}
+        }
       </p>
     </section>
 
-    <app-map-generic *ngIf="loadedMap$ | async as loaded" [outline]="loaded.outline" [territories]="loaded.territories"
-      [(selected)]="selected"></app-map-generic>
-  </ng-container>
-</ng-container>
+    @if (loadedMap$ | async; as loaded) {
+      <app-map-generic [outline]="loaded.outline" [territories]="loaded.territories"
+        [(selected)]="selected"></app-map-generic>
+    }
+  }
+}

@@ -25,7 +25,7 @@ export class HeaderComponent implements OnInit {
   /**
    * On scroll, if not top page, then blur header
    */
-  @HostListener('window:scroll', ['$event'])
+  @HostListener('window:scroll')
   onScroll() {
     this.isScrolled = window.scrollY > 0;
   }

@@ -1,7 +1,10 @@
 <!-- isSmallDevice is only computed when reactive behavior -->
-<button type="button" tabindex="-1" aria-hidden="true" *ngIf="displaySideMenu && (isSmallDevice || behavior === 'fixed' )" id="side-menu-backdrop"
-  [class.backdrop-show]="displaySideMenu" (click)="displaySideMenuEvent()"></button>
-<div *ngIf="displaySideMenu!==undefined"
-  id="side-menu-container" class="{{direction}} slide-sidemenu-{{displaySideMenu ? 'show':'hide' }}">
-  <ng-content></ng-content>
-</div>
+@if (displaySideMenu && (isSmallDevice || behavior === 'fixed' )) {
+  <button type="button" tabindex="-1" aria-hidden="true" id="side-menu-backdrop"
+    [class.backdrop-show]="displaySideMenu" (click)="displaySideMenuEvent()"></button>
+}
+@if (displaySideMenu!==undefined) {
+  <div id="side-menu-container" class="{{direction}} slide-sidemenu-{{displaySideMenu ? 'show':'hide' }}">
+    <ng-content></ng-content>
+  </div>
+}

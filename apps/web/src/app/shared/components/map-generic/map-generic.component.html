@@ -1,22 +1,27 @@
-<ng-container *ngIf="loadedMap; else loading">
-
+@if (loadedMap) {
   <svg #mapRef id="map-container" [class.visible-border]="visibleBorder" [attr.xlmns]="loadedMap.xlmns"
     attr.viewBox="{{ loadedMap.viewBox.x }} {{ loadedMap.viewBox.y }} {{loadedMap.viewBox.width}} {{ loadedMap.viewBox.height }}"
     [class.panning]="mouseStates.isPanned" (wheel)="wheelEvent($event)" (pointerdown)="panningBegin($event)"
     (pointerup)="panningEnd($event)" (pointerleave)="pointerMove($event)" (pointermove)="pointerMove($event)">
     <g #groupRef id="scaled-map-container">
-      <path *ngFor="let path of loadedMap.contentPath" id="{{ path.id }}" (click)="areaClick(path.id)"
-        class="{{ path.class }}" [class.found]="is('found', path.id)" [class.missed]="is('missed', path.id)"
-        [class.blinking]="is('blinking', path.id)"
-        [class.selected]="is('selected', path.id)" [class.group-selected]="is('neighbour', path.id)" [attr.d]="path.d" />
-      <g *ngFor="let groupe of loadedMap.contentGroup" id="{{ groupe.id }}" class="{{ groupe.class }}"
-        [class.found]="is('found', groupe.id)" [class.missed]="is('missed', groupe.id)"
-        [class.blinking]="is('blinking', groupe.id)"
-        [class.selected]="is('selected', groupe.id)" [class.group-selected]="is('neighbour', groupe.id)"
-        (click)="areaClick(groupe.id)">
-        <path *ngFor="let groupePath of groupe.contentPath" id="{{ groupePath.id }}" class="{{ groupePath.class }}"
-          [attr.d]="groupePath.d" />
-      </g>
+      @for (path of loadedMap.contentPath; track path) {
+        <path id="{{ path.id }}" (click)="areaClick(path.id)"
+          class="{{ path.class }}" [class.found]="is('found', path.id)" [class.missed]="is('missed', path.id)"
+          [class.blinking]="is('blinking', path.id)"
+          [class.selected]="is('selected', path.id)" [class.group-selected]="is('neighbour', path.id)" [attr.d]="path.d" />
+      }
+      @for (groupe of loadedMap.contentGroup; track groupe) {
+        <g id="{{ groupe.id }}" class="{{ groupe.class }}"
+          [class.found]="is('found', groupe.id)" [class.missed]="is('missed', groupe.id)"
+          [class.blinking]="is('blinking', groupe.id)"
+          [class.selected]="is('selected', groupe.id)" [class.group-selected]="is('neighbour', groupe.id)"
+          (click)="areaClick(groupe.id)">
+          @for (groupePath of groupe.contentPath; track groupePath) {
+            <path id="{{ groupePath.id }}" class="{{ groupePath.class }}"
+              [attr.d]="groupePath.d" />
+          }
+        </g>
+      }
     </g>
   </svg>
   <div id="map-control-container">
@@ -38,22 +43,23 @@
       </button>
     </div>
   </div>
-</ng-container>
-<div class="consultation {{consultationSide}}" *ngIf="selected" (mouseenter)="mouseEnterConsultation()">
-  <div class="label" i18n="@@name">Name</div>
-  <div class="value">{{ selected.name }}</div>
-  <ng-container *ngIf="!flagMissing">
-    <hr>
-    <div class="label" i18n="@@flag">Flag</div>
-    <img class="flag" [src]="selectedFlagUrl" (error)="flagMissing = true" alt="Flag of {{ selected.name }}">
-  </ng-container>
-  <ng-container *ngIf="selected.capital">
-    <hr>
-    <div class="label" i18n="@@main-city">Main city</div>
-    <div class="value">{{ selected.capital }}</div>
-  </ng-container>
-</div>
-
-<ng-template #loading>
+} @else {
   <div id="loading"></div>
-</ng-template>
+}
+@if (selected) {
+  <div class="consultation {{consultationSide}}" (mouseenter)="mouseEnterConsultation()">
+    <div class="label" i18n="@@name">Name</div>
+    <div class="value">{{ selected.name }}</div>
+    @if (!flagMissing) {
+      <hr>
+      <div class="label" i18n="@@flag">Flag</div>
+      <img class="flag" [src]="selectedFlagUrl" (error)="flagMissing = true" alt="Flag of {{ selected.name }}">
+    }
+    @if (selected.capital) {
+      <hr>
+      <div class="label" i18n="@@main-city">Main city</div>
+      <div class="value">{{ selected.capital }}</div>
+    }
+  </div>
+}
+

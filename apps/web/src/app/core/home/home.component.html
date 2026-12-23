@@ -23,6 +23,8 @@
     </ng-container>
   </h1>
   <div class="map-cards">
-    <article *ngFor="let map of selection$ | async" app-map-tile [map]="map"></article>
+    @for (map of selection$ | async; track map) {
+      <article app-map-tile [map]="map"></article>
+    }
   </div>
 </section>
