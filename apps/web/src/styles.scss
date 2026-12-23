@@ -9,8 +9,8 @@
 // The site only uses the current (MDC) components: the legacy styles were removed in Angular Material 17.
 @include mat.core();
 
-$app-primary: mat.define-palette(mat.$indigo-palette);
-$app-accent: mat.define-palette(mat.$pink-palette);
+$app-primary: mat.m2-define-palette(mat.$m2-indigo-palette);
+$app-accent: mat.m2-define-palette(mat.$m2-pink-palette);
 
 // Use your own "app" define-light-theme function instead of "mat" one.
 $app-theme: app.define-light-theme((color: (primary: $app-primary, accent: $app-accent)));

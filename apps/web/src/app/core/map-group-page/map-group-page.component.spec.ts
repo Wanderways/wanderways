@@ -1,4 +1,4 @@
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -7,6 +7,7 @@ import { of } from 'rxjs';
 
 import { ComponentsModule } from 'src/app/shared/components/components.module';
 import { MapGroupPageComponent } from './map-group-page.component';
+import { provideHttpClient } from '@angular/common/http';
 
 const summary = (id: string, slug: string, name: string, source: string): MapSummary => ({
   id, slug, name, group: 'JAPAN', answer: 'name', outline: 'japan', description: '', tags: [], territoryCount: 47,
@@ -28,8 +29,12 @@ describe('MapGroupPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       declarations: [MapGroupPageComponent],
-      imports: [ComponentsModule, HttpClientTestingModule, RouterTestingModule],
-      providers: [{ provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'japan' })) } }]
+      imports: [ComponentsModule, RouterTestingModule],
+      providers: [
+        { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'japan' })) } },
+        provideHttpClient(),
+        provideHttpClientTesting()
+      ]
     });
     fixture = TestBed.createComponent(MapGroupPageComponent);
     page = fixture.nativeElement;

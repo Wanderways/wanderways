@@ -3,7 +3,7 @@
 @use 'palette';
 
 @function define-light-theme($config) {
-  $theme: mat.define-light-theme($config);
+  $theme: mat.m2-define-light-theme($config);
   $color: map.get($theme, color);
   $color: map.merge(
     $color,
@@ -21,7 +21,7 @@
 }
 
 @function define-dark-theme($config) {
-  $theme: mat.define-dark-theme($config);
+  $theme: mat.m2-define-dark-theme($config);
   $color: map.get($theme, color);
   $color: map.merge(
     $color,

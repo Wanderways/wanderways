@@ -1,14 +1,15 @@
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CreditsComponent } from './credits.component';
+import { provideHttpClient } from '@angular/common/http';
 
 describe('CreditsComponent', () => {
   let fixture: ComponentFixture<CreditsComponent>;
   let page: HTMLElement;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ declarations: [CreditsComponent], imports: [HttpClientTestingModule] });
+    TestBed.configureTestingModule({ declarations: [CreditsComponent], providers: [provideHttpClient(), provideHttpClientTesting()] });
     fixture = TestBed.createComponent(CreditsComponent);
     page = fixture.nativeElement;
     fixture.detectChanges();

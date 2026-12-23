@@ -1,4 +1,4 @@
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, discardPeriodicTasks, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -11,6 +11,7 @@ import { SnackbarService } from 'src/app/shared/services/snackbar.service';
 import { EndScreenComponent } from './end-screen/end-screen.component';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { TimeTrialComponent } from './time-trial.component';
+import { provideHttpClient } from '@angular/common/http';
 
 const territory = (id: string, name: string) => ({ id, name, answers: [name], areas: [id] });
 
@@ -37,11 +38,13 @@ describe('TimeTrialComponent', () => {
     snackbar.addMessage.calls.reset();
     TestBed.configureTestingModule({
       declarations: [TimeTrialComponent, GiveUpDialogComponent, EndScreenComponent],
-      imports: [ComponentsModule, HttpClientTestingModule, MatDialogModule, NoopAnimationsModule],
+      imports: [ComponentsModule, MatDialogModule, NoopAnimationsModule],
       providers: [
         { provide: SnackbarService, useValue: snackbar },
         { provide: Router, useValue: router },
-        { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'loires' })) } }
+        { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'loires' })) } },
+        provideHttpClient(),
+        provideHttpClientTesting()
       ]
     });
     http = TestBed.inject(HttpTestingController);
