@@ -30,6 +30,12 @@ table {
     }
   }
 
+  .table-header th {
+    position: sticky;
+    top: 0;
+    background-color: var(--theme-dark-background-light);
+  }
+
   .data-row {
     &.displayed-row:hover {
       cursor: pointer;

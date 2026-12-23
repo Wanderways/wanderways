@@ -21,7 +21,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test -w @wanderways/game-core -- --coverage
@@ -43,7 +43,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run test -w @wanderways/web
       - uses: actions/upload-artifact@v4
         with:
@@ -80,7 +80,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - name: Play full games on the built site
         run: npm run e2e
@@ -117,4 +117,4 @@ jobs:
         with:
           node-version: 22
       - name: Publish on Cloudflare Pages
-        run: npx --yes wrangler@4.177.0 pages deploy site --project-name=wanderways --branch="$BRANCH"
+        run: npx --yes --ignore-scripts wrangler@4.177.0 pages deploy site --project-name=wanderways --branch="$BRANCH"

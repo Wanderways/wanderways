@@ -25,6 +25,8 @@ export class DataListComponent implements OnChanges {
 
   private scrollToRow({ id }: ExportedTerritory) {
     const row = document.getElementById('data-list-row-' + id);
-    if (row) this.dataContainer?.nativeElement.scrollTo(0, row.offsetTop);
+    const header = this.dataContainer?.nativeElement.querySelector<HTMLElement>('.table-header');
+    // The header stays at the top, over the rows.
+    if (row && header) this.dataContainer?.nativeElement.scrollTo(0, row.offsetTop - header.offsetHeight);
   }
 }

@@ -87,8 +87,7 @@ export class TagDisplayerComponent implements OnInit, OnChanges {
    */
   updateTagList() {
     if (this.saveFilterId && this.isFilterSaveActive) {
-      const savedFiltered: string[] = [];
-      this.tagFilterList.map(e => savedFiltered.push(e.id));
+      const savedFiltered = this.tagFilterList.map(({ id }) => id);
       localStorage.setItem(this.saveFilterId, JSON.stringify(savedFiltered));
     }
     this.currentTagList.emit(this.tagFilterList)
