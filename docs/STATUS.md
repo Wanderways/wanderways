@@ -21,24 +21,14 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 Rien de connu.
 
-### API
-
-| # | Problème |
-|---|---|
-| A1 | **L'API ne compile plus.** `Cargo.lock` est ignoré par git, donc les versions de 2023 sont perdues. Avec Rust 1.68 (Dockerfile), les dépendances récentes sont refusées ; avec un Rust récent, `rocket_session` 0.3 est incompatible avec le Rocket actuel. |
-| A2 | `/map/list` avec `order_by` et `limit` donne une erreur SQL : `ORDER BY` est placé après `LIMIT`. |
-| A3 | Toute erreur SQL devient une erreur 500 (`unwrap`). |
-
 ### En ligne
 
-- `learn-your-maps.web.app` répond (v0.2.4), sans aucune carte.
-- L'API Cloud Run existe encore mais répond 500 ou 503. Aucune facture en 3 ans, et pas de facturation active sur le compte : le service ne peut pas être supprimé seul depuis la console (vu par Arno le 2026-12-22).
-- `wanderways.io` : domaine abandonné volontairement par Arno, par économie. Il reste cité dans le code (CORS de l'API) et la doc.
+- Le site : https://wanderways.pages.dev.
+- L'ancienne version est retirée (#22) : `learn-your-maps.web.app` ne répond plus, Arno a supprimé les projets Google Cloud le 2026-12-23 (récupérables 30 jours), et les dépôts `wanderways-api` et `wanderways-doc` sont archivés sur GitHub, avec un renvoi vers celui-ci.
+- `wanderways.io` : domaine abandonné volontairement par Arno, par économie. Il n'est plus cité que dans les dépôts archivés et `docs/archive`.
 
 ## Ce qui n'a jamais été fait (périmètre V1)
 
-- API de partie : seul `/gamemod/start` existe. Manquent `save-entry`, `give-up`, `timeout` et l'enregistrement des statistiques.
-- Affichage de l'average awareness (la lecture existe côté API, rien ne l'alimente).
 - Cartes : 3 tracés SVG existent (départements, préfectures du Japon, pays ISO). Ils couvrent les 12 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
 - Quizz, recherche de carte, vraie sélection de la semaine, FAQ, panneau d'administration.
 
@@ -76,7 +66,7 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **Adresse et dépôts** : voir `adr/0002-cloudflare-pages.md` et `adr/0003-monorepo.md`.
 - **Carte des pays ONU** : 193 membres et 2 observateurs (Vatican, Palestine). Retirer Taïwan, Hong Kong, Bermudes, Îles Féroé, Îles Falkland et Saint-Barthélemy, qui restent sur la carte ISO.
 - **Sources** : chaque carte indique d'où vient sa liste de territoires.
-- **Firebase** : retirer dès maintenant de la CI le déploiement et le commit de version ; fermer `learn-your-maps.web.app` une fois le nouveau site en ligne, puis les projets Google.
+- **Firebase** : déploiement retiré de la CI, puis site et projets Google fermés une fois le nouveau site en ligne (fait le 2026-12-23).
 - **Ordre** : réparer le jeu sur Angular 15, mettre en ligne, puis passer à la version actuelle d'Angular (22 au 2026-12-23), une version majeure à la fois, avec des tests sur une partie complète.
 
 - **Licence** : MIT. Arthur Manneville et Chloé Bidet ont donné leur accord (rapporté par Arno le 2026-12-23).
@@ -122,3 +112,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-23** : page « En savoir plus » (règles, données, participation), et mesure d'audience par Cloudflare Web Analytics (#21). Polices hébergées par le site : un test vérifie que le site construit ne contacte aucun autre serveur et n'enregistre rien (Cloudflare ajoute sa mesure au déploiement). Si le jeu garde un jour des résultats (#28), cette page est à mettre à jour.
 - **2026-12-23** : page d'un groupe de cartes, d'après la maquette `Consultation-1` (#15). Les groupes passent dans `geo-data` (`map-groups.yaml`), l'ancienne page `/sightseeing` et `maps_groups.json` sont supprimés. Chaque groupe montre ses cartes, la carte à explorer et la source de sa liste de territoires. Arno a choisi dans Figma les maquettes de référence, rangées dans `docs/design/`. **Textes de présentation des groupes écrits par l'agent, à relire** avec les traductions (#18).
 - **2026-12-23** : les 8 cartes vérifiées (#19). Chacune se gagne dans les 5 langues en tapant les réponses affichées lettre à lettre : les tests de `geo-data` le vérifient avec le moteur du jeu, et Chrome joue chaque carte une fois en français pour vérifier que tout se colore. Les 36 territoires invisibles sur la carte du monde (Vatican, Monaco, Singapour, Antilles…) ont un cercle pointillé cliquable, généré à leur centre. Corrigés en français : Bahreïn, Salvador, Îles Heard-et-MacDonald, Saint-Barthélemy.
+- **2026-12-23** : ancienne version retirée (#22). Projets Google Cloud supprimés par Arno, `wanderways-api` et `wanderways-doc` archivés avec un renvoi vers ce dépôt. La milestone « Go live » n'attend plus que la relecture des traductions (#18).

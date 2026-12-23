@@ -23,7 +23,7 @@ Wanderways est un jeu web gratuit et open source pour apprendre les cartes : on 
 | `packages/geo-data` | Cartes et territoires : YAML, validation, export JSON, tracés. Lire son `README.md` |
 | `docs/archive` | Règles, feuille de route et statistiques de 2023, copiées de `wanderways-doc` |
 
-Le site dépend des paquets, jamais l'inverse (`docs/adr/0004-architecture.md`). Les dépôts `wanderways-api` et `wanderways-doc` ne servent plus que d'historique.
+Le site dépend des paquets, jamais l'inverse (`docs/adr/0004-architecture.md`). Les dépôts `wanderways-api` et `wanderways-doc` sont archivés : ils ne servent plus que d'historique.
 
 ## Commandes
 
