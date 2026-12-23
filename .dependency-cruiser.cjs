@@ -65,6 +65,12 @@ module.exports = {
     exclude: { path: '/(dist|assets|coverage)/' },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: require('node:path').join(__dirname, 'apps/web/tsconfig.app.json') },
-    enhancedResolveOptions: { mainFields: ['module', 'main', 'types'], extensions: ['.ts', '.js', '.mjs', '.cjs', '.d.ts'] },
+    enhancedResolveOptions: {
+      mainFields: ['module', 'main', 'types'],
+      extensions: ['.ts', '.js', '.mjs', '.cjs', '.d.ts'],
+      // Packages such as zone.js only declare their entry points, like zone.js/testing, in "exports".
+      exportsFields: ['exports'],
+      conditionNames: ['import', 'require', 'node', 'default', 'types'],
+    },
   },
 };
