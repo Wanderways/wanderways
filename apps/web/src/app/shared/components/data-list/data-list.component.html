@@ -4,11 +4,13 @@
       <th class="col-id" i18n="@@territory-code">Code</th>
       <th class="col-name" i18n="@@name">Name</th>
     </tr>
-    <tr id="data-list-row-{{territory.id}}" class="data-row" *ngFor="let territory of territories"
-      [class.displayed-row]="isRowDisplayable(territory)"
-      (click)="isRowDisplayable(territory) && selectedChange.emit(territory)">
-      <td class="col-id">{{isRowDisplayable(territory) ? territory.id : '--'}}</td>
-      <td class="col-name">{{isRowDisplayable(territory) ? territory.answers[0] : '--'}}</td>
-    </tr>
+    @for (territory of territories; track territory) {
+      <tr id="data-list-row-{{territory.id}}" class="data-row"
+        [class.displayed-row]="isRowDisplayable(territory)"
+        (click)="isRowDisplayable(territory) && selectedChange.emit(territory)">
+        <td class="col-id">{{isRowDisplayable(territory) ? territory.id : '--'}}</td>
+        <td class="col-name">{{isRowDisplayable(territory) ? territory.answers[0] : '--'}}</td>
+      </tr>
+    }
   </table>
 </div>

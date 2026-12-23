@@ -4,10 +4,14 @@
 <section>
   <h2 i18n="@@credits-territories">Lists of territories</h2>
   <ul>
-    <li *ngFor="let map of listedMaps$ | async">
-      {{ map.name }} :
-      <ng-container *ngFor="let source of map.sources; last as last"><a [href]="source.url">{{ source.label }}</a>{{ last ? '' : ', ' }}</ng-container>
-    </li>
+    @for (map of listedMaps$ | async; track map) {
+      <li>
+        {{ map.name }} :
+        @for (source of map.sources; track source; let last = $last) {
+          <a [href]="source.url">{{ source.label }}</a>{{ last ? '' : ', ' }}
+        }
+      </li>
+    }
   </ul>
 </section>
 
@@ -15,31 +19,39 @@
   <h2 i18n="@@credits-outlines">Map outlines</h2>
   <p i18n="@@credits-outlines-note">Simplified and laid out for the game.</p>
   <ul>
-    <li *ngFor="let source of outlines">
-      <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: source }"></ng-container>
-    </li>
+    @for (source of outlines; track source) {
+      <li>
+        <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: source }"></ng-container>
+      </li>
+    }
   </ul>
 </section>
 
 <section>
   <h2 i18n="@@credits-pictures">Pictures of the maps</h2>
   <p i18n="@@credits-pictures-note">These photos were cropped and assembled. The pictures made from CC BY-SA photos are shared under the same license.</p>
-  <ul *ngIf="mapNames$ | async as names">
-    <li *ngFor="let picture of pictures">
-      {{ names[picture.mapId] }} :
-      <ng-container [ngTemplateOutlet]="credit"
-        [ngTemplateOutletContext]="{ $implicit: { name: picture.author, url: picture.url, license: picture.license } }"></ng-container>
-    </li>
-  </ul>
+  @if (mapNames$ | async; as names) {
+    <ul>
+      @for (picture of pictures; track picture) {
+        <li>
+          {{ names[picture.mapId] }} :
+          <ng-container [ngTemplateOutlet]="credit"
+            [ngTemplateOutletContext]="{ $implicit: { name: picture.author, url: picture.url, license: picture.license } }"></ng-container>
+        </li>
+      }
+    </ul>
+  }
 </section>
 
 <section>
   <h2 i18n="@@credits-fonts">Code and fonts</h2>
   <ul>
     <li><ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: code }"></ng-container></li>
-    <li *ngFor="let font of fonts">
-      <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: font }"></ng-container>
-    </li>
+    @for (font of fonts; track font) {
+      <li>
+        <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: font }"></ng-container>
+      </li>
+    }
   </ul>
 </section>
 
@@ -51,15 +63,20 @@
   </p>
   <p i18n="@@credits-regional-flags">The flags of French departments and Japanese prefectures come from Wikimedia Commons, unchanged. Many French departments have no official flag: theirs is a proposal.</p>
   <ul class="flags">
-    <li *ngFor="let flag of flags$ | async">
-      <img src="/assets/flags/{{ flag.territories[0] }}.svg" alt="" loading="lazy">
-      <span>
-        <a [href]="flag.url">{{ flag.title }}</a><br>
-        {{ flag.author }},
-        <a *ngIf="flag.licenseUrl; else plain" [href]="flag.licenseUrl">{{ flag.license }}</a>
-        <ng-template #plain>{{ flag.license }}</ng-template>
-      </span>
-    </li>
+    @for (flag of flags$ | async; track flag) {
+      <li>
+        <img src="/assets/flags/{{ flag.territories[0] }}.svg" alt="" loading="lazy">
+        <span>
+          <a [href]="flag.url">{{ flag.title }}</a><br>
+          {{ flag.author }},
+          @if (flag.licenseUrl) {
+            <a [href]="flag.licenseUrl">{{ flag.license }}</a>
+          } @else {
+            {{ flag.license }}
+          }
+        </span>
+      </li>
+    }
   </ul>
 </section>
 

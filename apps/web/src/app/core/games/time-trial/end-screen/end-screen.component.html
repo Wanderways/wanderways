@@ -1,16 +1,22 @@
 <header>
   <img [src]="status === 'won' ? '/assets/icons/smiley-won.svg' : '/assets/icons/smiley-lost.svg'" alt="" width="64"
     height="64">
-  <div [ngSwitch]="status">
-    <ng-container *ngSwitchCase="'won'">
-      <h2 id="end-screen-title" i18n="@@victory">Victory!</h2>
-      <p i18n="@@victory-message">You found every territory.</p>
-    </ng-container>
-    <ng-container *ngSwitchDefault>
-      <h2 id="end-screen-title" i18n="@@defeat">Not this time…</h2>
-      <p *ngIf="status === 'timed-out'" i18n="@@timed-out-message">Time is up.</p>
-      <p *ngIf="status === 'given-up'" i18n="@@given-up-message">You gave up.</p>
-    </ng-container>
+  <div>
+    @switch (status) {
+      @case ('won') {
+        <h2 id="end-screen-title" i18n="@@victory">Victory!</h2>
+        <p i18n="@@victory-message">You found every territory.</p>
+      }
+      @default {
+        <h2 id="end-screen-title" i18n="@@defeat">Not this time…</h2>
+        @if (status === 'timed-out') {
+          <p i18n="@@timed-out-message">Time is up.</p>
+        }
+        @if (status === 'given-up') {
+          <p i18n="@@given-up-message">You gave up.</p>
+        }
+      }
+    }
   </div>
 </header>
 
@@ -43,13 +49,18 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let row of rows">
-        <td>{{ row.name }}<span *ngIf="row.answer" class="answer">{{ row.answer }}</span></td>
-        <td class="result" [class.missed]="!row.found">
-          <ng-container *ngIf="row.found; else missed" i18n="@@found">Found</ng-container>
-          <ng-template #missed><ng-container i18n="@@missed">Missed</ng-container></ng-template>
-        </td>
-      </tr>
+      @for (row of rows; track row) {
+        <tr>
+          <td>{{ row.name }}@if (row.answer) {<span class="answer">{{ row.answer }}</span>}</td>
+          <td class="result" [class.missed]="!row.found">
+            @if (row.found) {
+              <ng-container i18n="@@found">Found</ng-container>
+            } @else {
+              <ng-container i18n="@@missed">Missed</ng-container>
+            }
+          </td>
+        </tr>
+      }
     </tbody>
   </table>
 </div>

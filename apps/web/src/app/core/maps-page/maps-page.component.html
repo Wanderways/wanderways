@@ -1,7 +1,11 @@
 <nav class="groups" i18n-aria-label="@@map-groups" aria-label="Maps by place">
-  <a *ngFor="let group of groups$ | async" [routerLink]="linkTo(group)">
-    <img [src]="flagOf(group)" alt="">
-    <span>{{ group.name }}</span>
-  </a>
+  @for (group of groups$ | async; track group) {
+    <a [routerLink]="linkTo(group)">
+      <img [src]="flagOf(group)" alt="">
+      <span>{{ group.name }}</span>
+    </a>
+  }
 </nav>
-<article *ngFor="let map of maps$ | async" app-map-tile [map]="map"></article>
+@for (map of maps$ | async; track map) {
+  <article app-map-tile [map]="map"></article>
+}

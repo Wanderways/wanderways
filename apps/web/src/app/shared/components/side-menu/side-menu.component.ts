@@ -18,7 +18,7 @@ export class SideMenuComponent implements OnInit {
    * - fixed : on top of content, will be accompagnied with a backdrop to darken the background
    */
   @Input() behavior: ('reactive' | 'sticky' | 'fixed') = 'sticky';
-  @HostBinding('class') private class = 'sticky';
+  @HostBinding('class') protected class = 'sticky';
 
 
   @Input() displaySideMenu: boolean | undefined = undefined;
@@ -42,8 +42,8 @@ export class SideMenuComponent implements OnInit {
     this.displaySideMenuChange.emit();
   }
 
-  @HostListener('window:resize', ['$event'])
-  private onWindowResize() {
+  @HostListener('window:resize')
+  protected onWindowResize() {
     this.isSmallDevice = window.innerWidth <= 1024;
     this.class = this.isSmallDevice ? 'fixed' : 'sticky';
     this.class += ' ' + this.direction;

@@ -66,17 +66,17 @@
               },
               {
                 "glob": "*.svg.json",
-                "input": "../../packages/geo-data/outlines",
+                "input": "external/geo-data-outlines",
                 "output": "/assets/geo-data/outlines"
               },
               {
                 "glob": "**/*.json",
-                "input": "../../packages/geo-data/dist",
+                "input": "external/geo-data",
                 "output": "/assets/geo-data"
               },
               {
                 "glob": "*.svg",
-                "input": "../../node_modules/flag-icons/flags/4x3",
+                "input": "external/flags",
                 "output": "/assets/flags"
               }
             ],

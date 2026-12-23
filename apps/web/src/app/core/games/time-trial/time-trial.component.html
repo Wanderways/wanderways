@@ -1,11 +1,17 @@
 <section class="map-tile">
-  <app-map-generic class="map" *ngIf="map" [visibleBorder]="true" [outline]="map.outline"
-    [territories]="map.territories" [inGame]="true" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
-    [(selected)]="selected"></app-map-generic>
-  <input #field *ngIf="map && !isOver" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-    i18n-aria-label="@@answer" aria-label="Your answer" (input)="onInput(field)" />
-  <button *ngIf="isOver" type="button" id="play-again-from-map" class="button-primary" (click)="playAgain()"
-    i18n="@@play-again">Play again</button>
+  @if (map) {
+    <app-map-generic class="map" [visibleBorder]="true" [outline]="map.outline"
+      [territories]="map.territories" [inGame]="true" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
+      [(selected)]="selected"></app-map-generic>
+  }
+  @if (map && !isOver) {
+    <input #field type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+      i18n-aria-label="@@answer" aria-label="Your answer" (input)="onInput(field)" />
+  }
+  @if (isOver) {
+    <button type="button" id="play-again-from-map" class="button-primary" (click)="playAgain()"
+      i18n="@@play-again">Play again</button>
+  }
 </section>
 
 <aside class="panel">
@@ -14,10 +20,12 @@
       <h1 i18n="@@game-time-trial">Time trial</h1>
       <p>{{ map?.name }}</p>
     </div>
-    <button *ngIf="mobileDisplay" type="button" (click)="displaySideMenu=true" i18n-aria-label="@@open-results"
-      aria-label="Show the results">
-      <img src="/assets/icons/open-sidemenu.svg" alt="">
-    </button>
+    @if (mobileDisplay) {
+      <button type="button" (click)="displaySideMenu=true" i18n-aria-label="@@open-results"
+        aria-label="Show the results">
+        <img src="/assets/icons/open-sidemenu.svg" alt="">
+      </button>
+    }
   </header>
 
   <div class="progress-tile">
@@ -26,20 +34,26 @@
       [progressBarWidth]="mobileDisplay?'200px':'100%'"></app-progress-bar>
   </div>
 
-  <ng-container *ngIf="!mobileDisplay" [ngTemplateOutlet]="results"></ng-container>
+  @if (!mobileDisplay) {
+    <ng-container [ngTemplateOutlet]="results"></ng-container>
+  }
 </aside>
 
-<app-side-menu id="sidemenu" *ngIf="mobileDisplay" [displaySideMenu]="displaySideMenu"
-  (displaySideMenuChange)="displaySideMenu = !displaySideMenu" [behavior]="'fixed'" [direction]="'right'">
-  <ng-container [ngTemplateOutlet]="results"></ng-container>
-</app-side-menu>
+@if (mobileDisplay) {
+  <app-side-menu id="sidemenu" [displaySideMenu]="displaySideMenu"
+    (displaySideMenuChange)="displaySideMenu = !displaySideMenu" [behavior]="'fixed'" [direction]="'right'">
+    <ng-container [ngTemplateOutlet]="results"></ng-container>
+  </app-side-menu>
+}
 
 <ng-template #results>
   <div class="results">
     <h2 i18n="@@results">Results</h2>
     <app-data-list [territories]="map?.territories ?? []" [found]="timeTrial.game.found" [inGame]="!isOver"
       [(selected)]="selected"></app-data-list>
-    <button *ngIf="!isOver" type="button" class="button-primary" id="give-up"
-      [disabled]="timeTrial.game.status !== 'playing'" (click)="onGiveUp()" i18n="@@give-up">Give up</button>
+    @if (!isOver) {
+      <button type="button" class="button-primary" id="give-up"
+        [disabled]="timeTrial.game.status !== 'playing'" (click)="onGiveUp()" i18n="@@give-up">Give up</button>
+    }
   </div>
 </ng-template>

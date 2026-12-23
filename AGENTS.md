@@ -18,7 +18,7 @@ Wanderways est un jeu web gratuit et open source pour apprendre les cartes : on 
 
 | Dossier | Contenu |
 |---|---|
-| `apps/web` | Site Angular 20 |
+| `apps/web` | Site Angular 21 |
 | `packages/game-core` | Règles du jeu en TypeScript pur (`docs/adr/0006-regles-en-fonctions-pures.md`) |
 | `packages/geo-data` | Cartes et territoires : YAML, validation, export JSON, tracés. Lire son `README.md` |
 | `docs/archive` | Règles, feuille de route et statistiques de 2023, copiées de `wanderways-doc` |
