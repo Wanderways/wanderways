@@ -11,7 +11,8 @@ const STAGES = [
 @Component({
   selector: 'app-timer[durationMs][remainingMs]',
   templateUrl: './timer.component.html',
-  styleUrls: ['./timer.component.scss']
+  styleUrls: ['./timer.component.scss'],
+  standalone: false
 })
 export class TimerComponent {
   @Input() durationMs = 0;

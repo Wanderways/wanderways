@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-give-up-dialog',
   templateUrl: './give-up-dialog.component.html',
-  styleUrls: ['./give-up-dialog.component.scss']
+  styleUrls: ['./give-up-dialog.component.scss'],
+  standalone: false
 })
 export class GiveUpDialogComponent { }

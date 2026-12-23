@@ -8,7 +8,8 @@ import { pan, zoom, resetTransform, Coordinates } from './mapTransformUtils/inde
 @Component({
   selector: 'app-map-generic',
   templateUrl: './map-generic.component.html',
-  styleUrls: ['./map-generic.component.scss']
+  styleUrls: ['./map-generic.component.scss'],
+  standalone: false
 })
 export class MapGenericComponent implements OnChanges {
 

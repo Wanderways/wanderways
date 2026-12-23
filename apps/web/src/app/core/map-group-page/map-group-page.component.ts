@@ -13,7 +13,8 @@ import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
 @Component({
   selector: 'app-map-group-page',
   templateUrl: './map-group-page.component.html',
-  styleUrls: ['./map-group-page.component.scss']
+  styleUrls: ['./map-group-page.component.scss'],
+  standalone: false
 })
 export class MapGroupPageComponent implements OnInit, OnDestroy {
 

@@ -9,7 +9,8 @@ import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
 @Component({
   selector: 'app-maps-page',
   templateUrl: './maps-page.component.html',
-  styleUrls: ['./maps-page.component.scss']
+  styleUrls: ['./maps-page.component.scss'],
+  standalone: false
 })
 export class MapsPageComponent {
   groups$: Observable<ExportedMapGroup[]> = this.mapCatalogService.getGroups$();

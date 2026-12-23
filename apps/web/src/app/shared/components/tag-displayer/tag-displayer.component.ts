@@ -6,7 +6,8 @@ import { TagGroup } from '../../interfaces/tag-group.interface';
 @Component({
   selector: 'app-tag-displayer[displayed][tagList][tagGroupList]',
   templateUrl: './tag-displayer.component.html',
-  styleUrls: ['./tag-displayer.component.scss']
+  styleUrls: ['./tag-displayer.component.scss'],
+  standalone: false
 })
 export class TagDisplayerComponent implements OnInit, OnChanges {
 

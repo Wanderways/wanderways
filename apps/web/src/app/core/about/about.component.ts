@@ -5,7 +5,8 @@ import { CREDITS_PATH } from 'src/app/shared/addresses/addresses';
 @Component({
   selector: 'app-about',
   templateUrl: './about.component.html',
-  styleUrls: ['./about.component.scss']
+  styleUrls: ['./about.component.scss'],
+  standalone: false
 })
 export class AboutComponent {
   readonly creditsLink = `/${CREDITS_PATH}`;
