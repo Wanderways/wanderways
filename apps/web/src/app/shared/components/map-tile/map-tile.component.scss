@@ -25,16 +25,16 @@
   h1 {
     font-size: 1.25rem;
     font-weight: 500;
-    line-height: 98%;
+    line-height: 1.1;
 
     display: flex;
 
-    span {
-      width: 270px;
+    // Room for two lines, so that the buttons of neighbouring tiles stay aligned.
+    min-height: 2.75rem;
+    margin-right: 0.8rem;
 
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      overflow: hidden
+    span {
+      flex: 1;
     }
 
     img {

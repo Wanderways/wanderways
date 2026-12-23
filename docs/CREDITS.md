@@ -17,13 +17,14 @@ Recherche du 2026-12-23 pour la page de crédits ([#16](https://github.com/Wande
 | Drapeaux des pays et de l'ONU | [flag-icons](https://github.com/lipis/flag-icons) | MIT |
 | Fond défilant de l'accueil | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
 
-Les noms des photos viennent des fichiers sources retirés du dépôt, encore dans l'historique git (`thumbnails/source`). Les vignettes finales sont supposées être montées à partir de ces photos.
+Les noms des photos viennent des fichiers sources (`apps/web/src/assets/thumbnails/source`). Les vignettes finales sont supposées être montées à partir de ces photos.
 
 ## À savoir
 
 - La page « Sources et crédits » du site affiche tout cela. Un nouveau visuel s'y ajoute (`apps/web/src/app/core/credits/credits.ts`, ou `credits.json` pour un drapeau).
 - Hiroshima : le fichier du drapeau n'indique aucune licence, on montre l'emblème seul, qui est du domaine public. Haute-Savoie : drapeau de la Savoie. Guadeloupe, Guyane et La Réunion : drapeau français.
-- Origine non retrouvée : les icônes du menu et la photo de la vignette « NO THUMBNAIL », à remplacer avec #33.
+- Les vignettes des capitales sont des montages de photos de Wikimedia Commons, partagés en CC BY-SA 4.0. Les photos d'origine sont dans `apps/web/src/assets/thumbnails/source`.
+- Origine non retrouvée : les icônes du menu.
 - Les pages d'Unsplash et de SimpleMaps refusent les robots : leurs liens et la licence de SimpleMaps sont à vérifier à la main.
 
 Les anciens tracés de la France et du Japon, d'origine inconnue, ont été redessinés avec `npm run outlines:draw -w @wanderways/geo-data` (accord d'Arno, 2026-12-23).
