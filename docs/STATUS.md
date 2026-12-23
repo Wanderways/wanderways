@@ -114,3 +114,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-23** : vignettes des cartes de capitales, noms entiers sur les tuiles et menu traduit (#33). Un test Chrome le vérifie dans les 5 langues.
 - **2026-12-23** : adresses stables et traduites, comme `/fr/cartes/departements-francais` (#14). Changer de langue garde la page et la carte. Les adresses de la première mise en ligne (`/fr-FR/…`) ne sont pas redirigées.
 - **2026-12-23** : images et données publiées une seule fois, dans `/assets`, pour les 5 langues (#17). Le site passe de 83 à 19 Mo.
+- **2026-12-23** : la CI envoie le code et la couverture des tests à SonarQube Cloud (#37), sur `main` et chaque pull request. Réglages dans `sonar-project.properties`.

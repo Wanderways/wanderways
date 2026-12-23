@@ -36,7 +36,9 @@ module.exports = function (config) {
       subdir: '.',
       reporters: [
         { type: 'html' },
-        { type: 'text-summary' }
+        { type: 'text-summary' },
+        // Paths start from the root of the repository, where the code is analysed.
+        { type: 'lcovonly', projectRoot: require('path').join(__dirname, '../..') }
       ]
     },
     reporters: ['progress', 'kjhtml'],
