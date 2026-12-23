@@ -12,7 +12,7 @@ async function enter(page: Page, answer: string) {
 
 test('from the home page to victory', async ({ page, request }) => {
   test.slow(); // 101 answers, typed letter by letter
-  const { territories } = await (await request.get('/fr/assets/geo-data/fr/maps/departements-francais.json')).json();
+  const { territories } = await (await request.get('/assets/geo-data/fr/maps/departements-francais.json')).json();
 
   await page.goto('/fr/');
   await page.getByText('Cartes', { exact: true }).click();
@@ -62,7 +62,7 @@ for (const [language, address, answer] of [
   ['es', 'mapas/paises-del-mundo-onu', 'Nombre'], ['pt', 'mapas/paises-do-mundo-onu', 'Nome']
 ]) {
   test(`finding a country in ${language}`, async ({ page, request }) => {
-    const { territories } = await (await request.get(`/${language}/assets/geo-data/${language}/maps/${address.split('/')[1]}.json`)).json();
+    const { territories } = await (await request.get(`/assets/geo-data/${language}/maps/${address.split('/')[1]}.json`)).json();
     const [country] = territories;
 
     await page.goto(`/${language}/${address}`);

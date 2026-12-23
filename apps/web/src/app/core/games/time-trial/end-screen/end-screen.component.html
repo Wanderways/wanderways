@@ -1,5 +1,5 @@
 <header>
-  <img [src]="status === 'won' ? './assets/icons/smiley-won.svg' : './assets/icons/smiley-lost.svg'" alt="" width="64"
+  <img [src]="status === 'won' ? '/assets/icons/smiley-won.svg' : '/assets/icons/smiley-lost.svg'" alt="" width="64"
     height="64">
   <div [ngSwitch]="status">
     <ng-container *ngSwitchCase="'won'">

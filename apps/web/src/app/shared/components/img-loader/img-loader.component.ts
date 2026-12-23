@@ -32,7 +32,7 @@ export class ImgLoaderComponent {
   private currentSrc = '';
 
   /**
-   * Take an url such as ./assets/test.jpg and returns ./assets/small-test.jpg
+   * Take an url such as /assets/test.jpg and returns /assets/small-test.jpg
    * @param imgUrl The image url
    * @returns the transformed image url
    */

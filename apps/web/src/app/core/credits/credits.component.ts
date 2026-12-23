@@ -19,7 +19,7 @@ export class CreditsComponent {
   readonly fonts = FONTS;
   readonly code = CODE;
 
-  readonly flags$: Observable<FlagCredit[]> = this.http.get<FlagCredit[]>('./assets/flags/credits.json');
+  readonly flags$: Observable<FlagCredit[]> = this.http.get<FlagCredit[]>('/assets/flags/credits.json');
 
   private readonly maps$ = this.mapCatalogService.getMaps$().pipe(shareReplay(1));
   /** Maps that play on the same territories share their sources: only the first one is listed. */

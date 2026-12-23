@@ -52,7 +52,7 @@
   <p i18n="@@credits-regional-flags">The flags of French departments and Japanese prefectures come from Wikimedia Commons, unchanged. Many French departments have no official flag: theirs is a proposal.</p>
   <ul class="flags">
     <li *ngFor="let flag of flags$ | async">
-      <img src="./assets/flags/{{ flag.territories[0] }}.svg" alt="" loading="lazy">
+      <img src="/assets/flags/{{ flag.territories[0] }}.svg" alt="" loading="lazy">
       <span>
         <a [href]="flag.url">{{ flag.title }}</a><br>
         {{ flag.author }},

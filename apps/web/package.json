@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "en": "ng serve --port 4200",
     "fr": "ng serve --configuration=fr-FR --port 4201",
-    "de": "ng serve --configuration=de-De --port 4202",
+    "de": "ng serve --configuration=de-DE --port 4202",
     "es": "ng serve --configuration=es-ES --port 4203",
     "pt": "ng serve --configuration=pt-PT --port 4204",
     "test": "ng test --watch=false --browsers=ChromeHeadless",

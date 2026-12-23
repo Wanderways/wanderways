@@ -37,14 +37,14 @@ describe('LanguageSelectorComponent', () => {
 
   it('should lead to the same map in the other languages', () => {
     open('/maps/loires');
-    TestBed.inject(HttpTestingController).expectOne('./assets/geo-data/en/maps/loires.json')
+    TestBed.inject(HttpTestingController).expectOne('/assets/geo-data/en/maps/loires.json')
       .flush({ slugs: { en: 'loires', fr: 'les-loires', de: 'die-loires', es: 'los-loires', pt: 'os-loires' } });
     expect(links()).toEqual(['/fr/cartes/les-loires', '/de/karten/die-loires', '/es/mapas/los-loires', '/pt/mapas/os-loires']);
   });
 
   it('should lead to the list of maps when the map is unknown', () => {
     open('/maps/nowhere');
-    TestBed.inject(HttpTestingController).expectOne('./assets/geo-data/en/maps/nowhere.json')
+    TestBed.inject(HttpTestingController).expectOne('/assets/geo-data/en/maps/nowhere.json')
       .flush('', { status: 404, statusText: 'Not Found' });
     expect(links()[0]).toBe('/fr/cartes');
   });

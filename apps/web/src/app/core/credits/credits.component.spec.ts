@@ -13,11 +13,11 @@ describe('CreditsComponent', () => {
     page = fixture.nativeElement;
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
-    http.expectOne('./assets/geo-data/en/maps.json').flush([
+    http.expectOne('/assets/geo-data/en/maps.json').flush([
       { id: 'WORLD_COUNTRIES_UN', name: 'UN countries', answer: 'name', sources: [{ label: 'United Nations', url: 'https://un.example' }] },
       { id: 'WORLD_COUNTRIES_UN_CAPITAL', name: 'UN capitals', answer: 'capital', sources: [] }
     ]);
-    http.expectOne('./assets/flags/credits.json').flush([
+    http.expectOne('/assets/flags/credits.json').flush([
       { title: 'Flag of Ain', author: 'Somebody', license: 'CC BY-SA 4.0', licenseUrl: 'https://license.example', url: 'https://flag.example', territories: ['FR-01'] }
     ]);
     fixture.detectChanges();

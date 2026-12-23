@@ -21,12 +21,12 @@ export class SidenavComponent {
 const navLink: NavLink[] = [
   {
     link: "/",
-    icon: "./assets/icons/home.svg",
+    icon: "/assets/icons/home.svg",
     label: $localize`:@@sidenav-home:Home`,
     disabled: false,
   },
   {
-    icon: "./assets/icons/binoculars.svg",
+    icon: "/assets/icons/binoculars.svg",
     link: `/${MAPS_PATH}`,
     label: $localize`:@@sidenav-maps:Maps`,
     disabled: false,
@@ -42,7 +42,7 @@ const navLink: NavLink[] = [
   //   disabled: true
   // },
   // {
-  //   icon: "./assets/icons/flag.svg",
+  //   icon: "/assets/icons/flag.svg",
   //   label: $localize`:@@sidenav-games:Games`,
   //   disabled: false,
   // },
@@ -57,7 +57,7 @@ const navLink: NavLink[] = [
   //   disabled: true
   // },
   // {
-  //   icon: "./assets/icons/bookmark.svg",
+  //   icon: "/assets/icons/bookmark.svg",
   //   label: $localize`:@@sidenav-news-and-stuff:News and stuff`,
   //   disabled: false,
   // },
