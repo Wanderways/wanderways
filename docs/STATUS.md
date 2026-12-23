@@ -4,7 +4,9 @@
 
 ## En bref (23 décembre 2026)
 
-Étapes 1 à 4 du plan faites. **On peut jouer une partie du début à la fin** dans les 5 langues : abandon, écran de fin, exploration de la carte. La page de crédits est faite (#16). Le site est en ligne (#20).
+Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
+
+Prochaines pistes : les cartes des continents (#75 à #80, la donnée d'abord), la page Cartes au style V3 (#74), les versions automatiques (#73).
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -48,8 +50,9 @@ Aucun travail important hors de `main`.
 4. ✅ Une partie complète sur les départements : [milestone 1](https://github.com/Wanderways/wanderways/milestone/1).
 5. Les 8 cartes, les crédits, la mise en ligne : [milestone 2](https://github.com/Wanderways/wanderways/milestone/2).
 6. Mise à jour d'Angular : [milestone 3](https://github.com/Wanderways/wanderways/milestone/3).
-7. Référencement et domaine : [milestone 4](https://github.com/Wanderways/wanderways/milestone/4).
-8. Après la V1 : cartes de régions, meilleur résultat, taux de connaissance, contenus préparés avec l'IA : [milestone 5](https://github.com/Wanderways/wanderways/milestone/5).
+7. Référencement et domaine : [milestone 4](https://github.com/Wanderways/wanderways/milestone/4). Pages générées au build (#24) et décrites (#25) ; le domaine (#26) est repoussé par Arno.
+8. Après la V1 : cartes de régions, meilleur résultat, taux de connaissance, contenus préparés avec l'IA, page Cartes au style V3, versions automatiques : [milestone 5](https://github.com/Wanderways/wanderways/milestone/5).
+9. Cartes des continents : Afrique, Amériques, Asie, Europe, Océanie : [milestone 6](https://github.com/Wanderways/wanderways/milestone/6).
 
 Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wanderways/wanderways/issues), en anglais. Ce fichier garde l'état général, les décisions et le journal.
 
@@ -61,7 +64,7 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **Front** : on garde Angular, à mettre à jour de la version 15 à l'actuelle.
 - **Hébergement** : Cloudflare en statique, déployé par GitHub Actions, sans Raspberry Pi.
 - **IA** : pour développer seulement, dans la première version. Ensuite, du contenu préparé à l'avance et relu (anecdotes, moyens mnémotechniques). Pas d'IA en direct dans le jeu.
-- **Design** : cadre Figma `nouveau`. Ce qui n'a pas de maquette se fait dans le même style.
+- **Design** : section V7 du fichier Figma, après la V6 (ancien cadre `nouveau`). Ce qui n'a pas de maquette se fait dans le même style.
 
 - **Adresse et dépôts** : voir `adr/0002-cloudflare-pages.md` et `adr/0003-monorepo.md`.
 - **Carte des pays ONU** : 193 membres et 2 observateurs (Vatican, Palestine). Retirer Taïwan, Hong Kong, Bermudes, Îles Féroé, Îles Falkland et Saint-Barthélemy, qui restent sur la carte ISO.
@@ -115,3 +118,10 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-23** : ancienne version retirée (#22). Projets Google Cloud supprimés par Arno, `wanderways-api` et `wanderways-doc` archivés avec un renvoi vers ce dépôt. La milestone « Go live » n'attend plus que la relecture des traductions (#18).
 - **2026-12-23** : Angular 15 → 22, une version par pull request (#57 à #63, fusionnées par l'agent avec l'accord d'Arno), et Node 24 à partir d'Angular 20. Aucun changement visible : les dialogues ont été comparés au site en ligne à chaque étape. Ce qu'il a fallu reprendre à la main : les styles Material « legacy » (17), l'ombre et la largeur des dialogues (19-20), l'indentation cassée par la migration vers `@if`/`@for` (21), la CLI 21 qui ne voit pas les dépendances du site dans le workspace npm (versions montées à la main, puis `ng update --migrate-only`), les assets hors du projet Angular, servis par des liens symboliques dans `apps/web/external` (21), et `baseUrl` refusé par TypeScript 6 (22). Karma remplacé par Vitest (#64, fusionnée à la demande d'Arno) : elle passe aussi le site sur le builder esbuild, RxJS 7 et Vitest 5 partout.
 - **2026-12-23** : traductions et textes de présentation des groupes validés par Arno (#18). La milestone « Go live » est terminée.
+- **2026-12-23** : fichier Figma rangé en 3 pages : présentation des six versions du design, maquettes par version, composants. Planches d'origine conservées. Détail dans `DESIGN.md`.
+- **2026-12-23** : dependency-cruiser ne contrôlait plus rien depuis TypeScript 6 (0 module) : passé en version 18 (#67).
+- **2026-12-23** : pages générées au build (#68, #24), avec `@angular/ssr` en mode statique : 95 pages, lisibles sans JavaScript. Les fichiers de données sont lus sur le disque pendant le build.
+- **2026-12-23** : chaque page a son titre, sa description, son adresse canonique et ses liens `hreflang` vers les 4 autres langues, et le site a un `sitemap.xml` et un `robots.txt` (#70). Une image d'aperçu de 1200 × 630 par carte, recadrée dans ses photos, pour les partages (#71, #25). L'adresse du site est dans `site.json`, à changer avec le domaine. Descriptions des pages écrites par l'agent dans les 5 langues, à relire.
+- **2026-12-23** : style V7 (#72, #69). Panneau de jeu d'après la nouvelle maquette (colonne bleu nuit, score et minuteur), écrans de fin au style V3 (panneau translucide à bordure en dégradé). Arno a tranché : la défaite a la même disposition que la victoire, le panneau à droite de la maquette V3 était une erreur. Police Outfit variable. Libellé « Masquer les résultats » traduit par l'agent, à relire.
+- **2026-12-23** : Figma : section V7 en haut de `Maquettes`, planche 12 de la présentation, planche 02 à sept versions, couleur du panneau de jeu mise à jour sur la planche 11. Détail dans `DESIGN.md`.
+- **2026-12-23** : nouveaux tickets. Versions automatiques d'après les conventional commits, avec un outil npm (#73, décidé par Arno ; reste le choix de l'outil). Page Cartes au style V3, validée par Arno (#74). Milestone « Continent maps » : choix des pays et tracés (#75), puis un ticket par continent (#76 à #80).

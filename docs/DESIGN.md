@@ -6,12 +6,45 @@ Fichier Figma : https://www.figma.com/design/e4CvCKWCVwQpbWYfnyG4O4/WanderWays (
 
 ## Où regarder
 
+Fichier rangé le 2026-12-23. Le plan gratuit limite un fichier à 3 pages : on range avec des sections.
+
 | Page Figma | Contenu |
 |---|---|
-| `pages` (247:5778), cadre `nouveau` (1604:16698) | Maquettes de 2023, d'où viennent les captures de référence, avec des images d'inspiration autour |
-| `pages`, cadre `archives` (1604:16697) | Anciennes versions, à ne pas suivre sans décision |
-| `admin` (835:10460) | Panneau d'administration : entités et traductions (1405:14298). Accueil (1405:14297) non vu, statistiques (1405:14659) vide |
-| `generic` (19:38) | Composants, surtout de l'ancienne version |
+| `Présentation` (835:10460) | 12 planches de 1920 × 1080 à montrer (CV, portfolio) : couverture, vue d'ensemble, une planche par version, comparaison, fondations. Les écrans y sont des images : les remplacer si une maquette change |
+| `Maquettes` (247:5778) | Une section par version, de V7 (actuelle) à V1, avec des copies modifiables. **Pour faire évoluer le design, partir de la section V7** (1819:40725) |
+| `Maquettes`, cadres `Original · …` (1604:16698, 1604:16697, 1430:14402) | Planches de travail de 2021 à 2023, verrouillées et laissées telles quelles, avec les images d'inspiration |
+| `Composants et administration` (19:38) | Composants de la première version, panneau d'administration (1405:14298) |
+
+Pour ajouter une version : dupliquer le cadre `Modèle · prochaine version` de `Présentation`, et créer sa section en haut de `Maquettes`.
+
+| Version | Nom | Période |
+|---|---|---|
+| V1 | Learn Your Maps, bandeau bleu canard | 2021 – début 2022 |
+| V2 | Learn Your Maps, bleu nuit et dégradé | Printemps 2022 |
+| V3 | Learn Your Maps, nouveau logo | 2022 |
+| V4 | Wander Way, violet | 2022 |
+| V5 | Wanderways, premier style | Début 2023 |
+| V6 | Wanderways, couleurs franches et panneau indigo | 2023, en ligne en 2026 |
+| V7 | Wanderways, style V3 retrouvé | Décembre 2026, en ligne |
+
+Numéros et périodes déduits des noms, des captures présentes dans le fichier et de l'historique git ; ceux de V3 et V4 sont approximatifs. Un thème clair a aussi été essayé vers V4, sans suite.
+
+## Version 7 (actuelle)
+
+Faite le 2026-12-23 (#69) : le panneau de jeu d'une nouvelle maquette, et les écrans de fin au style V3 avec le logo, les polices et les textes actuels. Les écrans de fin de la section V7 sont construits en auto-layout d'après le site ; ce sont eux qui font référence, plus les captures `game-*`, `lose-screen-*` et `win-screen-*` de `docs/design/`.
+
+| Écran | Ordinateur | Mobile |
+|---|---|---|
+| En jeu | 1810:39990 | 1819:40726 |
+| Résultats en panneau latéral | | 1819:40790 |
+| Défaite | 1819:41126 | 1819:41442 |
+| Victoire | 1819:41285 | 1819:41553 |
+
+- La défaite et la victoire ont la même disposition : un large panneau translucide (`#263D59` à 79 %, flou de 20 px) à bordure en dégradé jaune-rose, au centre. Décision d'Arno : le panneau de défaite à droite, dans la maquette V3, était une erreur.
+- Ces panneaux sont le seul effet de verre du site : les menus restent en fond uni.
+- Couleurs du jeu : panneau `#2E4A6B` à 55 %, progression `#76CEFF`, minuteur `#FCC82C` puis orange (`#FF8A65`) sur les 30 derniers pourcents, score vert `#6FD893` à la victoire et orange à la défaite.
+- Polices : Outfit (toutes les graisses) pour les titres, le panneau de jeu et la liste ; Roboto pour le reste.
+- Prochain écran à dessiner en V7 : la page Cartes, d'après la disposition de `Choix de la carte` en V3 (1807:19999, mobile 1807:21559), voir #74.
 
 ## Écrans de référence
 
@@ -28,11 +61,11 @@ Fichier Figma : https://www.figma.com/design/e4CvCKWCVwQpbWYfnyG4O4/WanderWays (
 
 Les écrans de fin montrent un message, deux boutons (dont rejouer) et un tableau : nom, taux de connaissance des joueurs, trouvé ou non.
 
-**Sans maquette** : la page Cartes et ses filtres. Le quizz n'a pas été repéré.
+**Sans maquette** : la page Cartes et ses filtres (#74 reprendra la disposition V3). Le quizz n'a pas été repéré.
 
 ### Identifiants dans Figma
 
-Pour un détail absent des captures, à quota compté.
+Pour un détail absent des captures, à quota compté. Ce sont les originaux ; leurs copies modifiables sont dans la section V6 de `Maquettes`.
 
 | Écran | Ordinateur | Mobile |
 |---|---|---|
@@ -45,7 +78,7 @@ Pour un détail absent des captures, à quota compté.
 | « Êtes-vous sûr de vouloir arrêter ? » | 1452:15153 | 1458:17996 |
 | Défaite | 1458:18230 | 1459:18555 |
 | Victoire | 1530:16699 | 1530:17184 |
-| Groupe de cartes | cadre `Consultation-1`, identifiant à relever | |
+| Groupe de cartes (style V5) | 1508:32029, 1508:32260 | 1508:33528 (style V3) |
 
 ## Décisions relevées dans les commentaires (2022-2023)
 
