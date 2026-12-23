@@ -6,6 +6,7 @@ Source of truth for the maps and territories of the game.
 - `data/maps/*.yaml`: the maps. A map lists its territories with its `sources`, or reuses those of another map with `territoriesFrom`
 - `data/tags.yaml`: map filters
 - `outlines/`: map outlines, generated from `outlines/source/*.svg` with `npm run outlines`
+  - France and Japan are drawn from open data (IGN Admin Express, Natural Earth) with `npm run outlines:draw`
 
 `npm run build` validates everything, then writes one catalogue and one file per map and language to `dist/`.
 
