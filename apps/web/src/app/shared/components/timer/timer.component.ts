@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { minutesAndSeconds } from '../../utils/minutes-and-seconds';
 
 const STAGES = [
   { upTo: 30, color: "red" },
@@ -21,9 +22,7 @@ export class TimerComponent {
 
   /** Rounded up, so that 00:00 only shows once the time is over. */
   get readableValue(): string {
-    const seconds = Math.ceil(this.remainingMs / 1000);
-    const pad = (value: number) => String(value).padStart(2, "0");
-    return `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
+    return minutesAndSeconds(Math.ceil(this.remainingMs / 1000));
   }
 
   get percentage(): number {

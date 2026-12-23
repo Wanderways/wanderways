@@ -6,10 +6,12 @@
     (pointerup)="panningEnd($event)" (pointerleave)="pointerMove($event)" (pointermove)="pointerMove($event)">
     <g #groupRef id="scaled-map-container">
       <path *ngFor="let path of loadedMap.contentPath" id="{{ path.id }}" (click)="areaClick(path.id)"
-        class="{{ path.class }}" [class.found]="is('found', path.id)" [class.blinking]="is('blinking', path.id)"
+        class="{{ path.class }}" [class.found]="is('found', path.id)" [class.missed]="is('missed', path.id)"
+        [class.blinking]="is('blinking', path.id)"
         [class.selected]="is('selected', path.id)" [class.group-selected]="is('neighbour', path.id)" [attr.d]="path.d" />
       <g *ngFor="let groupe of loadedMap.contentGroup" id="{{ groupe.id }}" class="{{ groupe.class }}"
-        [class.found]="is('found', groupe.id)" [class.blinking]="is('blinking', groupe.id)"
+        [class.found]="is('found', groupe.id)" [class.missed]="is('missed', groupe.id)"
+        [class.blinking]="is('blinking', groupe.id)"
         [class.selected]="is('selected', groupe.id)" [class.group-selected]="is('neighbour', groupe.id)"
         (click)="areaClick(groupe.id)">
         <path *ngFor="let groupePath of groupe.contentPath" id="{{ groupePath.id }}" class="{{ groupePath.class }}"

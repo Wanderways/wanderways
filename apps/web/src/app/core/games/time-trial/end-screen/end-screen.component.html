@@ -1,0 +1,55 @@
+<header>
+  <img [src]="status === 'won' ? './assets/icons/smiley-won.svg' : './assets/icons/smiley-lost.svg'" alt="" width="64"
+    height="64">
+  <div [ngSwitch]="status">
+    <ng-container *ngSwitchCase="'won'">
+      <h2 id="end-screen-title" i18n="@@victory">Victory!</h2>
+      <p i18n="@@victory-message">You found every territory.</p>
+    </ng-container>
+    <ng-container *ngSwitchDefault>
+      <h2 id="end-screen-title" i18n="@@defeat">Not this time…</h2>
+      <p *ngIf="status === 'timed-out'" i18n="@@timed-out-message">Time is up.</p>
+      <p *ngIf="status === 'given-up'" i18n="@@given-up-message">You gave up.</p>
+    </ng-container>
+  </div>
+</header>
+
+<dl>
+  <div>
+    <dt i18n="@@found-territories">Territories found</dt>
+    <dd id="end-screen-score">{{ foundCount }} / {{ total }}</dd>
+  </div>
+  <div>
+    <dt i18n="@@time-used">Time used</dt>
+    <dd id="end-screen-time">{{ timeUsed }}</dd>
+  </div>
+</dl>
+
+<div class="actions">
+  <button type="button" id="back-to-maps" class="button-secondary" [mat-dialog-close]="'back-to-maps'"
+    i18n="@@back-to-maps">Back to the maps</button>
+  <button type="button" id="see-map" class="button-secondary" [mat-dialog-close]="'see-map'"
+    i18n="@@see-map">See the map</button>
+  <button type="button" id="play-again" class="button-primary" cdkFocusInitial [mat-dialog-close]="'play-again'"
+    i18n="@@play-again">Play again</button>
+</div>
+
+<div class="table-container custom-scrollbar">
+  <table>
+    <thead>
+      <tr>
+        <th i18n="@@name">Name</th>
+        <th class="result" i18n="@@result">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of rows">
+        <td>{{ row.name }}<span *ngIf="row.answer" class="answer">{{ row.answer }}</span></td>
+        <td class="result" [class.missed]="!row.found">
+          <ng-container *ngIf="row.found; else missed" i18n="@@found">Found</ng-container>
+          <ng-template #missed><ng-container i18n="@@missed">Missed</ng-container></ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

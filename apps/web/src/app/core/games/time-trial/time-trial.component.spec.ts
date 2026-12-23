@@ -8,6 +8,7 @@ import { of } from 'rxjs';
 
 import { ComponentsModule } from 'src/app/shared/components/components.module';
 import { SnackbarService } from 'src/app/shared/services/snackbar.service';
+import { EndScreenComponent } from './end-screen/end-screen.component';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { TimeTrialComponent } from './time-trial.component';
 
@@ -35,7 +36,7 @@ describe('TimeTrialComponent', () => {
   beforeEach(() => {
     snackbar.addMessage.calls.reset();
     TestBed.configureTestingModule({
-      declarations: [TimeTrialComponent, GiveUpDialogComponent],
+      declarations: [TimeTrialComponent, GiveUpDialogComponent, EndScreenComponent],
       imports: [ComponentsModule, HttpClientTestingModule, MatDialogModule, NoopAnimationsModule],
       providers: [
         { provide: SnackbarService, useValue: snackbar },
@@ -64,6 +65,18 @@ describe('TimeTrialComponent', () => {
     field.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     return field;
+  };
+
+  const click = (selector: string) => {
+    document.querySelector<HTMLButtonElement>(selector)!.click();
+    settle();
+  };
+
+  /** Lets a dialog open or close. */
+  const settle = () => {
+    fixture.detectChanges();
+    tick(1000);
+    fixture.detectChanges();
   };
 
   const timer = () => page.querySelector('app-timer span')!.textContent;
@@ -115,18 +128,13 @@ describe('TimeTrialComponent', () => {
     tick(12_000);
     fixture.detectChanges();
     expect(timer()).toBe('00:00');
-    expect(page.querySelector('input')!.disabled).toBeTrue();
+    expect(page.querySelector('input')).toBeNull();
+    settle();
   }));
 
   describe('giving up', () => {
     const button = () => page.querySelector<HTMLButtonElement>('#give-up')!;
     const question = () => document.querySelector('app-give-up-dialog');
-    const click = (selector: string) => {
-      document.querySelector<HTMLButtonElement>(selector)!.click();
-      fixture.detectChanges();
-      tick(1000);
-      fixture.detectChanges();
-    };
 
     it('should only be possible while playing', fakeAsync(() => {
       load();
@@ -170,6 +178,78 @@ describe('TimeTrialComponent', () => {
       expect(canLeave).toBeFalse();
       expect(fixture.componentInstance.timeTrial.game.status).toBe('playing');
       discardPeriodicTasks();
+    }));
+  });
+
+  describe('the end screen', () => {
+    const screen = () => document.querySelector('app-end-screen');
+    const text = (selector: string) => screen()!.querySelector(selector)!.textContent!.trim();
+    const giveUpAfterLoire = () => {
+      load();
+      enter('loire');
+      tick(3000);
+      click('#give-up');
+      click('#give-up-confirm');
+    };
+
+    beforeEach(() => router.navigate.calls.reset());
+
+    it('should show a victory', fakeAsync(() => {
+      load();
+      enter('loire');
+      enter('loiret');
+      settle();
+      expect(text('h2')).toBe('Victory!');
+      expect(text('#end-screen-score')).toBe('2 / 2');
+    }));
+
+    it('should tell a game out of time from one given up', fakeAsync(() => {
+      load();
+      enter('x');
+      tick(12_000);
+      settle();
+      expect(text('header p')).toBe('Time is up.');
+      expect(text('#end-screen-time')).toBe('00:12');
+      click('#play-again');
+      enter('x');
+      click('#give-up');
+      click('#give-up-confirm');
+      expect(text('header p')).toBe('You gave up.');
+    }));
+
+    it('should list the missed territories first', fakeAsync(() => {
+      giveUpAfterLoire();
+      const rows = Array.from(screen()!.querySelectorAll('tbody tr'), 
+        row => Array.from(row.querySelectorAll('td'), cell => cell.textContent!.trim()));
+      expect(rows).toEqual([['Loiret', 'Missed'], ['Loire', 'Found']]);
+    }));
+
+    it('should start again with an empty map and all the time', fakeAsync(() => {
+      giveUpAfterLoire();
+      click('#play-again');
+      expect(screen()).toBeNull();
+      expect(timer()).toBe('00:12');
+      expect(page.querySelectorAll('path.found, path.missed').length).toBe(0);
+      expect(document.activeElement).toBe(page.querySelector('input'));
+    }));
+
+    it('should let the player explore the map, then start again', fakeAsync(() => {
+      giveUpAfterLoire();
+      click('#see-map');
+      const loiret = page.querySelector('path#FR-45')!;
+      expect(loiret.classList).toContain('missed');
+      loiret.dispatchEvent(new Event('click'));
+      fixture.detectChanges();
+      expect(page.querySelector('.consultation .value')!.textContent).toBe('Loiret');
+      click('#play-again-from-map');
+      expect(page.querySelector('input')).not.toBeNull();
+      expect(fixture.componentInstance.timeTrial.game.status).toBe('ready');
+    }));
+
+    it('should lead back to the maps', fakeAsync(() => {
+      giveUpAfterLoire();
+      click('#back-to-maps');
+      expect(router.navigate).toHaveBeenCalledWith(['/maps']);
     }));
   });
 

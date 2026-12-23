@@ -1,9 +1,11 @@
 <section class="map-tile">
   <app-map-generic class="map" *ngIf="map" [visibleBorder]="true" [outline]="map.outline"
-    [territories]="map.territories" [inGame]="true" [found]="timeTrial.game.found" [blinking]="blinking"
+    [territories]="map.territories" [inGame]="true" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
     [(selected)]="selected"></app-map-generic>
-  <input #field *ngIf="map" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-    i18n-aria-label="@@answer" aria-label="Your answer" [disabled]="isOver" (input)="onInput(field)" />
+  <input #field *ngIf="map && !isOver" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+    i18n-aria-label="@@answer" aria-label="Your answer" (input)="onInput(field)" />
+  <button *ngIf="isOver" type="button" id="play-again-from-map" class="button-primary" (click)="playAgain()"
+    i18n="@@play-again">Play again</button>
 </section>
 
 <aside class="panel">
@@ -35,9 +37,9 @@
 <ng-template #results>
   <div class="results">
     <h2 i18n="@@results">Results</h2>
-    <app-data-list [territories]="map?.territories ?? []" [found]="timeTrial.game.found" [inGame]="true"
+    <app-data-list [territories]="map?.territories ?? []" [found]="timeTrial.game.found" [inGame]="!isOver"
       [(selected)]="selected"></app-data-list>
-    <button type="button" class="button-primary" id="give-up" [disabled]="timeTrial.game.status !== 'playing'"
-      (click)="onGiveUp()" i18n="@@give-up">Give up</button>
+    <button *ngIf="!isOver" type="button" class="button-primary" id="give-up"
+      [disabled]="timeTrial.game.status !== 'playing'" (click)="onGiveUp()" i18n="@@give-up">Give up</button>
   </div>
 </ng-template>
