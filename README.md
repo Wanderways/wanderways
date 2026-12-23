@@ -1,53 +1,35 @@
-# WanderWays
+# Wanderways
 
-Wanderways is a project who's purpose is to enable geography passionates to learn maps in a fun way.
+A free, open source game to learn maps: type the names of countries or departments from memory and watch the map fill up.
 
-## Tech Stack
+> **Status**: being revived. The project stopped in 2023 and is not playable yet. Progress is tracked in [docs/STATUS.md](docs/STATUS.md) (in French).
 
-### Frontend
+## Repository
 
-Languages :
-- TypeScript
-- SCSS
-- Graphql
+| Path | Contents |
+|---|---|
+| [`apps/web`](apps/web) | Angular application |
+| [`packages/geo-data`](packages/geo-data) | Maps and territories: YAML sources, validation, JSON export |
+| [`docs`](docs) | Context, design and [architecture decisions](docs/adr) (in French) |
 
-|Technology/Framework|Versions|Usage|
-|-|-|-|
-|[Angular](https://angular.io/docs)|15|General frontend|
-|[Apollo](https://www.apollographql.com/)||
+Dependencies go one way: the application uses the packages, never the other way round. The reasons are in [ADR 0004](docs/adr/0004-architecture.md).
 
-### Backend
+## Getting started
 
-Languages :
-- Rust
+Requires Node 18 (see `.nvmrc`).
 
-|Technology|Versions|Usage|
-|-|-|-|
-|[Juniper]()||Graphql backend server|
+```sh
+npm ci
+npm start           # French version on http://localhost:4201
+npm test            # every workspace; the web tests need Chrome
+npm run validate    # check the geographic data
+npm run build
+```
 
-### Infrastructure
-|Technology|Versions|Usage|
-|-|-|-|
-|[Google domain](https://angular.io/docs)||Domain name registration and maintenance|
-|[Firebase](https://angular.io/docs)||Online host for the frontend|
+## Team
 
-## Organization
+Arno Bidet and Arthur Manneville (development), Chloé Bidet (design), Corentin Gouil (technical advice).
 
-### Team
+## License
 
-The team is made up of 3 people :
-
-Development pole :
-- Arno Bidet
-- Arthur Manneville
-
-UX/UI pole:
-- Chloé Bidet
-
-## Decisions
-
-### Why we didn't use leaflet
-
-- Specific Geojson for our needs are hard to find
-- I18n
-- Legacy
+[MIT](LICENSE) for the code. Photos, flags and map outlines keep their own licenses; their credits are being gathered.

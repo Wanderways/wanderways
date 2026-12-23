@@ -2,15 +2,18 @@
 
 > À mettre à jour à chaque fin de session.
 
-## En bref (22 décembre 2026)
+## En bref (23 décembre 2026)
 
-Le projet s'est arrêté **au milieu de la migration du front vers l'API**. Le front compile, mais on ne peut plus jouer. L'API n'a jamais eu de quoi suivre une partie jusqu'au bout.
+Le projet s'est arrêté **au milieu de la migration du front vers l'API**. Le front compile, mais on ne peut plus jouer. L'API n'a jamais eu de quoi suivre une partie jusqu'au bout ; elle est abandonnée.
+
+Étapes 1 et 2 du plan faites : le dépôt est un monorepo et les données sont corrigées, validées et exportées. **Le site ne s'en sert pas encore** : ce sera fait aux étapes 3 et 4.
 
 ## Ce qui marche
 
 - `npm ci` et le build des 5 langues, avec Node 18.
 - L'affichage de la carte et du minuteur, si on ouvre directement `/fr-FR/game/time-trial?mapId=france-departments`.
-- Le schéma SQL et les données : 12 cartes chargées sans erreur dans PostgreSQL 16, à part deux avertissements attendus (base et utilisateur déjà créés).
+- Les données (`packages/geo-data`) : 12 cartes et 427 territoires valides, un JSON par carte et par langue.
+- La CI sur chaque pull request : contrôle des données, tests, build.
 
 ## Ce qui est cassé
 
@@ -24,8 +27,7 @@ Le projet s'est arrêté **au milieu de la migration du front vers l'API**. Le f
 | F4 | Accueil et page Cartes vides quand l'API ne répond pas. | Dépendance à `/map/list` |
 | F5 | Drapeaux introuvables : dossiers renommés, `flag_url` pas mis à jour dans les JSON. | `0852f7b` (18 juin 2023) |
 | F6 | Boutons « Test 1 » et « Test 10 » visibles en jeu ; un clic sur le minuteur retire 60 s. | Outils de test oubliés |
-| F7 | Build de 474 Mo : 95 Mo par langue, dont 59 Mo de photos sources (`assets/thumbnails/source`). | Assets copiés 5 fois |
-| F8 | Tests unitaires : 54 réussis, 15 en échec sur 69 (au moins une partie faute de `HttpClient` fourni aux tests). La CI ne les lance pas. |
+| F7 | Build de 153 Mo (474 avant le retrait des photos sources) : les images restent copiées dans les 5 langues. | Assets copiés 5 fois |
 
 ### API
 
@@ -46,7 +48,7 @@ Le projet s'est arrêté **au milieu de la migration du front vers l'API**. Le f
 - Fin de partie : le minuteur s'arrête sans rien déclencher, l'écran de fin est vide, pas de bouton d'abandon.
 - API de partie : seul `/gamemod/start` existe. Manquent `save-entry`, `give-up`, `timeout` et l'enregistrement des statistiques.
 - Affichage de l'average awareness (la lecture existe côté API, rien ne l'alimente).
-- Cartes : 3 tracés SVG existent (départements, préfectures du Japon, pays ISO). Ils couvrent les 12 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (rattachement d'Okinawa à corriger, et `JP-KAN` en double dans `JAPAN_REGIONS`).
+- Cartes : 3 tracés SVG existent (départements, préfectures du Japon, pays ISO). Ils couvrent les 12 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
 - Quizz, recherche de carte, vraie sélection de la semaine, FAQ, panneau d'administration.
 
 ## Branches
@@ -55,9 +57,9 @@ Aucun travail important hors de `main`. Restent `origin/WAN-45` (3 commits de st
 
 ## Plan de travail (validé par Arno le 2026-12-23)
 
-1. Contexte dans `main`, ancienne CI retirée.
-2. Monorepo et données.
-3. Règles du jeu extraites et réparées. Avant : une session de cadrage sur les règles.
+1. ✅ Contexte dans `main`, ancienne CI retirée.
+2. ✅ Monorepo et données.
+3. Règles du jeu extraites et réparées (`packages/game-core`), avec le contrôle du sens des dépendances en CI. Avant : une session de cadrage sur les règles.
 4. Une partie complète sur les départements.
 5. Les 8 cartes, les crédits, la mise en ligne.
 6. Mise à jour d'Angular.
@@ -94,4 +96,9 @@ Reste à cadrer : les règles du jeu (départ du minuteur, durée par carte, con
 ## Journal
 
 - **2026-12-22** : reprise. État des lieux des trois dépôts, création de ce contexte. Maquettes Figma inventoriées dans `DESIGN.md`. Aucun code modifié.
-- **2026-12-23** : début du cadrage. Glossaire et ADR 0001.
+- **2026-12-23** : cadrage terminé (glossaire, ADR 0001 à 0005). Ancienne CI Firebase retirée.
+- **2026-12-23** : monorepo et paquet `geo-data`.
+  - Cartes corrigées : PACA ajoutée, Kantō à la place d'un second Kansai, Okinawa dans sa région, carte ONU à 195 pays, étiquettes Amérique du Nord et du Sud remises à l'endroit.
+  - Traductions corrigées : capitales de la Suisse, du Pakistan, de l'Afrique du Sud et de l'Ouzbékistan, chefs-lieux nommés « Chambéry », 36 départements tronqués en espagnol, Guyana, entre autres. **Faites par l'agent, à relire**, surtout l'espagnol et le portugais.
+  - Script des tracés réparé : il perdait les 42 archipels de la carte du monde.
+  - 11 tests générés par Angular, tous en échec et sans vraie vérification, supprimés ; ceux de l'accueil réécrits. Seuil de couverture de 80 % retiré : il n'était pas atteint (39 %).
