@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  geo-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck -w @wanderways/geo-data
+      - run: npm run test -w @wanderways/geo-data
+      - run: npm run build -w @wanderways/geo-data
+      - name: Check that the outlines match their SVG sources
+        run: npm run outlines -w @wanderways/geo-data && git diff --exit-code -- packages/geo-data/outlines
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test -w @wanderways/web
+      - run: npm run build -w @wanderways/web
