@@ -1,0 +1,18 @@
+id: FRANCE_DEPARTMENTS_CAPITAL
+group: FRANCE
+answer: capital
+outline: france-departments
+name:
+  fr: Chefs lieux des départements français
+  en: Chief towns of the French departments
+  de: Hauptstädte der französischen Departements
+  es: Sedes de los departamentos franceses
+  pt: Sedes dos departamentos franceses
+description:
+  fr: Chefs-lieux des 101 départements de France métropolitaine et des départements d'outre-mer
+  en: Chief towns of the 101 departments of metropolitan France and overseas departments
+  de: Hauptstädte der 101 Departements von Metropolitan-Frankreich und den Übersee-Departements
+  es: Sedes de los 101 departamentos de Francia metropolitana y departamentos de ultramar
+  pt: Sedes dos 101 departamentos da França metropolitana e departamentos ultramarinos
+tags: [FRANCE, CITIES, EUROPE]
+territoriesFrom: FRANCE_DEPARTMENTS

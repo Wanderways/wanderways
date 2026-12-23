@@ -1,0 +1,21 @@
+id: FRANCE_REGIONS
+group: FRANCE
+answer: name
+outline: france-departments
+name:
+  fr: Régions françaises
+  en: French regions
+  de: Französische Regionen
+  es: Regiones Francesas
+  pt: Regiões Francesas
+description:
+  fr: Les 13 régions de France métropolitaine
+  en: The 13 regions of metropolitan France
+  de: Die 13 Regionen des französischen Mutterlands
+  es: Las 13 regiones de la Francia metropolitana
+  pt: As 13 regiões da França metropolitana
+tags: [FRANCE, SUBDIVISIONS, EUROPE]
+sources:
+  - label: INSEE, Code officiel géographique
+    url: https://www.insee.fr/fr/information/2560452
+territories: [FR-ARA, FR-BFC, FR-BRE, FR-CVL, FR-20R, FR-GES, FR-HDF, FR-IDF, FR-NOR, FR-NAQ, FR-OCC, FR-PDL, FR-PAC]

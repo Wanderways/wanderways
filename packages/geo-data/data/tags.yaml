@@ -1,0 +1,103 @@
+groups:
+  - id: CONTINENTS
+    name:
+      fr: Continents
+      en: Continents
+      de: Kontinente
+      es: Continentes
+      pt: Continentes
+  - id: COUNTRIES
+    name:
+      fr: Pays
+      en: Countries
+      de: Länder
+      es: Países
+      pt: Países
+  - id: LEVEL
+    name:
+      fr: Niveau
+      en: Level
+      de: Ebene
+      es: Nivel
+      pt: Nível
+tags:
+  - id: FRANCE
+    group: COUNTRIES
+    name:
+      fr: France
+      en: France
+      de: Frankreich
+      es: Francia
+      pt: França
+  - id: JAPAN
+    group: COUNTRIES
+    name:
+      fr: Japon
+      en: Japan
+      de: Japan
+      es: Japón
+      pt: Japão
+  - id: CITIES
+    group: LEVEL
+    name:
+      fr: Villes
+      en: Cities
+      de: Städte
+      es: Ciudades
+      pt: Cidades
+  - id: SUBDIVISIONS
+    group: LEVEL
+    name:
+      fr: Subdivisions
+      en: Subdivisions
+      de: Unterabteilungen
+      es: Subdivisiones
+      pt: Subdivisões
+  - id: WORLD
+    group: LEVEL
+    name:
+      fr: Monde
+      en: World
+      de: Welt
+      es: Mundo
+      pt: Mundo
+  - id: EUROPE
+    group: CONTINENTS
+    name:
+      fr: Europe
+      en: Europe
+      de: Europa
+      es: Europa
+      pt: Europa
+  - id: ASIA
+    group: CONTINENTS
+    name:
+      fr: Asie
+      en: Asia
+      de: Asien
+      es: Asia
+      pt: Ásia
+  - id: AFRICA
+    group: CONTINENTS
+    name:
+      fr: Afrique
+      en: Africa
+      de: Afrika
+      es: África
+      pt: África
+  - id: NORTH_AMERICA
+    group: CONTINENTS
+    name:
+      fr: Amérique du Nord
+      en: North America
+      de: Nordamerika
+      es: América del Norte
+      pt: América do Norte
+  - id: SOUTH_AMERICA
+    group: CONTINENTS
+    name:
+      fr: Amérique du Sud
+      en: South America
+      de: Südamerika
+      es: América del Sur
+      pt: América do Sul

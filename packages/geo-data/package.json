@@ -1,0 +1,24 @@
+{
+  "name": "@wanderways/geo-data",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Maps and territories: YAML sources, validation and JSON export",
+  "type": "module",
+  "scripts": {
+    "build": "tsx src/cli.ts build",
+    "validate": "tsx src/cli.ts validate",
+    "outlines": "node scripts/convert-outlines.cjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "yaml": "^2.5.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

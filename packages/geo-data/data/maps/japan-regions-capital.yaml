@@ -1,0 +1,18 @@
+id: JAPAN_REGIONS_CAPITAL
+group: JAPAN
+answer: capital
+outline: japan-prefectures
+name:
+  fr: Capitales des régions du Japon
+  en: Japan regions' capital
+  de: Hauptstädte der japanischen Regionen
+  es: Capital de las regiones de Japón
+  pt: Capital das regiões do Japão
+description:
+  fr: Capitales des régions du Japon (non officiel, elles n'ont aucune réalité juridique en tant que tel)
+  en: Capitals of Japan's regions (non-official, they have no legal status as such)
+  de: Hauptstädte der Regionen Japans (nicht offiziell, sie haben keine rechtliche Stellung als solche)
+  es: Capitales de las regiones de Japón (no oficial, no tienen estatus legal como tal)
+  pt: Capitais das regiões do Japão (não oficial, não têm status legal como tal)
+tags: [JAPAN, CITIES, ASIA]
+territoriesFrom: JAPAN_REGIONS

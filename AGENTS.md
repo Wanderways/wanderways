@@ -13,31 +13,34 @@ Wanderways est un jeu web gratuit et open source pour apprendre les cartes : on 
 3. Pour toute interface, lis `docs/DESIGN.md` (maquettes Figma, quota limité).
 4. Ne repose pas une question tranchée dans `docs/adr/`.
 
-## Les trois dépôts
+## Organisation
 
-Clonés côte à côte dans un même dossier parent, qui n'est pas un dépôt git.
-
-| Dépôt | Contenu |
+| Dossier | Contenu |
 |---|---|
-| `wanderways` (ici) | Front Angular 15, cartes SVG, drapeaux, et le contexte du projet |
-| `wanderways-api` | API Rust (Rocket), schéma PostgreSQL, données géographiques en YAML (`initializer/assets/`) |
-| `wanderways-doc` | Doc MkDocs : règles du jeu, feuille de route V1, contrat d'API |
+| `apps/web` | Site Angular 15 |
+| `packages/geo-data` | Cartes et territoires : YAML, validation, export JSON, tracés. Lire son `README.md` |
+| `docs/archive` | Règles, feuille de route et statistiques de 2023, copiées de `wanderways-doc` |
+
+Le site dépend des paquets, jamais l'inverse (`docs/adr/0004-architecture.md`). Les dépôts `wanderways-api` et `wanderways-doc` ne servent plus que d'historique.
 
 ## Commandes
 
-Angular 15 est prévu pour Node 18 (version de la CI).
+Node 18 (`.nvmrc`), depuis la racine.
 
 ```sh
 npm ci
-npm run fr      # dev en français, port 4201
-npm run build   # build des 5 langues dans dist/wanderways
+npm start           # site en français, port 4201
+npm test            # tous les paquets ; ceux du site demandent Chrome
+npm run validate    # contrôle des données géographiques
+npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
 ```
 
 ## Pièges
 
+- Le site lit encore les anciens JSON de `apps/web/src/assets/maps`, pas l'export de `geo-data` : ne corrige les données que dans `geo-data`.
 - Rien ne va directement sur `main` : une branche et une pull request par changement, fusionnée par Arno.
 - Commits au format conventionnel (`git-conventional-commits.yaml`).
-- En dev, `src/environments/environment.ts` pointe sur une IP locale de 2023.
+- En dev, `apps/web/src/environments/environment.ts` pointe sur une IP locale de 2023.
 
 ## Méthode
 

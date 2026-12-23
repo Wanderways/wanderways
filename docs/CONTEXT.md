@@ -23,7 +23,7 @@ Remettre le jeu en ligne **au moindre coût**. Deux pistes données par Arno :
 - Fin de partie : tout trouvé, temps écoulé ou abandon.
 - **Average awareness** : part des joueurs qui trouvent chaque territoire, affichée en fin de partie. C'est la seule fonction de la V1 qui demande une écriture partagée entre joueurs.
 
-Règles complètes : `wanderways-doc/docs/project/games.md`. Périmètre V1 : `wanderways-doc/docs/project/roadmap.md`.
+Règles complètes de 2023 : `archive/games-2023.md`. Périmètre V1 de 2023 : `archive/roadmap-2023.md`.
 
 ## Architecture de 2023
 
@@ -31,7 +31,7 @@ Règles complètes : `wanderways-doc/docs/project/games.md`. Périmètre V1 : `w
 Front Angular (Firebase Hosting) --> API Rust Rocket (Cloud Run) --> PostgreSQL
 ```
 
-- **Migration inachevée** : la liste des cartes vient de l'API, mais les données de jeu et les tracés viennent encore de JSON dans `src/assets/maps/`.
+- **Migration inachevée** : la liste des cartes vient de l'API, mais les données de jeu et les tracés viennent encore de JSON dans `apps/web/src/assets/maps/`.
 - **Deux systèmes d'identifiants** : `FRANCE_DEPARTMENTS` dans l'API, les vignettes et les drapeaux ; `france-departments` dans les JSON du front.
 - **Langues** : fr, en, es, de, pt. Un build par langue, et des noms traduits dans les données.
 - La lecture seule (cartes, noms, tags) n'a pas besoin de serveur : les données changent très rarement et peuvent être générées en JSON.

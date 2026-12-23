@@ -1,0 +1,20 @@
+id: WORLD_COUNTRIES_ISO3166_CAPITAL
+group: WORLD
+answer: capital
+outline: world-country-iso
+name:
+  fr: Capitales des pays du monde - ISO-3166
+  en: World countries' capital - ISO-3166
+  de: Hauptstädte der Länder der Welt - ISO-3166
+  es: Capital de los países del mundo - ISO-3166
+  pt: Capital dos países do mundo - ISO-3166
+description:
+  fr: Ville(s) importante(s) pour chaque territoire listé dans l'ISO 3166. Certains de ces territoires ne possèdent aucun habitant ni ville, donc nous avons parfois choisi des éléments géographiques arbitrairement pour les désigner comme capitales.
+  en: Important city/cities for each territory listed in ISO 3166. Some of these territories have no inhabitants or cities, so we have sometimes arbitrarily chosen geographic features to designate them as capitals.
+  de: Wichtige Stadt/Städte für jeden Gebietseintrag in ISO 3166. Einige dieser Gebiete haben keine Bewohner oder Städte, daher haben wir manchmal geographische Elemente willkürlich als Hauptstadt ausgewählt.
+  es: Ciudad(es) importante(s) para cada territorio listado en el ISO 3166. Algunos de estos territorios no tienen habitantes ni ciudades, por lo que a veces hemos elegido elementos geográficos arbitrariamente para designarlos como capitales.
+  pt: Cidade(s) importante(s) para cada território listado no ISO 3166. Alguns desses territórios não possuem nenhum habitante ou cidade, então às vezes escolhemos elementos geográficos arbitrariamente para designá-los como capitais.
+tags: [WORLD, CITIES]
+territoriesFrom: WORLD_COUNTRIES_ISO3166
+# Answers that legitimately designate several territories of this map.
+sharedAnswers: [Oranjestad, Georgetown, Basse-Terre, Kingston]

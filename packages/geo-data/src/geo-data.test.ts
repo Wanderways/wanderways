@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest';
+import { exportFiles, type ExportedMap, type MapSummary } from './export.js';
+import { loadGeoData } from './load.js';
+import { validate } from './validate.js';
+
+const data = loadGeoData();
+const files = exportFiles(data);
+const exported = (language: string, id: string) => files[`${language}/maps/${id}.json`] as ExportedMap;
+const find = (map: ExportedMap, id: string) => map.territories.find((territory) => territory.id === id);
+
+describe('published data', () => {
+  it('is valid', () => {
+    expect(validate(data)).toEqual([]);
+  });
+
+  it('contains the expected number of territories', () => {
+    const counts = (files['fr/maps.json'] as MapSummary[]).map((map) => [map.id, map.territoryCount]);
+    expect(Object.fromEntries(counts)).toEqual({
+      FRANCE_DEPARTMENTS: 101,
+      FRANCE_DEPARTMENTS_CAPITAL: 101,
+      FRANCE_REGIONS: 13,
+      FRANCE_REGIONS_CAPITAL: 13,
+      JAPAN_PREFECTURES: 47,
+      JAPAN_PREFECTURES_CAPITAL: 47,
+      JAPAN_REGIONS: 9,
+      JAPAN_REGIONS_CAPITAL: 9,
+      WORLD_COUNTRIES_ISO3166: 250,
+      WORLD_COUNTRIES_ISO3166_CAPITAL: 250,
+      WORLD_COUNTRIES_UN: 195,
+      WORLD_COUNTRIES_UN_CAPITAL: 195,
+    });
+  });
+
+  it('expects the capital on capital maps, for the same territory', () => {
+    expect(find(exported('fr', 'FRANCE_DEPARTMENTS'), 'FR-23')?.answers).toEqual(['Creuse']);
+    expect(find(exported('fr', 'FRANCE_DEPARTMENTS_CAPITAL'), 'FR-23')?.answers).toEqual(['Guéret']);
+  });
+
+  it('colours every department of a region', () => {
+    expect(find(exported('fr', 'FRANCE_REGIONS'), 'FR-BRE')?.areas.sort()).toEqual([
+      'FR-22', 'FR-29', 'FR-35', 'FR-56',
+    ]);
+  });
+
+  it('translates capitals', () => {
+    const capital = (language: string, id: string) =>
+      find(exported(language, 'WORLD_COUNTRIES_UN_CAPITAL'), id)?.answers[0];
+    expect(capital('de', 'CH')).toBe('Bern');
+    expect(capital('fr', 'PK')).toBe('Islamabad');
+    expect(capital('es', 'ZA')).toBe('Pretoria');
+    expect(capital('fr', 'UZ')).toBe('Tachkent');
+  });
+});

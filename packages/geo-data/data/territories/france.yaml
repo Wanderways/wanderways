@@ -1,0 +1,1805 @@
+- id: FR-01
+  name:
+    fr: [Ain]
+    en: [Ain]
+    de: [Ain]
+    es: [Ain]
+    pt: [Ain]
+  capital:
+    fr: [Bourg-en-Bresse]
+    en: [Bourg-en-Bresse]
+    de: [Bourg-en-Bresse]
+    es: [Bourg-en-Bresse]
+    pt: [Bourg-en-Bresse]
+  parent: FR-ARA
+  numericCode: '01'
+
+- id: FR-02
+  name:
+    fr: [Aisne]
+    en: [Aisne]
+    de: [Aisne]
+    es: [Aisne]
+    pt: [Aisne]
+  capital:
+    fr: [Laon]
+    en: [Laon]
+    de: [Laon]
+    es: [Laon]
+    pt: [Laon]
+  parent: FR-HDF
+  numericCode: '02'
+
+- id: FR-03
+  name:
+    fr: [Allier]
+    en: [Allier]
+    de: [Allier]
+    es: [Allier]
+    pt: [Allier]
+  capital:
+    fr: [Moulins]
+    en: [Moulins]
+    de: [Moulins]
+    es: [Moulins]
+    pt: [Moulins]
+  parent: FR-ARA
+  numericCode: '03'
+
+- id: FR-04
+  name:
+    fr: [Alpes-de-Haute-Provence]
+    en: [Alpes-de-Haute-Provence]
+    de: [Alpes-de-Haute-Provence]
+    es: [Alpes de Alta Provenza]
+    pt: [Alpes da Alta Provença]
+  capital:
+    fr: [Digne-les-Bains]
+    en: [Digne-les-Bains]
+    de: [Digne-les-Bains]
+    es: [Digne-les-Bains]
+    pt: [Digne-les-Bains]
+  parent: FR-PAC
+  numericCode: '04'
+
+- id: FR-06
+  name:
+    fr: [Alpes-Maritimes]
+    en: [Alpes-Maritimes]
+    de: [Alpes-Maritimes]
+    es: [Alpes Marítimos]
+    pt: [Alpes Marítimos]
+  capital:
+    fr: [Nice]
+    en: [Nice]
+    de: [Nizza]
+    es: [Niza]
+    pt: [Nice]
+  parent: FR-PAC
+  numericCode: '06'
+
+- id: FR-07
+  name:
+    fr: [Ardèche]
+    en: [Ardèche]
+    de: [Ardèche]
+    es: [Ardèche]
+    pt: [Ardèche]
+  capital:
+    fr: [Privas]
+    en: [Privas]
+    de: [Privas]
+    es: [Privas]
+    pt: [Privas]
+  parent: FR-ARA
+  numericCode: '07'
+
+- id: FR-08
+  name:
+    fr: [Ardennes]
+    en: [Ardennes]
+    de: [Ardennen]
+    es: [Ardenas]
+    pt: [Ardenas]
+  capital:
+    fr: [Charleville-Mézières]
+    en: [Charleville-Mézières]
+    de: [Charleville-Mézières]
+    es: [Charleville-Mézières]
+    pt: [Charleville-Mézières]
+  parent: FR-GES
+  numericCode: '08'
+
+- id: FR-09
+  name:
+    fr: [Ariège]
+    en: [Ariège]
+    de: [Ariège]
+    es: [Ariège]
+    pt: [Ariège]
+  capital:
+    fr: [Foix]
+    en: [Foix]
+    de: [Foix]
+    es: [Foix]
+    pt: [Foix]
+  parent: FR-OCC
+  numericCode: '09'
+
+- id: FR-10
+  name:
+    fr: [Aube]
+    en: [Aube]
+    de: [Aube]
+    es: [Aube]
+    pt: [Aube]
+  capital:
+    fr: [Troyes]
+    en: [Troyes]
+    de: [Troyes]
+    es: [Troyes]
+    pt: [Troyes]
+  parent: FR-GES
+  numericCode: '10'
+
+- id: FR-11
+  name:
+    fr: [Aude]
+    en: [Aude]
+    de: [Aude]
+    es: [Aude]
+    pt: [Aude]
+  capital:
+    fr: [Carcassonne]
+    en: [Carcassonne]
+    de: [Carcassonne]
+    es: [Carcasona]
+    pt: [Carcassonne]
+  parent: FR-OCC
+  numericCode: '11'
+
+- id: FR-12
+  name:
+    fr: [Aveyron]
+    en: [Aveyron]
+    de: [Aveyron]
+    es: [Aveyron]
+    pt: [Aveyron]
+  capital:
+    fr: [Rodez]
+    en: [Rodez]
+    de: [Rodez]
+    es: [Rodez]
+    pt: [Rodez]
+  parent: FR-OCC
+  numericCode: '12'
+
+- id: FR-13
+  name:
+    fr: [Bouches-du-Rhône]
+    en: [Bouches-du-Rhône]
+    de: [Bouches-du-Rhône]
+    es: [Bocas del Ródano]
+    pt: [Bocas do Ródano]
+  capital:
+    fr: [Marseille]
+    en: [Marseille]
+    de: [Marseille]
+    es: [Marsella]
+    pt: [Marselha]
+  parent: FR-PAC
+  numericCode: '13'
+
+- id: FR-14
+  name:
+    fr: [Calvados]
+    en: [Calvados]
+    de: [Calvados]
+    es: [Calvados]
+    pt: [Calvados]
+  capital:
+    fr: [Caen]
+    en: [Caen]
+    de: [Caen]
+    es: [Caen]
+    pt: [Caen]
+  parent: FR-NOR
+  numericCode: '14'
+
+- id: FR-15
+  name:
+    fr: [Cantal]
+    en: [Cantal]
+    de: [Cantal]
+    es: [Cantal]
+    pt: [Cantal]
+  capital:
+    fr: [Aurillac]
+    en: [Aurillac]
+    de: [Aurillac]
+    es: [Aurillac]
+    pt: [Aurillac]
+  parent: FR-ARA
+  numericCode: '15'
+
+- id: FR-16
+  name:
+    fr: [Charente]
+    en: [Charente]
+    de: [Charente]
+    es: [Charente]
+    pt: [Charente]
+  capital:
+    fr: [Angoulême]
+    en: [Angoulême]
+    de: [Angoulême]
+    es: [Angulema]
+    pt: [Angoulême]
+  parent: FR-NAQ
+  numericCode: '16'
+
+- id: FR-17
+  name:
+    fr: [Charente-Maritime]
+    en: [Charente-Maritime]
+    de: [Charente-Maritime]
+    es: [Charente Marítimo]
+    pt: [Charente Marítimo]
+  capital:
+    fr: [La Rochelle]
+    en: [La Rochelle]
+    de: [La Rochelle]
+    es: [La Rochelle]
+    pt: [La Rochelle]
+  parent: FR-NAQ
+  numericCode: '17'
+
+- id: FR-18
+  name:
+    fr: [Cher]
+    en: [Cher]
+    de: [Cher]
+    es: [Cher]
+    pt: [Cher]
+  capital:
+    fr: [Bourges]
+    en: [Bourges]
+    de: [Bourges]
+    es: [Bourges]
+    pt: [Bourges]
+  parent: FR-CVL
+  numericCode: '18'
+
+- id: FR-19
+  name:
+    fr: [Corrèze]
+    en: [Corrèze]
+    de: [Corrèze]
+    es: [Corrèze]
+    pt: [Corrèze]
+  capital:
+    fr: [Tulle]
+    en: [Tulle]
+    de: [Tulle]
+    es: [Tulle]
+    pt: [Tulle]
+  parent: FR-NAQ
+  numericCode: '19'
+
+- id: FR-2A
+  name:
+    fr: [Corse-du-Sud]
+    en: [Corse-du-Sud]
+    de: [Corse-du-Sud]
+    es: [Córcega del Sur]
+    pt: [Córsega do Sul]
+  capital:
+    fr: [Ajaccio]
+    en: [Ajaccio]
+    de: [Ajaccio]
+    es: [Ajaccio]
+    pt: [Ajaccio]
+  parent: FR-20R
+  numericCode: '2A'
+
+- id: FR-21
+  name:
+    fr: [Côte-d'Or]
+    en: [Côte-d'Or]
+    de: [Côte-d'Or]
+    es: [Côte-d'Or]
+    pt: [Côte-d'Or]
+  capital:
+    fr: [Dijon]
+    en: [Dijon]
+    de: [Dijon]
+    es: [Dijón]
+    pt: [Dijon]
+  parent: FR-BFC
+  numericCode: '21'
+
+- id: FR-22
+  name:
+    fr: [Côtes-d'Armor]
+    en: [Côtes-d'Armor]
+    de: [Côtes-d'Armor]
+    es: [Costas de Armor]
+    pt: [Côtes-d'Armor]
+  capital:
+    fr: [Saint-Brieuc, St-Brieuc]
+    en: [Saint-Brieuc, St-Brieuc]
+    de: [Saint-Brieuc, Sankt-Brieuc, St-Brieuc]
+    es: [Saint-Brieuc, San-Brieuc, St-Brieuc]
+    pt: [Saint-Brieuc, St-Brieuc]
+  parent: FR-BRE
+  numericCode: '22'
+
+- id: FR-23
+  name:
+    fr: [Creuse]
+    en: [Creuse]
+    de: [Creuse]
+    es: [Creuse]
+    pt: [Creuse]
+  capital:
+    fr: [Guéret]
+    en: [Guéret]
+    de: [Guéret]
+    es: [Guéret]
+    pt: [Guéret]
+  parent: FR-NAQ
+  numericCode: '23'
+
+- id: FR-79
+  name:
+    fr: [Deux-Sèvres]
+    en: [Deux-Sèvres]
+    de: [Deux-Sèvres]
+    es: [Deux-Sèvres]
+    pt: [Deux-Sèvres]
+  capital:
+    fr: [Niort]
+    en: [Niort]
+    de: [Niort]
+    es: [Niort]
+    pt: [Niort]
+  parent: FR-NAQ
+  numericCode: '79'
+
+- id: FR-24
+  name:
+    fr: [Dordogne]
+    en: [Dordogne]
+    de: [Dordogne]
+    es: [Dordoña]
+    pt: [Dordonha]
+  capital:
+    fr: [Périgueux]
+    en: [Périgueux]
+    de: [Périgueux]
+    es: [Périgueux]
+    pt: [Périgueux]
+  parent: FR-NAQ
+  numericCode: '24'
+
+- id: FR-25
+  name:
+    fr: [Doubs]
+    en: [Doubs]
+    de: [Doubs]
+    es: [Doubs]
+    pt: [Doubs]
+  capital:
+    fr: [Besançon]
+    en: [Besançon]
+    de: [Besançon]
+    es: [Besanzón]
+    pt: [Besançon]
+  parent: FR-BFC
+  numericCode: '25'
+
+- id: FR-26
+  name:
+    fr: [Drôme]
+    en: [Drôme]
+    de: [Drôme]
+    es: [Drôme]
+    pt: [Drôme]
+  capital:
+    fr: [Valence]
+    en: [Valence]
+    de: [Valence]
+    es: [Valencia]
+    pt: [Valência]
+  parent: FR-ARA
+  numericCode: '26'
+
+- id: FR-91
+  name:
+    fr: [Essonne]
+    en: [Essonne]
+    de: [Essonne]
+    es: [Essonne]
+    pt: [Essonne]
+  capital:
+    fr: [Évry]
+    en: [Évry]
+    de: [Évry]
+    es: [Évry]
+    pt: [Évry]
+  parent: FR-IDF
+  numericCode: '91'
+
+- id: FR-27
+  name:
+    fr: [Eure]
+    en: [Eure]
+    de: [Eure]
+    es: [Eure]
+    pt: [Eure]
+  capital:
+    fr: [Évreux]
+    en: [Évreux]
+    de: [Évreux]
+    es: [Évreux]
+    pt: [Évreux]
+  parent: FR-NOR
+  numericCode: '27'
+
+- id: FR-28
+  name:
+    fr: [Eure-et-Loir]
+    en: [Eure-et-Loir]
+    de: [Eure-et-Loir]
+    es: [Eure y Loir]
+    pt: [Eure e Loir]
+  capital:
+    fr: [Chartres]
+    en: [Chartres]
+    de: [Chartres]
+    es: [Chartres]
+    pt: [Chartres]
+  parent: FR-CVL
+  numericCode: '28'
+
+- id: FR-29
+  name:
+    fr: [Finistère]
+    en: [Finistère]
+    de: [Finistère]
+    es: [Finisterre]
+    pt: [Finistère]
+  capital:
+    fr: [Quimper]
+    en: [Quimper]
+    de: [Quimper]
+    es: [Quimper]
+    pt: [Quimper]
+  parent: FR-BRE
+  numericCode: '29'
+
+- id: FR-973
+  name:
+    fr: [Guyane]
+    en: [Guyane]
+    de: [Französisch-Guayana]
+    es: [Guayana Francesa, Guyana]
+    pt: [Guiana]
+  capital:
+    fr: [Cayenne]
+    en: [Cayenne]
+    de: [Cayenne]
+    es: [Cayena]
+    pt: [Caiena]
+  numericCode: '973'
+
+- id: FR-30
+  name:
+    fr: [Gard]
+    en: [Gard]
+    de: [Gard]
+    es: [Gard]
+    pt: [Gard]
+  capital:
+    fr: [Nîmes]
+    en: [Nîmes]
+    de: [Nîmes]
+    es: [Nimes]
+    pt: [Nîmes]
+  parent: FR-OCC
+  numericCode: '30'
+
+- id: FR-32
+  name:
+    fr: [Gers]
+    en: [Gers]
+    de: [Gers]
+    es: [Gers]
+    pt: [Gers]
+  capital:
+    fr: [Auch]
+    en: [Auch]
+    de: [Auch]
+    es: [Auch]
+    pt: [Auch]
+  parent: FR-OCC
+  numericCode: '32'
+
+- id: FR-33
+  name:
+    fr: [Gironde]
+    en: [Gironde]
+    de: [Gironde]
+    es: [Gironda]
+    pt: [Gironda]
+  capital:
+    fr: [Bordeaux]
+    en: [Bordeaux]
+    de: [Bordeaux]
+    es: [Burdeos]
+    pt: [Bordéus]
+  parent: FR-NAQ
+  numericCode: '33'
+
+- id: FR-971
+  name:
+    fr: [Guadeloupe]
+    en: [Guadeloupe]
+    de: [Guadeloupe]
+    es: [Guadelupe]
+    pt: [Guadalupe]
+  capital:
+    fr: [Basse-Terre]
+    en: [Basse-Terre]
+    de: [Basse-Terre]
+    es: [Basse-Terre]
+    pt: [Basse-Terre]
+  numericCode: '971'
+
+- id: FR-2B
+  name:
+    fr: [Haute-Corse]
+    en: [Haute-Corse]
+    de: [Haute-Corse]
+    es: [Alta Córcega]
+    pt: [Alta Córsega]
+  capital:
+    fr: [Bastia]
+    en: [Bastia]
+    de: [Bastia]
+    es: [Bastia]
+    pt: [Bastia]
+  parent: FR-20R
+  numericCode: '2B'
+
+- id: FR-31
+  name:
+    fr: [Haute-Garonne]
+    en: [Haute-Garonne]
+    de: [Haute-Garonne]
+    es: [Alto Garona]
+    pt: [Alto Garona]
+  capital:
+    fr: [Toulouse]
+    en: [Toulouse]
+    de: [Toulouse]
+    es: [Toulouse]
+    pt: [Toulouse]
+  parent: FR-OCC
+  numericCode: '31'
+
+- id: FR-43
+  name:
+    fr: [Haute-Loire]
+    en: [Haute-Loire]
+    de: [Haute-Loire]
+    es: [Alto Loira]
+    pt: [Alto Loire]
+  capital:
+    fr: [Le Puy-en-Velay]
+    en: [Le Puy-en-Velay]
+    de: [Le Puy-en-Velay]
+    es: [Le Puy-en-Velay]
+    pt: [Le Puy-en-Velay]
+  parent: FR-ARA
+  numericCode: '43'
+
+- id: FR-52
+  name:
+    fr: [Haute-Marne]
+    en: [Haute-Marne]
+    de: [Haute-Marne]
+    es: [Alto Marne]
+    pt: [Alto Marne]
+  capital:
+    fr: [Chaumont]
+    en: [Chaumont]
+    de: [Chaumont]
+    es: [Chaumont]
+    pt: [Chaumont]
+  parent: FR-GES
+  numericCode: '52'
+
+- id: FR-05
+  name:
+    fr: [Hautes-Alpes]
+    en: [Hautes-Alpes]
+    de: [Hautes-Alpes]
+    es: [Altos Alpes]
+    pt: [Altos Alpes]
+  capital:
+    fr: [Gap]
+    en: [Gap]
+    de: [Gap]
+    es: [Gap]
+    pt: [Gap]
+  parent: FR-PAC
+  numericCode: '05'
+
+- id: FR-70
+  name:
+    fr: [Haute-Saône]
+    en: [Haute-Saône]
+    de: [Haute-Saône]
+    es: [Alto Saona]
+    pt: [Alto Sona]
+  capital:
+    fr: [Vesoul]
+    en: [Vesoul]
+    de: [Vesoul]
+    es: [Vesoul]
+    pt: [Vesoul]
+  parent: FR-BFC
+  numericCode: '70'
+
+- id: FR-74
+  name:
+    fr: [Haute-Savoie]
+    en: [Haute-Savoie]
+    de: [Haute-Savoie]
+    es: [Alta Saboya]
+    pt: [Alta Saboia]
+  capital:
+    fr: [Annecy]
+    en: [Annecy]
+    de: [Annecy]
+    es: [Annecy]
+    pt: [Annecy]
+  parent: FR-ARA
+  numericCode: '74'
+
+- id: FR-65
+  name:
+    fr: [Hautes-Pyrénées]
+    en: [Hautes-Pyrénées]
+    de: [Hautes-Pyrénées]
+    es: [Altos Pirineos]
+    pt: [Altos Pirenéus]
+  capital:
+    fr: [Tarbes]
+    en: [Tarbes]
+    de: [Tarbes]
+    es: [Tarbes]
+    pt: [Tarbes]
+  parent: FR-OCC
+  numericCode: '65'
+
+- id: FR-87
+  name:
+    fr: [Haute-Vienne]
+    en: [Haute-Vienne]
+    de: [Haute-Vienne]
+    es: [Alto Vienne]
+    pt: [Alto Vienne]
+  capital:
+    fr: [Limoges]
+    en: [Limoges]
+    de: [Limoges]
+    es: [Limoges]
+    pt: [Limoges]
+  parent: FR-NAQ
+  numericCode: '87'
+
+- id: FR-92
+  name:
+    fr: [Hauts-de-Seine]
+    en: [Hauts-de-Seine]
+    de: [Hauts-de-Seine]
+    es: [Altos del Sena]
+    pt: [Altos do Sena]
+  capital:
+    fr: [Nanterre]
+    en: [Nanterre]
+    de: [Nanterre]
+    es: [Nanterre]
+    pt: [Nanterre]
+  parent: FR-IDF
+  numericCode: '92'
+
+- id: FR-34
+  name:
+    fr: [Hérault]
+    en: [Hérault]
+    de: [Hérault]
+    es: [Hérault]
+    pt: [Hérault]
+  capital:
+    fr: [Montpellier]
+    en: [Montpellier]
+    de: [Montpellier]
+    es: [Montpellier]
+    pt: [Montpellier]
+  parent: FR-OCC
+  numericCode: '34'
+
+- id: FR-35
+  name:
+    fr: [Ille-et-Vilaine]
+    en: [Ille-et-Vilaine]
+    de: [Ille-et-Vilaine]
+    es: [Ille y Vilaine]
+    pt: [Ille e Vilaine]
+  capital:
+    fr: [Rennes]
+    en: [Rennes]
+    de: [Rennes]
+    es: [Rennes]
+    pt: [Rennes]
+  parent: FR-BRE
+  numericCode: '35'
+
+- id: FR-36
+  name:
+    fr: [Indre]
+    en: [Indre]
+    de: [Indre]
+    es: [Indre]
+    pt: [Indre]
+  capital:
+    fr: [Châteauroux]
+    en: [Châteauroux]
+    de: [Châteauroux]
+    es: [Châteauroux]
+    pt: [Châteauroux]
+  parent: FR-CVL
+  numericCode: '36'
+
+- id: FR-37
+  name:
+    fr: [Indre-et-Loire]
+    en: [Indre-et-Loire]
+    de: [Indre-et-Loire]
+    es: [Indre y Loira]
+    pt: [Indre e Loire]
+  capital:
+    fr: [Tours]
+    en: [Tours]
+    de: [Tours]
+    es: [Tours]
+    pt: [Tours]
+  parent: FR-CVL
+  numericCode: '37'
+
+- id: FR-38
+  name:
+    fr: [Isère]
+    en: [Isère]
+    de: [Isère]
+    es: [Isère]
+    pt: [Isère]
+  capital:
+    fr: [Grenoble]
+    en: [Grenoble]
+    de: [Grenoble]
+    es: [Grenoble]
+    pt: [Grenoble]
+  parent: FR-ARA
+  numericCode: '38'
+
+- id: FR-39
+  name:
+    fr: [Jura]
+    en: [Jura]
+    de: [Jura]
+    es: [Jura]
+    pt: [Jura]
+  capital:
+    fr: [Lons-le-Saunier]
+    en: [Lons-le-Saunier]
+    de: [Lons-le-Saunier]
+    es: [Lons-le-Saunier]
+    pt: [Lons-le-Saunier]
+  parent: FR-BFC
+  numericCode: '39'
+
+- id: FR-40
+  name:
+    fr: [Landes]
+    en: [Landes]
+    de: [Landes]
+    es: [Landas]
+    pt: [Landes]
+  capital:
+    fr: [Mont-de-Marsan]
+    en: [Mont-de-Marsan]
+    de: [Mont-de-Marsan]
+    es: [Mont-de-Marsan]
+    pt: [Mont-de-Marsan]
+  parent: FR-NAQ
+  numericCode: '40'
+
+- id: FR-42
+  name:
+    fr: [Loire]
+    en: [Loire]
+    de: [Loire]
+    es: [Loira]
+    pt: [Loire]
+  capital:
+    fr: [Saint-Étienne]
+    en: [Saint-Étienne]
+    de: [Saint-Étienne]
+    es: [Saint-Étienne]
+    pt: [Saint-Étienne]
+  parent: FR-ARA
+  numericCode: '42'
+
+- id: FR-44
+  name:
+    fr: [Loire-Atlantique]
+    en: [Loire-Atlantique]
+    de: [Loire-Atlantique]
+    es: [Loira Atlántico]
+    pt: [Loire Atlântico]
+  capital:
+    fr: [Nantes]
+    en: [Nantes]
+    de: [Nantes]
+    es: [Nantes]
+    pt: [Nantes]
+  parent: FR-PDL
+  numericCode: '44'
+
+- id: FR-45
+  name:
+    fr: [Loiret]
+    en: [Loiret]
+    de: [Loiret]
+    es: [Loiret]
+    pt: [Loiret]
+  capital:
+    fr: [Orléans]
+    en: [Orléans]
+    de: [Orléans]
+    es: [Orléans]
+    pt: [Orléans]
+  parent: FR-CVL
+  numericCode: '45'
+
+- id: FR-41
+  name:
+    fr: [Loir-et-Cher]
+    en: [Loir-et-Cher]
+    de: [Loir-et-Cher]
+    es: [Loir y Cher]
+    pt: [Loir e Cher]
+  capital:
+    fr: [Blois]
+    en: [Blois]
+    de: [Blois]
+    es: [Blois]
+    pt: [Blois]
+  parent: FR-CVL
+  numericCode: '41'
+
+- id: FR-46
+  name:
+    fr: [Lot]
+    en: [Lot]
+    de: [Lot]
+    es: [Lot]
+    pt: [Lot]
+  capital:
+    fr: [Cahors]
+    en: [Cahors]
+    de: [Cahors]
+    es: [Cahors]
+    pt: [Cahors]
+  parent: FR-OCC
+  numericCode: '46'
+
+- id: FR-47
+  name:
+    fr: [Lot-et-Garonne]
+    en: [Lot-et-Garonne]
+    de: [Lot-et-Garonne]
+    es: [Lot y Garona]
+    pt: [Lot e Garona]
+  capital:
+    fr: [Agen]
+    en: [Agen]
+    de: [Agen]
+    es: [Agen]
+    pt: [Agen]
+  parent: FR-NAQ
+  numericCode: '47'
+
+- id: FR-48
+  name:
+    fr: [Lozère]
+    en: [Lozère]
+    de: [Lozère]
+    es: [Lozère]
+    pt: [Lozère]
+  capital:
+    fr: [Mende]
+    en: [Mende]
+    de: [Mende]
+    es: [Mende]
+    pt: [Mende]
+  parent: FR-OCC
+  numericCode: '48'
+
+- id: FR-49
+  name:
+    fr: [Maine-et-Loire]
+    en: [Maine-et-Loire]
+    de: [Maine-et-Loire]
+    es: [Maine y Loira]
+    pt: [Maine e Loire]
+  capital:
+    fr: [Angers]
+    en: [Angers]
+    de: [Angers]
+    es: [Angers]
+    pt: [Angers]
+  parent: FR-PDL
+  numericCode: '49'
+
+- id: FR-50
+  name:
+    fr: [Manche]
+    en: [Manche]
+    de: [Manche]
+    es: [Mancha]
+    pt: [Mancha]
+  capital:
+    fr: [Saint-Lô]
+    en: [Saint-Lô]
+    de: [Saint-Lô]
+    es: [Saint-Lô]
+    pt: [Saint-Lô]
+  parent: FR-NOR
+  numericCode: '50'
+
+- id: FR-51
+  name:
+    fr: [Marne]
+    en: [Marne]
+    de: [Marne]
+    es: [Marne]
+    pt: [Marne]
+  capital:
+    fr: [Châlons-en-Champagne]
+    en: [Châlons-en-Champagne]
+    de: [Châlons-en-Champagne]
+    es: [Châlons-en-Champagne]
+    pt: [Châlons-en-Champagne]
+  parent: FR-GES
+  numericCode: '51'
+
+- id: FR-972
+  name:
+    fr: [Martinique]
+    en: [Martinique]
+    de: [Martinique]
+    es: [Martinica]
+    pt: [Martinica]
+  capital:
+    fr: [Fort-de-France]
+    en: [Fort-de-France]
+    de: [Fort-de-France]
+    es: [Fort-de-France]
+    pt: [Fort-de-France]
+  numericCode: '972'
+
+- id: FR-75
+  name:
+    fr: [Paris]
+    en: [Paris]
+    de: [Paris]
+    es: [París]
+    pt: [Paris]
+  capital:
+    fr: [Paris]
+    en: [Paris]
+    de: [Paris]
+    es: [París]
+    pt: [Paris]
+  parent: FR-IDF
+  numericCode: '75'
+
+- id: FR-53
+  name:
+    fr: [Mayenne]
+    en: [Mayenne]
+    de: [Mayenne]
+    es: [Mayenne]
+    pt: [Mayenne]
+  capital:
+    fr: [Laval]
+    en: [Laval]
+    de: [Laval]
+    es: [Laval]
+    pt: [Laval]
+  parent: FR-PDL
+  numericCode: '53'
+
+- id: FR-976
+  name:
+    fr: [Mayotte]
+    en: [Mayotte]
+    de: [Mayotte]
+    es: [Mayotte]
+    pt: [Maiote]
+  capital:
+    fr: [Dzaoudzi]
+    en: [Dzaoudzi]
+    de: [Dzaoudzi]
+    es: [Dzaoudzi]
+    pt: [Dzaoudzi]
+  numericCode: '976'
+
+- id: FR-54
+  name:
+    fr: [Meurthe-et-Moselle]
+    en: [Meurthe-et-Moselle]
+    de: [Meurthe-et-Moselle]
+    es: [Meurthe y Mosela]
+    pt: [Meurthe e Mosela]
+  capital:
+    fr: [Nancy]
+    en: [Nancy]
+    de: [Nancy]
+    es: [Nancy]
+    pt: [Nancy]
+  parent: FR-GES
+  numericCode: '54'
+
+- id: FR-55
+  name:
+    fr: [Meuse]
+    en: [Meuse]
+    de: [Meuse]
+    es: [Mosa]
+    pt: [Mosa]
+  capital:
+    fr: [Bar-le-Duc]
+    en: [Bar-le-Duc]
+    de: [Bar-le-Duc]
+    es: [Bar-le-Duc]
+    pt: [Bar-le-Duc]
+  parent: FR-GES
+  numericCode: '55'
+
+- id: FR-56
+  name:
+    fr: [Morbihan]
+    en: [Morbihan]
+    de: [Morbihan]
+    es: [Morbihan]
+    pt: [Morbihan]
+  capital:
+    fr: [Vannes]
+    en: [Vannes]
+    de: [Vannes]
+    es: [Vannes]
+    pt: [Vannes]
+  parent: FR-BRE
+  numericCode: '56'
+
+- id: FR-57
+  name:
+    fr: [Moselle]
+    en: [Moselle]
+    de: [Moselle]
+    es: [Mosela]
+    pt: [Mosela]
+  capital:
+    fr: [Metz]
+    en: [Metz]
+    de: [Metz]
+    es: [Metz]
+    pt: [Metz]
+  parent: FR-GES
+  numericCode: '57'
+
+- id: FR-58
+  name:
+    fr: [Nièvre]
+    en: [Nièvre]
+    de: [Nièvre]
+    es: [Nièvre]
+    pt: [Nièvre]
+  capital:
+    fr: [Nevers]
+    en: [Nevers]
+    de: [Nevers]
+    es: [Nevers]
+    pt: [Nevers]
+  parent: FR-BFC
+  numericCode: '58'
+
+- id: FR-59
+  name:
+    fr: [Nord]
+    en: [Nord]
+    de: [Nord]
+    es: [Norte]
+    pt: [Norte]
+  capital:
+    fr: [Lille]
+    en: [Lille]
+    de: [Lille]
+    es: [Lille]
+    pt: [Lille]
+  parent: FR-HDF
+  numericCode: '59'
+
+- id: FR-60
+  name:
+    fr: [Oise]
+    en: [Oise]
+    de: [Oise]
+    es: [Oise]
+    pt: [Oise]
+  capital:
+    fr: [Beauvais]
+    en: [Beauvais]
+    de: [Beauvais]
+    es: [Beauvais]
+    pt: [Beauvais]
+  parent: FR-HDF
+  numericCode: '60'
+
+- id: FR-61
+  name:
+    fr: [Orne]
+    en: [Orne]
+    de: [Orne]
+    es: [Orne]
+    pt: [Orne]
+  capital:
+    fr: [Alençon]
+    en: [Alençon]
+    de: [Alençon]
+    es: [Alençon]
+    pt: [Alençon]
+  parent: FR-NOR
+  numericCode: '61'
+
+- id: FR-62
+  name:
+    fr: [Pas-de-Calais]
+    en: [Pas-de-Calais]
+    de: [Pas-de-Calais]
+    es: [Paso de Calais]
+    pt: [Pas-de-Calais]
+  capital:
+    fr: [Arras]
+    en: [Arras]
+    de: [Arras]
+    es: [Arras]
+    pt: [Arrás]
+  parent: FR-HDF
+  numericCode: '62'
+
+- id: FR-63
+  name:
+    fr: [Puy-de-Dôme]
+    en: [Puy-de-Dôme]
+    de: [Puy-de-Dôme]
+    es: [Puy-de-Dôme]
+    pt: [Puy-de-Dôme]
+  capital:
+    fr: [Clermont-Ferrand]
+    en: [Clermont-Ferrand]
+    de: [Clermont-Ferrand]
+    es: [Clermont-Ferrand]
+    pt: [Clermont-Ferrand]
+  parent: FR-ARA
+  numericCode: '63'
+
+- id: FR-64
+  name:
+    fr: [Pyrénées-Atlantiques]
+    en: [Pyrénées-Atlantiques]
+    de: [Pyrénées-Atlantiques]
+    es: [Pirineos Atlánticos]
+    pt: [Pirenéus Atlânticos]
+  capital:
+    fr: [Pau]
+    en: [Pau]
+    de: [Pau]
+    es: [Pau]
+    pt: [Pau]
+  parent: FR-NAQ
+  numericCode: '64'
+
+- id: FR-66
+  name:
+    fr: [Pyrénées-Orientales]
+    en: [Pyrénées-Orientales]
+    de: [Pyrénées-Orientales]
+    es: [Pirineos Orientales]
+    pt: [Pirenéus Orientais]
+  capital:
+    fr: [Perpignan]
+    en: [Perpignan]
+    de: [Perpignan]
+    es: [Perpiñán]
+    pt: [Perpinhã]
+  parent: FR-OCC
+  numericCode: '66'
+
+- id: FR-67
+  name:
+    fr: [Bas-Rhin]
+    en: [Bas-Rhin]
+    de: [Bas-Rhin]
+    es: [Bajo Rin]
+    pt: [Baixo Reno]
+  capital:
+    fr: [Strasbourg]
+    en: [Strasbourg]
+    de: [Straßburg, Strasbourg]
+    es: [Estrasburgo]
+    pt: [Estrasburgo]
+  parent: FR-GES
+  numericCode: '67'
+
+- id: FR-68
+  name:
+    fr: [Haut-Rhin]
+    en: [Haut-Rhin]
+    de: [Haut-Rhin]
+    es: [Alto Rin]
+    pt: [Alto Reno]
+  capital:
+    fr: [Colmar]
+    en: [Colmar]
+    de: [Colmar]
+    es: [Colmar]
+    pt: [Colmar]
+  parent: FR-GES
+  numericCode: '68'
+
+- id: FR-974
+  name:
+    fr: [La Réunion]
+    en: [La Réunion]
+    de: [Réunion]
+    es: [Reunión]
+    pt: [Reunião]
+  capital:
+    fr: [Saint-Denis]
+    en: [Saint-Denis]
+    de: [Saint-Denis]
+    es: [Saint-Denis]
+    pt: [Saint-Denis]
+  numericCode: '974'
+
+- id: FR-69
+  name:
+    fr: [Rhône]
+    en: [Rhône]
+    de: [Rhône]
+    es: [Ródano]
+    pt: [Ródano]
+  capital:
+    fr: [Lyon]
+    en: [Lyon]
+    de: [Lyon]
+    es: [Lyon]
+    pt: [Lyon]
+  parent: FR-ARA
+  numericCode: '69'
+
+- id: FR-71
+  name:
+    fr: [Saône-et-Loire]
+    en: [Saône-et-Loire]
+    de: [Saône-et-Loire]
+    es: [Saona y Loira]
+    pt: [Sona e Loire]
+  capital:
+    fr: [Mâcon]
+    en: [Mâcon]
+    de: [Mâcon]
+    es: [Mâcon]
+    pt: [Mâcon]
+  parent: FR-BFC
+  numericCode: '71'
+
+- id: FR-72
+  name:
+    fr: [Sarthe]
+    en: [Sarthe]
+    de: [Sarthe]
+    es: [Sarthe]
+    pt: [Sarthe]
+  capital:
+    fr: [Le Mans]
+    en: [Le Mans]
+    de: [Le Mans]
+    es: [Le Mans]
+    pt: [Le Mans]
+  parent: FR-PDL
+  numericCode: '72'
+
+- id: FR-73
+  name:
+    fr: [Savoie]
+    en: [Savoie]
+    de: [Savoie]
+    es: [Saboya]
+    pt: [Saboia]
+  capital:
+    fr: [Chambéry]
+    en: [Chambéry]
+    de: [Chambéry]
+    es: [Chambéry]
+    pt: [Chambéry]
+  parent: FR-ARA
+  numericCode: '73'
+
+- id: FR-77
+  name:
+    fr: [Seine-et-Marne]
+    en: [Seine-et-Marne]
+    de: [Seine-et-Marne]
+    es: [Sena y Marne]
+    pt: [Sena e Marne]
+  capital:
+    fr: [Melun]
+    en: [Melun]
+    de: [Melun]
+    es: [Melun]
+    pt: [Melun]
+  parent: FR-IDF
+  numericCode: '77'
+
+- id: FR-76
+  name:
+    fr: [Seine-Maritime]
+    en: [Seine-Maritime]
+    de: [Seine-Maritime]
+    es: [Sena Marítimo]
+    pt: [Sena Marítimo]
+  capital:
+    fr: [Rouen]
+    en: [Rouen]
+    de: [Rouen]
+    es: [Ruan, Rouen]
+    pt: [Ruão, Rouen]
+  parent: FR-NOR
+  numericCode: '76'
+
+- id: FR-93
+  name:
+    fr: [Seine-Saint-Denis]
+    en: [Seine-Saint-Denis]
+    de: [Seine-Saint-Denis]
+    es: [Sena-San Denis]
+    pt: [Sena-Saint-Denis]
+  capital:
+    fr: [Bobigny]
+    en: [Bobigny]
+    de: [Bobigny]
+    es: [Bobigny]
+    pt: [Bobigny]
+  parent: FR-IDF
+  numericCode: '93'
+
+- id: FR-80
+  name:
+    fr: [Somme]
+    en: [Somme]
+    de: [Somme]
+    es: [Somme]
+    pt: [Somme]
+  capital:
+    fr: [Amiens]
+    en: [Amiens]
+    de: [Amiens]
+    es: [Amiens]
+    pt: [Amiens]
+  parent: FR-HDF
+  numericCode: '80'
+
+- id: FR-81
+  name:
+    fr: [Tarn]
+    en: [Tarn]
+    de: [Tarn]
+    es: [Tarn]
+    pt: [Tarn]
+  capital:
+    fr: [Albi]
+    en: [Albi]
+    de: [Albi]
+    es: [Albi]
+    pt: [Albi]
+  parent: FR-OCC
+  numericCode: '81'
+
+- id: FR-82
+  name:
+    fr: [Tarn-et-Garonne]
+    en: [Tarn-et-Garonne]
+    de: [Tarn-et-Garonne]
+    es: [Tarn y Garona]
+    pt: [Tarn e Garona]
+  capital:
+    fr: [Montauban]
+    en: [Montauban]
+    de: [Montauban]
+    es: [Montauban]
+    pt: [Montauban]
+  parent: FR-OCC
+  numericCode: '82'
+
+- id: FR-90
+  name:
+    fr: [Territoire de Belfort]
+    en: [Territoire de Belfort]
+    de: [Territoire de Belfort]
+    es: [Territorio de Belfort]
+    pt: [Território de Belfort]
+  capital:
+    fr: [Belfort]
+    en: [Belfort]
+    de: [Belfort]
+    es: [Belfort]
+    pt: [Belfort]
+  parent: FR-BFC
+  numericCode: '90'
+
+- id: FR-94
+  name:
+    fr: [Val-de-Marne]
+    en: [Val-de-Marne]
+    de: [Val-de-Marne]
+    es: [Valle del Marne]
+    pt: [Vale do Marne]
+  capital:
+    fr: [Créteil]
+    en: [Créteil]
+    de: [Créteil]
+    es: [Créteil]
+    pt: [Créteil]
+  parent: FR-IDF
+  numericCode: '94'
+
+- id: FR-95
+  name:
+    fr: [Val-d'Oise]
+    en: [Val-d'Oise]
+    de: [Val-d'Oise]
+    es: [Valle del Oise]
+    pt: [Val-d'Oise]
+  capital:
+    fr: [Pontoise]
+    en: [Pontoise]
+    de: [Pontoise]
+    es: [Pontoise]
+    pt: [Pontoise]
+  parent: FR-IDF
+  numericCode: '95'
+
+- id: FR-83
+  name:
+    fr: [Var]
+    en: [Var]
+    de: [Var]
+    es: [Var]
+    pt: [Var]
+  capital:
+    fr: [Toulon]
+    en: [Toulon]
+    de: [Toulon]
+    es: [Tolón, Toulon]
+    pt: [Toulon]
+  parent: FR-PAC
+  numericCode: '83'
+
+- id: FR-84
+  name:
+    fr: [Vaucluse]
+    en: [Vaucluse]
+    de: [Vaucluse]
+    es: [Vaucluse]
+    pt: [Vaucluse]
+  capital:
+    fr: [Avignon]
+    en: [Avignon]
+    de: [Avignon]
+    es: [Avignon]
+    pt: [Avignon]
+  parent: FR-PAC
+  numericCode: '84'
+
+- id: FR-85
+  name:
+    fr: [Vendée]
+    en: [Vendée]
+    de: [Vendée]
+    es: [Vandea]
+    pt: [Vendeia]
+  capital:
+    fr: [La Roche-sur-Yon]
+    en: [La Roche-sur-Yon]
+    de: [La Roche-sur-Yon]
+    es: [La Roche-sur-Yon]
+    pt: [La Roche-sur-Yon]
+  parent: FR-PDL
+  numericCode: '85'
+
+- id: FR-86
+  name:
+    fr: [Vienne]
+    en: [Vienne]
+    de: [Vienne]
+    es: [Vienne]
+    pt: [Vienne]
+  capital:
+    fr: [Poitiers]
+    en: [Poitiers]
+    de: [Poitiers]
+    es: [Poitiers]
+    pt: [Poitiers]
+  parent: FR-NAQ
+  numericCode: '86'
+
+- id: FR-88
+  name:
+    fr: [Vosges]
+    en: [Vosges]
+    de: [Vosges]
+    es: [Vosgos]
+    pt: [Vosges]
+  capital:
+    fr: [Épinal]
+    en: [Épinal]
+    de: [Épinal]
+    es: [Épinal]
+    pt: [Épinal]
+  parent: FR-GES
+  numericCode: '88'
+
+- id: FR-89
+  name:
+    fr: [Yonne]
+    en: [Yonne]
+    de: [Yonne]
+    es: [Yonne]
+    pt: [Yonne]
+  capital:
+    fr: [Auxerre]
+    en: [Auxerre]
+    de: [Auxerre]
+    es: [Auxerre]
+    pt: [Auxerre]
+  parent: FR-BFC
+  numericCode: '89'
+
+- id: FR-78
+  name:
+    fr: [Yvelines]
+    en: [Yvelines]
+    de: [Yvelines]
+    es: [Yvelines]
+    pt: [Yvelines]
+  capital:
+    fr: [Versailles]
+    en: [Versailles]
+    de: [Versailles]
+    es: [Versalles]
+    pt: [Versalhes]
+  parent: FR-IDF
+  numericCode: '78'
+
+- id: FR-ARA
+  name:
+    fr: [Auvergne-Rhône-Alpes]
+    en: [Auvergne-Rhône-Alpes]
+    de: [Auvergne-Rhône-Alpes]
+    es: [Auvernia-Ródano-Alpes]
+    pt: [Auvergne-Ródano-Alpes]
+  capital:
+    fr: [Lyon]
+    en: [Lyon]
+    de: [Lyon]
+    es: [Lyon]
+    pt: [Lyon]
+  parent: FR
+
+- id: FR-BFC
+  name:
+    fr: [Bourgogne-Franche-Comté]
+    en: [Burgundy-Franche-Comté]
+    de: [Burgund-Franche-Comté]
+    es: [Borgoña-Franco Condado]
+    pt: [Borgonha-Franco-Condado]
+  capital:
+    fr: [Dijon]
+    en: [Dijon]
+    de: [Dijon]
+    es: [Dijón]
+    pt: [Dijon]
+  parent: FR
+
+- id: FR-BRE
+  name:
+    fr: [Bretagne]
+    en: [Brittany]
+    de: [Bretagne]
+    es: [Bretaña]
+    pt: [Bretanha]
+  capital:
+    fr: [Rennes]
+    en: [Rennes]
+    de: [Rennes]
+    es: [Rennes]
+    pt: [Rennes]
+  parent: FR
+
+- id: FR-CVL
+  name:
+    fr: [Centre-Val de Loire]
+    en: [Centre-Val de Loire]
+    de: [Centre-Val de Loire]
+    es: [Centro-Valle de Loira]
+    pt: [Centro-Vale do Loire]
+  capital:
+    fr: [Orléans]
+    en: [Orléans]
+    de: [Orléans]
+    es: [Orléans]
+    pt: [Orléans]
+  parent: FR
+
+- id: FR-20R
+  name:
+    fr: [Corse]
+    en: [Corsica]
+    de: [Korsika]
+    es: [Córcega]
+    pt: [Córsega]
+  capital:
+    fr: [Ajaccio]
+    en: [Ajaccio]
+    de: [Ajaccio]
+    es: [Ajaccio]
+    pt: [Ajaccio]
+  parent: FR
+
+- id: FR-GES
+  name:
+    fr: [Grand Est]
+    en: [Grand Est]
+    de: [Grand Est]
+    es: [Gran Este]
+    pt: [Grande Leste]
+  capital:
+    fr: [Strasbourg]
+    en: [Strasbourg]
+    de: [Straßburg, Strasbourg]
+    es: [Estrasburgo]
+    pt: [Estrasburgo]
+  parent: FR
+
+- id: FR-HDF
+  name:
+    fr: [Hauts-de-France]
+    en: [Hauts-de-France]
+    de: [Hauts-de-France]
+    es: [Altos de Francia]
+    pt: [Alto da França]
+  capital:
+    fr: [Lille]
+    en: [Lille]
+    de: [Lille]
+    es: [Lille]
+    pt: [Lille]
+  parent: FR
+
+- id: FR-IDF
+  name:
+    fr: [Île-de-France]
+    en: [Île-de-France]
+    de: [Île-de-France]
+    es: [Isla de Francia]
+    pt: [Ilha de França]
+  capital:
+    fr: [Paris]
+    en: [Paris]
+    de: [Paris]
+    es: [París]
+    pt: [Paris]
+  parent: FR
+
+- id: FR-NOR
+  name:
+    fr: [Normandie]
+    en: [Normandy]
+    de: [Normandie]
+    es: [Normandía]
+    pt: [Normandia]
+  capital:
+    fr: [Rouen]
+    en: [Rouen]
+    de: [Rouen]
+    es: [Ruan, Rouen]
+    pt: [Ruão, Rouen]
+  parent: FR
+
+- id: FR-NAQ
+  name:
+    fr: [Nouvelle-Aquitaine]
+    en: [Nouvelle-Aquitaine]
+    de: [Nouvelle-Aquitaine]
+    es: [Nueva Aquitania]
+    pt: [Nova Aquitânia]
+  capital:
+    fr: [Bordeaux]
+    en: [Bordeaux]
+    de: [Bordeaux]
+    es: [Burdeos]
+    pt: [Bordéus]
+  parent: FR
+
+- id: FR-OCC
+  name:
+    fr: [Occitanie]
+    en: [Occitanie]
+    de: [Okzitanien]
+    es: [Occitania]
+    pt: [Occitânia]
+  capital:
+    fr: [Toulouse]
+    en: [Toulouse]
+    de: [Toulouse]
+    es: [Toulouse]
+    pt: [Toulouse]
+  parent: FR
+
+- id: FR-PDL
+  name:
+    fr: [Pays de la Loire]
+    en: [Pays de la Loire]
+    de: [Pays de la Loire]
+    es: [País del Loira]
+    pt: [País do Loire]
+  capital:
+    fr: [Nantes]
+    en: [Nantes]
+    de: [Nantes]
+    es: [Nantes]
+    pt: [Nantes]
+  parent: FR
+
+- id: FR-PAC
+  name:
+    fr: [Provence-Alpes-Côte d'Azur]
+    en: [Provence-Alpes-Côte d'Azur]
+    de: [Provence-Alpes-Côte d'Azur]
+    es: [Provenza-Alpes-Costa Azul]
+    pt: [Provença-Alpes-Costa Azul]
+  capital:
+    fr: [Marseille]
+    en: [Marseille]
+    de: [Marseille]
+    es: [Marsella]
+    pt: [Marselha]
+  parent: FR

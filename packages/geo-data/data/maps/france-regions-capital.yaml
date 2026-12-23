@@ -1,0 +1,18 @@
+id: FRANCE_REGIONS_CAPITAL
+group: FRANCE
+answer: capital
+outline: france-departments
+name:
+  fr: Capitale des régions de France
+  en: France regions' capital
+  de: Hauptstadt der Regionen Frankreichs
+  es: Capital de las regiones de Francia
+  pt: Capital das regiões da França
+description:
+  fr: Chefs-lieux des 13 régions de France métropolitaine
+  en: Capitals of the 13 regions of metropolitan France
+  de: Hauptstadt der 13 Regionen von Metropolitan-Frankreich
+  es: Capital de las 13 regiones de Francia metropolitana
+  pt: Capital das 13 regiões da França metropolitana
+tags: [FRANCE, CITIES, EUROPE]
+territoriesFrom: FRANCE_REGIONS
