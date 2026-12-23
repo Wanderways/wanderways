@@ -11,6 +11,7 @@ const LANGUAGE = ($localize.locale ?? 'en').slice(0, 2) as SiteLanguage;
 /** First part of the address of each section, such as `cartes`. Never change a published one: links would break. */
 export const MAPS_PATH = addresses.maps[LANGUAGE];
 export const CREDITS_PATH = addresses.credits[LANGUAGE];
+export const ABOUT_PATH = addresses.about[LANGUAGE];
 
 /** Address of a map, for the router. */
 export function mapLink(slug: string): string[] {
