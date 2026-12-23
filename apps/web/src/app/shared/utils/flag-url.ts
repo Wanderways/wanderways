@@ -1,14 +1,7 @@
-const REGIONAL_FLAGS: Record<string, string> = {
-  FR: './assets/maps/flags/FRANCE_DEPARTMENTS/flag_',
-  JP: './assets/maps/flags/JAPAN_PREFECTURES/flag_'
-};
-
-/** Countries have two letters (FR), and the territories inside them more (FR-01). */
+/** Countries (FR) come from the flag-icons package, and the territories inside them (FR-01) from this site. */
 export function flagUrl(territoryId: string): string {
-  const [country, subdivision] = territoryId.split('-');
-  return subdivision
-    ? `${REGIONAL_FLAGS[country]}${territoryId}.svg`
-    : `./assets/flags/${country.toLowerCase()}.svg`;
+  const isCountry = !territoryId.includes('-');
+  return `./assets/flags/${isCountry ? territoryId.toLowerCase() : territoryId}.svg`;
 }
 
 /** The flag shown next to the name of a map. */

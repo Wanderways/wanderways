@@ -74,6 +74,11 @@ const navLink: NavLink[] = [
 
 const footerLinks: NavLink[] = [
   {
+    link: "/credits",
+    label: $localize`:@@credits-title:Sources and credits`,
+    disabled: false
+  },
+  {
     link: "/learn-more",
     label: $localize`:@@sidenav-learn-more:Learn more`,
     disabled: true

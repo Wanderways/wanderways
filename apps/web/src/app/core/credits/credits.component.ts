@@ -1,0 +1,34 @@
+import { HttpClient } from '@angular/common/http';
+import { Component } from '@angular/core';
+import { MapSummary } from '@wanderways/geo-data';
+import { Observable } from 'rxjs';
+import { map, shareReplay } from 'rxjs/operators';
+
+import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
+import { CODE, COUNTRY_FLAGS, FlagCredit, FONTS, OUTLINES, PICTURES } from './credits';
+
+@Component({
+  selector: 'app-credits',
+  templateUrl: './credits.component.html',
+  styleUrls: ['./credits.component.scss']
+})
+export class CreditsComponent {
+  readonly pictures = PICTURES;
+  readonly outlines = OUTLINES;
+  readonly countryFlags = COUNTRY_FLAGS;
+  readonly fonts = FONTS;
+  readonly code = CODE;
+
+  readonly flags$: Observable<FlagCredit[]> = this.http.get<FlagCredit[]>('./assets/flags/credits.json');
+
+  private readonly maps$ = this.mapCatalogService.getMaps$().pipe(shareReplay(1));
+  /** Maps that play on the same territories share their sources: only the first one is listed. */
+  readonly listedMaps$ = this.maps$.pipe(map(maps => maps.filter(({ answer }) => answer === 'name')));
+  readonly mapNames$ = this.maps$.pipe(map(namesById));
+
+  constructor(private http: HttpClient, private mapCatalogService: MapCatalogService) { }
+}
+
+function namesById(maps: readonly MapSummary[]): Record<string, string> {
+  return Object.fromEntries(maps.map(({ id, name }) => [id, name]));
+}

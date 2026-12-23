@@ -1,0 +1,69 @@
+<h1 i18n="@@credits-title">Sources and credits</h1>
+<p i18n="@@credits-intro">Wanderways is free and open source. It is built on the work of others: here is where everything comes from.</p>
+
+<section>
+  <h2 i18n="@@credits-territories">Lists of territories</h2>
+  <ul>
+    <li *ngFor="let map of listedMaps$ | async">
+      {{ map.name }} :
+      <ng-container *ngFor="let source of map.sources; last as last"><a [href]="source.url">{{ source.label }}</a>{{ last ? '' : ', ' }}</ng-container>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2 i18n="@@credits-outlines">Map outlines</h2>
+  <p i18n="@@credits-outlines-note">Simplified and laid out for the game.</p>
+  <ul>
+    <li *ngFor="let source of outlines">
+      <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: source }"></ng-container>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2 i18n="@@credits-pictures">Pictures of the maps</h2>
+  <p i18n="@@credits-pictures-note">These photos were cropped and assembled. The picture made from CC BY-SA photos is shared under the same license.</p>
+  <ul *ngIf="mapNames$ | async as names">
+    <li *ngFor="let picture of pictures">
+      {{ names[picture.mapId] }} :
+      <ng-container [ngTemplateOutlet]="credit"
+        [ngTemplateOutletContext]="{ $implicit: { name: picture.author, url: picture.url, license: picture.license } }"></ng-container>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2 i18n="@@credits-fonts">Code and fonts</h2>
+  <ul>
+    <li><ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: code }"></ng-container></li>
+    <li *ngFor="let font of fonts">
+      <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: font }"></ng-container>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2 i18n="@@credits-flags">Flags</h2>
+  <p>
+    <ng-container i18n="@@credits-country-flags">Countries:</ng-container>&ngsp;
+    <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: countryFlags }"></ng-container>
+  </p>
+  <p i18n="@@credits-regional-flags">The flags of French departments and Japanese prefectures come from Wikimedia Commons, unchanged. Many French departments have no official flag: theirs is a proposal.</p>
+  <ul class="flags">
+    <li *ngFor="let flag of flags$ | async">
+      <img src="./assets/flags/{{ flag.territories[0] }}.svg" alt="" loading="lazy">
+      <span>
+        <a [href]="flag.url">{{ flag.title }}</a><br>
+        {{ flag.author }},
+        <a *ngIf="flag.licenseUrl; else plain" [href]="flag.licenseUrl">{{ flag.license }}</a>
+        <ng-template #plain>{{ flag.license }}</ng-template>
+      </span>
+    </li>
+  </ul>
+</section>
+
+<ng-template #credit let-source>
+  <a [href]="source.url">{{ source.name }}</a>
+  (<a [href]="source.license.url">{{ source.license.name }}</a>)
+</ng-template>
