@@ -13,6 +13,7 @@ import { SnackbarService } from 'src/app/shared/services/snackbar.service';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { EndScreenChoice, EndScreenComponent, FinishedGame } from './end-screen/end-screen.component';
 import { isOver, TimeTrialService } from './time-trial.service';
+import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { windowWidth } from 'src/app/shared/utils/window-width';
 
 const BLINK_MS = 1200;
@@ -51,7 +52,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     private snackbarService: SnackbarService,
     private dialog: MatDialog,
     private route: ActivatedRoute,
-    private router: Router) { }
+    private router: Router,
+    private pageMeta: PageMetaService) { }
 
   ngOnInit(): void {
     setTimeout(() => this.headerDisplayService.setPosition("relative"));
@@ -151,6 +153,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   private startOn(loaded: ExportedMap) {
+    this.pageMeta.describe({ section: 'maps', title: loaded.name, description: describeGame(loaded), slugs: loaded.slugs });
     this.map = loaded;
     this.selected = undefined;
     this.missed = [];
@@ -162,4 +165,10 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.blinking = territoryIds;
     this.blinkTimeout = window.setTimeout(() => this.blinking = [], BLINK_MS);
   }
+}
+
+/** The description of the map, then what the game asks. */
+function describeGame({ description }: ExportedMap): string {
+  const sentence = /[.!?]$/.test(description) ? description : `${description}.`;
+  return `${sentence} ${$localize`:@@page-map-description:Name them all from memory before the time runs out.`}`;
 }

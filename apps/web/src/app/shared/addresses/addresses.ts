@@ -6,12 +6,21 @@ type Section = keyof typeof addresses;
 export const SITE_LANGUAGES = Object.keys(addresses.maps) as SiteLanguage[];
 
 /** The language of this build of the site: Angular makes one per language. */
-const LANGUAGE = ($localize.locale ?? 'en').slice(0, 2) as SiteLanguage;
+export const LANGUAGE = ($localize.locale ?? 'en').slice(0, 2) as SiteLanguage;
 
 /** First part of the address of each section, such as `cartes`. Never change a published one: links would break. */
 export const MAPS_PATH = addresses.maps[LANGUAGE];
 export const CREDITS_PATH = addresses.credits[LANGUAGE];
 export const ABOUT_PATH = addresses.about[LANGUAGE];
+
+/** A section of the site, or its home page. */
+export type PageSection = Section | 'home';
+
+/** Address of a page in a language, such as `/fr/cartes/france`. A map or group also needs its slug in that language. */
+export function pageAddress(language: SiteLanguage, section: PageSection, slug?: string): string {
+  const parts = section === 'home' ? [] : [addresses[section][language], ...(slug ? [slug] : [])];
+  return `/${language}/${parts.join('/')}`;
+}
 
 /** Address of a map, for the router. */
 export function mapLink(slug: string): string[] {

@@ -7,6 +7,7 @@ import { distinctUntilChanged, map, shareReplay, switchMap, tap } from 'rxjs/ope
 import { mapLink } from 'src/app/shared/addresses/addresses';
 import { HeaderDisplayService } from 'src/app/shared/services/header-display.service';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
+import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
 
 /** The maps about the same place, such as France: choose one, explore it, and start a game. */
@@ -21,6 +22,7 @@ export class MapGroupPageComponent implements OnInit, OnDestroy {
 
   readonly group$: Observable<ExportedMapGroup | undefined> = this.route.paramMap.pipe(
     switchMap(params => this.mapCatalogService.getGroup$(params.get('slug') ?? '')),
+    tap(group => group && this.pageMeta.describe({ section: 'maps', title: group.name, description: group.description, slugs: group.slugs })),
     shareReplay(1)
   );
 
@@ -44,7 +46,8 @@ export class MapGroupPageComponent implements OnInit, OnDestroy {
   constructor(
     private mapCatalogService: MapCatalogService,
     private headerDisplayService: HeaderDisplayService,
-    private route: ActivatedRoute) { }
+    private route: ActivatedRoute,
+    private pageMeta: PageMetaService) { }
 
   ngOnInit(): void {
     setTimeout(() => this.headerDisplayService.setPosition("fixed"));
