@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NavLink } from '../../utils/NavLink.interface';
 
 
@@ -6,6 +6,7 @@ import { NavLink } from '../../utils/NavLink.interface';
   selector: 'app-sidenav-link-list',
   templateUrl: './sidenav-link-list.component.html',
   styleUrls: ['./sidenav-link-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SidenavLinkListComponent {

@@ -11,7 +11,7 @@ import { SnackbarService } from 'src/app/shared/services/snackbar.service';
 import { EndScreenComponent } from './end-screen/end-screen.component';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { TimeTrialComponent } from './time-trial.component';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 const territory = (id: string, name: string) => ({ id, name, answers: [name], areas: [id] });
 
@@ -43,7 +43,7 @@ describe('TimeTrialComponent', () => {
         { provide: SnackbarService, useValue: snackbar },
         { provide: Router, useValue: router },
         { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'loires' })) } },
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting()
       ]
     });

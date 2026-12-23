@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MapSummary } from '@wanderways/geo-data';
 import { Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
@@ -11,6 +11,7 @@ import { CODE, COUNTRY_FLAGS, FlagCredit, FONTS, OUTLINES, PICTURES } from './cr
   selector: 'app-credits',
   templateUrl: './credits.component.html',
   styleUrls: ['./credits.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class CreditsComponent {

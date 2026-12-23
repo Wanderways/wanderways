@@ -1,4 +1,4 @@
-import { Component, EventEmitter, HostBinding, Input, OnInit, Output, SimpleChanges, OnChanges } from '@angular/core';
+import { Component, EventEmitter, HostBinding, Input, OnInit, Output, SimpleChanges, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { Tag } from '../../interfaces/tag.interface';
 import { TagGroup } from '../../interfaces/tag-group.interface';
 
@@ -7,6 +7,7 @@ import { TagGroup } from '../../interfaces/tag-group.interface';
   selector: 'app-tag-displayer[displayed][tagList][tagGroupList]',
   templateUrl: './tag-displayer.component.html',
   styleUrls: ['./tag-displayer.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TagDisplayerComponent implements OnInit, OnChanges {

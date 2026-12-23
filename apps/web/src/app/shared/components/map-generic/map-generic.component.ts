@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnChanges, Output, EventEmitter, ViewChild, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, Input, OnChanges, Output, EventEmitter, ViewChild, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { ExportedTerritory } from '@wanderways/geo-data';
 import { MapSvg } from '../../interfaces/maps_svg.interface';
 import { MapSvgService } from '../../services/map-svg/map-svg.service';
@@ -9,6 +9,7 @@ import { pan, zoom, resetTransform, Coordinates } from './mapTransformUtils/inde
   selector: 'app-map-generic',
   templateUrl: './map-generic.component.html',
   styleUrls: ['./map-generic.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MapGenericComponent implements OnChanges {

@@ -7,7 +7,7 @@ import { of } from 'rxjs';
 
 import { ComponentsModule } from 'src/app/shared/components/components.module';
 import { MapGroupPageComponent } from './map-group-page.component';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 const summary = (id: string, slug: string, name: string, source: string): MapSummary => ({
   id, slug, name, group: 'JAPAN', answer: 'name', outline: 'japan', description: '', tags: [], territoryCount: 47,
@@ -32,7 +32,7 @@ describe('MapGroupPageComponent', () => {
       imports: [ComponentsModule, RouterTestingModule],
       providers: [
         { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'japan' })) } },
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting()
       ]
     });

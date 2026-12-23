@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ExportedMap, ExportedMapGroup, ExportedTerritory, MapSummary } from '@wanderways/geo-data';
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
@@ -14,6 +14,7 @@ import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
   selector: 'app-map-group-page',
   templateUrl: './map-group-page.component.html',
   styleUrls: ['./map-group-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MapGroupPageComponent implements OnInit, OnDestroy {

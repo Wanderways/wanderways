@@ -8,7 +8,7 @@ import { MatRippleModule } from '@angular/material/core';
 import { MatDialogModule as MatDialogModule } from '@angular/material/dialog';
 import { MatSelectModule as MatSelectModule } from '@angular/material/select';
 import { CoreModule } from './core/core.module';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBarModule as MatSnackBarModule } from '@angular/material/snack-bar';
 import { LayoutModule } from './shared/layout/layout.module';
@@ -34,7 +34,7 @@ const matModules = [
     ReactiveFormsModule,
     ...matModules,
   ],
-  providers: [provideHttpClient()],
+  providers: [provideHttpClient(withXhr())],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

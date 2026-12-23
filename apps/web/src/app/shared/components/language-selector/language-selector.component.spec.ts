@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 
 import { FilterLanguagePipe, LanguageSelectorComponent } from './language-selector.component';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 describe('LanguageSelectorComponent', () => {
   let fixture: ComponentFixture<LanguageSelectorComponent>;
@@ -13,7 +13,7 @@ describe('LanguageSelectorComponent', () => {
     TestBed.configureTestingModule({
       declarations: [LanguageSelectorComponent],
       imports: [FilterLanguagePipe],
-      providers: [{ provide: Router, useValue: router }, provideHttpClient(), provideHttpClientTesting()]
+      providers: [{ provide: Router, useValue: router }, provideHttpClient(withXhr()), provideHttpClientTesting()]
     });
     fixture = TestBed.createComponent(LanguageSelectorComponent);
     fixture.detectChanges();

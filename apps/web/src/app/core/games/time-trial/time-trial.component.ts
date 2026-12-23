@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TimeTrial } from '@wanderways/game-core';
@@ -21,6 +21,7 @@ const BLINK_MS = 1200;
   templateUrl: './time-trial.component.html',
   styleUrls: ['./time-trial.component.scss'],
   providers: [TimeTrialService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TimeTrialComponent implements OnInit, OnDestroy {
