@@ -4,16 +4,16 @@
 
 ## En bref (23 décembre 2026)
 
-Étapes 1 à 3 du plan faites, étape 4 en cours. **On peut jouer une partie complète** depuis l'accueil ou la page Cartes, dans les 5 langues. Il manque surtout le bouton d'abandon et l'écran de fin.
+Étapes 1 à 4 du plan faites. **On peut jouer une partie du début à la fin** dans les 5 langues : abandon, écran de fin, exploration de la carte. Il reste la page de crédits (#16), puis la mise en ligne (#20).
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
 ## Ce qui marche
 
 - `npm ci` et le build des 5 langues, avec Node 18.
-- Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, confirmation avant de fermer la page.
+- Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, confirmation avant de quitter la page.
 - Les données (`packages/geo-data`) : 12 cartes et 427 territoires valides, un JSON par carte et par langue.
-- La CI sur chaque pull request : contrôle des données, tests, build.
+- La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome.
 
 ## Ce qui est cassé
 
@@ -22,7 +22,6 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 | # | Problème | Origine |
 |---|---|---|
 | [#15](https://github.com/Wanderways/wanderways/issues/15) | Drapeaux des groupes de cartes introuvables, et titres `[object Object]`, sur la page d'une carte (`/sightseeing`). | `maps_groups.json`, pas encore dans `geo-data` |
-| [#12](https://github.com/Wanderways/wanderways/issues/12) | En jeu, sur un écran de 900 px de haut, le champ de saisie est en partie sous le bas de la fenêtre et le message « déjà trouvé » le recouvre. | Mise en page de 2023 |
 | [#17](https://github.com/Wanderways/wanderways/issues/17) | Build de 153 Mo (474 avant le retrait des photos sources) : les images restent copiées dans les 5 langues. | Assets copiés 5 fois |
 
 ### API
@@ -41,7 +40,6 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 ## Ce qui n'a jamais été fait (périmètre V1)
 
-- Fin de partie : le minuteur s'arrête sans rien déclencher, l'écran de fin est vide, pas de bouton d'abandon.
 - API de partie : seul `/gamemod/start` existe. Manquent `save-entry`, `give-up`, `timeout` et l'enregistrement des statistiques.
 - Affichage de l'average awareness (la lecture existe côté API, rien ne l'alimente).
 - Cartes : 3 tracés SVG existent (départements, préfectures du Japon, pays ISO). Ils couvrent les 12 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
@@ -56,7 +54,7 @@ Aucun travail important hors de `main`. Restent `origin/WAN-45` (3 commits de st
 1. ✅ Contexte dans `main`, ancienne CI retirée.
 2. ✅ Monorepo et données.
 3. ✅ Règles du jeu extraites et réparées (`packages/game-core`), avec le contrôle du sens des dépendances en CI.
-4. Une partie complète sur les départements : [milestone 1](https://github.com/Wanderways/wanderways/milestone/1).
+4. ✅ Une partie complète sur les départements : [milestone 1](https://github.com/Wanderways/wanderways/milestone/1).
 5. Les 8 cartes, les crédits, la mise en ligne : [milestone 2](https://github.com/Wanderways/wanderways/milestone/2).
 6. Mise à jour d'Angular : [milestone 3](https://github.com/Wanderways/wanderways/milestone/3).
 7. Référencement et domaine : [milestone 4](https://github.com/Wanderways/wanderways/milestone/4).
