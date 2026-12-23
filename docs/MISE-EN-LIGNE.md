@@ -1,0 +1,16 @@
+# Mise en ligne
+
+La CI publie le site sur Cloudflare Pages (`adr/0002-cloudflare-pages.md`) une fois les tests passés : `main` sur `wanderways.pages.dev`, chaque pull request sur `pr-<numéro>.wanderways.pages.dev`. Sans la variable `CLOUDFLARE_ACCOUNT_ID`, cette étape est sautée.
+
+## À faire une seule fois
+
+1. Se connecter à Cloudflare : `npx wrangler@4 login` (Node 22 ou plus).
+2. Créer le projet : `npx wrangler@4 pages project create wanderways --production-branch=main`. L'adresse obtenue s'affiche ; si ce n'est pas `wanderways.pages.dev`, la corriger dans `.github/workflows/ci.yml`.
+3. Créer un jeton dans Cloudflare, *My Profile > API Tokens > Create Token > Custom token*, avec la seule permission **Account, Cloudflare Pages, Edit**, limitée à ce compte.
+4. Donner les deux valeurs à GitHub, depuis le dépôt :
+   - `gh secret set CLOUDFLARE_API_TOKEN` (la commande demande le jeton, qui ne s'affiche pas)
+   - `gh variable set CLOUDFLARE_ACCOUNT_ID` (l'identifiant s'affiche avec `npx wrangler@4 whoami`)
+
+## Comment le site répond
+
+`apps/web/scripts/prepare-hosting.mjs` complète le site construit : la racine envoie vers la langue du navigateur, chaque adresse a sa page, et les moteurs de recherche sont tenus à l'écart. Une nouvelle route de l'application s'ajoute dans ce script.
