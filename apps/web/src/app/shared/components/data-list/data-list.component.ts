@@ -1,10 +1,11 @@
-import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ExportedTerritory } from '@wanderways/geo-data';
 
 @Component({
   selector: 'app-data-list[territories]',
   templateUrl: './data-list.component.html',
   styleUrls: ['./data-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DataListComponent implements OnChanges {

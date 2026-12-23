@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { minutesAndSeconds } from '../../utils/minutes-and-seconds';
 
 const STAGES = [
@@ -12,6 +12,7 @@ const STAGES = [
   selector: 'app-timer[durationMs][remainingMs]',
   templateUrl: './timer.component.html',
   styleUrls: ['./timer.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TimerComponent {

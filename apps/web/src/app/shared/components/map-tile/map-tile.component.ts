@@ -1,4 +1,4 @@
-import { Component, HostBinding, Input } from '@angular/core';
+import { Component, HostBinding, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ImgLoaderComponent } from '../img-loader/img-loader.component';
 import { RouterModule } from '@angular/router';
 import { MapSummary } from '@wanderways/geo-data';
@@ -12,6 +12,7 @@ import { mapFlagUrl } from '../../utils/flag-url';
   ],
   selector: 'article[app-map-tile][map]',
   templateUrl: './map-tile.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./map-tile.component.scss']
 })
 export class MapTileComponent {

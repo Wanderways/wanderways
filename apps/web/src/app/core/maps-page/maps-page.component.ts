@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ExportedMapGroup, MapSummary } from '@wanderways/geo-data';
 import { Observable } from 'rxjs';
 
@@ -10,6 +10,7 @@ import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
   selector: 'app-maps-page',
   templateUrl: './maps-page.component.html',
   styleUrls: ['./maps-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MapsPageComponent {

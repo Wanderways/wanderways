@@ -1,10 +1,11 @@
-import { Component, Input, HostBinding, ElementRef, ViewChild } from '@angular/core';
+import { Component, Input, HostBinding, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   standalone: true,
   selector: 'img-loader',
   templateUrl: 'img-loader.component.html',
   styleUrls: ['img-loader.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     '[class.loaded]': 'imageLoaded'
   }

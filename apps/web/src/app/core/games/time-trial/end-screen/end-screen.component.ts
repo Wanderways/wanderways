@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { elapsedMs, TimeTrial } from '@wanderways/game-core';
 import { ExportedTerritory } from '@wanderways/geo-data';
@@ -17,6 +17,7 @@ export type EndScreenChoice = 'play-again' | 'back-to-maps' | 'see-map';
   selector: 'app-end-screen',
   templateUrl: './end-screen.component.html',
   styleUrls: ['./end-screen.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class EndScreenComponent {

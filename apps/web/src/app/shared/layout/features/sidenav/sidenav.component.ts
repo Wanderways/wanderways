@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { SidenavService } from '../../data-access/sidenav.service';
 import { NavLink } from '../../utils/NavLink.interface';
 import { ABOUT_PATH, CREDITS_PATH, MAPS_PATH } from 'src/app/shared/addresses/addresses';
@@ -8,6 +8,7 @@ import { environment } from 'src/environments/environment';
   selector: 'app-sidenav',
   templateUrl: './sidenav.component.html',
   styleUrls: ['./sidenav.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SidenavComponent {
