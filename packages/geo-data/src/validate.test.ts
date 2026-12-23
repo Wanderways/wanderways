@@ -21,6 +21,7 @@ const map = (extra: object = {}): MapDefinition => ({
   description: everywhere('A map'),
   tags: [],
   sharedAnswers: [],
+  listed: true,
   sources: [{ label: 'Source', url: 'https://example.com' }],
   territories: ['A', 'B'],
   ...extra,

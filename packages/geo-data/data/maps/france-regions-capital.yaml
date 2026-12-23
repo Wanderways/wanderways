@@ -1,5 +1,6 @@
 id: FRANCE_REGIONS_CAPITAL
 group: FRANCE
+listed: false
 answer: capital
 outline: france-departments
 name:

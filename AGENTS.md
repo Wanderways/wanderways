@@ -41,10 +41,8 @@ npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
 ## Pièges
 
 - Le site lit l'export de `geo-data` : relance `npm run build:data` après avoir modifié un YAML (`npm start` et `npm run build` le font).
-- L'accueil et la page Cartes appellent encore l'ancienne API, donc restent vides.
 - Rien ne va directement sur `main` : une branche et une pull request par changement, fusionnée par Arno.
 - Commits au format conventionnel (`git-conventional-commits.yaml`).
-- En dev, `apps/web/src/environments/environment.ts` pointe sur une IP locale de 2023.
 
 ## Méthode
 

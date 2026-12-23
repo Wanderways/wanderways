@@ -34,6 +34,8 @@ const mapBase = {
   description: translation,
   tags: z.array(text),
   sharedAnswers: z.array(text).default([]),
+  /** Maps that are not listed can only be opened by their address. */
+  listed: z.boolean().default(true),
 };
 
 /** A map either lists its territories or reuses those of another map. */

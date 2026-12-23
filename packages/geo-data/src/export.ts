@@ -30,9 +30,14 @@ export function exportFiles(data: GeoData): Record<string, unknown> {
   const atlas = new Atlas(data);
   const files: Record<string, unknown> = {};
   for (const language of LANGUAGES) {
-    const maps = data.maps.map((map) => exportMap(atlas, map, language));
-    files[`${language}/maps.json`] = maps.map(({ territories, ...summary }): MapSummary => summary);
-    for (const map of maps) files[`${language}/maps/${map.id}.json`] = map;
+    const catalogue: MapSummary[] = [];
+    for (const map of data.maps) {
+      const exported = exportMap(atlas, map, language);
+      files[`${language}/maps/${map.id}.json`] = exported;
+      const { territories, ...summary } = exported;
+      if (map.listed) catalogue.push(summary);
+    }
+    files[`${language}/maps.json`] = catalogue;
   }
   return files;
 }

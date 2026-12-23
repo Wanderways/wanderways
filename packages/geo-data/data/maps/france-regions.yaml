@@ -1,5 +1,6 @@
 id: FRANCE_REGIONS
 group: FRANCE
+listed: false
 answer: name
 outline: france-departments
 name:
