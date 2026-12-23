@@ -1,0 +1,61 @@
+# Map groups: the maps about the same place, presented together on one page.
+# `flag` is the id of the territory whose flag represents the group; without one, a globe is shown.
+- id: FRANCE
+  flag: FR
+  slug:
+    fr: france
+    en: france
+    de: frankreich
+    es: francia
+    pt: franca
+  name:
+    fr: France
+    en: France
+    de: Frankreich
+    es: Francia
+    pt: França
+  description:
+    fr: Les 101 départements de la France, en métropole et outre-mer, et leurs chefs-lieux.
+    en: The 101 departments of France, in mainland France and overseas, and their chief towns.
+    de: Die 101 Departements Frankreichs, im Mutterland und in Übersee, und ihre Hauptstädte.
+    es: Los 101 departamentos de Francia, metropolitanos y de ultramar, y sus sedes.
+    pt: Os 101 departamentos da França, metropolitanos e ultramarinos, e as suas sedes.
+- id: JAPAN
+  flag: JP
+  slug:
+    fr: japon
+    en: japan
+    de: japan
+    es: japon
+    pt: japao
+  name:
+    fr: Japon
+    en: Japan
+    de: Japan
+    es: Japón
+    pt: Japão
+  description:
+    fr: Les 47 préfectures du Japon et leurs capitales.
+    en: The 47 prefectures of Japan and their capitals.
+    de: Die 47 Präfekturen Japans und ihre Hauptstädte.
+    es: Las 47 prefecturas de Japón y sus capitales.
+    pt: As 47 prefeituras do Japão e as suas capitais.
+- id: WORLD
+  slug:
+    fr: monde
+    en: world
+    de: welt
+    es: mundo
+    pt: mundo
+  name:
+    fr: Monde
+    en: World
+    de: Welt
+    es: Mundo
+    pt: Mundo
+  description:
+    fr: Les pays du monde et leurs capitales, selon la norme ISO 3166 ou selon l'ONU.
+    en: The countries of the world and their capitals, according to the ISO 3166 standard or to the UN.
+    de: Die Länder der Welt und ihre Hauptstädte, nach der Norm ISO 3166 oder nach der UNO.
+    es: Los países del mundo y sus capitales, según la norma ISO 3166 o según la ONU.
+    pt: Os países do mundo e as suas capitais, segundo a norma ISO 3166 ou segundo a ONU.

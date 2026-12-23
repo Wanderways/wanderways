@@ -19,10 +19,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 ### Front
 
-| # | Problème | Origine |
-|---|---|---|
-| [#15](https://github.com/Wanderways/wanderways/issues/15) | Drapeaux des groupes de cartes introuvables, et titres `[object Object]`, sur la page d'une carte (`/sightseeing`). | `maps_groups.json`, pas encore dans `geo-data` |
-| [#17](https://github.com/Wanderways/wanderways/issues/17) | Build de 101 Mo (474 en 2023) : les images restent copiées dans les 5 langues. | Assets copiés 5 fois |
+Rien de connu.
 
 ### API
 
@@ -47,7 +44,11 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 ## Branches
 
-Aucun travail important hors de `main`. Restent `origin/WAN-45` (3 commits de style, dont les équivalents sont dans `main`) et `origin/headerRefa` (1 commit sur l'en-tête, février 2023).
+Aucun travail important hors de `main`.
+
+- Déjà fusionnées, à supprimer : `WAN-47`, `againstClock`, `gameModeRefactoring`.
+- `WAN-45` (3 commits de style, dont les équivalents sont dans `main`) et `headerRefa` (1 commit sur l'en-tête, février 2023).
+- `docs/credits-research` (1 commit) : première version de `CREDITS.md`, reprise et complétée dans `main` (#16).
 
 ## Plan de travail (validé par Arno le 2026-12-23)
 
@@ -88,6 +89,8 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **Langue du dépôt** : code, commits, pull requests et README en anglais ; glossaire, ADR et docs de travail en français.
 
 - **Règles du contre la montre** : voir `REGLES.md`.
+- **Groupes de cartes** (2026-12-23) : chaque lieu (France, Japon, Monde) a sa page, comme `/fr/cartes/france`, dans la même rubrique que les cartes. Les tuiles mènent toujours directement au jeu ; la page Cartes mène aux groupes. Sur la page d'un groupe, un bouton par mode de jeu remplace la fenêtre de lancement de la maquette, tant qu'il n'y a qu'un mode.
+- **Maquettes** : les captures de `docs/design/`, choisies par Arno, font référence (voir `DESIGN.md`).
 
 ## Journal
 
@@ -116,3 +119,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-23** : images et données publiées une seule fois, dans `/assets`, pour les 5 langues (#17). Le site passe de 83 à 19 Mo.
 - **2026-12-23** : la CI envoie le code et la couverture des tests à SonarQube Cloud (#37), sur `main` et chaque pull request. Réglages dans `sonar-project.properties`.
 - **2026-12-23** : page « En savoir plus » (règles, données, participation), et mesure d'audience par Cloudflare Web Analytics (#21). Polices hébergées par le site : un test vérifie que le site construit ne contacte aucun autre serveur et n'enregistre rien (Cloudflare ajoute sa mesure au déploiement). Si le jeu garde un jour des résultats (#28), cette page est à mettre à jour.
+- **2026-12-23** : page d'un groupe de cartes, d'après la maquette `Consultation-1` (#15). Les groupes passent dans `geo-data` (`map-groups.yaml`), l'ancienne page `/sightseeing` et `maps_groups.json` sont supprimés. Chaque groupe montre ses cartes, la carte à explorer et la source de sa liste de territoires. Arno a choisi dans Figma les maquettes de référence, rangées dans `docs/design/`. **Textes de présentation des groupes écrits par l'agent, à relire** avec les traductions (#18).

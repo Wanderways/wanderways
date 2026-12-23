@@ -40,7 +40,9 @@ function mapProblems(atlas: Atlas, map: MapDefinition): string[] {
   if (!owner) return ['reuses the territories of a map that does not list any'];
 
   const tagIds = atlas.data.tags.tags.map((tag) => tag.id);
+  const groupIds = atlas.data.mapGroups.map((group) => group.id);
   const problems = [
+    ...(groupIds.includes(map.group) ? [] : [`unknown group ${map.group}`]),
     ...duplicates(owner.territories).map((id) => `lists ${id} twice`),
     ...owner.territories.filter((id) => !atlas.territory(id)).map((id) => `unknown territory ${id}`),
     ...map.tags.filter((tag) => !tagIds.includes(tag)).map((tag) => `unknown tag ${tag}`),
@@ -66,9 +68,16 @@ export function validate(data: GeoData): string[] {
   const structural = [
     ...duplicates(data.territories.map(({ id }) => id)).map((id) => `territory ${id} is defined twice`),
     ...duplicates(data.maps.map(({ id }) => id)).map((id) => `map ${id} is defined twice`),
+    ...duplicates(data.mapGroups.map(({ id }) => id)).map((id) => `group ${id} is defined twice`),
+    // Groups and maps share the same section of the site.
     ...LANGUAGES.flatMap((language) =>
-      duplicates(data.maps.map(({ slug }) => slug[language])).map((slug) => `slug ${slug} (${language}) is used twice`),
+      duplicates([...data.maps, ...data.mapGroups].map(({ slug }) => slug[language])).map(
+        (slug) => `slug ${slug} (${language}) is used twice`,
+      ),
     ),
+    ...data.mapGroups
+      .filter(({ id }) => !data.maps.some((map) => map.group === id && map.listed))
+      .map(({ id }) => `group ${id} has no listed map`),
     ...data.territories
       .filter(({ parent }) => parent && !atlas.territory(parent))
       .map(({ id, parent }) => `territory ${id} has an unknown parent ${parent}`),

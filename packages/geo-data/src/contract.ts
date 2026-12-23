@@ -33,3 +33,18 @@ export interface ExportedMap extends MapSummary {
   slugs: Record<string, string>;
   territories: ExportedTerritory[];
 }
+
+/** The maps about the same place, presented together on one page. */
+export interface ExportedMapGroup {
+  id: string;
+  /** Last part of the address of the group, in the language of the file. */
+  slug: string;
+  /** The slug of the group in each language. */
+  slugs: Record<string, string>;
+  name: string;
+  description: string;
+  /** The territory whose flag represents the group. */
+  flag?: string;
+  /** Its listed maps, those asking for names first. */
+  maps: MapSummary[];
+}

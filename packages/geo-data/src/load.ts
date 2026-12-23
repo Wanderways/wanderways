@@ -3,7 +3,7 @@ import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import { mapSchema, tagsSchema, territorySchema, type GeoData } from './schema.js';
+import { mapGroupSchema, mapSchema, tagsSchema, territorySchema, type GeoData } from './schema.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUTLINE_SUFFIX = '.svg.json';
@@ -39,6 +39,7 @@ export function loadGeoData(root = ROOT): GeoData {
       readYaml(file, z.array(territorySchema)),
     ),
     maps: filesIn(join(root, 'data/maps'), '.yaml').map((file) => readYaml(file, mapSchema)),
+    mapGroups: readYaml(join(root, 'data/map-groups.yaml'), z.array(mapGroupSchema)),
     tags: readYaml(join(root, 'data/tags.yaml'), tagsSchema),
     outlines: Object.fromEntries(
       filesIn(join(root, 'outlines'), OUTLINE_SUFFIX).map(readOutline),

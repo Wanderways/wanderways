@@ -1,7 +1,7 @@
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { EMPTY, Observable, of } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { catchError, map, switchMap } from 'rxjs/operators';
 
 import { SITE_LANGUAGES, slugIn, translateAddress } from '../../addresses/addresses';
 import { MapCatalogService } from '../../services/map-catalog/map-catalog.service';
@@ -61,7 +61,10 @@ export class LanguageSelectorComponent implements OnInit {
   private linksTo(url: string): Observable<Record<string, string>> {
     const slug = slugIn(url);
     const slugs$: Observable<Record<string, string>> = slug
-      ? this.mapCatalogService.getMap$(slug).pipe(map(({ slugs }) => slugs), catchError(() => of({})))
+      ? this.mapCatalogService.getGroup$(slug).pipe(
+        switchMap(group => group ? of(group) : this.mapCatalogService.getMap$(slug)),
+        map(({ slugs }) => slugs),
+        catchError(() => of({})))
       : of({});
     return slugs$.pipe(map(slugs => Object.fromEntries(
       SITE_LANGUAGES.map(language => [language, translateAddress(url, language, slugs[language])])

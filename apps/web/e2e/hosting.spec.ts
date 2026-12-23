@@ -20,7 +20,8 @@ test.describe('in a language the site does not have', () => {
 
 for (const address of [
   '/fr/cartes', '/fr/credits', '/fr/a-propos', '/de/ueber', '/fr/cartes/departements-francais', '/fr/cartes/regions-francaises', '/en/maps/world-capitals-un',
-  '/de/karten/franzoesische-departements', '/es/creditos', '/pt/mapas/prefeituras-japao'
+  '/de/karten/franzoesische-departements', '/es/creditos', '/pt/mapas/prefeituras-japao',
+  '/fr/cartes/france', '/en/maps/world', '/pt/mapas/japao'
 ]) {
   test(`${address} can be opened directly`, async ({ request }) => {
     expect((await request.get(address)).status()).toBe(200);

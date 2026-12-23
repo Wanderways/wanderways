@@ -1,4 +1,4 @@
-import { flagUrl, mapFlagUrl } from './flag-url';
+import { flagUrl, groupFlagUrl, mapFlagUrl } from './flag-url';
 
 describe('flags', () => {
   it('should tell countries from the territories inside them', () => {
@@ -12,5 +12,10 @@ describe('flags', () => {
     expect(mapFlagUrl('JAPAN_PREFECTURES')).toBe('/assets/flags/jp.svg');
     expect(mapFlagUrl('WORLD_COUNTRIES_UN')).toBe('/assets/flags/un.svg');
     expect(mapFlagUrl('WORLD_COUNTRIES_ISO3166')).toBe('/assets/icons/globe.svg');
+  });
+
+  it('should give each group a flag, or a globe', () => {
+    expect(groupFlagUrl('JP')).toBe('/assets/flags/jp.svg');
+    expect(groupFlagUrl(undefined)).toBe('/assets/icons/globe.svg');
   });
 });

@@ -82,6 +82,10 @@
     "sidenav-roadmap":"Roadmap",
     "sidenav-learn-more":"Más información",
     "sidenav-announces":"Anuncia",
-    "time-trial-area-already-found":"Ya has encontrado '{$PH}'"
+    "time-trial-area-already-found":"Ya has encontrado '{$PH}'",
+    "start-game":"¡Empieza una partida!",
+    "explore":"Explorar",
+    "territory-sources":"Lista de territorios:",
+    "map-groups":"Mapas por lugar"
   }
 }

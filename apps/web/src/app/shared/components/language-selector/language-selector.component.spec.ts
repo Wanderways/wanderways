@@ -24,6 +24,9 @@ describe('LanguageSelectorComponent', () => {
     fixture.detectChanges();
   };
 
+  const groups = (list: object[]) =>
+    TestBed.inject(HttpTestingController).expectOne('/assets/geo-data/en/map-groups.json').flush(list);
+
   const links = () => {
     fixture.detectChanges();
     const anchors: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('a'));
@@ -37,6 +40,7 @@ describe('LanguageSelectorComponent', () => {
 
   it('should lead to the same map in the other languages', () => {
     open('/maps/loires');
+    groups([]);
     TestBed.inject(HttpTestingController).expectOne('/assets/geo-data/en/maps/loires.json')
       .flush({ slugs: { en: 'loires', fr: 'les-loires', de: 'die-loires', es: 'los-loires', pt: 'os-loires' } });
     expect(links()).toEqual(['/fr/cartes/les-loires', '/de/karten/die-loires', '/es/mapas/los-loires', '/pt/mapas/os-loires']);
@@ -44,8 +48,15 @@ describe('LanguageSelectorComponent', () => {
 
   it('should lead to the list of maps when the map is unknown', () => {
     open('/maps/nowhere');
+    groups([]);
     TestBed.inject(HttpTestingController).expectOne('/assets/geo-data/en/maps/nowhere.json')
       .flush('', { status: 404, statusText: 'Not Found' });
     expect(links()[0]).toBe('/fr/cartes');
+  });
+
+  it('should lead to the same group of maps in the other languages', () => {
+    open('/maps/japan');
+    groups([{ slug: 'japan', slugs: { en: 'japan', fr: 'japon', de: 'japan', es: 'japon', pt: 'japao' } }]);
+    expect(links()).toEqual(['/fr/cartes/japon', '/de/karten/japan', '/es/mapas/japon', '/pt/mapas/japao']);
   });
 });

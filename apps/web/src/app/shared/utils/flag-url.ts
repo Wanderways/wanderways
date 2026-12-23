@@ -11,3 +11,8 @@ export function mapFlagUrl(mapId: string): string {
   if (mapId.startsWith('WORLD_COUNTRIES_UN')) return flagUrl('UN');
   return '/assets/icons/globe.svg';
 }
+
+/** The flag of a group of maps, or a globe for a group without one, such as the world. */
+export function groupFlagUrl(flag: string | undefined): string {
+  return flag ? flagUrl(flag) : '/assets/icons/globe.svg';
+}
