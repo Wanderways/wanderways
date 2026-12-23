@@ -9,6 +9,7 @@
     "build": "tsx src/cli.ts build",
     "validate": "tsx src/cli.ts validate",
     "outlines": "node scripts/convert-outlines.cjs",
+    "outlines:draw": "node scripts/draw-outlines.mjs && npm run outlines",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
