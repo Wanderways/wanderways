@@ -32,7 +32,7 @@ Node 24 (`.nvmrc`), depuis la racine.
 ```sh
 npm ci
 npm start           # site en français, port 4201
-npm test            # tous les paquets ; ceux du site demandent Chrome
+npm test            # tous les paquets ; ceux du site tournent dans Chromium : `npx playwright install chromium`
 npm run lint        # code (ESLint) et sens des dépendances (dependency-cruiser)
 npm run validate    # contrôle des données géographiques
 npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
