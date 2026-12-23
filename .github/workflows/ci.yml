@@ -44,9 +44,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: Install the browser the unit tests run in
-        run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run test -w @wanderways/web
+      - name: Run the unit tests in the runner's Chrome
+        run: CHROME_BIN="${CHROME_BIN:-$(command -v google-chrome)}" npm run test -w @wanderways/web
       - uses: actions/upload-artifact@v4
         with:
           name: coverage-web

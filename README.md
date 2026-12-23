@@ -26,7 +26,7 @@ Requires Node 18 (see `.nvmrc`).
 ```sh
 npm ci
 npm start           # French version on http://localhost:4201
-npm test            # every workspace; the web tests run in Chromium: `npx playwright install chromium`
+npm test            # every workspace; the web tests run in the Chrome at `CHROME_BIN`, or else in Playwright's Chromium
 npm run lint        # code and direction of dependencies
 npm run validate    # check the geographic data
 npm run build
