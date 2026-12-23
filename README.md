@@ -2,13 +2,14 @@
 
 A free, open source game to learn maps: type the names of countries or departments from memory and watch the map fill up.
 
-> **Status**: being revived. The project stopped in 2023 and is not playable yet. Progress is tracked in [docs/STATUS.md](docs/STATUS.md) (in French).
+> **Status**: being revived. The project stopped in 2023 and is not finished yet: a time trial can be played, without an end screen. Progress is tracked in [docs/STATUS.md](docs/STATUS.md) (in French).
 
 ## Repository
 
 | Path | Contents |
 |---|---|
 | [`apps/web`](apps/web) | Angular application |
+| [`packages/game-core`](packages/game-core) | Rules of the game, in plain TypeScript |
 | [`packages/geo-data`](packages/geo-data) | Maps and territories: YAML sources, validation, JSON export |
 | [`docs`](docs) | Context, design and [architecture decisions](docs/adr) (in French) |
 

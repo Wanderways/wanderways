@@ -11,4 +11,4 @@ Les dépendances vont dans un seul sens : `apps/web` utilise les paquets, jamais
 ## Conséquences
 
 - Pas d'outil de monorepo, de store global ni de couche ajoutée d'avance : chaque pattern répond à un problème présent, expliqué dans une ADR.
-- La CI vérifie le sens des dépendances.
+- `geo-data` peut utiliser `game-core`, qui n'utilise rien. La CI le vérifie (`scripts/check-dependencies.mjs`).
