@@ -15,7 +15,7 @@ describe('published data', () => {
   });
 
   it('contains the expected number of territories', () => {
-    const counts = (files['fr/maps.json'] as MapSummary[]).map((map) => [map.id, map.territoryCount]);
+    const counts = data.maps.map(({ id }) => [id, exported('fr', id).territoryCount]);
     expect(Object.fromEntries(counts)).toEqual({
       FRANCE_DEPARTMENTS: 101,
       FRANCE_DEPARTMENTS_CAPITAL: 101,
@@ -30,6 +30,12 @@ describe('published data', () => {
       WORLD_COUNTRIES_UN: 195,
       WORLD_COUNTRIES_UN_CAPITAL: 195,
     });
+  });
+
+  it('lists the eight maps of the first version', () => {
+    const listed = (files['fr/maps.json'] as MapSummary[]).map(({ id }) => id);
+    expect(listed).toHaveLength(8);
+    expect(listed.filter((id) => id.includes('REGIONS'))).toEqual([]);
   });
 
   it('expects the capital on capital maps, for the same territory', () => {

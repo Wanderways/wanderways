@@ -23,18 +23,6 @@
     </ng-container>
   </h1>
   <div class="map-cards">
-    <article *ngFor="let map of mapList$ | async" app-map-tile [map]="map"></article>
-  </div>
-</section>
-
-<section id="most-popular">
-  <h1>
-    <img src="./assets/icons/flag.svg">
-    <ng-container i18n="@@home-most-popular">
-      Most popular
-    </ng-container>
-  </h1>
-  <div class="map-cards">
-    <article *ngFor="let map of mapList$ | async" app-map-tile [map]="map"></article>
+    <article *ngFor="let map of selection$ | async" app-map-tile [map]="map"></article>
   </div>
 </section>

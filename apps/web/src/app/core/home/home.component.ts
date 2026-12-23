@@ -1,20 +1,22 @@
-import { Component, OnInit } from '@angular/core';
-import { Map, MapService } from '../maps-page/services/map.service';
+import { Component } from '@angular/core';
+import { MapSummary } from '@wanderways/geo-data';
 import { Observable } from 'rxjs';
-import { map, shareReplay } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
+
+import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
+import { weeklySelection } from './weekly-selection';
+
+const SELECTION_SIZE = 4;
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent {
+  selection$: Observable<MapSummary[]> = this.mapCatalogService.getMaps$().pipe(
+    map(maps => weeklySelection(maps, SELECTION_SIZE, Date.now()))
+  );
 
-  mapList$: Observable<Map[]> = this.mapService.getMaps$().pipe(map(e => e.slice(5, 10)), shareReplay());
-
-  constructor(private mapService: MapService) { }
-
-  ngOnInit(): void {
-  }
-
+  constructor(private mapCatalogService: MapCatalogService) { }
 }

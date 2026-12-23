@@ -1,5 +1,6 @@
 id: JAPAN_REGIONS_CAPITAL
 group: JAPAN
+listed: false
 answer: capital
 outline: japan-prefectures
 name:

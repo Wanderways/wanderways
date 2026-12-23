@@ -4,7 +4,7 @@
 
 ## En bref (23 décembre 2026)
 
-Étapes 1 à 3 du plan faites. **On peut jouer une partie complète** en ouvrant directement `/fr-FR/game/time-trial?mapId=FRANCE_DEPARTMENTS`, sur les 12 cartes et dans les 5 langues. Il manque le chemin vers le jeu depuis l'accueil, le bouton d'abandon et l'écran de fin (étape 4).
+Étapes 1 à 3 du plan faites, étape 4 en cours. **On peut jouer une partie complète** depuis l'accueil ou la page Cartes, dans les 5 langues. Il manque surtout le bouton d'abandon et l'écran de fin.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -21,8 +21,6 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 | # | Problème | Origine |
 |---|---|---|
-| [#8](https://github.com/Wanderways/wanderways/issues/8) | Aucun chemin vers le jeu : le bouton « Jouer » des tuiles n'a pas de lien. | `27fcb4a` (21 juin 2023) |
-| [#7](https://github.com/Wanderways/wanderways/issues/7) | Accueil et page Cartes vides quand l'API ne répond pas. | Dépendance à `/map/list` |
 | [#15](https://github.com/Wanderways/wanderways/issues/15) | Drapeaux des groupes de cartes introuvables, et titres `[object Object]`, sur la page d'une carte (`/sightseeing`). | `maps_groups.json`, pas encore dans `geo-data` |
 | [#12](https://github.com/Wanderways/wanderways/issues/12) | En jeu, sur un écran de 900 px de haut, le champ de saisie est en partie sous le bas de la fenêtre et le message « déjà trouvé » le recouvre. | Mise en page de 2023 |
 | [#17](https://github.com/Wanderways/wanderways/issues/17) | Build de 153 Mo (474 avant le retrait des photos sources) : les images restent copiées dans les 5 langues. | Assets copiés 5 fois |
@@ -104,3 +102,7 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - 11 tests générés par Angular, tous en échec et sans vraie vérification, supprimés ; ceux de l'accueil réécrits. Seuil de couverture de 80 % retiré : il n'était pas atteint (39 %).
 - **2026-12-23** : règles du contre la montre cadrées (`REGLES.md`), puis étape 3. Moteur `game-core`, ADR 0006, écran de jeu et page d'une carte branchés sur `geo-data`, anciennes données du site supprimées. Partie de 101 départements jouée dans Chrome. Kaboul n'accepte plus « Pachtou » ni « Dari ».
 - **2026-12-23** : pull requests #4, #5 et #6 fusionnées. Reste du travail découpé en 5 milestones et 24 issues.
+- **2026-12-23** : accueil et page Cartes branchés sur `geo-data`, avec un lien vers le jeu.
+  - La sélection de la semaine tourne chaque lundi. « Les plus populaires » est retiré : rien ne mesure la popularité.
+  - Les filtres et la recherche, qui n'ont jamais marché, sont retirés (#32).
+  - Les 4 cartes de régions restent jouables par leur adresse, mais ne sont pas proposées (`listed: false`, #27).

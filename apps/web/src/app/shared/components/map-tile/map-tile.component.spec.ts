@@ -1,26 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MapTileComponent } from './map-tile.component';
-import { Map } from 'src/app/core/maps-page/services/map.service';
+import { MapSummary } from '@wanderways/geo-data';
+import { RouterTestingModule } from '@angular/router/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 
-const map: Map = {
-  id: "FRANCE_DEPARTMENTS",
-  description: "",
-  label: "France departments",
-  play_count: 0,
-  tags: [],
-  url_wiki: ""
-}
-
-const empty_map: Map = {
-  id: "",
-  description: "",
-  label: "",
-  play_count: 0,
-  tags: [],
-  url_wiki: ""
-}
+const map = { id: "FRANCE_DEPARTMENTS", name: "French departments" } as MapSummary;
+const empty_map = { id: "", name: "" } as MapSummary;
 
 describe('MapTileComponent', () => {
   let component: MapTileComponent;
@@ -28,7 +14,7 @@ describe('MapTileComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MapTileComponent],
+      imports: [MapTileComponent, RouterTestingModule],
       schemas: [NO_ERRORS_SCHEMA]
     })
       .compileComponents();
@@ -53,9 +39,14 @@ describe('MapTileComponent', () => {
     it('the map title', () => {
       const mapTileElement: HTMLElement = fixture.nativeElement;
       const map_title = mapTileElement.querySelector<HTMLHeadElement>('h1>span');
-      expect(map_title?.textContent).toEqual(map.label);
+      expect(map_title?.textContent).toEqual(map.name);
     });
 
+
+    it('a link to the game', () => {
+      const link = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
+      expect(link.getAttribute('href')).toBe('/game/time-trial?mapId=FRANCE_DEPARTMENTS');
+    });
 
     it('with a calculated color', () => {
       const mapTileElement: HTMLElement = fixture.nativeElement;
