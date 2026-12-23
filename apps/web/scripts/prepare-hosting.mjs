@@ -1,6 +1,6 @@
-// Completes the built site for a static host: shared images, home page of the root, page of each address, and headers.
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+// Completes the built site for a static host: shared images, home page of the root, a file for each page, and headers.
+import { existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 
 const SITE = fileURLToPath(new URL('../dist/wanderways', import.meta.url));
@@ -26,14 +26,17 @@ for (const [language, locale] of Object.entries(LOCALES)) {
   rmSync(join(SITE, language), { recursive: true, force: true });
   renameSync(join(SITE, locale), join(SITE, language));
 
-  const page = join(SITE, language, 'index.html');
-  // The host answers /fr/cartes with cartes.html, and any unknown address with the closest 404.html.
-  for (const address of [...addressesIn(language), '404']) {
-    const copy = join(SITE, language, `${address}.html`);
-    mkdirSync(dirname(copy), { recursive: true });
-    copyFileSync(page, copy);
+  // Angular generates each page as a folder: the host answers /fr/cartes with cartes.html, without a trailing slash.
+  for (const address of addressesIn(language)) {
+    const folder = join(SITE, language, address);
+    if (!existsSync(join(folder, 'index.html'))) throw new Error(`No page was generated for /${language}/${address}.`);
+    renameSync(join(folder, 'index.html'), `${folder}.html`);
+    if (readdirSync(folder).length === 0) rmSync(folder, { recursive: true });
   }
+  // Any unknown address gets the closest 404.html: the page without content, that the site fills in the browser.
+  renameSync(join(SITE, language, 'index.csr.html'), join(SITE, language, '404.html'));
 }
+rmSync(join(SITE, 'prerendered-routes.json'));
 
 const links = Object.entries({ en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español', pt: 'Português' })
   .map(([language, name]) => `<li><a href="/${language}/" lang="${language}">${name}</a></li>`)

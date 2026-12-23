@@ -1,4 +1,5 @@
 import { Component, EventEmitter, HostBinding, HostListener, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { windowWidth } from '../../utils/window-width';
 
 @Component({
   selector: 'app-side-menu',
@@ -45,7 +46,7 @@ export class SideMenuComponent implements OnInit {
 
   @HostListener('window:resize')
   protected onWindowResize() {
-    this.isSmallDevice = window.innerWidth <= 1024;
+    this.isSmallDevice = windowWidth() <= 1024;
     this.class = this.isSmallDevice ? 'fixed' : 'sticky';
     this.class += ' ' + this.direction;
 

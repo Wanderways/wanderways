@@ -13,6 +13,7 @@ import { SnackbarService } from 'src/app/shared/services/snackbar.service';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { EndScreenChoice, EndScreenComponent, FinishedGame } from './end-screen/end-screen.component';
 import { isOver, TimeTrialService } from './time-trial.service';
+import { windowWidth } from 'src/app/shared/utils/window-width';
 
 const BLINK_MS = 1200;
 
@@ -37,7 +38,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   /** Filled once the game is over. */
   missed: readonly string[] = [];
   displaySideMenu = false;
-  mobileDisplay = window.innerWidth < 1024;
+  mobileDisplay = windowWidth() < 1024;
 
   private field?: HTMLInputElement;
   private readonly subscriptions = new Subscription();
@@ -71,7 +72,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
 
   @HostListener('window:resize')
   onResize() {
-    this.mobileDisplay = window.innerWidth < 1024;
+    this.mobileDisplay = windowWidth() < 1024;
   }
 
   /** The browser asks for confirmation before leaving, since the game would be lost. */
