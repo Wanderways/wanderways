@@ -1,0 +1,33 @@
+# Wanderways
+
+Jeu pour apprendre les cartes en retrouvant de mémoire les lieux qui les composent.
+
+## Language
+
+**Territoire** (`territory`):
+Un lieu que le joueur doit trouver, comme la Creuse ou le Japon.
+_Avoid_: area, data, geo_data, land, zone
+
+**Carte** (`map`):
+Un ensemble de territoires à trouver, avec le type de réponse attendu, comme « Départements français » ou « Chefs-lieux des départements ».
+_Avoid_: niveau, sous-carte
+
+**Groupe de cartes** (`map group`):
+Les cartes qui portent sur un même lieu, comme « France ».
+_Avoid_: carte (pour parler du lieu entier), page
+
+**Réponse** (`answer`):
+Le nom attendu pour un territoire sur une carte donnée. Pour le territoire Creuse, c'est « Creuse » sur la carte des départements et « Guéret » sur celle des chefs-lieux.
+_Avoid_: label, data, territoire (pour parler d'une capitale)
+
+**Contre la montre** (`time trial`):
+Mode de jeu où le joueur tape les réponses d'une carte avant la fin du temps.
+_Avoid_: against the clock
+
+**Partie** (`game`):
+Un essai d'un joueur sur une carte dans un mode de jeu, du départ à la victoire, au temps écoulé ou à l'abandon.
+_Avoid_: session
+
+**Taux de connaissance** (`average awareness`):
+Part des parties d'une carte où un territoire donné a été trouvé.
+_Avoid_: popularité, score

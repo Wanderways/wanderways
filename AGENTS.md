@@ -11,7 +11,7 @@ Wanderways est un jeu web gratuit et open source pour apprendre les cartes : on 
 1. Lis `docs/STATUS.md` : ce qui marche, ce qui est cassé, ce qui reste à faire, les questions ouvertes.
 2. Lis `docs/CONTEXT.md` pour le produit, l'architecture et l'histoire.
 3. Pour toute interface, lis `docs/DESIGN.md` (maquettes Figma, quota limité).
-4. Ne repose pas une question tranchée dans `docs/adr/` (le dossier est créé à la première décision).
+4. Ne repose pas une question tranchée dans `docs/adr/`.
 
 ## Les trois dépôts
 
@@ -35,11 +35,12 @@ npm run build   # build des 5 langues dans dist/wanderways
 
 ## Pièges
 
-- **Un push sur `main` lance la CI** : commit de version, tag, puis déploiement Firebase. Ne pousse pas sans l'accord d'Arno.
-- Commits au format conventionnel (`git-conventional-commits.yaml`) : la version en est déduite.
+- Rien ne va directement sur `main` : une branche et une pull request par changement, fusionnée par Arno.
+- Commits au format conventionnel (`git-conventional-commits.yaml`).
 - En dev, `src/environments/environment.ts` pointe sur une IP locale de 2023.
 
 ## Méthode
 
+- Code, commits, pull requests et README en anglais ; glossaire, ADR et docs de travail en français. Utilise les termes de `GLOSSARY.md`.
 - Une feature se cadre avant de se coder, avec `/grill-with-docs` : c'est `/grill-me`, plus l'écriture du glossaire (`GLOSSARY.md`) et des décisions (`docs/adr/`). Seul Arno peut lancer ces deux commandes.
 - En fin de session, mets à jour `docs/STATUS.md`.

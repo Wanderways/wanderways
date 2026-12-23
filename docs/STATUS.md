@@ -46,31 +46,52 @@ Le projet s'est arrêté **au milieu de la migration du front vers l'API**. Le f
 - Fin de partie : le minuteur s'arrête sans rien déclencher, l'écran de fin est vide, pas de bouton d'abandon.
 - API de partie : seul `/gamemod/start` existe. Manquent `save-entry`, `give-up`, `timeout` et l'enregistrement des statistiques.
 - Affichage de l'average awareness (la lecture existe côté API, rien ne l'alimente).
-- Tracés : 3 cartes sur 12 ont un SVG à leur nom (départements, préfectures du Japon, pays ISO).
+- Cartes : 3 tracés SVG existent (départements, préfectures du Japon, pays ISO). Ils couvrent les 12 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (rattachement d'Okinawa à corriger, et `JP-KAN` en double dans `JAPAN_REGIONS`).
 - Quizz, recherche de carte, vraie sélection de la semaine, FAQ, panneau d'administration.
 
 ## Branches
 
 Aucun travail important hors de `main`. Restent `origin/WAN-45` (3 commits de style, dont les équivalents sont dans `main`) et `origin/headerRefa` (1 commit sur l'en-tête, février 2023).
 
-## Étapes proposées
+## Plan de travail (validé par Arno le 2026-12-23)
 
-1. **Rejouer** : F1 à F6, avec des données statiques et un seul système d'identifiants.
-2. **Finir une partie** : temps écoulé, abandon, écrans de fin. Maquettes prêtes, voir `DESIGN.md`.
-3. **Mettre en ligne** : hébergement statique, après avoir réglé F7.
-4. **Statistiques partagées** : seulement ensuite, avec le plus petit service possible.
-5. Plus de cartes, puis le quizz.
+1. Contexte dans `main`, ancienne CI retirée.
+2. Monorepo et données.
+3. Règles du jeu extraites et réparées. Avant : une session de cadrage sur les règles.
+4. Une partie complète sur les départements.
+5. Les 8 cartes, les crédits, la mise en ligne.
+6. Mise à jour d'Angular.
+7. Référencement et domaine.
+8. Taux de connaissance, puis contenus préparés avec l'IA.
 
-## Questions ouvertes
+## Décisions de cadrage (2026-12-23)
 
-- **Q1. Hébergement** : recommandation, tout en statique sur Cloudflare. Un Raspberry Pi n'est pas nécessaire au départ, GitHub Actions peut construire et déployer.
-- **Q2. API Rust et PostgreSQL** : les garder, ou générer des JSON depuis les YAML de `wanderways-api` ?
-- **Q3. Dépôts** : garder les trois, ou les fusionner ?
-- **Q4. Front** : monter Angular de version, ou réécrire ?
-- **Q5. Design** : le cadre Figma `nouveau` est-il bien la référence ? Que faire des pages Cartes et consultation, sans maquette récente ?
-- **Q6. Adresse du site** : sous-domaine gratuit de l'hébergeur, ou nouveau domaine ?
-- **Q7. Nettoyage Google Cloud** : fermer le projet entier. Vérifier avant s'il contient aussi le site Firebase `learn-your-maps`, qui serait supprimé avec.
+- **But** : un jeu en ligne et terminé, dont le dépôt public sert aussi de vitrine technique. Arno reprend seul, avec des agents.
+- **Première version** : une partie complète de contre la montre, en 5 langues, sans taux de connaissance. Départements d'abord, puis 8 cartes : départements, préfectures du Japon, pays ISO, pays ONU, et leurs versions chefs-lieux ou capitales. Les 4 cartes de régions ensuite.
+- **Données et API** : voir `adr/0001-jeu-statique-sans-api.md`.
+- **Front** : on garde Angular, à mettre à jour de la version 15 à l'actuelle.
+- **Hébergement** : Cloudflare en statique, déployé par GitHub Actions, sans Raspberry Pi.
+- **IA** : pour développer seulement, dans la première version. Ensuite, du contenu préparé à l'avance et relu (anecdotes, moyens mnémotechniques). Pas d'IA en direct dans le jeu.
+- **Design** : cadre Figma `nouveau`. Ce qui n'a pas de maquette se fait dans le même style.
+
+- **Adresse et dépôts** : voir `adr/0002-cloudflare-pages.md` et `adr/0003-monorepo.md`.
+- **Carte des pays ONU** : 193 membres et 2 observateurs (Vatican, Palestine). Retirer Taïwan, Hong Kong, Bermudes, Îles Féroé, Îles Falkland et Saint-Barthélemy, qui restent sur la carte ISO.
+- **Sources** : chaque carte indique d'où vient sa liste de territoires.
+- **Firebase** : retirer dès maintenant de la CI le déploiement et le commit de version ; fermer `learn-your-maps.web.app` une fois le nouveau site en ligne, puis les projets Google.
+- **Ordre** : réparer le jeu sur Angular 15, mettre en ligne, puis passer à la version actuelle d'Angular (22 au 2026-12-23), une version majeure à la fois, avec des tests sur une partie complète.
+
+- **Licence** : MIT. Arthur Manneville et Chloé Bidet ont donné leur accord (rapporté par Arno le 2026-12-23).
+- **Langues** : une adresse par langue, courte (`/fr/`, `/en/`…). La racine envoie vers la langue du navigateur, l'anglais par défaut. Images partagées entre les langues.
+- **Publication** : une branche et une pull request par changement. La CI construit et teste, Cloudflare fournit une adresse d'essai, Arno fusionne, ce qui publie. Réparer ou supprimer les 15 tests en échec, et ajouter une partie complète jouée dans un vrai navigateur.
+- **Audience** : Cloudflare Web Analytics, sans cookies, annoncé dans « En savoir plus ». Une mesure plus poussée viendra peut-être ensuite.
+- **Sources et crédits** : une page dédiée, obligatoire avant la mise en ligne (une image de `WORLD_COUNTRIES_UN` est en CC BY-SA 2.0, auteur Tom Page). Les autres photos viennent surtout d'Unsplash. Origine des drapeaux et des tracés à retrouver.
+
+- **Architecture, adresses et référencement** : voir `adr/0004-architecture.md` et `adr/0005-adresses-et-referencement.md`.
+- **Langue du dépôt** : code, commits, pull requests et README en anglais ; glossaire, ADR et docs de travail en français.
+
+Reste à cadrer : les règles du jeu (départ du minuteur, durée par carte, contenu de l'écran de fin).
 
 ## Journal
 
 - **2026-12-22** : reprise. État des lieux des trois dépôts, création de ce contexte. Maquettes Figma inventoriées dans `DESIGN.md`. Aucun code modifié.
+- **2026-12-23** : début du cadrage. Glossaire et ADR 0001.
