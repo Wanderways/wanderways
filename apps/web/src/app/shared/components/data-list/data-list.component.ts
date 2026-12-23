@@ -8,7 +8,6 @@ import { ExportedTerritory } from '@wanderways/geo-data';
 })
 export class DataListComponent implements OnChanges {
   @ViewChild('dataContainer') dataContainer?: ElementRef<HTMLElement>;
-  @Input() maxHeight: string | undefined;
   @Input() territories: readonly ExportedTerritory[] = [];
   /** In game, territories that are not found yet are shown as blank rows. */
   @Input() inGame = false;

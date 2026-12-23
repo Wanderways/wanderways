@@ -75,6 +75,9 @@ $svg-invert-white: 1;
   --map-group-selected: #fdfdfd4f;
   --map-land-error: #be2d0dff;
   --map-land-won: #fccb1aff;
+
+  --panel-background: #3f51b5;
+  --header-height: 107px;
 }
 
 
@@ -118,6 +121,23 @@ html {
 /*removes highlighting on tap on mobile devices*/
 * {
   -webkit-tap-highlight-color: transparent;
+}
+
+.button-primary,
+.button-secondary {
+  padding: 0.35rem 1.5rem;
+  border: 1px solid white;
+  border-radius: 0.35rem;
+  font-weight: 500;
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.button-primary {
+  color: var(--panel-background);
+  background-color: white;
 }
 
 /* Disable image drag*/

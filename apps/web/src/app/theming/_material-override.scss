@@ -1,5 +1,11 @@
-mat-dialog-container {
-  background-color: var(--dark-background) !important;
+.cdk-overlay-container .mat-mdc-dialog-container {
+  --mdc-dialog-container-color: var(--panel-background);
+  --mdc-dialog-container-shape: 0.5rem;
+
+  .mdc-dialog__surface {
+    padding: 2rem;
+    color: inherit;
+  }
 }
 
 mat-option,
@@ -13,7 +19,6 @@ mat-select {
   background-color: var(--light-background) !important;
 }
 
-mat-dialog-container,
 .mat-select-panel {
   box-shadow: 0 0 5px 1px #AAAAAA61;
 }
@@ -42,4 +47,9 @@ mat-dialog-container,
   &.error {
     background-color: var(--map-land-error) !important;
   }
+}
+
+.blurred-backdrop {
+  background-color: #243b5599;
+  backdrop-filter: blur(6px);
 }

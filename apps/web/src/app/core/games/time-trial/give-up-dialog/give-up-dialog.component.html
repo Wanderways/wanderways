@@ -1,0 +1,8 @@
+<h2 id="give-up-title" i18n="@@give-up-question">Are you sure you want to stop?</h2>
+<p i18n="@@give-up-warning">The time goes on, and this game will be over.</p>
+<div class="actions">
+  <button type="button" id="give-up-confirm" class="button-secondary" [mat-dialog-close]="true"
+    i18n="@@give-up">Give up</button>
+  <button type="button" id="give-up-cancel" class="button-primary" cdkFocusInitial [mat-dialog-close]="false"
+    i18n="@@keep-playing">Keep playing</button>
+</div>

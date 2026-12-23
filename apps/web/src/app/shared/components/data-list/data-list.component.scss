@@ -1,5 +1,15 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  background-color: var(--theme-dark-background-light);
+}
+
 .data-container {
-  min-height: 5rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   scroll-behavior: smooth;
 }
 

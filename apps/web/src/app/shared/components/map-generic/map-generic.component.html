@@ -37,7 +37,7 @@
     </div>
   </div>
 </ng-container>
-<div class="consultation bg-dark {{consultationSide}}" *ngIf="selected" (mouseenter)="mouseEnterConsultation()">
+<div class="consultation {{consultationSide}}" *ngIf="selected" (mouseenter)="mouseEnterConsultation()">
   <div class="label" i18n="@@name">Name</div>
   <div class="value">{{ selected.name }}</div>
   <ng-container *ngIf="!flagMissing">
