@@ -36,6 +36,7 @@ npm test            # tous les paquets ; ceux du site demandent Chrome
 npm run lint        # code (ESLint) et sens des dépendances (dependency-cruiser)
 npm run validate    # contrôle des données géographiques
 npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
+npm run e2e         # parties complètes dans Chrome, sur le site construit
 ```
 
 ## Pièges
