@@ -132,7 +132,7 @@ describe('published data', () => {
     for (const { slug } of files[`${language}/maps.json`] as MapSummary[]) {
       const { territories } = files[`${language}/maps/${slug}.json`] as ExportedMap;
       let game = newTimeTrial(territories);
-      for (const { answers } of territories) game = type(type(game, answers[0]), answers[0]);
+      for (const { answers: [answer = ''] } of territories) game = type(type(game, answer), answer);
       expect(territories.length - game.found.length, slug).toBe(0);
       expect(game.status, slug).toBe('won');
     }
