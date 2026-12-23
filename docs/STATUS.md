@@ -1,0 +1,97 @@
+# État du projet
+
+> À mettre à jour à chaque fin de session.
+
+## En bref (22 décembre 2026)
+
+Le projet s'est arrêté **au milieu de la migration du front vers l'API**. Le front compile, mais on ne peut plus jouer. L'API n'a jamais eu de quoi suivre une partie jusqu'au bout.
+
+## Ce qui marche
+
+- `npm ci` et le build des 5 langues, avec Node 18.
+- L'affichage de la carte et du minuteur, si on ouvre directement `/fr-FR/game/time-trial?mapId=france-departments`.
+- Le schéma SQL et les données : 12 cartes chargées sans erreur dans PostgreSQL 16, à part deux avertissements attendus (base et utilisateur déjà créés).
+
+## Ce qui est cassé
+
+### Front
+
+| # | Problème | Origine |
+|---|---|---|
+| F1 | **Le jeu plante à la première lettre tapée.** Le code lit `label`, les JSON contiennent `name` par langue. | `0ef1fbc` (3 juin 2023) |
+| F2 | Des `[object Object]` à la place des titres. Même cause que F1. | `0ef1fbc` |
+| F3 | Aucun chemin vers le jeu : le bouton « Jouer » des tuiles n'a pas de lien. | `27fcb4a` (21 juin 2023) |
+| F4 | Accueil et page Cartes vides quand l'API ne répond pas. | Dépendance à `/map/list` |
+| F5 | Drapeaux introuvables : dossiers renommés, `flag_url` pas mis à jour dans les JSON. | `0852f7b` (18 juin 2023) |
+| F6 | Boutons « Test 1 » et « Test 10 » visibles en jeu ; un clic sur le minuteur retire 60 s. | Outils de test oubliés |
+| F7 | Build de 474 Mo : 95 Mo par langue, dont 59 Mo de photos sources (`assets/thumbnails/source`). | Assets copiés 5 fois |
+| F8 | Tests unitaires : 54 réussis, 15 en échec sur 69 (au moins une partie faute de `HttpClient` fourni aux tests). La CI ne les lance pas. |
+
+### API
+
+| # | Problème |
+|---|---|
+| A1 | **L'API ne compile plus.** `Cargo.lock` est ignoré par git, donc les versions de 2023 sont perdues. Avec Rust 1.68 (Dockerfile), les dépendances récentes sont refusées ; avec un Rust récent, `rocket_session` 0.3 est incompatible avec le Rocket actuel. |
+| A2 | `/map/list` avec `order_by` et `limit` donne une erreur SQL : `ORDER BY` est placé après `LIMIT`. |
+| A3 | Toute erreur SQL devient une erreur 500 (`unwrap`). |
+
+### En ligne
+
+- `learn-your-maps.web.app` répond (v0.2.4), sans aucune carte.
+- L'API Cloud Run existe encore mais répond 500 ou 503. Aucune facture en 3 ans, et pas de facturation active sur le compte : le service ne peut pas être supprimé seul depuis la console (vu par Arno le 2026-12-22).
+- `wanderways.io` : domaine abandonné volontairement par Arno, par économie. Il reste cité dans le code (CORS de l'API) et la doc.
+
+## Ce qui n'a jamais été fait (périmètre V1)
+
+- Fin de partie : le minuteur s'arrête sans rien déclencher, l'écran de fin est vide, pas de bouton d'abandon.
+- API de partie : seul `/gamemod/start` existe. Manquent `save-entry`, `give-up`, `timeout` et l'enregistrement des statistiques.
+- Affichage de l'average awareness (la lecture existe côté API, rien ne l'alimente).
+- Cartes : 3 tracés SVG existent (départements, préfectures du Japon, pays ISO). Ils couvrent les 12 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (rattachement d'Okinawa à corriger, et `JP-KAN` en double dans `JAPAN_REGIONS`).
+- Quizz, recherche de carte, vraie sélection de la semaine, FAQ, panneau d'administration.
+
+## Branches
+
+Aucun travail important hors de `main`. Restent `origin/WAN-45` (3 commits de style, dont les équivalents sont dans `main`) et `origin/headerRefa` (1 commit sur l'en-tête, février 2023).
+
+## Plan de travail (validé par Arno le 2026-12-23)
+
+1. Contexte dans `main`, ancienne CI retirée.
+2. Monorepo et données.
+3. Règles du jeu extraites et réparées. Avant : une session de cadrage sur les règles.
+4. Une partie complète sur les départements.
+5. Les 8 cartes, les crédits, la mise en ligne.
+6. Mise à jour d'Angular.
+7. Référencement et domaine.
+8. Taux de connaissance, puis contenus préparés avec l'IA.
+
+## Décisions de cadrage (2026-12-23)
+
+- **But** : un jeu en ligne et terminé, dont le dépôt public sert aussi de vitrine technique. Arno reprend seul, avec des agents.
+- **Première version** : une partie complète de contre la montre, en 5 langues, sans taux de connaissance. Départements d'abord, puis 8 cartes : départements, préfectures du Japon, pays ISO, pays ONU, et leurs versions chefs-lieux ou capitales. Les 4 cartes de régions ensuite.
+- **Données et API** : voir `adr/0001-jeu-statique-sans-api.md`.
+- **Front** : on garde Angular, à mettre à jour de la version 15 à l'actuelle.
+- **Hébergement** : Cloudflare en statique, déployé par GitHub Actions, sans Raspberry Pi.
+- **IA** : pour développer seulement, dans la première version. Ensuite, du contenu préparé à l'avance et relu (anecdotes, moyens mnémotechniques). Pas d'IA en direct dans le jeu.
+- **Design** : cadre Figma `nouveau`. Ce qui n'a pas de maquette se fait dans le même style.
+
+- **Adresse et dépôts** : voir `adr/0002-cloudflare-pages.md` et `adr/0003-monorepo.md`.
+- **Carte des pays ONU** : 193 membres et 2 observateurs (Vatican, Palestine). Retirer Taïwan, Hong Kong, Bermudes, Îles Féroé, Îles Falkland et Saint-Barthélemy, qui restent sur la carte ISO.
+- **Sources** : chaque carte indique d'où vient sa liste de territoires.
+- **Firebase** : retirer dès maintenant de la CI le déploiement et le commit de version ; fermer `learn-your-maps.web.app` une fois le nouveau site en ligne, puis les projets Google.
+- **Ordre** : réparer le jeu sur Angular 15, mettre en ligne, puis passer à la version actuelle d'Angular (22 au 2026-12-23), une version majeure à la fois, avec des tests sur une partie complète.
+
+- **Licence** : MIT. Arthur Manneville et Chloé Bidet ont donné leur accord (rapporté par Arno le 2026-12-23).
+- **Langues** : une adresse par langue, courte (`/fr/`, `/en/`…). La racine envoie vers la langue du navigateur, l'anglais par défaut. Images partagées entre les langues.
+- **Publication** : une branche et une pull request par changement. La CI construit et teste, Cloudflare fournit une adresse d'essai, Arno fusionne, ce qui publie. Réparer ou supprimer les 15 tests en échec, et ajouter une partie complète jouée dans un vrai navigateur.
+- **Audience** : Cloudflare Web Analytics, sans cookies, annoncé dans « En savoir plus ». Une mesure plus poussée viendra peut-être ensuite.
+- **Sources et crédits** : une page dédiée, obligatoire avant la mise en ligne (une image de `WORLD_COUNTRIES_UN` est en CC BY-SA 2.0, auteur Tom Page). Les autres photos viennent surtout d'Unsplash. Origine des drapeaux et des tracés à retrouver.
+
+- **Architecture, adresses et référencement** : voir `adr/0004-architecture.md` et `adr/0005-adresses-et-referencement.md`.
+- **Langue du dépôt** : code, commits, pull requests et README en anglais ; glossaire, ADR et docs de travail en français.
+
+Reste à cadrer : les règles du jeu (départ du minuteur, durée par carte, contenu de l'écran de fin).
+
+## Journal
+
+- **2026-12-22** : reprise. État des lieux des trois dépôts, création de ce contexte. Maquettes Figma inventoriées dans `DESIGN.md`. Aucun code modifié.
+- **2026-12-23** : début du cadrage. Glossaire et ADR 0001.
