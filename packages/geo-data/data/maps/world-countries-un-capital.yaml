@@ -1,0 +1,18 @@
+id: WORLD_COUNTRIES_UN_CAPITAL
+group: WORLD
+answer: capital
+outline: world-country-iso
+name:
+  fr: Capitales des pays du monde - ONU
+  en: World countries' capital - UN
+  de: Hauptstädte der Länder der Welt - UN
+  es: Capital de los países del mundo - ONU
+  pt: Capital dos países do mundo - ONU
+description:
+  fr: Capitales des 193 États membres de l'ONU et des 2 États observateurs (Vatican et Palestine)
+  en: Capitals of the 193 UN member states and the 2 observer states (Vatican City and Palestine)
+  de: Hauptstädte der 193 UN-Mitgliedstaaten und der 2 Beobachterstaaten (Vatikanstadt und Palästina)
+  es: Capitales de los 193 Estados miembros de la ONU y de los 2 Estados observadores (Ciudad del Vaticano y Palestina)
+  pt: Capitais dos 193 Estados-membros da ONU e dos 2 Estados observadores (Vaticano e Palestina)
+tags: [WORLD, CITIES]
+territoriesFrom: WORLD_COUNTRIES_UN

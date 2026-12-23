@@ -1,0 +1,70 @@
+import { z } from 'zod';
+
+export const LANGUAGES = ['fr', 'en', 'de', 'es', 'pt'] as const;
+export type Language = (typeof LANGUAGES)[number];
+
+const text = z
+  .string()
+  .min(1)
+  .refine((value) => value === value.trim(), 'must not start or end with a space');
+
+const perLanguage = <T extends z.ZodTypeAny>(value: T) =>
+  z.object({ fr: value, en: value, de: value, es: value, pt: value }).strict();
+
+/** Every accepted spelling, the first one being displayed to the player. */
+const spellings = perLanguage(z.array(text).nonempty());
+const translation = perLanguage(text);
+
+export const territorySchema = z
+  .object({
+    id: text,
+    name: spellings,
+    capital: spellings.optional(),
+    parent: text.optional(),
+    numericCode: text.optional(),
+  })
+  .strict();
+
+const mapBase = {
+  id: z.string().regex(/^[A-Z0-9_]+$/),
+  group: text,
+  answer: z.enum(['name', 'capital']),
+  outline: text,
+  name: translation,
+  description: translation,
+  tags: z.array(text),
+  sharedAnswers: z.array(text).default([]),
+};
+
+/** A map either lists its territories or reuses those of another map. */
+export const mapSchema = z.union([
+  z
+    .object({
+      ...mapBase,
+      sources: z.array(z.object({ label: text, url: z.string().url() }).strict()).nonempty(),
+      territories: z.array(text).nonempty(),
+    })
+    .strict(),
+  z.object({ ...mapBase, territoriesFrom: text }).strict(),
+]);
+
+const labelled = z.object({ id: text, name: translation });
+
+export const tagsSchema = z
+  .object({
+    groups: z.array(labelled.strict()),
+    tags: z.array(labelled.extend({ group: text }).strict()),
+  })
+  .strict();
+
+export type Territory = z.infer<typeof territorySchema>;
+export type MapDefinition = z.infer<typeof mapSchema>;
+export type Tags = z.infer<typeof tagsSchema>;
+
+export interface GeoData {
+  territories: Territory[];
+  maps: MapDefinition[];
+  tags: Tags;
+  /** Ids of the drawable areas of each outline. */
+  outlines: Record<string, string[]>;
+}

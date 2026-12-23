@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'vitest';
+import type { GeoData, MapDefinition, Territory } from './schema.js';
+import { normalize, validate } from './validate.js';
+
+const everywhere = <T>(value: T) => ({ fr: value, en: value, de: value, es: value, pt: value });
+const spelled = (...names: [string, ...string[]]) => everywhere(names);
+
+const territory = (id: string, extra: Partial<Territory> = {}): Territory => ({
+  id,
+  name: spelled(`Name ${id}`),
+  capital: spelled(`Capital ${id}`),
+  ...extra,
+});
+
+const map = (extra: object = {}): MapDefinition => ({
+  id: 'MAP',
+  group: 'GROUP',
+  answer: 'name',
+  outline: 'outline',
+  name: everywhere('Map'),
+  description: everywhere('A map'),
+  tags: [],
+  sharedAnswers: [],
+  sources: [{ label: 'Source', url: 'https://example.com' }],
+  territories: ['A', 'B'],
+  ...extra,
+}) as MapDefinition;
+
+const data = (extra: Partial<GeoData> = {}): GeoData => ({
+  territories: [territory('A'), territory('B')],
+  maps: [map()],
+  tags: { groups: [], tags: [] },
+  outlines: { outline: ['A', 'B'] },
+  ...extra,
+});
+
+describe('validate', () => {
+  it('accepts consistent data', () => {
+    expect(validate(data())).toEqual([]);
+  });
+
+  it('reports a territory listed twice', () => {
+    expect(validate(data({ maps: [map({ territories: ['A', 'B', 'A'] })] }))).toEqual([
+      'MAP: lists A twice',
+    ]);
+  });
+
+  it('reports unknown territories, parents, tags and outlines', () => {
+    const problems = validate(
+      data({
+        territories: [territory('A', { parent: 'NOWHERE' }), territory('B')],
+        maps: [map({ territories: ['A', 'C'], tags: ['TAG'], outline: 'missing' })],
+      }),
+    );
+    expect(problems).toEqual([
+      'territory A has an unknown parent NOWHERE',
+      'MAP: unknown territory C',
+      'MAP: unknown tag TAG',
+      'MAP: unknown outline missing',
+    ]);
+  });
+
+  it('reports an answer designating two territories, whatever its spelling', () => {
+    const territories = [
+      territory('A', { name: spelled('Saint-Étienne') }),
+      territory('B', { name: spelled('saint etienne') }),
+    ];
+    expect(validate(data({ territories }))).toContain(
+      'MAP: "saintetienne" (fr) designates A, B',
+    );
+    expect(validate(data({ territories, maps: [map({ sharedAnswers: ['Saint-Étienne'] })] }))).toEqual([]);
+  });
+
+  it('requires a capital only when it is the expected answer', () => {
+    const territories = [territory('A', { capital: undefined }), territory('B')];
+    expect(validate(data({ territories }))).toEqual([]);
+    expect(validate(data({ territories, maps: [map({ answer: 'capital' })] }))).toEqual([
+      'MAP: A has no capital',
+    ]);
+  });
+
+  it('draws a territory through the territories it contains', () => {
+    const territories = [territory('A', { parent: 'REGION' }), territory('B'), territory('REGION')];
+    const maps = [map({ territories: ['REGION'] })];
+    expect(validate(data({ territories, maps }))).toEqual([]);
+    expect(validate(data({ territories, maps, outlines: { outline: ['B'] } }))).toEqual([
+      'MAP: REGION cannot be drawn',
+    ]);
+  });
+
+  it('reports a cycle instead of looping', () => {
+    const territories = [territory('A', { parent: 'B' }), territory('B', { parent: 'A' })];
+    expect(validate(data({ territories }))).toEqual([
+      'territory A is its own ancestor',
+      'territory B is its own ancestor',
+    ]);
+  });
+});
+
+describe('normalize', () => {
+  it.each([
+    ["Côte-d'Or", 'cotedor'],
+    ['  ÎLE de France ', 'iledefrance'],
+    ['Kyōto', 'kyoto'],
+  ])('turns %s into %s', (answer, expected) => expect(normalize(answer)).toBe(expected));
+});

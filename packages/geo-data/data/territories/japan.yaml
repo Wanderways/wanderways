@@ -1,0 +1,886 @@
+- id: JP-01
+  name:
+    fr: [Hokkaido]
+    en: [Hokkaido]
+    de: [Hokkaido]
+    es: [Hokkaido]
+    pt: [Hokkaido]
+  capital:
+    fr: [Sapporo]
+    en: [Sapporo]
+    de: [Sapporo]
+    es: [Sapporo]
+    pt: [Sapporo]
+  parent: JP-HOK
+  numericCode: '001'
+
+- id: JP-02
+  name:
+    fr: [Aomori]
+    en: [Aomori]
+    de: [Aomori]
+    es: [Aomori]
+    pt: [Aomori]
+  capital:
+    fr: [Aomori]
+    en: [Aomori]
+    de: [Aomori]
+    es: [Aomori]
+    pt: [Aomori]
+  parent: JP-TOH
+  numericCode: '002'
+
+- id: JP-03
+  name:
+    fr: [Iwate]
+    en: [Iwate]
+    de: [Iwate]
+    es: [Iwate]
+    pt: [Iwate]
+  capital:
+    fr: [Morioka]
+    en: [Morioka]
+    de: [Morioka]
+    es: [Morioka]
+    pt: [Morioka]
+  parent: JP-TOH
+  numericCode: '003'
+
+- id: JP-04
+  name:
+    fr: [Miyagi]
+    en: [Miyagi]
+    de: [Miyagi]
+    es: [Miyagi]
+    pt: [Miyagi]
+  capital:
+    fr: [Sendai]
+    en: [Sendai]
+    de: [Sendai]
+    es: [Sendai]
+    pt: [Sendai]
+  parent: JP-TOH
+  numericCode: '004'
+
+- id: JP-05
+  name:
+    fr: [Akita]
+    en: [Akita]
+    de: [Akita]
+    es: [Akita]
+    pt: [Akita]
+  capital:
+    fr: [Akita]
+    en: [Akita]
+    de: [Akita]
+    es: [Akita]
+    pt: [Akita]
+  parent: JP-TOH
+  numericCode: '005'
+
+- id: JP-06
+  name:
+    fr: [Yamagata]
+    en: [Yamagata]
+    de: [Yamagata]
+    es: [Yamagata]
+    pt: [Yamagata]
+  capital:
+    fr: [Yamagata]
+    en: [Yamagata]
+    de: [Yamagata]
+    es: [Yamagata]
+    pt: [Yamagata]
+  parent: JP-TOH
+  numericCode: '006'
+
+- id: JP-07
+  name:
+    fr: [Fukushima]
+    en: [Fukushima]
+    de: [Fukushima]
+    es: [Fukushima]
+    pt: [Fukushima]
+  capital:
+    fr: [Fukushima]
+    en: [Fukushima]
+    de: [Fukushima]
+    es: [Fukushima]
+    pt: [Fukushima]
+  parent: JP-TOH
+  numericCode: '007'
+
+- id: JP-08
+  name:
+    fr: [Ibaraki]
+    en: [Ibaraki]
+    de: [Ibaraki]
+    es: [Ibaraki]
+    pt: [Ibaraki]
+  capital:
+    fr: [Mito]
+    en: [Mito]
+    de: [Mito]
+    es: [Mito]
+    pt: [Mito]
+  parent: JP-KNT
+  numericCode: '008'
+
+- id: JP-09
+  name:
+    fr: [Tochigi]
+    en: [Tochigi]
+    de: [Tochigi]
+    es: [Tochigi]
+    pt: [Tochigi]
+  capital:
+    fr: [Utsunomiya]
+    en: [Utsunomiya]
+    de: [Utsunomiya]
+    es: [Utsunomiya]
+    pt: [Utsunomiya]
+  parent: JP-KNT
+  numericCode: '009'
+
+- id: JP-10
+  name:
+    fr: [Gunma]
+    en: [Gunma]
+    de: [Gunma]
+    es: [Gunma]
+    pt: [Gunma]
+  capital:
+    fr: [Maebashi]
+    en: [Maebashi]
+    de: [Maebashi]
+    es: [Maebashi]
+    pt: [Maebashi]
+  parent: JP-KNT
+  numericCode: '010'
+
+- id: JP-11
+  name:
+    fr: [Saitama]
+    en: [Saitama]
+    de: [Saitama]
+    es: [Saitama]
+    pt: [Saitama]
+  capital:
+    fr: [Saitama]
+    en: [Saitama]
+    de: [Saitama]
+    es: [Saitama]
+    pt: [Saitama]
+  parent: JP-KNT
+  numericCode: '011'
+
+- id: JP-12
+  name:
+    fr: [Chiba]
+    en: [Chiba]
+    de: [Chiba]
+    es: [Chiba]
+    pt: [Chiba]
+  capital:
+    fr: [Chiba]
+    en: [Chiba]
+    de: [Chiba]
+    es: [Chiba]
+    pt: [Chiba]
+  parent: JP-KNT
+  numericCode: '012'
+
+- id: JP-13
+  name:
+    fr: [Tokyo, Métropole de Tokyo]
+    en: [Tokyo, Tokyo Metropolis]
+    de: [Tokyo, Tokyo Metropolis]
+    es: [Tokio, Metrópolis de Tokio]
+    pt: [Tóquio, Metrópole de Tóquio]
+  capital:
+    fr: [Tokyo]
+    en: [Tokyo]
+    de: [Tokio]
+    es: [Tokio]
+    pt: [Tóquio]
+  parent: JP-KNT
+  numericCode: '013'
+
+- id: JP-14
+  name:
+    fr: [Kanagawa]
+    en: [Kanagawa]
+    de: [Kanagawa]
+    es: [Kanagawa]
+    pt: [Kanagawa]
+  capital:
+    fr: [Yokohama]
+    en: [Yokohama]
+    de: [Yokohama]
+    es: [Yokohama]
+    pt: [Yokohama]
+  parent: JP-KNT
+  numericCode: '014'
+
+- id: JP-15
+  name:
+    fr: [Niigata]
+    en: [Niigata]
+    de: [Niigata]
+    es: [Niigata]
+    pt: [Niigata]
+  capital:
+    fr: [Niigata]
+    en: [Niigata]
+    de: [Niigata]
+    es: [Niigata]
+    pt: [Niigata]
+  parent: JP-CHB
+  numericCode: '015'
+
+- id: JP-16
+  name:
+    fr: [Toyama]
+    en: [Toyama]
+    de: [Toyama]
+    es: [Toyama]
+    pt: [Toyama]
+  capital:
+    fr: [Toyama]
+    en: [Toyama]
+    de: [Toyama]
+    es: [Toyama]
+    pt: [Toyama]
+  parent: JP-CHB
+  numericCode: '016'
+
+- id: JP-17
+  name:
+    fr: [Ishikawa]
+    en: [Ishikawa]
+    de: [Ishikawa]
+    es: [Ishikawa]
+    pt: [Ishikawa]
+  capital:
+    fr: [Kanazawa]
+    en: [Kanazawa]
+    de: [Kanazawa]
+    es: [Kanazawa]
+    pt: [Kanazawa]
+  parent: JP-CHB
+  numericCode: '017'
+
+- id: JP-18
+  name:
+    fr: [Fukui]
+    en: [Fukui]
+    de: [Fukui]
+    es: [Fukui]
+    pt: [Fukui]
+  capital:
+    fr: [Fukui]
+    en: [Fukui]
+    de: [Fukui]
+    es: [Fukui]
+    pt: [Fukui]
+  parent: JP-CHB
+  numericCode: '018'
+
+- id: JP-19
+  name:
+    fr: [Yamanashi]
+    en: [Yamanashi]
+    de: [Yamanashi]
+    es: [Yamanashi]
+    pt: [Yamanashi]
+  capital:
+    fr: [Kofu]
+    en: [Kofu]
+    de: [Kofu]
+    es: [Kofu]
+    pt: [Kofu]
+  parent: JP-CHB
+  numericCode: '019'
+
+- id: JP-20
+  name:
+    fr: [Nagano]
+    en: [Nagano]
+    de: [Nagano]
+    es: [Nagano]
+    pt: [Nagano]
+  capital:
+    fr: [Nagano]
+    en: [Nagano]
+    de: [Nagano]
+    es: [Nagano]
+    pt: [Nagano]
+  parent: JP-CHB
+  numericCode: '020'
+
+- id: JP-21
+  name:
+    fr: [Gifu]
+    en: [Gifu]
+    de: [Gifu]
+    es: [Gifu]
+    pt: [Gifu]
+  capital:
+    fr: [Gifu]
+    en: [Gifu]
+    de: [Gifu]
+    es: [Gifu]
+    pt: [Gifu]
+  parent: JP-CHB
+  numericCode: '021'
+
+- id: JP-22
+  name:
+    fr: [Shizuoka]
+    en: [Shizuoka]
+    de: [Shizuoka]
+    es: [Shizuoka]
+    pt: [Shizuoka]
+  capital:
+    fr: [Shizuoka]
+    en: [Shizuoka]
+    de: [Shizuoka]
+    es: [Shizuoka]
+    pt: [Shizuoka]
+  parent: JP-CHB
+  numericCode: '022'
+
+- id: JP-23
+  name:
+    fr: [Aichi]
+    en: [Aichi]
+    de: [Aichi]
+    es: [Aichi]
+    pt: [Aichi]
+  capital:
+    fr: [Nagoya]
+    en: [Nagoya]
+    de: [Nagoya]
+    es: [Nagoya]
+    pt: [Nagoia]
+  parent: JP-CHB
+  numericCode: '023'
+
+- id: JP-24
+  name:
+    fr: [Mie]
+    en: [Mie]
+    de: [Mie]
+    es: [Mie]
+    pt: [Mie]
+  capital:
+    fr: [Tsu]
+    en: [Tsu]
+    de: [Tsu]
+    es: [Tsu]
+    pt: [Tsu]
+  parent: JP-KAN
+  numericCode: '024'
+
+- id: JP-25
+  name:
+    fr: [Shiga]
+    en: [Shiga]
+    de: [Shiga]
+    es: [Shiga]
+    pt: [Shiga]
+  capital:
+    fr: [Otsu]
+    en: [Otsu]
+    de: [Ōtsu]
+    es: [Otsu]
+    pt: [Otsu]
+  parent: JP-KAN
+  numericCode: '025'
+
+- id: JP-26
+  name:
+    fr: [Kyoto]
+    en: [Kyoto]
+    de: [Kyōto]
+    es: [Kioto]
+    pt: [Quioto]
+  capital:
+    fr: [Kyoto]
+    en: [Kyoto]
+    de: [Kyōto]
+    es: [Kioto]
+    pt: [Quioto]
+  parent: JP-KAN
+  numericCode: '026'
+
+- id: JP-27
+  name:
+    fr: [Osaka]
+    en: [Osaka]
+    de: [Osaka]
+    es: [Osaka]
+    pt: [Osaka]
+  capital:
+    fr: [Osaka]
+    en: [Osaka]
+    de: [Osaka]
+    es: [Osaka]
+    pt: [Osaka]
+  parent: JP-KAN
+  numericCode: '027'
+
+- id: JP-28
+  name:
+    fr: [Hyogo]
+    en: [Hyogo]
+    de: [Hyogo]
+    es: [Hyogo]
+    pt: [Hyogo]
+  capital:
+    fr: [Kobe]
+    en: [Kobe]
+    de: [Kōbe]
+    es: [Kobe]
+    pt: [Kobe]
+  parent: JP-KAN
+  numericCode: '028'
+
+- id: JP-29
+  name:
+    fr: [Nara]
+    en: [Nara]
+    de: [Nara]
+    es: [Nara]
+    pt: [Nara]
+  capital:
+    fr: [Nara]
+    en: [Nara]
+    de: [Nara]
+    es: [Nara]
+    pt: [Nara]
+  parent: JP-KAN
+  numericCode: '029'
+
+- id: JP-30
+  name:
+    fr: [Wakayama]
+    en: [Wakayama]
+    de: [Wakayama]
+    es: [Wakayama]
+    pt: [Wakayama]
+  capital:
+    fr: [Wakayama]
+    en: [Wakayama]
+    de: [Wakayama]
+    es: [Wakayama]
+    pt: [Wakayama]
+  parent: JP-KAN
+  numericCode: '030'
+
+- id: JP-31
+  name:
+    fr: [Tottori]
+    en: [Tottori]
+    de: [Tottori]
+    es: [Tottori]
+    pt: [Tottori]
+  capital:
+    fr: [Tottori]
+    en: [Tottori]
+    de: [Tottori]
+    es: [Tottori]
+    pt: [Tottori]
+  parent: JP-CHU
+  numericCode: '031'
+
+- id: JP-32
+  name:
+    fr: [Shimane]
+    en: [Shimane]
+    de: [Shimane]
+    es: [Shimane]
+    pt: [Shimane]
+  capital:
+    fr: [Matsue]
+    en: [Matsue]
+    de: [Matsue]
+    es: [Matsue]
+    pt: [Matsue]
+  parent: JP-CHU
+  numericCode: '032'
+
+- id: JP-33
+  name:
+    fr: [Okayama]
+    en: [Okayama]
+    de: [Okayama]
+    es: [Okayama]
+    pt: [Okayama]
+  capital:
+    fr: [Okayama]
+    en: [Okayama]
+    de: [Okayama]
+    es: [Okayama]
+    pt: [Okayama]
+  parent: JP-CHU
+  numericCode: '033'
+
+- id: JP-34
+  name:
+    fr: [Hiroshima]
+    en: [Hiroshima]
+    de: [Hiroshima]
+    es: [Hiroshima]
+    pt: [Hiroshima]
+  capital:
+    fr: [Hiroshima]
+    en: [Hiroshima]
+    de: [Hiroshima]
+    es: [Hiroshima]
+    pt: [Hiroshima]
+  parent: JP-CHU
+  numericCode: '034'
+
+- id: JP-35
+  name:
+    fr: [Yamaguchi]
+    en: [Yamaguchi]
+    de: [Yamaguchi]
+    es: [Yamaguchi]
+    pt: [Yamaguchi]
+  capital:
+    fr: [Yamaguchi]
+    en: [Yamaguchi]
+    de: [Yamaguchi]
+    es: [Yamaguchi]
+    pt: [Yamaguchi]
+  parent: JP-CHU
+  numericCode: '035'
+
+- id: JP-36
+  name:
+    fr: [Tokushima]
+    en: [Tokushima]
+    de: [Tokushima]
+    es: [Tokushima]
+    pt: [Tokushima]
+  capital:
+    fr: [Tokushima]
+    en: [Tokushima]
+    de: [Tokushima]
+    es: [Tokushima]
+    pt: [Tokushima]
+  parent: JP-SHI
+  numericCode: '036'
+
+- id: JP-37
+  name:
+    fr: [Kagawa]
+    en: [Kagawa]
+    de: [Kagawa]
+    es: [Kagawa]
+    pt: [Kagawa]
+  capital:
+    fr: [Takamatsu]
+    en: [Takamatsu]
+    de: [Takamatsu]
+    es: [Takamatsu]
+    pt: [Takamatsu]
+  parent: JP-SHI
+  numericCode: '037'
+
+- id: JP-38
+  name:
+    fr: [Ehime]
+    en: [Ehime]
+    de: [Ehime]
+    es: [Ehime]
+    pt: [Ehime]
+  capital:
+    fr: [Matsuyama]
+    en: [Matsuyama]
+    de: [Matsuyama]
+    es: [Matsuyama]
+    pt: [Matsuyama]
+  parent: JP-SHI
+  numericCode: '038'
+
+- id: JP-39
+  name:
+    fr: [Kōchi]
+    en: [Kochi]
+    de: [Kōchi]
+    es: [Kōchi]
+    pt: [Kochi]
+  capital:
+    fr: [Kōchi]
+    en: [Kochi]
+    de: [Kōchi]
+    es: [Kōchi]
+    pt: [Kochi]
+  parent: JP-SHI
+  numericCode: '039'
+
+- id: JP-40
+  name:
+    fr: [Fukuoka]
+    en: [Fukuoka]
+    de: [Fukuoka]
+    es: [Fukuoka]
+    pt: [Fukuoka]
+  capital:
+    fr: [Fukuoka]
+    en: [Fukuoka]
+    de: [Fukuoka]
+    es: [Fukuoka]
+    pt: [Fukuoka]
+  parent: JP-KYU
+  numericCode: '040'
+
+- id: JP-41
+  name:
+    fr: [Saga]
+    en: [Saga]
+    de: [Saga]
+    es: [Saga]
+    pt: [Saga]
+  capital:
+    fr: [Saga]
+    en: [Saga]
+    de: [Saga]
+    es: [Saga]
+    pt: [Saga]
+  parent: JP-KYU
+  numericCode: '041'
+
+- id: JP-42
+  name:
+    fr: [Nagasaki]
+    en: [Nagasaki]
+    de: [Nagasaki]
+    es: [Nagasaki]
+    pt: [Nagasaki]
+  capital:
+    fr: [Nagasaki]
+    en: [Nagasaki]
+    de: [Nagasaki]
+    es: [Nagasaki]
+    pt: [Nagasaki]
+  parent: JP-KYU
+  numericCode: '042'
+
+- id: JP-43
+  name:
+    fr: [Kumamoto]
+    en: [Kumamoto]
+    de: [Kumamoto]
+    es: [Kumamoto]
+    pt: [Kumamoto]
+  capital:
+    fr: [Kumamoto]
+    en: [Kumamoto]
+    de: [Kumamoto]
+    es: [Kumamoto]
+    pt: [Kumamoto]
+  parent: JP-KYU
+  numericCode: '043'
+
+- id: JP-44
+  name:
+    fr: [Ōita]
+    en: [Oita]
+    de: [Ōita]
+    es: [Ōita]
+    pt: [Oita]
+  capital:
+    fr: [Ōita]
+    en: [Oita]
+    de: [Ōita]
+    es: [Ōita]
+    pt: [Oita]
+  parent: JP-KYU
+  numericCode: '044'
+
+- id: JP-45
+  name:
+    fr: [Miyazaki]
+    en: [Miyazaki]
+    de: [Miyazaki]
+    es: [Miyazaki]
+    pt: [Miyazaki]
+  capital:
+    fr: [Miyazaki]
+    en: [Miyazaki]
+    de: [Miyazaki]
+    es: [Miyazaki]
+    pt: [Miyazaki]
+  parent: JP-KYU
+  numericCode: '045'
+
+- id: JP-46
+  name:
+    fr: [Kagoshima]
+    en: [Kagoshima]
+    de: [Kagoshima]
+    es: [Kagoshima]
+    pt: [Kagoshima]
+  capital:
+    fr: [Kagoshima]
+    en: [Kagoshima]
+    de: [Kagoshima]
+    es: [Kagoshima]
+    pt: [Kagoshima]
+  parent: JP-KYU
+  numericCode: '046'
+
+- id: JP-47
+  name:
+    fr: [Okinawa]
+    en: [Okinawa]
+    de: [Okinawa]
+    es: [Okinawa]
+    pt: [Okinawa]
+  capital:
+    fr: [Naha]
+    en: [Naha]
+    de: [Naha]
+    es: [Naha]
+    pt: [Naha]
+  parent: JP-OKI
+  numericCode: '047'
+
+- id: JP-HOK
+  name:
+    fr: [Hokkaido]
+    en: [Hokkaido]
+    de: [Hokkaido]
+    es: [Hokkaido]
+    pt: [Hokkaido]
+  capital:
+    fr: [Sapporo]
+    en: [Sapporo]
+    de: [Sapporo]
+    es: [Sapporo]
+    pt: [Sapporo]
+  parent: JP
+
+- id: JP-TOH
+  name:
+    fr: [Tōhoku]
+    en: [Tohoku]
+    de: [Tōhoku]
+    es: [Tohoku]
+    pt: [Tohoku]
+  capital:
+    fr: [Sendai]
+    en: [Sendai]
+    de: [Sendai]
+    es: [Sendai]
+    pt: [Sendai]
+  parent: JP
+
+- id: JP-KNT
+  name:
+    fr: [Kantō]
+    en: [Kanto]
+    de: [Kantō]
+    es: [Kanto]
+    pt: [Kanto]
+  capital:
+    fr: [Tokyo]
+    en: [Tokyo]
+    de: [Tokio]
+    es: [Tokio]
+    pt: [Tóquio]
+  parent: JP
+
+- id: JP-CHB
+  name:
+    fr: [Chūbu]
+    en: [Chubu]
+    de: [Chūbu]
+    es: [Chubu]
+    pt: [Chubu]
+  capital:
+    fr: [Nagoya]
+    en: [Nagoya]
+    de: [Nagoya]
+    es: [Nagoya]
+    pt: [Nagoia]
+  parent: JP
+
+- id: JP-KAN
+  name:
+    fr: [Kansai, Kinki]
+    en: [Kansai, Kinki]
+    de: [Kansai, Kinki]
+    es: [Kansai, Kinki]
+    pt: [Kansai, Kinki]
+  capital:
+    fr: [Osaka]
+    en: [Osaka]
+    de: [Osaka]
+    es: [Osaka]
+    pt: [Osaka]
+  parent: JP
+
+- id: JP-CHU
+  name:
+    fr: [Chūgoku]
+    en: [Chugoku]
+    de: [Chūgoku]
+    es: [Chugoku]
+    pt: [Chugoku]
+  capital:
+    fr: [Hiroshima]
+    en: [Hiroshima]
+    de: [Hiroshima]
+    es: [Hiroshima]
+    pt: [Hiroshima]
+  parent: JP
+
+- id: JP-SHI
+  name:
+    fr: [Shikoku]
+    en: [Shikoku]
+    de: [Shikoku]
+    es: [Shikoku]
+    pt: [Shikoku]
+  capital:
+    fr: [Takamatsu]
+    en: [Takamatsu]
+    de: [Takamatsu]
+    es: [Takamatsu]
+    pt: [Takamatsu]
+  parent: JP
+
+- id: JP-KYU
+  name:
+    fr: [Kyūshū]
+    en: [Kyushu]
+    de: [Kyūshū]
+    es: [Kyushu]
+    pt: [Kyushu]
+  capital:
+    fr: [Fukuoka]
+    en: [Fukuoka]
+    de: [Fukuoka]
+    es: [Fukuoka]
+    pt: [Fukuoka]
+  parent: JP
+
+- id: JP-OKI
+  name:
+    fr: [Okinawa]
+    en: [Okinawa]
+    de: [Okinawa]
+    es: [Okinawa]
+    pt: [Okinawa]
+  capital:
+    fr: [Naha]
+    en: [Naha]
+    de: [Naha]
+    es: [Naha]
+    pt: [Naha]
+  parent: JP

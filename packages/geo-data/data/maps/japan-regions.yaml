@@ -1,0 +1,21 @@
+id: JAPAN_REGIONS
+group: JAPAN
+answer: name
+outline: japan-prefectures
+name:
+  fr: Régions du Japon
+  en: Japan regions
+  de: Japanische Regionen
+  es: Regiones de Japón
+  pt: Regiões do Japão
+description:
+  fr: Régions du Japon (non officiel, elles n'ont aucune réalité juridique)
+  en: Regions of Japan (unofficial, they have no legal reality)
+  de: Regionen Japans (inoffiziell, sie haben keine rechtliche Realität)
+  es: Regiones de Japón (no oficiales, no tienen realidad jurídica)
+  pt: Regiões do Japão (não oficiais, não têm realidade jurídica)
+tags: [JAPAN, SUBDIVISIONS, ASIA]
+sources:
+  - label: ISO 3166-2:JP
+    url: https://www.iso.org/obp/ui/#iso:code:3166:JP
+territories: [JP-HOK, JP-TOH, JP-KAN, JP-CHB, JP-KNT, JP-CHU, JP-SHI, JP-KYU, JP-OKI]

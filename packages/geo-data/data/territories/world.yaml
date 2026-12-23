@@ -1,0 +1,4055 @@
+- id: AF
+  name:
+    fr: [Afghanistan, République islamique d'Afghanistan, Émirat Islamique d'Afghanistan]
+    en: [Afghanistan, Islamic Republic of Afghanistan, Islamic Emirate of Afghanistan]
+    de: [Afghanistan, Islamische Republik Afghanistan, Islamisches Emirat Afghanistan]
+    es: [Afganistán, Emirato Islámico de Afganistán, República Democrática de Afganistán]
+    pt: [Afeganistão, Emirado Islâmico do Afeganistão]
+  capital:
+    fr: [Kaboul, Pachtou, Dari]
+    en: [Kabul, Pashto, Dari]
+    de: [Kabul]
+    es: [Kabul]
+    pt: [Cabul, Kabul]
+  parent: ASIA
+  numericCode: '004'
+
+- id: AX
+  name:
+    fr: [Åland]
+    en: [Åland, Åland Islands]
+    de: [Åland, Landskapet Åland]
+    es: [Åland]
+    pt: [Ilhas Åland, Aland, Alanda]
+  capital:
+    fr: [Mariehamn, Maarianhamina]
+    en: [Mariehamn]
+    de: [Mariehamns, Maarianhamina]
+    es: [Mariehamn, Maarianhamina]
+    pt: [Mariehamn, Maarianhamina]
+  parent: EUROPE
+  numericCode: '248'
+
+- id: AL
+  name:
+    fr: [Albanie, République d'Albanie]
+    en: [Albania, Republic of Albania]
+    de: [Albanien, Republika e Shqipërisë]
+    es: [Albania, República de Albania]
+    pt: [Albânia, República da Albânia]
+  capital:
+    fr: [Tirana, Tiranë]
+    en: [Tirana]
+    de: [Tirana, Tiranë]
+    es: [Tirana, La Tirana]
+    pt: [Tirana, Tiranë, Tirona]
+  parent: EUROPE
+  numericCode: '008'
+
+- id: DZ
+  name:
+    fr: [Algérie, République algérienne démocratique et populaire]
+    en: [Algeria, People's Democratic Republic of Algeria]
+    de: [Algerien, Demokratische Volksrepublik Algerien]
+    es: [Argelia, República Argelina Democrática y Popular]
+    pt: [Argélia, República Argelina Democrática e Popular]
+  capital:
+    fr: [Alger, Ldzayer]
+    en: [Algiers, Dzayer, Alger]
+    de: [Algier, Dzayer]
+    es: [Argel, Dzayer, Alger]
+    pt: [Argel, Dzayer]
+  parent: AFRICA
+  numericCode: '012'
+
+- id: AS
+  name:
+    fr: [Samoa Américaines]
+    en: [American Samoa]
+    de: [Amerikanisch-Samoa]
+    es: [Samoa Americana]
+    pt: [Samoa Americana]
+  capital:
+    fr: [Pago Pago]
+    en: [Pago Pago]
+    de: [Pago Pago]
+    es: [Pago Pago]
+    pt: [Pago Pago]
+  parent: OCEANIA
+  numericCode: '016'
+
+- id: AD
+  name:
+    fr: [Andorre]
+    en: [Andorra]
+    de: [Andorra]
+    es: [Andorra]
+    pt: [Andorra, Principado de Andorra, Principado dos Vales de Andorra]
+  capital:
+    fr: [Andorre-la-Vieille]
+    en: [Andorra la Vella]
+    de: [Andorra la Vella]
+    es: [Andorra la Vieja]
+    pt: [Andorra-a-Velha]
+  parent: EUROPE
+  numericCode: '020'
+
+- id: AO
+  name:
+    fr: [Angola]
+    en: [Angola]
+    de: [Angola]
+    es: [Angola]
+    pt: [Angola, República de Angola]
+  capital:
+    fr: [Luanda, Louanda, São Paulo da Assunção de Loanda]
+    en: [Luanda]
+    de: [Luanda, Loanda, São Paulo da Assunção de Loanda]
+    es: [Luanda]
+    pt: [Luanda]
+  parent: AFRICA
+  numericCode: '024'
+
+- id: AI
+  name:
+    fr: [Anguilla]
+    en: [Anguilla]
+    de: [Anguilla]
+    es: [Anguila]
+    pt: [Anguila]
+  capital:
+    fr: [The Valley]
+    en: [The Valley]
+    de: [The Valley]
+    es: [The Valley]
+    pt: [The Valley]
+  parent: NORTH_AMERICA
+  numericCode: '660'
+
+- id: AQ
+  name:
+    fr: [Antarctique]
+    en: [Antarctica]
+    de: [Antarktis]
+    es: [Antártida]
+    pt: [Antártida, Antártica]
+  capital:
+    fr: [Base antarctique McMurdo, McMurdo]
+    en: ['McMurdo Station (biggest station, not formal capital)', McMurdo]
+    de: ['McMurdo-Station (größter Bahnhof, nicht formale Hauptstadt)', McMurdo]
+    es: ['Base McMurdo (la mayor estación, no la capital formal)', McMurdo]
+    pt: ['Estação McMurdo (maior estação, não capital formal)', McMurdo]
+  parent: ANTARCTICA
+  numericCode: '010'
+
+- id: AG
+  name:
+    fr: [Antigua-et-Barbuda]
+    en: [Antigua and Barbuda]
+    de: [Antigua und Barbuda]
+    es: [Antigua y Barbuda]
+    pt: [Antígua e Barbuda]
+  capital:
+    fr: [Saint John's, St. John's]
+    en: [Saint John's, St. John's]
+    de: [Saint John's]
+    es: [Saint John]
+    pt: [São João]
+  parent: NORTH_AMERICA
+  numericCode: '028'
+
+- id: AR
+  name:
+    fr: [Argentine]
+    en: [Argentina]
+    de: [Argentinien]
+    es: [Argentina]
+    pt: [República Argentina, Argentina]
+  capital:
+    fr: [Buenos Aires]
+    en: [Buenos Aires]
+    de: [Buenos Aires]
+    es: [Buenos Aires]
+    pt: [Buenos Aires]
+  parent: SOUTH_AMERICA
+  numericCode: '032'
+
+- id: AM
+  name:
+    fr: [Arménie]
+    en: [Armenia]
+    de: [Armenien]
+    es: [Armenia]
+    pt: [República da Arménia, Armênia]
+  capital:
+    fr: [Erevan, Yerevan]
+    en: [Yerevan, Erevan]
+    de: [Jerewan, Eriwan, Erewan]
+    es: [Ereván]
+    pt: [Erevã, Erevan, Ierevan, Ierevã]
+  parent: ASIA
+  numericCode: '051'
+
+- id: AW
+  name:
+    fr: [Aruba]
+    en: [Aruba]
+    de: [Aruba]
+    es: [Aruba]
+    pt: [Aruba]
+  capital:
+    fr: [Oranjestad, Ville d'Orange, Orangeville]
+    en: [Oranjestad]
+    de: [Oranjestad]
+    es: [Oranjestad, Ciudad naranja]
+    pt: [Oranjestad]
+  parent: NORTH_AMERICA
+  numericCode: '533'
+
+- id: AU
+  name:
+    fr: [Australie]
+    en: [Australia]
+    de: [Australien]
+    es: [Australia]
+    pt: [Comunidade da Austrália, Austrália]
+  capital:
+    fr: [Canberra]
+    en: [Canberra]
+    de: [Canberra]
+    es: [Canberra]
+    pt: [Camberra, Canberra]
+  parent: OCEANIA
+  numericCode: '036'
+
+- id: AT
+  name:
+    fr: [Autriche]
+    en: [Austria]
+    de: [Österreich]
+    es: [Austria]
+    pt: [República da Áustria, Áustria]
+  capital:
+    fr: [Vienne, Wien]
+    en: [Vienna, Wien]
+    de: [Wien]
+    es: [Viena, Wien]
+    pt: [Viena, Wien]
+  parent: EUROPE
+  numericCode: '040'
+
+- id: AZ
+  name:
+    fr: [Azerbaïdjan]
+    en: [Azerbaijan]
+    de: [Aserbaidschan]
+    es: [Azerbaiyán]
+    pt: [República do Azerbaijão, Azerbaijão]
+  capital:
+    fr: [Bakou, Bakı]
+    en: [Baku, Bakı]
+    de: [Baku, Bakı]
+    es: [Bakú, Bakı]
+    pt: [Bacu, Baku, Bakı]
+  parent: ASIA
+  numericCode: '031'
+
+- id: BS
+  name:
+    fr: [Bahamas]
+    en: [Bahamas]
+    de: [Bahamas]
+    es: [Bahamas]
+    pt: [Comunidade das Bahamas, Bahamas, Baamas]
+  capital:
+    fr: [Nassau, Charles Town]
+    en: [Nassau, Charles Town]
+    de: [Nassau, Charles Town]
+    es: [Nasáu, Charles Town]
+    pt: [Nassau, Charles Town]
+  parent: NORTH_AMERICA
+  numericCode: '044'
+
+- id: BH
+  name:
+    fr: [Bahrain]
+    en: [Bahrain]
+    de: [Bahrain]
+    es: [Baréin]
+    pt: [Reino do Barém, Barém, Bahrein, Barein, Bareine]
+  capital:
+    fr: [Manama]
+    en: [Manama]
+    de: [Manama]
+    es: [Manama]
+    pt: [Manama]
+  parent: ASIA
+  numericCode: '048'
+
+- id: BD
+  name:
+    fr: [Bangladesh]
+    en: [Bangladesh]
+    de: [Bangladesch]
+    es: [Bangladés]
+    pt: [República Popular do Bangladexe, Bangladexe, Bangladesh]
+  capital:
+    fr: [Dacca, Dhaka]
+    en: [Dhaka]
+    de: [Dhaka]
+    es: [Daca, Dhaka]
+    pt: [Daca, Dhaka]
+  parent: ASIA
+  numericCode: '050'
+
+- id: BB
+  name:
+    fr: [Barbade]
+    en: [Barbados]
+    de: [Barbados]
+    es: [Barbados]
+    pt: [Barbados]
+  capital:
+    fr: [Bridgetown]
+    en: [Bridgetown]
+    de: [Bridgetown]
+    es: [Bridgetown]
+    pt: [Bridgetown]
+  parent: NORTH_AMERICA
+  numericCode: '052'
+
+- id: BY
+  name:
+    fr: [Biélorussie, Bélarus]
+    en: [Belarus]
+    de: [Belarus, Republik Belarus]
+    es: [Bielorrusia]
+    pt: [República de Belarus, República da Bielorrússia, Bielorrússia, Belarus]
+  capital:
+    fr: [Minsk]
+    en: [Minsk]
+    de: [Minsk]
+    es: [Minsk]
+    pt: [Minsk]
+  parent: EUROPE
+  numericCode: '112'
+
+- id: BE
+  name:
+    fr: [Belgique]
+    en: [Belgium]
+    de: [Belgien]
+    es: [Bélgica]
+    pt: [Reino da Bélgica, Bélgica]
+  capital:
+    fr: [Bruxelles, Ville de Bruxelles]
+    en: [Brussels, City of Brussels]
+    de: [Brüssel, Stadt Brüssel]
+    es: [Bruselas]
+    pt: [Bruxelas, Cidade de Bruxelas]
+  parent: EUROPE
+  numericCode: '056'
+
+- id: BZ
+  name:
+    fr: [Belize]
+    en: [Belize]
+    de: [Belize]
+    es: [Belice]
+    pt: [Belize]
+  capital:
+    fr: [Belmopan, Belmopán]
+    en: [Belmopan]
+    de: [Belmopan]
+    es: [Belmopan]
+    pt: [Belmopan]
+  parent: NORTH_AMERICA
+  numericCode: '084'
+
+- id: BJ
+  name:
+    fr: [Bénin]
+    en: [Benin]
+    de: [Benin]
+    es: [Benín]
+    pt: [Benim, República do Benim]
+  capital:
+    fr: [Porto-Novo (politique) et Cotonou (économique), Porto-Novo, Cotonou]
+    en: [Porto-Novo (political) and Cotonou (economic), Porto-Novo, Cotonou]
+    de: [Porto-Novo (politisch) und Cotonou (wirtschaftlich), Porto-Novo, Cotonou]
+    es: [Porto-Novo (político) y Cotonú (económico), Porto-Novo, Cotonú]
+    pt: [Porto-Novo (político) e Cotonou (económico), Porto-Novo, Cotonou]
+  parent: AFRICA
+  numericCode: '204'
+
+- id: BM
+  name:
+    fr: [Bermudes]
+    en: [Bermuda]
+    de: [Bermuda]
+    es: [Bermudas]
+    pt: [Bermudas]
+  capital:
+    fr: [Hamilton]
+    en: [Hamilton]
+    de: [Hamilton]
+    es: [Hamilton]
+    pt: [Hamilton]
+  parent: NORTH_AMERICA
+  numericCode: '060'
+
+- id: BT
+  name:
+    fr: [Bhoutan]
+    en: [Bhutan]
+    de: [Bhutan]
+    es: [Bután]
+    pt: [Reino do Butão, Butão]
+  capital:
+    fr: [Thimphou]
+    en: [Thimphu]
+    de: [Thimphu]
+    es: [Timbu, Timbú]
+    pt: [Thimbu, Timbu, Timpu]
+  parent: ASIA
+  numericCode: '064'
+
+- id: BO
+  name:
+    fr: [Bolivie]
+    en: [Bolivia, Plurinational State of Bolivia]
+    de: [Bolivien]
+    es: [Bolivia]
+    pt: [Bolívia, Estado Plurinacional da Bolívia]
+  capital:
+    fr: [Sucre (constitutionnelle et judiciaire) et La Paz (administrative), Sucre, La Paz]
+    en: [Sucre (constitutional and judicial) and La Paz (executive and legislative), Sucre, La Paz]
+    de: [Sucre (Hauptstadt) und La Paz (Regierungssitz), Sucre, La Paz]
+    es: [Sucre (constitucional y judicial) y La Paz (ejecutivo y legislativo), Sucre, La Paz]
+    pt: [Sucre (constitucional e judicial) e La Paz (executivo e legislativo), Sucre, La Paz]
+  parent: SOUTH_AMERICA
+  numericCode: '068'
+
+- id: BQ
+  name:
+    fr: ['Bonaire, Saint-Eustache et Saba', Bonaire, Saint-Eustache, Saba, Pays-Bas caribéens]
+    en: ['Bonaire, Sint Eustatius and Saba', Caribbean Netherlands, Bonaire, Sint Eustatius, Saba]
+    de: ['Bonaire, Saba, Sint Eustatius', Bonaire, Sint Eustatius, Saba, Karibische Niederlande]
+    es: ['Bonaire, San Eustaquio y Saba', Bonaire, San Eustaquio, Saba, Caribe Neerlandés]
+    pt: ['Bonaire, Santo Eustáquio e Saba', Bonaire, Santo Eustáquio, Saba, Países Baixos Caribenhos]
+  capital:
+    fr: ['Kralendijk, Oranjestad et The Bottom (ville principale de chaque île)', Kralendijk, Oranjestad, Bottom]
+    en: ['Kralendijk, Oranjestad and The Bottom (main city of each island)', Kralendijk, Oranjestad, Bottom]
+    de: ['Kralendijk, Oranjestad und The Bottom (Hauptort der jeweiligen Insel)', Kralendijk, Oranjestad, Bottom]
+    es: ['Kralendijk, Oranjestad y The Bottom (ciudad principal de cada isla)', Kralendijk, Oranjestad, Bottom]
+    pt: ['Kralendijk, Oranjestad e The Bottom (principal cidade de cada ilha)', Kralendijk, Oranjestad, Bottom]
+  parent: NORTH_AMERICA
+  numericCode: '535'
+
+- id: BA
+  name:
+    fr: [Bosnie-Herzégovine]
+    en: [Bosnia and Herzegovina]
+    de: [Bosnien und Herzegowina]
+    es: [Bosnia y Herzegovina]
+    pt: [Bósnia e Herzegovina]
+  capital:
+    fr: [Sarajevo]
+    en: [Sarajevo]
+    de: [Sarajevo]
+    es: [Sarajevo]
+    pt: [Sarajevo]
+  parent: EUROPE
+  numericCode: '070'
+
+- id: BW
+  name:
+    fr: [Botswana]
+    en: [Botswana]
+    de: [Botswana]
+    es: [Botsuana]
+    pt: [República do Botsuana, República do Botswana, Botsuana, Botswana]
+  capital:
+    fr: [Gaborone]
+    en: [Gaborone]
+    de: [Gaborone]
+    es: [Gaborone]
+    pt: [Gaborone]
+  parent: AFRICA
+  numericCode: '072'
+
+- id: BV
+  name:
+    fr: [Île Bouvet, Bouvet]
+    en: [Bouvet Island, Bouvet]
+    de: [Bouvetinsel]
+    es: [Isla Bouvet, Bouvet]
+    pt: [Ilha Bouvet]
+  capital:
+    fr: [Bouvet (aucune ville)]
+    en: [Bouvet (no city)]
+    de: [Bouvet (keine Stadt)]
+    es: [Bouvet (ninguna ciudad)]
+    pt: [Bouvet (nenhuma cidade)]
+  parent: ANTARCTICA
+  numericCode: '074'
+
+- id: BR
+  name:
+    fr: [Brésil]
+    en: [Brazil]
+    de: [Brasilien]
+    es: [Brasil]
+    pt: [Brasil, República Federativa do Brasil]
+  capital:
+    fr: [Brasilia]
+    en: [Brasília]
+    de: [Brasília]
+    es: [Brasilia]
+    pt: [Brasília]
+  parent: SOUTH_AMERICA
+  numericCode: '076'
+
+- id: IO
+  name:
+    fr: [Territoire britannique de l'océan Indien]
+    en: [British Indian Ocean Territory]
+    de: [Britisches Territorium im Indischen Ozean]
+    es: [Territorio Británico del Océano Índico]
+    pt: [Território Britânico do Oceano Índico]
+  capital:
+    fr: ['Camp Thunder Cove (Camp militaire américain, pas d''autres habitants)', Camp Thunder Cove]
+    en: ['Camp Thunder Cove (U.S military camp, no other inhabitants)', Camp Thunder Cove]
+    de: ['Camp Thunder Cove (U.S.-Militärlager, keine anderen Bewohner)', Camp Thunder Cove]
+    es: ['Camp Thunder Cove (Campo militar estadounidense, sin otros habitantes)', Camp Thunder Cove]
+    pt: ['Camp Thunder Cove (Campo militar dos E.U.A., sem outros habitantes)', Camp Thunder Cove]
+  parent: ASIA
+  numericCode: '086'
+
+- id: BN
+  name:
+    fr: [Brunei, Brunei Darussalam]
+    en: [Brunei, Brunei Darussalam]
+    de: [Brunei, Brunei Darussalam]
+    es: [Brunéi, Estado de Brunéi Darussalam]
+    pt: [Brunei, 'Nação de Brunei, a Morada da Paz', Estado de Brunei Darussalam, Darussalã]
+  capital:
+    fr: [Bandar Seri Begawan]
+    en: [Bandar Seri Begawan]
+    de: [Bandar Seri Begawan]
+    es: [Bandar Seri Begawan]
+    pt: [Bandar Seri Begawan]
+  parent: ASIA
+  numericCode: '096'
+
+- id: BG
+  name:
+    fr: [Bulgarie]
+    en: [Bulgaria]
+    de: [Bulgarien]
+    es: [Bulgaria]
+    pt: [Bulgária, República da Bulgária]
+  capital:
+    fr: [Sofia]
+    en: [Sofia]
+    de: [Sofia]
+    es: [Sofía]
+    pt: [Sofía]
+  parent: EUROPE
+  numericCode: '100'
+
+- id: BF
+  name:
+    fr: [Burkina Faso]
+    en: [Burkina Faso]
+    de: [Burkina Faso]
+    es: [Burkina Faso]
+    pt: [Burquina Fasso, Burquina Faso]
+  capital:
+    fr: [Ouagadougou]
+    en: [Ouagadougou]
+    de: [Ouagadougou]
+    es: [Uagadugú]
+    pt: [Uagadugu]
+  parent: AFRICA
+  numericCode: '854'
+
+- id: BI
+  name:
+    fr: [Burundi]
+    en: [Burundi]
+    de: [Burundi]
+    es: [Burundi]
+    pt: [Burundi, República do Burúndi]
+  capital:
+    fr: [Gitega (politique) et Bujumbura (économique), Gitega, Bujumbura]
+    en: [Gitega (political) and Bujumbura (economic), Gitega, Bujumbura]
+    de: [Gitega (politique) et Bujumbura (économique), Gitega, Bujumbura]
+    es: [Gitega (político) y Bujumbura (económico), Gitega, Bujumbura]
+    pt: [Gitega (político) e Bujumbura (económico), Gitega, Bujumbura]
+  parent: AFRICA
+  numericCode: '108'
+
+- id: CV
+  name:
+    fr: [Cap-Vert]
+    en: [Cabo Verde, Cape Verde]
+    de: [Kap Verde, Cabo Verde]
+    es: [Cabo Verde]
+    pt: [Cabo Verde, República de Cabo Verde]
+  capital:
+    fr: [Praia]
+    en: [Praia]
+    de: [Praia]
+    es: [Praia]
+    pt: [Praia]
+  parent: AFRICA
+  numericCode: '132'
+
+- id: KH
+  name:
+    fr: [Cambodge]
+    en: [Cambodia]
+    de: [Kambodscha]
+    es: [Camboya]
+    pt: [Reino do Camboja, Camboja, Cambodja]
+  capital:
+    fr: [Phnom Penh]
+    en: [Phnom Penh]
+    de: [Phnom Penh]
+    es: [Nom Pen]
+    pt: [Phnom Penh]
+  parent: ASIA
+  numericCode: '116'
+
+- id: CM
+  name:
+    fr: [Cameroun]
+    en: [Cameroon]
+    de: [Kamerun]
+    es: [Camerún]
+    pt: [República dos Camarões, Camarões]
+  capital:
+    fr: [Yaoundé]
+    en: [Yaoundé]
+    de: [Yaoundé]
+    es: [Yaundé]
+    pt: [Iaundé]
+  parent: AFRICA
+  numericCode: '120'
+
+- id: CA
+  name:
+    fr: [Canada]
+    en: [Canada]
+    de: [Kanada]
+    es: [Canadá]
+    pt: [Canadá]
+  capital:
+    fr: [Ottawa]
+    en: [Ottawa]
+    de: [Ottawa]
+    es: [Ottawa]
+    pt: [Ottawa]
+  parent: NORTH_AMERICA
+  numericCode: '124'
+
+- id: KY
+  name:
+    fr: [Îles Cayman]
+    en: [Cayman Islands]
+    de: [Cayman Islands, Kaimaninseln]
+    es: [Islas Caimán]
+    pt: [ilhas Caimã, Ilhas Caimão, Ilhas Cayman]
+  capital:
+    fr: [George Town]
+    en: [George Town]
+    de: [George Town]
+    es: [George Town]
+    pt: [George Town]
+  parent: NORTH_AMERICA
+  numericCode: '136'
+
+- id: CF
+  name:
+    fr: [République Centrafricaine]
+    en: [Central African Republic]
+    de: [Zentralafrikanische Republik]
+    es: [República Centroafricana]
+    pt: [República Centro-Africana, República da África-Central e Centráfrica]
+  capital:
+    fr: [Bangui]
+    en: [Bangui]
+    de: [Bangui]
+    es: [Bangui]
+    pt: [Bangui]
+  parent: AFRICA
+  numericCode: '140'
+
+- id: TD
+  name:
+    fr: [Tchad]
+    en: [Chad]
+    de: [Tschad]
+    es: [Chad]
+    pt: [Chade]
+  capital:
+    fr: [N'Djaména]
+    en: [N'Djaména]
+    de: [N'Djaména]
+    es: [Yamena]
+    pt: [Jamena]
+  parent: AFRICA
+  numericCode: '148'
+
+- id: CL
+  name:
+    fr: [Chili]
+    en: [Chile]
+    de: [Chile]
+    es: [Chile]
+    pt: [República do Chile, Chile]
+  capital:
+    fr: [Santiago, Santiago du Chili]
+    en: [Santiago, Santiago de Chile]
+    de: [Santiago, Santiago de Chile]
+    es: [Santiago, Santiago de Chile]
+    pt: [Santiago, Santiago do Chile]
+  parent: SOUTH_AMERICA
+  numericCode: '152'
+
+- id: CN
+  name:
+    fr: [Chine, République populaire de Chine]
+    en: [China]
+    de: [China, Volksrepublik China]
+    es: [China]
+    pt: [China, República Popular da China]
+  capital:
+    fr: [Pékin, Beijing]
+    en: [Beijing, Peking]
+    de: [Peking, Beijing]
+    es: [Pekín, Beijing]
+    pt: [Pequim, Beijing]
+  parent: ASIA
+  numericCode: '156'
+
+- id: CX
+  name:
+    fr: [Île Christmas]
+    en: [Christmas Island]
+    de: [Weihnachtsinsel]
+    es: [Isla de Navidad]
+    pt: [Ilha Christmas, Território da Ilha Christmas, Território da Ilha do Natal, Ilha do Natal]
+  capital:
+    fr: [Flying Fish Cove]
+    en: [Flying Fish Cove]
+    de: [Flying Fish Cove]
+    es: [Flying Fish Cove]
+    pt: [Flying Fish Cove]
+  parent: ASIA
+  numericCode: '162'
+
+- id: CC
+  name:
+    fr: [Îles Cocos, îles Keeling]
+    en: [Cocos Islands, Keeling Islands]
+    de: [Kokosinseln, Keelinginseln]
+    es: [Islas Cocos, Islas Keeling]
+    pt: [Território das Ilhas Cocos, Ilhas Cocos, Ilhas dos Cocos, Ilhas Keeling]
+  capital:
+    fr: [West Island]
+    en: [West Island]
+    de: [West Island]
+    es: [West Island]
+    pt: [Ilha Ocidental]
+  parent: ASIA
+  numericCode: '166'
+
+- id: CO
+  name:
+    fr: [Colombie]
+    en: [Colombia]
+    de: [Kolumbien]
+    es: [Colombia]
+    pt: [República da Colômbia, Colômbia]
+  capital:
+    fr: [Bogota]
+    en: [Bogotá]
+    de: [Bogotá]
+    es: [Bogotá]
+    pt: [Bogotá]
+  parent: SOUTH_AMERICA
+  numericCode: '170'
+
+- id: KM
+  name:
+    fr: [Comores]
+    en: [Comoros]
+    de: [Komoren]
+    es: [Comoras]
+    pt: [União das Comores, Comores]
+  capital:
+    fr: [Moroni]
+    en: [Moroni]
+    de: [Moroni]
+    es: [Moroni]
+    pt: [Moroni]
+  parent: AFRICA
+  numericCode: '174'
+
+- id: CG
+  name:
+    fr: [République du Congo, Congo]
+    en: [Republic of the Congo, Congo]
+    de: [Republik Kongo]
+    es: [República del Congo, Congo]
+    pt: [República do Congo, Congo-Brazavile, Congo-Brazzaville]
+  capital:
+    fr: [Brazzaville (politique) et Pointe-Noire (économique), Brazzaville, Pointe-Noire]
+    en: [Brazzaville (political) and Pointe-Noire (economic), Brazzaville, Pointe-Noire]
+    de: [Brazzaville (politisch) und Pointe-Noire (wirtschaftlich), Brazzaville, Pointe-Noire]
+    es: [Brazzaville (político) y Pointe-Noire (económico), Brazzaville, Pointe-Noire]
+    pt: [Brazzaville (político) e Pointe-Noire (económico), Brazzaville, Pointe-Noire]
+  parent: AFRICA
+  numericCode: '178'
+
+- id: CD
+  name:
+    fr: [République démocratique du Congo, Congo-Kinshasa]
+    en: [Democratic Republic of the Congo, Congo-Kinshasa]
+    de: [Demokratische Republik Kongo, Kongo-Kinshasa, Congo-Léopoldville]
+    es: [República Democrática del Congo, Congo-Kinsasa, Congo Democrático, Congo del Este]
+    pt: [República Democrática do Congo, Congo-Quinxassa, Congo-Kinshasa]
+  capital:
+    fr: [Kinshasa]
+    en: [Kinshasa]
+    de: [Kinshasa]
+    es: [Kinsasa, Kinshasa]
+    pt: [Quinxassa, Quinxasa, Kinshasa]
+  parent: AFRICA
+  numericCode: '180'
+
+- id: CK
+  name:
+    fr: [Îles Cook]
+    en: [Cook Islands]
+    de: [Cookinseln]
+    es: [Islas Cook]
+    pt: [Ilhas Cook]
+  capital:
+    fr: [Avarua]
+    en: [Avarua]
+    de: [Avarua]
+    es: [Avarua]
+    pt: [Avarua]
+  parent: OCEANIA
+  numericCode: '184'
+
+- id: CR
+  name:
+    fr: [Costa Rica]
+    en: [Costa Rica]
+    de: [Costa Rica]
+    es: [Costa Rica]
+    pt: [República da Costa Rica, Costa Rica]
+  capital:
+    fr: [San José]
+    en: [San José]
+    de: [San José]
+    es: [San José]
+    pt: [San José, São José]
+  parent: NORTH_AMERICA
+  numericCode: '188'
+
+- id: CI
+  name:
+    fr: [Côte d'Ivoire]
+    en: [Côte d'Ivoire]
+    de: [Elfenbeinküste]
+    es: [Costa de Marfil]
+    pt: [República da Costa do Marfim, Costa do Marfim]
+  capital:
+    fr: [Yamoussoukro (politique) et Abidjan (économique), Yamoussoukro, Abidjan]
+    en: [Yamoussoukro (political) and Abidjan (economic), Yamoussoukro, Abidjan]
+    de: [Yamoussoukro (politisch) und Abidjan (wirtschaftlich), Yamoussoukro, Abidjan]
+    es: [Yamusukro (político) y Abiyán (económico), Yamoussoukro, Abidjan]
+    pt: [Yamoussoukro (político) e Abidjan (económico), Yamoussoukro, Abidjan]
+  parent: AFRICA
+  numericCode: '384'
+
+- id: HR
+  name:
+    fr: [Croatie, République de Croatie]
+    en: [Croatia]
+    de: [Kroatien, Republik Kroatien]
+    es: [Croacia]
+    pt: [República da Croácia, Croácia]
+  capital:
+    fr: [Zagreb]
+    en: [Zagreb]
+    de: [Zagreb]
+    es: [Zagreb]
+    pt: [Zagreb]
+  parent: EUROPE
+  numericCode: '191'
+
+- id: CU
+  name:
+    fr: [Cuba, République de Cuba]
+    en: [Cuba]
+    de: [Kuba, República de Cuba]
+    es: [Cuba, República de Cuba]
+    pt: [República de Cuba, Cuba]
+  capital:
+    fr: [La Havane]
+    en: [Havana]
+    de: [Havanna]
+    es: [La Habana]
+    pt: [Havana]
+  parent: NORTH_AMERICA
+  numericCode: '192'
+
+- id: CW
+  name:
+    fr: [Curaçao]
+    en: [Curaçao]
+    de: [Curaçao]
+    es: [Curazao]
+    pt: [Curaçau]
+  capital:
+    fr: [Willemstad]
+    en: [Willemstad]
+    de: [Willemstad]
+    es: [Willemstad]
+    pt: [Willemstad]
+  parent: NORTH_AMERICA
+  numericCode: '531'
+
+- id: CY
+  name:
+    fr: [Chypre]
+    en: [Cyprus]
+    de: [Zypern]
+    es: [Chipre]
+    pt: [República de Chipre, Chipre]
+  capital:
+    fr: [Nicosie]
+    en: [Nicosia]
+    de: [Nikosia]
+    es: [Nicosia]
+    pt: [Nicósia]
+  parent: ASIA
+  numericCode: '196'
+
+- id: CZ
+  name:
+    fr: [République tchèque, Tchéquie]
+    en: [Czechia]
+    de: [Tschechien, Tschechische Republik]
+    es: [República Checa]
+    pt: [República Checa, República Tcheca, Chéquia, Tchéquia]
+  capital:
+    fr: [Prague]
+    en: [Prague]
+    de: [Prag]
+    es: [Praga]
+    pt: [Praga]
+  parent: EUROPE
+  numericCode: '203'
+
+- id: DK
+  name:
+    fr: [Danemark]
+    en: [Denmark]
+    de: [Dänemark]
+    es: [Dinamarca]
+    pt: [Reino da Dinamarca, Dinamarca]
+  capital:
+    fr: [Copenhague]
+    en: [Copenhagen]
+    de: [Kopenhagen]
+    es: [Copenhague]
+    pt: [Copenhaga]
+  parent: EUROPE
+  numericCode: '208'
+
+- id: DJ
+  name:
+    fr: [Djibouti]
+    en: [Djibouti]
+    de: [Dschibuti]
+    es: [Yibuti]
+    pt: [República do Djibuti, Djibuti, Jibuti]
+  capital:
+    fr: [Djibouti]
+    en: [Djibouti]
+    de: [Dschibuti]
+    es: [Yibuti]
+    pt: [Djibouti]
+  parent: AFRICA
+  numericCode: '262'
+
+- id: DM
+  name:
+    fr: [Dominique]
+    en: [Dominica]
+    de: [Dominica]
+    es: [Dominica]
+    pt: [Comunidade da Dominica, Dominica]
+  capital:
+    fr: [Roseau]
+    en: [Roseau]
+    de: [Roseau]
+    es: [Roseau]
+    pt: [Roseau]
+  parent: NORTH_AMERICA
+  numericCode: '212'
+
+- id: DO
+  name:
+    fr: [République Dominicaine]
+    en: [Dominican Republic]
+    de: [Dominikanische Republik]
+    es: [República Dominicana]
+    pt: [República Dominicana]
+  capital:
+    fr: [Saint-Domingue]
+    en: [Santo Domingo]
+    de: [Santo Domingo]
+    es: [Santo Domingo]
+    pt: [São Domingos]
+  parent: NORTH_AMERICA
+  numericCode: '214'
+
+- id: EC
+  name:
+    fr: [Équateur]
+    en: [Ecuador]
+    de: [Ecuador]
+    es: [Ecuador]
+    pt: [República do Equador, Equador]
+  capital:
+    fr: [Quito]
+    en: [Quito]
+    de: [Quito]
+    es: [Quito]
+    pt: [Quito]
+  parent: NORTH_AMERICA
+  numericCode: '218'
+
+- id: EG
+  name:
+    fr: [Égypte]
+    en: [Egypt]
+    de: [Ägypten]
+    es: [Egipto]
+    pt: [Egito, República Árabe do Egito]
+  capital:
+    fr: [Le Caire]
+    en: [Cairo]
+    de: [Kairo]
+    es: [El Cairo]
+    pt: [Cairo]
+  parent: AFRICA
+  numericCode: '818'
+
+- id: SV
+  name:
+    fr: [El Salvardor, Salvador]
+    en: [El Salvador]
+    de: [El Salvador]
+    es: [El Salvador]
+    pt: [El Salvador, República de El Salvador, República do Salvador, Salvador]
+  capital:
+    fr: [San Salvador]
+    en: [San Salvador]
+    de: [San Salvador]
+    es: [San Salvador]
+    pt: [San Salvador]
+  parent: NORTH_AMERICA
+  numericCode: '222'
+
+- id: GQ
+  name:
+    fr: [Guinée Équatoriale]
+    en: [Equatorial Guinea]
+    de: [Äquatorialguinea]
+    es: [Guinea Ecuatorial]
+    pt: [República da Guiné Equatorial, Guiné Equatorial]
+  capital:
+    fr: [Malabo]
+    en: [Malabo]
+    de: [Malabo]
+    es: [Malabo]
+    pt: [Malabo]
+  parent: AFRICA
+  numericCode: '226'
+
+- id: ER
+  name:
+    fr: [Érythrée]
+    en: [Eritrea]
+    de: [Eritrea]
+    es: [Eritrea]
+    pt: [Estado da Eritreia, Eritreia]
+  capital:
+    fr: [Asmara]
+    en: [Asmara]
+    de: [Asmara]
+    es: [Asmara]
+    pt: [Asmara]
+  parent: AFRICA
+  numericCode: '232'
+
+- id: EE
+  name:
+    fr: [Estonie]
+    en: [Estonia]
+    de: [Estland]
+    es: [Estonia]
+    pt: [República da Estónia, Estónia]
+  capital:
+    fr: [Tallinn]
+    en: [Tallinn]
+    de: [Tallinn]
+    es: [Tallin]
+    pt: [Tallinn]
+  parent: EUROPE
+  numericCode: '233'
+
+- id: SZ
+  name:
+    fr: [Eswatini, Royaume d'Eswatini, Swaziland]
+    en: [Eswatini, Swaziland]
+    de: [Eswatini, Königreich Eswatini]
+    es: [Esuatini, Suazilandia, Eswatini, Reino de Suazilandia, Reino de Esuatini]
+    pt: [Essuatíni, Reino de Essuatíni]
+  capital:
+    fr: [Mbabane (administrative et judiciaire) et Lobamba (royale et législative), Mbabane, Lobamba]
+    en: [Mbabane (administrative and judicial) and Lobamba (royal and legislative), Mbabane, Lobamba]
+    de: [Mbabane (Verwaltungs- und Gerichtsbezirk) und Lobamba (königlicher und gesetzgebender Bezirk), Mbabane, Lobamba]
+    es: [Mbabane (administrativo y judicial) y Lobamba (real y legislativo), Mbabane, Lobamba]
+    pt: [Mbabane (administrativo e judicial) e Lobamba (real e legislativo), Mbabane, Lobamba]
+  parent: AFRICA
+  numericCode: '748'
+
+- id: ET
+  name:
+    fr: [Éthiopie]
+    en: [Ethiopia]
+    de: [Äthiopien]
+    es: [Etiopía]
+    pt: [República Democrática Federal da Etiópia, Etiópia]
+  capital:
+    fr: [Addis-Abeba]
+    en: [Addis Ababa]
+    de: [Addis Abeba]
+    es: [Adís Abeba]
+    pt: [Adis Abeba]
+  parent: AFRICA
+  numericCode: '231'
+
+- id: FK
+  name:
+    fr: [Îles Falkland, Îles Malouines]
+    en: [Falkland Islands, Malvinas]
+    de: [Falklandinseln, Malwinen]
+    es: [Islas Malvinas]
+    pt: [Ilhas Malvinas, Ilhas Falkland, Falklands]
+  capital:
+    fr: [Stanley]
+    en: [Stanley]
+    de: [Stanley]
+    es: [Puerto Stanley, Puerto Argentino]
+    pt: [Porto Stanley]
+  parent: SOUTH_AMERICA
+  numericCode: '238'
+
+- id: FO
+  name:
+    fr: [Îles Féroé]
+    en: [Faroe Islands]
+    de: [Färöer]
+    es: [Islas Feroe]
+    pt: [Ilhas Feroé, Ilhas Féroe]
+  capital:
+    fr: [Tórshavn]
+    en: [Torshavn]
+    de: [Tórshavn]
+    es: [Tórshavn]
+    pt: [Tórshavn]
+  parent: EUROPE
+  numericCode: '234'
+
+- id: FJ
+  name:
+    fr: [Fidji]
+    en: [Fiji]
+    de: [Fidschi]
+    es: [Fiyi]
+    pt: [República das Fíji, Fiji]
+  capital:
+    fr: [Suva]
+    en: [Suva]
+    de: [Suva]
+    es: [Suva]
+    pt: [Suva]
+  parent: OCEANIA
+  numericCode: '242'
+
+- id: FI
+  name:
+    fr: [Finlande]
+    en: [Finland]
+    de: [Finnland, Republik Finnland]
+    es: [Finlandia]
+    pt: [República da Finlândia, Finlândia]
+  capital:
+    fr: [Helsinki]
+    en: [Helsinki]
+    de: [Helsinki]
+    es: [Helsinki]
+    pt: [Helsínquia]
+  parent: EUROPE
+  numericCode: '246'
+
+- id: FR
+  name:
+    fr: [France]
+    en: [France]
+    de: [Frankreich]
+    es: [Francia]
+    pt: [República Francesa, França]
+  capital:
+    fr: [Paris]
+    en: [Paris]
+    de: [Paris]
+    es: [París]
+    pt: [Paris]
+  parent: EUROPE
+  numericCode: '250'
+
+- id: GF
+  name:
+    fr: [Guyane]
+    en: [French Guiana]
+    de: [Französisch-Guayana]
+    es: [Guayana Francesa]
+    pt: [Guiana Francesa]
+  capital:
+    fr: [Cayenne]
+    en: [Cayenne]
+    de: [Cayenne]
+    es: [Cayenne]
+    pt: [Caiena]
+  parent: SOUTH_AMERICA
+  numericCode: '254'
+
+- id: PF
+  name:
+    fr: [Polynésie française]
+    en: [French Polynesia]
+    de: [Französisch-Polynesien]
+    es: [Polinesia Francesa]
+    pt: [Polinésia Francesa]
+  capital:
+    fr: [Papeete]
+    en: [Papeete]
+    de: [Papeete]
+    es: [Papeete]
+    pt: [Papeete]
+  parent: OCEANIA
+  numericCode: '258'
+
+- id: TF
+  name:
+    fr: [Terres australes et antarctiques françaises, Terres australes et antarctiques]
+    en: [French Southern Territories]
+    de: [Französische Süd- und Antarktisgebiete]
+    es: [Tierras Australes y Antárticas Francesas]
+    pt: [Território das Terras Austrais e Antárcticas Francesas, Terras Austrais e Antárticas Francesas]
+  capital:
+    fr: [Port-aux-Français]
+    en: [Port-aux-Francais]
+    de: [Port-aux-Français]
+    es: [Port-aux-Français]
+    pt: [Port-aux-Français]
+  parent: ANTARCTICA
+  numericCode: '260'
+
+- id: GA
+  name:
+    fr: [Gabon]
+    en: [Gabon]
+    de: [Gabun]
+    es: [Gabón]
+    pt: [República Gabonesa, Gabão]
+  capital:
+    fr: [Libreville]
+    en: [Libreville]
+    de: [Libreville]
+    es: [Libreville]
+    pt: [Libreville]
+  parent: AFRICA
+  numericCode: '266'
+
+- id: GM
+  name:
+    fr: [Gambie]
+    en: [Gambia]
+    de: [Gambia]
+    es: [Gambia]
+    pt: [República da Gâmbia, Gâmbia]
+  capital:
+    fr: [Banjul]
+    en: [Banjul]
+    de: [Banjul]
+    es: [Banjul]
+    pt: [Banjul]
+  parent: AFRICA
+  numericCode: '270'
+
+- id: GE
+  name:
+    fr: [Géorgie]
+    en: [Georgia]
+    de: [Georgien]
+    es: [Georgia]
+    pt: [Geórgia]
+  capital:
+    fr: [Tbilissi]
+    en: [Tbilisi]
+    de: [Tbilissi]
+    es: [Tbilissi]
+    pt: [Tbilissi]
+  parent: ASIA
+  numericCode: '268'
+
+- id: DE
+  name:
+    fr: [Allemagne]
+    en: [Germany]
+    de: [Deutschland]
+    es: [Alemania]
+    pt: [República Federal da Alemanha, Alemanha]
+  capital:
+    fr: [Berlin]
+    en: [Berlin]
+    de: [Berlin]
+    es: [Berlín]
+    pt: [Berlim]
+  parent: EUROPE
+  numericCode: '276'
+
+- id: GH
+  name:
+    fr: [Ghana]
+    en: [Ghana]
+    de: [Ghana]
+    es: [Ghana]
+    pt: [Gana, República do Gana]
+  capital:
+    fr: [Accra]
+    en: [Accra]
+    de: [Accra]
+    es: [Acra]
+    pt: [Acra]
+  parent: AFRICA
+  numericCode: '288'
+
+- id: GI
+  name:
+    fr: [Gibraltar]
+    en: [Gibraltar]
+    de: [Gibraltar]
+    es: [Gibraltar]
+    pt: [Gibraltar]
+  capital:
+    fr: [Gibraltar]
+    en: [Gibraltar]
+    de: [Gibraltar]
+    es: [Gibraltar]
+    pt: [Gibraltar]
+  parent: EUROPE
+  numericCode: '292'
+
+- id: GR
+  name:
+    fr: [Grèce]
+    en: [Greece]
+    de: [Griechenland]
+    es: [Grecia]
+    pt: [República Helênica, Grécia]
+  capital:
+    fr: [Athènes]
+    en: [Athens]
+    de: [Athen]
+    es: [Atenas]
+    pt: [Atenas]
+  parent: EUROPE
+  numericCode: '300'
+
+- id: GL
+  name:
+    fr: [Groenland]
+    en: [Greenland]
+    de: [Grönland]
+    es: [Groenlandia]
+    pt: [Groenlândia, Gronelândia, Groelândia]
+  capital:
+    fr: [Nuuk]
+    en: [Nuuk]
+    de: [Nuuk]
+    es: [Nuuk]
+    pt: [Nuuk]
+  parent: NORTH_AMERICA
+  numericCode: '304'
+
+- id: GD
+  name:
+    fr: [Grenade]
+    en: [Grenada]
+    de: [Grenada]
+    es: [Granada]
+    pt: [Granada]
+  capital:
+    fr: [Saint-Georges]
+    en: [St. George's, Saint George's]
+    de: [St. George’s, Sankt George's]
+    es: [Saint George]
+    pt: [São Jorge]
+  parent: NORTH_AMERICA
+  numericCode: '308'
+
+- id: GP
+  name:
+    fr: [Guadeloupe]
+    en: [Guadeloupe]
+    de: [Guadeloupe]
+    es: [Guadalupe]
+    pt: [Guadalupe]
+  capital:
+    fr: [Basse-Terre]
+    en: [Basse-Terre]
+    de: [Basse-Terre]
+    es: [Basse-Terre]
+    pt: [Basse-Terre]
+  parent: NORTH_AMERICA
+  numericCode: '312'
+
+- id: GU
+  name:
+    fr: [Guam]
+    en: [Guam]
+    de: [Guam]
+    es: [Guam]
+    pt: [Guam, Guão, Guame]
+  capital:
+    fr: [Hagåtña, Agana, Agaña]
+    en: [Hagatna]
+    de: [Hagåtña]
+    es: [Agaña]
+    pt: [Aganha]
+  parent: OCEANIA
+  numericCode: '316'
+
+- id: GT
+  name:
+    fr: [Guatemala]
+    en: [Guatemala]
+    de: [Guatemala]
+    es: [Guatemala]
+    pt: [Guatemala, República da Guatemala]
+  capital:
+    fr: [Guatemala]
+    en: [Guatemala City]
+    de: [Guatemala-Stadt]
+    es: [Ciudad de Guatemala]
+    pt: [Cidade da Guatemala]
+  parent: NORTH_AMERICA
+  numericCode: '320'
+
+- id: GG
+  name:
+    fr: [Guernesey]
+    en: [Guernsey]
+    de: [Guernsey, Kanalinsel]
+    es: [Guernsey]
+    pt: [Guernsey, Guernesey, Bailiado de Guernsey, Bailiado de Guernesey, Guernesei]
+  capital:
+    fr: [Saint-Pierre-Port]
+    en: [St Peter Port]
+    de: [Saint Peter Port]
+    es: [Saint Peter Port]
+    pt: [Porto de São Pedro]
+  parent: EUROPE
+  numericCode: '831'
+
+- id: GN
+  name:
+    fr: [Guinée]
+    en: [Guinea]
+    de: [Guinea]
+    es: [Guinea]
+    pt: [Guiné-Conacri, República da Guiné]
+  capital:
+    fr: [Conakry]
+    en: [Conakry]
+    de: [Conakry]
+    es: [Conakri]
+    pt: [Conacri]
+  parent: AFRICA
+  numericCode: '324'
+
+- id: GW
+  name:
+    fr: [Guinée-Bissau]
+    en: [Guinea-Bissau]
+    de: [Guinea-Bissau]
+    es: [Guinea-Bisáu]
+    pt: [Guiné-Bissau, República da Guiné-Bissau]
+  capital:
+    fr: [Bissau]
+    en: [Bissau]
+    de: [Bissau]
+    es: [Bisáu]
+    pt: [Bissau]
+  parent: AFRICA
+  numericCode: '624'
+
+- id: GY
+  name:
+    fr: [Guyana]
+    en: [Guyana]
+    de: [Guyana]
+    es: [Guyana]
+    pt: [Guyana, República Cooperativa da Guiana, Guiana]
+  capital:
+    fr: [Georgetown]
+    en: [Georgetown]
+    de: [Georgetown]
+    es: [Georgetown]
+    pt: [Georgetown]
+  parent: SOUTH_AMERICA
+  numericCode: '328'
+
+- id: HT
+  name:
+    fr: [Haïti]
+    en: [Haiti]
+    de: [Haiti]
+    es: [Haití]
+    pt: [Haiti, República do Haiti]
+  capital:
+    fr: [Port-au-Prince]
+    en: [Port-au-Prince]
+    de: [Port-au-Prince]
+    es: [Puerto Príncipe]
+    pt: [Porto Príncipe]
+  parent: NORTH_AMERICA
+  numericCode: '332'
+
+- id: HM
+  name:
+    fr: [Ïles Heard-et-MacDonald]
+    en: [Heard Island and McDonald Islands]
+    de: [Heard und McDonaldinseln]
+    es: [Islas Heard y McDonald]
+    pt: [Ilha Heard e Ilhas McDonald, Território das Ilhas Heard e McDonald]
+  capital:
+    fr: ['Heard (nom arbitraire, pas de villes, inhabité)', Heard]
+    en: ['Heard (arbitrary name, no cities, uninhabited)', Heard]
+    de: ['Heard (willkürlicher Name, keine Städte, unbewohnt)', Heard]
+    es: ['Heard (nombre arbitrario, sin pueblos, deshabitado)', Heard]
+    pt: ['Heard (nome arbitrário, sem cidades, desabitado)', Heard]
+  parent: ANTARCTICA
+  numericCode: '334'
+
+- id: VA
+  name:
+    fr: [Vatican]
+    en: [Vatican, Holy See]
+    de: [Vatikanstadt]
+    es: [Ciudad del Vaticano]
+    pt: [Vaticano, Estado da Cidade do Vaticano, Cidade do Vaticano]
+  capital:
+    fr: [Cité du Vatican]
+    en: [Vatican City]
+    de: [Vatikanstadt, Città del Vaticano]
+    es: [Ciudad del Vaticano]
+    pt: [Cidade do Vaticano]
+  parent: EUROPE
+  numericCode: '336'
+
+- id: HN
+  name:
+    fr: [Honduras]
+    en: [Honduras]
+    de: [Honduras]
+    es: [Honduras]
+    pt: [Honduras, República das Honduras, República de Honduras]
+  capital:
+    fr: [Tegucigalpa]
+    en: [Tegucigalpa]
+    de: [Tegucigalpa]
+    es: [Tegucigalpa]
+    pt: [Tegucigalpa]
+  parent: NORTH_AMERICA
+  numericCode: '340'
+
+- id: HK
+  name:
+    fr: [Hong Kong]
+    en: [Hong Kong]
+    de: [Hongkong]
+    es: [Hong Kong]
+    pt: [Hong Kong]
+  capital:
+    fr: [Hong Kong]
+    en: [Hong Kong]
+    de: [Hong Kong]
+    es: [Hong Kong]
+    pt: [Hong Kong]
+  parent: ASIA
+  numericCode: '344'
+
+- id: HU
+  name:
+    fr: [Hongrie]
+    en: [Hungary]
+    de: [Ungarn]
+    es: [Hungría]
+    pt: [Hungria]
+  capital:
+    fr: [Budapest]
+    en: [Budapest]
+    de: [Budapest]
+    es: [Budapest]
+    pt: [Budapeste]
+  parent: EUROPE
+  numericCode: '348'
+
+- id: IS
+  name:
+    fr: [Islande]
+    en: [Iceland]
+    de: [Island]
+    es: [Islandia]
+    pt: [Islândia]
+  capital:
+    fr: [Reykjavik]
+    en: [Reykjavik]
+    de: [Reykjavík]
+    es: [Reikiavik]
+    pt: [Reiquiavique]
+  parent: EUROPE
+  numericCode: '352'
+
+- id: IN
+  name:
+    fr: [Inde]
+    en: [India]
+    de: [Indien]
+    es: [India]
+    pt: [República da Índia, Índia]
+  capital:
+    fr: [New Delhi]
+    en: [New Delhi]
+    de: [Neu-Delhi]
+    es: [Nueva Delhi]
+    pt: [Nova Deli]
+  parent: ASIA
+  numericCode: '356'
+
+- id: ID
+  name:
+    fr: [Indonésie]
+    en: [Indonesia]
+    de: [Indonesien]
+    es: [Indonesia]
+    pt: [República da Indonésia, Indonésia]
+  capital:
+    fr: [Jakarta]
+    en: [Jakarta]
+    de: [Jakarta]
+    es: [Yakarta]
+    pt: [Jacarta]
+  parent: ASIA
+  numericCode: '360'
+
+- id: IR
+  name:
+    fr: [Iran, République islamique d'Iran]
+    en: [Iran, Islamic Republic of Iran]
+    de: [Iran, Islamische Republik Iran]
+    es: [Irán, República Islámica de Irán]
+    pt: [Irã, República Islâmica do Irã, República Islâmica do Irão, Irão]
+  capital:
+    fr: [Téhéran]
+    en: [Tehran]
+    de: [Teheran]
+    es: [Teherán]
+    pt: [Teerã]
+  parent: ASIA
+  numericCode: '364'
+
+- id: IQ
+  name:
+    fr: [Irak, République d'Irak]
+    en: [Iraq]
+    de: [Irak, Republik Irak]
+    es: [Irak]
+    pt: [Iraque, República do Iraque]
+  capital:
+    fr: [Bagdad]
+    en: [Baghdad]
+    de: [Bagdad]
+    es: [Bagdad]
+    pt: [Bagdá]
+  parent: ASIA
+  numericCode: '368'
+
+- id: IE
+  name:
+    fr: [Irlande]
+    en: [Ireland]
+    de: [Irland]
+    es: [Irlanda]
+    pt: [Irlanda, República da Irlanda]
+  capital:
+    fr: [Dublin]
+    en: [Dublin]
+    de: [Dublin]
+    es: [Dublín]
+    pt: [Dublin]
+  parent: EUROPE
+  numericCode: '372'
+
+- id: IM
+  name:
+    fr: [Île de Man]
+    en: [Isle of Man]
+    de: [Isle of Man]
+    es: [Isla de Man]
+    pt: [Ilha de Man]
+  capital:
+    fr: [Douglas]
+    en: [Douglas]
+    de: [Douglas]
+    es: [Douglas]
+    pt: [Douglas]
+  parent: EUROPE
+  numericCode: '833'
+
+- id: IL
+  name:
+    fr: [Israël]
+    en: [Israel]
+    de: [Israel]
+    es: [Israel]
+    pt: [Israel, Estado de Israel]
+  capital:
+    fr: [Jérusalem]
+    en: [Jerusalem]
+    de: [Jerusalem]
+    es: [Jerusalén]
+    pt: [Jerusalém]
+  parent: ASIA
+  numericCode: '376'
+
+- id: IT
+  name:
+    fr: [Italie]
+    en: [Italy]
+    de: [Italien]
+    es: [Italia]
+    pt: [República Italiana, Itália]
+  capital:
+    fr: [Rome]
+    en: [Rome]
+    de: [Rom]
+    es: [Roma]
+    pt: [Roma]
+  parent: EUROPE
+  numericCode: '380'
+
+- id: JM
+  name:
+    fr: [Jamaïque]
+    en: [Jamaica]
+    de: [Jamaika]
+    es: [Jamaica]
+    pt: [Jamaica]
+  capital:
+    fr: [Kingston]
+    en: [Kingston]
+    de: [Kingston]
+    es: [Kingston]
+    pt: [Kingston]
+  parent: NORTH_AMERICA
+  numericCode: '388'
+
+- id: JP
+  name:
+    fr: [Japon]
+    en: [Japan]
+    de: [Japan]
+    es: [Japón]
+    pt: [Japão]
+  capital:
+    fr: [Tokyo]
+    en: [Tokyo]
+    de: [Tokio]
+    es: [Tokio]
+    pt: [Tóquio]
+  parent: ASIA
+  numericCode: '392'
+
+- id: JE
+  name:
+    fr: [Jersey]
+    en: [Jersey]
+    de: [Jersey]
+    es: [Jersey]
+    pt: [Bailiado de Jersey, Jersey]
+  capital:
+    fr: [Saint-Hélier]
+    en: [Saint Helier]
+    de: [Saint Helier]
+    es: [Saint Helier]
+    pt: [Santo Helério]
+  parent: EUROPE
+  numericCode: '832'
+
+- id: JO
+  name:
+    fr: [Jordanie]
+    en: [Jordan]
+    de: [Jordanien]
+    es: [Jordania]
+    pt: [Reino Haxemita da Jordânia, Jordânia]
+  capital:
+    fr: [Amman]
+    en: [Amman]
+    de: [Amán]
+    es: [Amman]
+    pt: [Amã]
+  parent: ASIA
+  numericCode: '400'
+
+- id: KZ
+  name:
+    fr: [Kazakhstan]
+    en: [Kazakhstan]
+    de: [Kasachstan]
+    es: [Kazajistán]
+    pt: [República do Cazaquistão, Cazaquistão]
+  capital:
+    fr: [Nour-Soultan]
+    en: [Nur-Sultan, Astana]
+    de: [Nur-Sultan]
+    es: [Nursultán]
+    pt: [Nur-Sultã]
+  parent: ASIA
+  numericCode: '398'
+
+- id: KE
+  name:
+    fr: [Kenya]
+    en: [Kenya]
+    de: [Kenia]
+    es: [Kenia]
+    pt: [República do Quênia, Quênia]
+  capital:
+    fr: [Nairobi]
+    en: [Nairobi]
+    de: [Nairobi]
+    es: [Nairobi]
+    pt: [Nairóbi]
+  parent: AFRICA
+  numericCode: '404'
+
+- id: KI
+  name:
+    fr: [Kiribati]
+    en: [Kiribati]
+    de: [Kiribati]
+    es: [Kiribati]
+    pt: [República de Kiribati, Quiribáti, Kiribati]
+  capital:
+    fr: [Tarawa-Sud]
+    en: [South Tarawa]
+    de: [South Tarawa]
+    es: [Tarawa Sur]
+    pt: [Taraua do Sul]
+  parent: OCEANIA
+  numericCode: '296'
+
+- id: KP
+  name:
+    fr: [Corée du Nord]
+    en: [North Korea, Democratic People's Republic of Korea]
+    de: [Nordkorea, Demokratische Volksrepublik Korea]
+    es: [Corea del Norte, República Popular Democrática de Corea]
+    pt: [República Popular Democrática da Coreia, Coreia do Norte]
+  capital:
+    fr: [Pyongyang]
+    en: [Pyongyang]
+    de: [Pjöngjang]
+    es: [Pionyang]
+    pt: [Pyongyang]
+  parent: ASIA
+  numericCode: '408'
+
+- id: KR
+  name:
+    fr: [Corée du sud]
+    en: [South Korea]
+    de: [Südkorea]
+    es: [Corea del Sur]
+    pt: [República da Coreia, Coreia do Sul]
+  capital:
+    fr: [Séoul]
+    en: [Seoul]
+    de: [Seoul]
+    es: [Seúl]
+    pt: [Seul]
+  parent: ASIA
+  numericCode: '410'
+
+- id: XK
+  name:
+    fr: [Kosovo]
+    en: [Kosovo]
+    de: [Kosovo]
+    es: [Kósovo, República de Kosovo]
+    pt: [República do Kosovo, Kosovo, Kossovo, Cossovo, Cosovo]
+  capital:
+    fr: [Pristina]
+    en: [Pristina]
+    de: [Pristina]
+    es: [Pristina]
+    pt: [Pristina]
+  parent: EUROPE
+  numericCode: '926'
+
+- id: KW
+  name:
+    fr: [Koweït]
+    en: [Kuwait]
+    de: [Kuwait]
+    es: [Kuwait]
+    pt: [Kuwait, Estado do Kuwait]
+  capital:
+    fr: [Koweït]
+    en: [Kuwait]
+    de: [Kuwait]
+    es: [Kuwait]
+    pt: [Kuwait]
+  parent: ASIA
+  numericCode: '414'
+
+- id: KG
+  name:
+    fr: [Kirghizistan]
+    en: [Kyrgyzstan]
+    de: [Kirgisistan]
+    es: [Kirguistán]
+    pt: [Quirguízia, República Quirguiz, Quirguistão, Quirguizistão]
+  capital:
+    fr: [Bichkek]
+    en: [Bishkek]
+    de: [Bischkek]
+    es: [Biskek]
+    pt: [Bisqueque]
+  parent: ASIA
+  numericCode: '417'
+
+- id: LA
+  name:
+    fr: [Laos]
+    en: [Laos, Lao People's Democratic Republic]
+    de: [Laos, Demokratische Volksrepublik Laos]
+    es: [Laos, República Democrática Popular Lao]
+    pt: [Laos, República Democrática Popular do Laos]
+  capital:
+    fr: [Vientiane]
+    en: [Vientiane]
+    de: [Vientiane]
+    es: [Vientián]
+    pt: [Vientiane]
+  parent: ASIA
+  numericCode: '418'
+
+- id: LV
+  name:
+    fr: [Lettonie]
+    en: [Latvia]
+    de: [Lettland]
+    es: [Letonia]
+    pt: [República da Letônia, Letônia]
+  capital:
+    fr: [Riga]
+    en: [Riga]
+    de: [Riga]
+    es: [Riga]
+    pt: [Riga]
+  parent: EUROPE
+  numericCode: '428'
+
+- id: LB
+  name:
+    fr: [Liban]
+    en: [Lebanon]
+    de: [Libanon]
+    es: [Líbano]
+    pt: [República do Líbano, Líbano]
+  capital:
+    fr: [Beyrouth]
+    en: [Beirut]
+    de: [Beirut]
+    es: [Beirut]
+    pt: [Beirute]
+  parent: ASIA
+  numericCode: '422'
+
+- id: LS
+  name:
+    fr: [Lesotho]
+    en: [Lesotho]
+    de: [Lesotho]
+    es: [Lesoto]
+    pt: [Reino do Lesoto, Lesoto, Lessoto]
+  capital:
+    fr: [Maseru]
+    en: [Maseru]
+    de: [Maseru]
+    es: [Maseru]
+    pt: [Maseru]
+  parent: AFRICA
+  numericCode: '426'
+
+- id: LR
+  name:
+    fr: [Libéria]
+    en: [Liberia]
+    de: [Liberia]
+    es: [Liberia]
+    pt: [Libéria, República da Libéria]
+  capital:
+    fr: [Monrovia]
+    en: [Monrovia]
+    de: [Monrovia]
+    es: [Monrovia]
+    pt: [Monróvia]
+  parent: AFRICA
+  numericCode: '430'
+
+- id: LY
+  name:
+    fr: [Libye]
+    en: [Libya]
+    de: [Libyen]
+    es: [Libia]
+    pt: [Estado da Líbia, Líbia]
+  capital:
+    fr: [Tripoli]
+    en: [Tripolis]
+    de: [Tripolis]
+    es: [Trípoli]
+    pt: [Trípoli]
+  parent: AFRICA
+  numericCode: '434'
+
+- id: LI
+  name:
+    fr: [Liechtenstein]
+    en: [Liechtenstein]
+    de: [Liechtenstein]
+    es: [Liechtenstein]
+    pt: [Principado de Liechtenstein, Listenstaine, Liechtenstein]
+  capital:
+    fr: [Vaduz]
+    en: [Vaduz]
+    de: [Vaduz]
+    es: [Vaduz]
+    pt: [Vaduz]
+  parent: EUROPE
+  numericCode: '438'
+
+- id: LT
+  name:
+    fr: [Lituanie]
+    en: [Lithuania]
+    de: [Litauen]
+    es: [Lituania]
+    pt: [República da Lituânia, Lituânia]
+  capital:
+    fr: [Vilnius]
+    en: [Vilnius]
+    de: [Vilnius]
+    es: [Vilna]
+    pt: [Vilnius]
+  parent: EUROPE
+  numericCode: '440'
+
+- id: LU
+  name:
+    fr: [Luxembourg]
+    en: [Luxembourg]
+    de: [Luxemburg]
+    es: [Luxemburgo]
+    pt: [Luxemburgo, Grão-Ducado do Luxemburgo]
+  capital:
+    fr: [Luxembourg]
+    en: [Luxembourg]
+    de: [Luxembourg]
+    es: [Luxembourg]
+    pt: [Luxembourg]
+  parent: EUROPE
+  numericCode: '442'
+
+- id: MO
+  name:
+    fr: [Macao]
+    en: [Macao]
+    de: [Macau]
+    es: [Macao]
+    pt: [Macau]
+  capital:
+    fr: [Macao]
+    en: [Macao]
+    de: [Macau]
+    es: [Macao]
+    pt: [Macau]
+  parent: ASIA
+  numericCode: '446'
+
+- id: MG
+  name:
+    fr: [Madagascar]
+    en: [Madagascar]
+    de: [Madagaskar]
+    es: [Madagascar]
+    pt: [Madagáscar, República de Madagáscar]
+  capital:
+    fr: [Antananarivo]
+    en: [Antananarivo]
+    de: [Antananarivo]
+    es: [Antananarivo]
+    pt: [Antananarivo]
+  parent: AFRICA
+  numericCode: '450'
+
+- id: MW
+  name:
+    fr: [Malawi]
+    en: [Malawi]
+    de: [Malawi]
+    es: [Malaui]
+    pt: [República do Malawi, Maláui, Malawi]
+  capital:
+    fr: [Lilongwe]
+    en: [Lilongwe]
+    de: [Lilongwe]
+    es: [Lilongüe]
+    pt: [Lilongué]
+  parent: AFRICA
+  numericCode: '454'
+
+- id: MY
+  name:
+    fr: [Malaisie]
+    en: [Malaysia]
+    de: [Malaysia]
+    es: [Malasia]
+    pt: [Malásia]
+  capital:
+    fr: [Kuala Lumpur et Putrajaya (capitales administratives), Kuala Lumpur, Putrajaya]
+    en: [Kuala Lumpur and Putrajaya (administrative capitals), Kuala Lumpur, Putrajaya]
+    de: [Kuala Lumpur und Putrajaya (Verwaltungshauptstädte), Kuala Lumpur, Putrajaya]
+    es: [Kuala Lumpur y Putrajaya (capitales administrativas), Kuala Lumpur, Putrajaya]
+    pt: [Kuala Lumpur e Putrajaya (capitais administrativas), Kuala Lumpur, Putrajaya]
+  parent: ASIA
+  numericCode: '458'
+
+- id: MV
+  name:
+    fr: [Maldives]
+    en: [Maldives]
+    de: [Malediven]
+    es: [Maldivas]
+    pt: [República das Maldivas, Maldivas]
+  capital:
+    fr: [Malé]
+    en: [Male]
+    de: [Malé]
+    es: [Malé]
+    pt: [Malé]
+  parent: ASIA
+  numericCode: '462'
+
+- id: ML
+  name:
+    fr: [Mali]
+    en: [Mali]
+    de: [Mali]
+    es: [Malí]
+    pt: [República do Mali, Mali]
+  capital:
+    fr: [Bamako]
+    en: [Bamako]
+    de: [Bamako]
+    es: [Bamako]
+    pt: [Bamaco]
+  parent: AFRICA
+  numericCode: '466'
+
+- id: MT
+  name:
+    fr: [Malte]
+    en: [Malta]
+    de: [Malta]
+    es: [Malta]
+    pt: [República de Malta, Malta]
+  capital:
+    fr: [La Valette]
+    en: [Valletta]
+    de: [Valletta]
+    es: [La Valeta]
+    pt: [Valeta]
+  parent: EUROPE
+  numericCode: '470'
+
+- id: MH
+  name:
+    fr: [Îles  Marshall]
+    en: [Marshall Islands]
+    de: [Marshallinseln]
+    es: [Islas Marshall]
+    pt: [República das Ilhas Marshall, Ilhas Marshall]
+  capital:
+    fr: [Majuro]
+    en: [Majuro]
+    de: [Majuro]
+    es: [Majuro]
+    pt: [Majuro]
+  parent: OCEANIA
+  numericCode: '584'
+
+- id: MQ
+  name:
+    fr: [Martinique]
+    en: [Martinique]
+    de: [Martinique]
+    es: [Martinica]
+    pt: [Martinica]
+  capital:
+    fr: [Fort-de-France]
+    en: [Fort-de-France]
+    de: [Fort-de-France]
+    es: [Fort-de-France]
+    pt: [Forte da França]
+  parent: NORTH_AMERICA
+  numericCode: '474'
+
+- id: MR
+  name:
+    fr: [Mauritanie]
+    en: [Mauritania]
+    de: [Mauretanien]
+    es: [Mauritania]
+    pt: [República Islâmica da Mauritânia, Mauritânia]
+  capital:
+    fr: [Nouakchott]
+    en: [Nouakchott]
+    de: [Nouakchott]
+    es: [Nuakchot]
+    pt: [Nuaquexote]
+  parent: AFRICA
+  numericCode: '478'
+
+- id: MU
+  name:
+    fr: [Maurice]
+    en: [Mauritius]
+    de: [Mauritius]
+    es: [Mauricio]
+    pt: [Maurícia, República da Maurícia, República de Maurício, Maurício]
+  capital:
+    fr: [Port-Louis]
+    en: [Port Louis]
+    de: [Port-Louis]
+    es: [Port-Louis]
+    pt: [Porto Luís]
+  parent: AFRICA
+  numericCode: '480'
+
+- id: YT
+  name:
+    fr: [Mayotte]
+    en: [Mayotte]
+    de: [Mayotte]
+    es: [Mayotte]
+    pt: [Departamento de Maiote, Maiote]
+  capital:
+    fr: [Dzaoudzi (de jure) et Mamoudzou (de facto), Dzaoudzi, Mamoudzou]
+    en: [Mamoudzou]
+    de: [Mamoudzou]
+    es: [Mamoudzou]
+    pt: [Mamoudzou]
+  parent: AFRICA
+  numericCode: '175'
+
+- id: MX
+  name:
+    fr: [Mexique]
+    en: [Mexico]
+    de: [Mexiko]
+    es: [México]
+    pt: [Estados Unidos Mexicanos, México]
+  capital:
+    fr: [Mexico, Ville de Mexico]
+    en: [Mexico, Mexico City]
+    de: [Mexiko-Stadt]
+    es: [Ciudad de México]
+    pt: [Cidade do México]
+  parent: NORTH_AMERICA
+  numericCode: '484'
+
+- id: FM
+  name:
+    fr: [Micronésie]
+    en: [Micronesia, Federated States of Micronesia]
+    de: [Mikronesien]
+    es: [Micronesia]
+    pt: [Micronésia, Estados Federados da Micronésia]
+  capital:
+    fr: [Palikir]
+    en: [Palikir]
+    de: [Palikir]
+    es: [Palikir]
+    pt: [Paliquir]
+  parent: OCEANIA
+  numericCode: '583'
+
+- id: MD
+  name:
+    fr: [Moldavie]
+    en: [Moldova, Republic of Moldova]
+    de: [Moldau, Moldawien]
+    es: [Moldavia, República de Moldavia]
+    pt: [República da Moldávia, Moldávia, Moldova]
+  capital:
+    fr: [Chișinău]
+    en: [Chisinau]
+    de: [Chișinău]
+    es: [Chisináu]
+    pt: [Quixinau]
+  parent: ASIA
+  numericCode: '498'
+
+- id: MC
+  name:
+    fr: [Monaco]
+    en: [Monaco]
+    de: [Monaco]
+    es: [Mónaco]
+    pt: [Principado do Mónaco, Mônaco]
+  capital:
+    fr: [Monaco]
+    en: [Monaco]
+    de: [Monaco]
+    es: [Mónaco]
+    pt: [Mónaco]
+  parent: EUROPE
+  numericCode: '492'
+
+- id: MN
+  name:
+    fr: [Mongolie]
+    en: [Mongolia]
+    de: [Mongolei]
+    es: [Mongolia]
+    pt: [Mongólia]
+  capital:
+    fr: [Oulan-Bator]
+    en: [Ulan Bator]
+    de: [Ulaanbaatar]
+    es: [Ulán Bator]
+    pt: [Ulã Bator]
+  parent: ASIA
+  numericCode: '496'
+
+- id: ME
+  name:
+    fr: [Monténégro]
+    en: [Montenegro]
+    de: [Montenegro]
+    es: [Montenegro]
+    pt: [Montenegro]
+  capital:
+    fr: [Podgorica]
+    en: [Podgorica]
+    de: [Podgorica]
+    es: [Podgorica]
+    pt: [Podgoritza]
+  parent: EUROPE
+  numericCode: '499'
+
+- id: MS
+  name:
+    fr: [Montserrat]
+    en: [Montserrat]
+    de: [Montserrat]
+    es: [Montserrat]
+    pt: [Monserrate]
+  capital:
+    fr: [Plymouth (de jure) et Brades (de facto), Plymouth, Brades]
+    en: [Plymouth (de jure) and Brades (de facto), Plymouth, Brades]
+    de: [Plymouth (de jure) und Brades (de facto), Plymouth, Brades]
+    es: [Plymouth (de jure) y Brades (de facto), Plymouth, Brades]
+    pt: [Plymouth (de jure) e Brades (de facto), Plymouth, Brades]
+  parent: NORTH_AMERICA
+  numericCode: '500'
+
+- id: MA
+  name:
+    fr: [Maroc]
+    en: [Morocco]
+    de: [Marokko]
+    es: [Marruecos]
+    pt: [Reino de Marrocos, Marrocos]
+  capital:
+    fr: [Rabat]
+    en: [Rabat]
+    de: [Rabat]
+    es: [Rabat]
+    pt: [Rabat]
+  parent: AFRICA
+  numericCode: '504'
+
+- id: MZ
+  name:
+    fr: [Mozambique]
+    en: [Mozambique]
+    de: [Mosambik]
+    es: [Mozambique]
+    pt: [República de Moçambique, Moçambique]
+  capital:
+    fr: [Maputo]
+    en: [Maputo]
+    de: [Maputo]
+    es: [Maputo]
+    pt: [Maputo]
+  parent: AFRICA
+  numericCode: '508'
+
+- id: MM
+  name:
+    fr: [Myanmar, Birmanie]
+    en: [Myanmar]
+    de: [Myanmar, Burma]
+    es: [Birmania, Myanmar, República de la Unión de Myanmar]
+    pt: [Mianmar, Birmânia, República da União de Myanmar]
+  capital:
+    fr: [Naypyidaw]
+    en: [Nay Pyi Taw]
+    de: [Naypyidaw]
+    es: [Naipyidó]
+    pt: [Nepiedó]
+  parent: ASIA
+  numericCode: '104'
+
+- id: NA
+  name:
+    fr: [Namibie]
+    en: [Namibia]
+    de: [Namibia]
+    es: [Namibia]
+    pt: [República da Namíbia, Namíbia]
+  capital:
+    fr: [Windhoek]
+    en: [Windhoek]
+    de: [Windhoek]
+    es: [Windhoek]
+    pt: [Vinduque]
+  parent: AFRICA
+  numericCode: '516'
+
+- id: NR
+  name:
+    fr: [Nauru]
+    en: [Nauru]
+    de: [Nauru]
+    es: [Nauru]
+    pt: [República de Nauru, Nauru]
+  capital:
+    fr: [Yaren]
+    en: [Yaren]
+    de: [Yaren]
+    es: [Yaren]
+    pt: [Yaren]
+  parent: OCEANIA
+  numericCode: '520'
+
+- id: NP
+  name:
+    fr: [Népal]
+    en: [Nepal]
+    de: [Nepal]
+    es: [Nepal]
+    pt: [República Democrática Federal do Nepal, Nepal]
+  capital:
+    fr: [Katmandou]
+    en: [Kathmandu]
+    de: [Kathmandu]
+    es: [Katmandú]
+    pt: [Catmandu]
+  parent: ASIA
+  numericCode: '524'
+
+- id: NL
+  name:
+    fr: [Pays-Bas]
+    en: [Netherlands]
+    de: [Niederlande]
+    es: [Países Bajos]
+    pt: [Países Baixos]
+  capital:
+    fr: [Amsterdam (capitale) et La Haye (siège du gouvernement), Amsterdam, La Haye]
+    en: [Amsterdam (capital) and The Hague (seat of government), Amsterdam, The Hague]
+    de: [Amsterdam (Hauptstadt) und Den Haag (Regierungssitz), Amsterdam, Den Haag]
+    es: [Ámsterdam (capital) y La Haya (sede del gobierno), Ámsterdam, La Haya]
+    pt: [Amesterdão (capital) e Haia (sede do governo), Amesterdão, Haia]
+  parent: EUROPE
+  numericCode: '528'
+
+- id: NC
+  name:
+    fr: [Nouvelle-Calédonie]
+    en: [New Caledonia]
+    de: [Neukaledonien]
+    es: [Nueva Caledonia]
+    pt: [Nova Caledônia]
+  capital:
+    fr: [Nouméa]
+    en: [Noumea]
+    de: [Nouméa]
+    es: [Numea]
+    pt: [Numeá]
+  parent: OCEANIA
+  numericCode: '540'
+
+- id: NZ
+  name:
+    fr: [Nouvelle-Zélande]
+    en: [New Zealand]
+    de: [Neuseeland]
+    es: [Nueva Zelanda]
+    pt: [Nova Zelândia]
+  capital:
+    fr: [Wellington]
+    en: [Wellington]
+    de: [Wellington]
+    es: [Wellington]
+    pt: [Wellington]
+  parent: OCEANIA
+  numericCode: '554'
+
+- id: NI
+  name:
+    fr: [Nicaragua]
+    en: [Nicaragua]
+    de: [Nicaragua]
+    es: [Nicaragua]
+    pt: [República da Nicarágua, Nicarágua]
+  capital:
+    fr: [Managua]
+    en: [Managua]
+    de: [Managua]
+    es: [Managua]
+    pt: [Manágua]
+  parent: NORTH_AMERICA
+  numericCode: '558'
+
+- id: NE
+  name:
+    fr: [Niger]
+    en: [Niger]
+    de: [Niger]
+    es: [Níger]
+    pt: [República do Níger, Níger]
+  capital:
+    fr: [Niamey]
+    en: [Niamey]
+    de: [Niamey]
+    es: [Niamey]
+    pt: [Niamei]
+  parent: AFRICA
+  numericCode: '562'
+
+- id: NG
+  name:
+    fr: [Nigéria]
+    en: [Nigeria]
+    de: [Nigeria]
+    es: [Nigeria]
+    pt: [República Federal da Nigéria, Nigéria]
+  capital:
+    fr: [Abuja]
+    en: [Abuja]
+    de: [Abuja]
+    es: [Abuya]
+    pt: [Abuja]
+  parent: AFRICA
+  numericCode: '566'
+
+- id: NU
+  name:
+    fr: [Niue]
+    en: [Niue]
+    de: [Niue]
+    es: [Niue]
+    pt: [Niue]
+  capital:
+    fr: [Alofi]
+    en: [Alofi]
+    de: [Alofi]
+    es: [Alofi]
+    pt: [Alofi]
+  parent: OCEANIA
+  numericCode: '570'
+
+- id: NF
+  name:
+    fr: [Île Norfolk]
+    en: [Norfolk Island]
+    de: [Norfolkinsel]
+    es: [Isla Norfolk]
+    pt: [Território da Ilha Norfolk, Ilha Norfolque, Ilha Norfolk]
+  capital:
+    fr: [Kingston]
+    en: [Kingston]
+    de: [Kingston]
+    es: [Kingston]
+    pt: [Kingston]
+  parent: OCEANIA
+  numericCode: '574'
+
+- id: MK
+  name:
+    fr: [Macédoine du Nord]
+    en: [North Macedonia]
+    de: [Nordmazedonien]
+    es: [Macedonia del Norte]
+    pt: [Macedônia do Norte]
+  capital:
+    fr: [Skopje]
+    en: [Skopje]
+    de: [Skopje]
+    es: [Skopie]
+    pt: [Escópia]
+  parent: EUROPE
+  numericCode: '807'
+
+- id: MP
+  name:
+    fr: [Îles Mariannes du Nord]
+    en: [Northern Mariana Islands]
+    de: [Nördliche Marianen]
+    es: [Islas Marianas del Norte]
+    pt: [Ilhas Marianas do Norte, Comunidade das Ilhas Marianas do Norte, Ilhas Marianas Setentrionais]
+  capital:
+    fr: [Saipan]
+    en: [Saipan]
+    de: [Saipán]
+    es: [Saipan]
+    pt: [Saipã]
+  parent: OCEANIA
+  numericCode: '580'
+
+- id: 'NO'
+  name:
+    fr: [Norvège]
+    en: [Norway]
+    de: [Norwegen]
+    es: [Noruega]
+    pt: [Reino da Noruega, Noruega]
+  capital:
+    fr: [Oslo]
+    en: [Oslo]
+    de: [Oslo]
+    es: [Oslo]
+    pt: [Oslo]
+  parent: EUROPE
+  numericCode: '578'
+
+- id: OM
+  name:
+    fr: [Oman]
+    en: [Oman]
+    de: [Oman]
+    es: [Omán]
+    pt: [Omã, Sultanato de Omã]
+  capital:
+    fr: [Mascate]
+    en: [Muscat]
+    de: [Muskat]
+    es: [Mascate]
+    pt: [Mascate]
+  parent: ASIA
+  numericCode: '512'
+
+- id: PK
+  name:
+    fr: [Pakistan]
+    en: [Pakistan]
+    de: [Pakistan]
+    es: [Pakistán]
+    pt: [República Islâmica do Paquistão, Paquistão]
+  capital:
+    fr: [Islamabad]
+    en: [Islamabad]
+    de: [Islamabad]
+    es: [Islamabad]
+    pt: [Islamabade, Islamabad]
+  parent: ASIA
+  numericCode: '586'
+
+- id: PW
+  name:
+    fr: [Palau]
+    en: [Palau]
+    de: [Palau]
+    es: [Palaos]
+    pt: [República de Palau, Palau]
+  capital:
+    fr: [Melekeok]
+    en: [Melekeok]
+    de: [Melekeok]
+    es: [Melekeok]
+    pt: [Melequeoque]
+  parent: OCEANIA
+  numericCode: '585'
+
+- id: PS
+  name:
+    fr: [Palestine]
+    en: [Palestine, State of Palestine]
+    de: [Palästina]
+    es: [Palestina]
+    pt: [Palestina]
+  capital:
+    fr: [Jérusalem-Est (proclamée) et Ramallah (de facto), Jérusalem-Est, Ramallah]
+    en: [East Jerusalem (proclaimed) and Ramallah (de facto), East Jerusalem, Ramallah]
+    de: [Ost-Jerusalem (proklamiert) und Ramallah (de facto), Ost-Jerusalem, Ramallah]
+    es: [Jerusalén Este (proclamada) y Ramallah (de facto), Jerusalén Este, Ramallah]
+    pt: [Jerusalém Oriental (proclamada) e Ramallah (de facto), Jerusalém Oriental, Ramallah]
+  parent: ASIA
+  numericCode: '275'
+
+- id: PA
+  name:
+    fr: [Panama]
+    en: [Panama]
+    de: [Panama]
+    es: [Panamá]
+    pt: [República do Panamá, Panamá]
+  capital:
+    fr: [Panama]
+    en: [Panama City]
+    de: [Panama-Stadt]
+    es: [Ciudad de Panamá]
+    pt: [Cidade do Panamá]
+  parent: NORTH_AMERICA
+  numericCode: '591'
+
+- id: PG
+  name:
+    fr: [Papouasie-Nouvelle-Guinée]
+    en: [Papua New Guinea]
+    de: [Papua-Neuguinea]
+    es: [Papúa Nueva Guinea]
+    pt: [Papuásia-Nova Guiné, Estado Independente da Papua-Nova Guiné, Papua-Nova Guiné]
+  capital:
+    fr: [Port Moresby]
+    en: [Port Moresby]
+    de: [Port Moresby]
+    es: [Puerto Moresby]
+    pt: [Porto Moresby]
+  parent: OCEANIA
+  numericCode: '598'
+
+- id: PY
+  name:
+    fr: [Paraguay]
+    en: [Paraguay]
+    de: [Paraguay]
+    es: [Paraguay]
+    pt: [República do Paraguai, Paraguai]
+  capital:
+    fr: [Asuncion]
+    en: [Asuncion]
+    de: [Asunción]
+    es: [Asunción]
+    pt: [Assunção]
+  parent: SOUTH_AMERICA
+  numericCode: '600'
+
+- id: PE
+  name:
+    fr: [Pérou]
+    en: [Peru]
+    de: [Peru]
+    es: [Perú]
+    pt: [República do Peru, Peru]
+  capital:
+    fr: [Lima]
+    en: [Lima]
+    de: [Lima]
+    es: [Lima]
+    pt: [Lima]
+  parent: SOUTH_AMERICA
+  numericCode: '604'
+
+- id: PH
+  name:
+    fr: [Philippines]
+    en: [Philippines]
+    de: [Philippinen]
+    es: [Filipinas]
+    pt: [República das Filipinas, Filipinas]
+  capital:
+    fr: [Manille]
+    en: [Manila]
+    de: [Manila]
+    es: [Manila]
+    pt: [Manila]
+  parent: ASIA
+  numericCode: '608'
+
+- id: PN
+  name:
+    fr: [Pitcairn]
+    en: [Pitcairn]
+    de: [Pitcairninseln]
+    es: [Islas Pitcairn]
+    pt: [Ilhas Picárnia, 'Ilhas Pitcairn, Henderson, Ducie e Oeno', Grupo de Ilhas Pitcairn, Ilhas Pitcairn]
+  capital:
+    fr: [Adamstown]
+    en: [Adamstown]
+    de: [Adamstown]
+    es: [Adamstown]
+    pt: [Adamstown]
+  parent: OCEANIA
+  numericCode: '612'
+
+- id: PL
+  name:
+    fr: [Pologne]
+    en: [Poland]
+    de: [Polen]
+    es: [Polonia]
+    pt: [República da Polónia, Polônia]
+  capital:
+    fr: [Varsovie]
+    en: [Warsaw]
+    de: [Warschau]
+    es: [Varsovia]
+    pt: [Varsóvia]
+  parent: EUROPE
+  numericCode: '616'
+
+- id: PT
+  name:
+    fr: [Portugal]
+    en: [Portugal]
+    de: [Portugal]
+    es: [Portugal]
+    pt: [República Portuguesa, Portugal]
+  capital:
+    fr: [Lisbonne]
+    en: [Lisbon]
+    de: [Lissabon]
+    es: [Lisboa]
+    pt: [Lisboa]
+  parent: EUROPE
+  numericCode: '620'
+
+- id: PR
+  name:
+    fr: [Porto Rico, Puerto Rico]
+    en: [Puerto Rico]
+    de: [Puerto Rico]
+    es: [Puerto Rico]
+    pt: [Estado Livre Associado de Porto Rico, Porto Rico]
+  capital:
+    fr: [San Juan]
+    en: [San Juan]
+    de: [San Juan]
+    es: [San Juan]
+    pt: [San Juan]
+  parent: NORTH_AMERICA
+  numericCode: '630'
+
+- id: QA
+  name:
+    fr: [Qatar]
+    en: [Qatar]
+    de: [Katar]
+    es: [Catar]
+    pt: [Estado do Catar, Catar, Qatar]
+  capital:
+    fr: [Doha]
+    en: [Doha]
+    de: [Doha]
+    es: [Doha]
+    pt: [Doha]
+  parent: ASIA
+  numericCode: '634'
+
+- id: RE
+  name:
+    fr: [Réunion]
+    en: [Réunion]
+    de: [Réunion]
+    es: [Reunión]
+    pt: [Reunião]
+  capital:
+    fr: [Saint-Denis]
+    en: [Saint-Denis]
+    de: [Saint-Denis]
+    es: [Saint-Denis]
+    pt: [São Dinis]
+  parent: AFRICA
+  numericCode: '638'
+
+- id: RO
+  name:
+    fr: [Roumanie]
+    en: [Romania]
+    de: [Rumänien]
+    es: [Rumania]
+    pt: [Romênia]
+  capital:
+    fr: [Bucarest]
+    en: [Bucharest]
+    de: [Bukarest]
+    es: [Bucarest]
+    pt: [Bucareste]
+  parent: EUROPE
+  numericCode: '642'
+
+- id: RU
+  name:
+    fr: [Russie]
+    en: [Russia, Russian Federation]
+    de: [Russland]
+    es: [Rusia]
+    pt: [Federação da Rússia, Rússia]
+  capital:
+    fr: [Moscou]
+    en: [Moscow]
+    de: [Moskau]
+    es: [Moscú]
+    pt: [Moscovo]
+  parent: ASIA
+  numericCode: '643'
+
+- id: RW
+  name:
+    fr: [Rwanda]
+    en: [Rwanda]
+    de: [Ruanda]
+    es: [Ruanda]
+    pt: [Ruanda, República de Ruanda, República do Ruanda]
+  capital:
+    fr: [Kigali]
+    en: [Kigali]
+    de: [Kigali]
+    es: [Kigali]
+    pt: [Quigali]
+  parent: AFRICA
+  numericCode: '646'
+
+- id: BL
+  name:
+    fr: [Saint-Barthélémy]
+    en: [Saint Barthélemy]
+    de: [Saint-Barthélemy]
+    es: [San Bartolomé]
+    pt: [Coletividade de São Bartolomeu, São Bartolomeu]
+  capital:
+    fr: [Gustavia]
+    en: [Gustavia]
+    de: [Gustavia]
+    es: [Gustavia]
+    pt: [Gustávia]
+  parent: NORTH_AMERICA
+  numericCode: '652'
+
+- id: SH
+  name:
+    fr: ['Sainte-Hélène, Ascension et Tristan da Cunha', Sainte-Hélène, Ascension, Tristan da Cunha]
+    en: ['Saint Helena, Ascension and Tristan da Cunha', Saint Helena, Ascension, Tristan da Cunha]
+    de: ['Sankt Helena, Ascension und Tristan da Cunha', 'St. Helena, Ascension und Tristan da Cunha', Sankt Helena, St. Helena, Ascension, Tristan da Cunha]
+    es: ['Santa Elena, Ascensión y Tristán de Acuña', Santa Elena, Ascensión, Tristán de Acuña]
+    pt: ['Santa Helena, Ascensão e Tristão da Cunha', Santa Helena, Ascensão, Tristão da Cunha]
+  capital:
+    fr: [Jamestown]
+    en: [Jamestown]
+    de: [Jamestown]
+    es: [Jamestown]
+    pt: [Jamestown]
+  parent: AFRICA
+  numericCode: '654'
+
+- id: KN
+  name:
+    fr: [Saint-Kitts-et-Nevis, Saint-Christophe-et-Nevis, Fédération de Saint-Christophe-et-Niévès]
+    en: [Saint Kitts and Nevis]
+    de: [Saint Kitts und Nevis, Sankt Christopher und Nevis]
+    es: [San Cristóbal y Nieves]
+    pt: [São Cristóvão e Névis, Federação de São Cristóvão e Neves, São Cristóvão e Neves]
+  capital:
+    fr: [Basseterre]
+    en: [Basseterre]
+    de: [Basseterre]
+    es: [Basseterre]
+    pt: [Basseterre]
+  parent: NORTH_AMERICA
+  numericCode: '659'
+
+- id: LC
+  name:
+    fr: [Sainte-Lucie]
+    en: [Saint Lucia]
+    de: [Saint Lucia]
+    es: [Santa Lucía]
+    pt: [Santa Lúcia]
+  capital:
+    fr: [Castries]
+    en: [Castries]
+    de: [Castries]
+    es: [Castries]
+    pt: [Castries]
+  parent: NORTH_AMERICA
+  numericCode: '662'
+
+- id: MF
+  name:
+    fr: [Saint Martin - Partie française, Saint Martin - France]
+    en: [Saint Martin]
+    de: [Saint-Martin]
+    es: [San Martín]
+    pt: [Coletividade de São Martinho, São Martinho]
+  capital:
+    fr: [Marigot]
+    en: [Marigot]
+    de: [Marigot]
+    es: [Marigot]
+    pt: [Marigot]
+  parent: NORTH_AMERICA
+  numericCode: '663'
+
+- id: PM
+  name:
+    fr: [Saint-Pierre-et-Miquelon]
+    en: [Saint Pierre and Miquelon]
+    de: [Saint-Pierre und Miquelon]
+    es: [San Pedro y Miquelón]
+    pt: [Saint-Pierre e Miquelon, São Pedro e Miquelão, Coletividade de Ultramar de São Pedro e Miquelão]
+  capital:
+    fr: [Saint-Pierre]
+    en: [Saint-Pierre]
+    de: [Saint-Pierre]
+    es: [San Pedro]
+    pt: [São Pedro]
+  parent: NORTH_AMERICA
+  numericCode: '666'
+
+- id: VC
+  name:
+    fr: [Saint-Vincent-et-les Grenadines]
+    en: [Saint Vincent and the Grenadines]
+    de: [San Vincent und die Grenadinen]
+    es: [San Vicente y las Granadinas]
+    pt: [São Vicente e Granadinas]
+  capital:
+    fr: [Kingstown]
+    en: [Kingstown]
+    de: [Kingstown]
+    es: [Kingstown]
+    pt: [Kingstown]
+  parent: NORTH_AMERICA
+  numericCode: '670'
+
+- id: WS
+  name:
+    fr: [Samoa]
+    en: [Samoa]
+    de: [Samoa]
+    es: [Samoa]
+    pt: [Samoa, Estado Independente de Samoa]
+  capital:
+    fr: [Apia]
+    en: [Apia]
+    de: [Apia]
+    es: [Apia]
+    pt: [Apia]
+  parent: OCEANIA
+  numericCode: '882'
+
+- id: SM
+  name:
+    fr: [Saint-Marin]
+    en: [San Marino]
+    de: [San Marino]
+    es: [San Marino]
+    pt: [São Marino, República de San Marino, São Marinho, Sereníssima República de San Marino]
+  capital:
+    fr: [Ville de Saint-Marin, Saint-Marin]
+    en: [San Marino]
+    de: [Stadt San Marino, San Marino]
+    es: [Ciudad de San Marino, San Marino]
+    pt: [São Marino, República de San Marino, São Marinho, Sereníssima República de San Marino]
+  parent: EUROPE
+  numericCode: '674'
+
+- id: ST
+  name:
+    fr: [Sao Tomé-et-Principe]
+    en: [Sao Tome and Principe]
+    de: [São Tomé und Príncipe]
+    es: [Santo Tomé y Príncipe]
+    pt: [São Tomé e Príncipe, República Democrática de São Tomé e Príncipe]
+  capital:
+    fr: [São Tomé]
+    en: [Sao Tome]
+    de: [São Tomé]
+    es: [Santo Tomé]
+    pt: [São Tomé]
+  parent: AFRICA
+  numericCode: '678'
+
+- id: SA
+  name:
+    fr: [Arabie Saoudite]
+    en: [Saudi Arabia]
+    de: [Saudi-Arabien]
+    es: [Arabia Saudita]
+    pt: [Reino da Arábia Saudita, Arábia Saudita]
+  capital:
+    fr: [Riyad]
+    en: [Riyadh]
+    de: [Riad]
+    es: [Riad]
+    pt: [Riade]
+  parent: ASIA
+  numericCode: '682'
+
+- id: SN
+  name:
+    fr: [Sénégal]
+    en: [Senegal]
+    de: [Senegal]
+    es: [Senegal]
+    pt: [República do Senegal, Senegal]
+  capital:
+    fr: [Dakar]
+    en: [Dakar]
+    de: [Dakar]
+    es: [Dakar]
+    pt: [Dacar]
+  parent: AFRICA
+  numericCode: '686'
+
+- id: RS
+  name:
+    fr: [Serbie]
+    en: [Serbia]
+    de: [Serbien]
+    es: [Serbia]
+    pt: [República da Sérvia, Sérvia]
+  capital:
+    fr: [Belgrade]
+    en: [Belgrade]
+    de: [Belgrad]
+    es: [Belgrado]
+    pt: [Belgrado]
+  parent: EUROPE
+  numericCode: '688'
+
+- id: SC
+  name:
+    fr: [Seychelles]
+    en: [Seychelles]
+    de: [Seychellen]
+    es: [Seychelles]
+    pt: [Seychelles, República das Seicheles, República das Seychelles, Seicheles]
+  capital:
+    fr: [Victoria]
+    en: [Victoria]
+    de: [Victoria]
+    es: [Victoria]
+    pt: [Vitória]
+  parent: AFRICA
+  numericCode: '690'
+
+- id: SL
+  name:
+    fr: [Sierra Leone]
+    en: [Sierra Leone]
+    de: [Sierra Leone]
+    es: [Sierra Leona]
+    pt: [República da Serra Leoa, Serra Leoa]
+  capital:
+    fr: [Freetown]
+    en: [Freetown]
+    de: [Freetown]
+    es: [Freetown]
+    pt: [Freetown]
+  parent: AFRICA
+  numericCode: '694'
+
+- id: SG
+  name:
+    fr: [Singapour]
+    en: [Singapore]
+    de: [Singapur]
+    es: [Singapur]
+    pt: [Singapura, República de Singapura]
+  capital:
+    fr: [Singapour]
+    en: [Singapur]
+    de: [Singapur]
+    es: [Singapur]
+    pt: [Singapura]
+  parent: ASIA
+  numericCode: '702'
+
+- id: SX
+  name:
+    fr: [Saint Martin - Pays-Bas]
+    en: [Sint Maarten]
+    de: [Sint Maarten]
+    es: [San Martín]
+    pt: [São Martinho]
+  capital:
+    fr: [Philipsburg]
+    en: [Philipsburg]
+    de: [Philipsburg]
+    es: [Philipsburg]
+    pt: [Philipsburg]
+  parent: NORTH_AMERICA
+  numericCode: '534'
+
+- id: SK
+  name:
+    fr: [Slovaquie]
+    en: [Slovakia]
+    de: [Slowakei]
+    es: [Eslovaquia]
+    pt: [República Eslovaca, Eslováquia]
+  capital:
+    fr: [Bratislava]
+    en: [Bratislava]
+    de: [Bratislava]
+    es: [Bratislava]
+    pt: [Bratislava]
+  parent: EUROPE
+  numericCode: '703'
+
+- id: SI
+  name:
+    fr: [Slovénie]
+    en: [Slovenia]
+    de: [Slowenien]
+    es: [Eslovenia]
+    pt: [República da Eslovénia, Eslovênia]
+  capital:
+    fr: [Ljubljana]
+    en: [Ljubljana]
+    de: [Ljubljana]
+    es: [Liubliana]
+    pt: [Liubliana]
+  parent: EUROPE
+  numericCode: '705'
+
+- id: SB
+  name:
+    fr: [Îles Salomon]
+    en: [Solomon Islands]
+    de: [Salomonen]
+    es: [Islas Salomón]
+    pt: [Ilhas Salomão]
+  capital:
+    fr: [Honiara]
+    en: [Honiara]
+    de: [Honiara]
+    es: [Honiara]
+    pt: [Honiara]
+  parent: OCEANIA
+  numericCode: '090'
+
+- id: SO
+  name:
+    fr: [Somalie]
+    en: [Somalia]
+    de: [Somalia]
+    es: [Somalia]
+    pt: [República Federal da Somália, Somália]
+  capital:
+    fr: [Mogadiscio]
+    en: [Mogadishu]
+    de: [Mogadischu]
+    es: [Mogadiscio]
+    pt: [Mogadíscio]
+  parent: AFRICA
+  numericCode: '706'
+
+- id: ZA
+  name:
+    fr: [Afrique du Sud]
+    en: [South Africa]
+    de: [Südafrika]
+    es: [Sudáfrica]
+    pt: [República da África do Sul, África do Sul]
+  capital:
+    fr: [Pretoria]
+    en: [Pretoria]
+    de: [Pretoria]
+    es: [Pretoria]
+    pt: [Pretória, Pretoria]
+  parent: AFRICA
+  numericCode: '710'
+
+- id: GS
+  name:
+    fr: [Géorgie du Sud et les îles Sandwich du Sud, Géorgie du Sud, Îles Sandwich du Sud]
+    en: [South Georgia and the South Sandwich Islands]
+    de: [Südgeorgien und die Südlichen Sandwichinseln]
+    es: [Islas Georgias del Sur y Sandwich del Sur]
+    pt: [Ilhas Geórgia do Sul e Sandwich do Sul, Ilhas Geórgias do Sul e Sandwich do Sul, Ilhas Geórgia do Sul e Sanduíche do Sul]
+  capital:
+    fr: [King Edward Point]
+    en: [King Edward Point]
+    de: [King Edward Point]
+    es: [Base King Edward Point]
+    pt: [Cabo Rei Eduardo]
+  parent: ANTARCTICA
+  numericCode: '239'
+
+- id: SS
+  name:
+    fr: [Soudan du sud]
+    en: [South Sudan]
+    de: [Südsudan]
+    es: [Sudán del Sur]
+    pt: [República do Sudão do Sul, Sudão do Sul, Sudão Meridional]
+  capital:
+    fr: [Djouba]
+    en: [Juba]
+    de: [Juba]
+    es: [Yuba]
+    pt: [Juba]
+  parent: AFRICA
+  numericCode: '728'
+
+- id: ES
+  name:
+    fr: [Espagne]
+    en: [Spain]
+    de: [Spanien]
+    es: [España]
+    pt: [Reino de Espanha, Espanha]
+  capital:
+    fr: [Madrid]
+    en: [Madrid]
+    de: [Madrid]
+    es: [Madrid]
+    pt: [Madrid]
+  parent: EUROPE
+  numericCode: '724'
+
+- id: LK
+  name:
+    fr: [Sri Lanka]
+    en: [Sri Lanka]
+    de: [Sri Lanka]
+    es: [Sri Lanka]
+    pt: [Sri Lanka, República Democrática Socialista do Sri Lanka, Sri Lanca, Seri Lanca]
+  capital:
+    fr: [Sri Jayawardenapura Kotte (politique et administrative) et Colombo (économique), Sri Jayawardenapura Kotte, Colombo]
+    en: [Sri Jayawardenapura Kotte (political and administrative) and Colombo (economic), Sri Jayawardenapura Kotte, Colombo]
+    de: [Sri Jayawardenapura Kotte (Politik und Verwaltung) und Colombo (Wirtschaft), Sri Jayawardenapura Kotte, Colombo]
+    es: [Sri Jayawardenapura Kotte (político y administrativo) y Colombo (económico), Sri Jayawardenapura Kotte, Colombo]
+    pt: [Sri Jayawardenapura Kotte (político e administrativo) e Colombo (económico), Sri Jayawardenapura Kotte, Colombo]
+  parent: ASIA
+  numericCode: '144'
+
+- id: SD
+  name:
+    fr: [Soudan]
+    en: [Sudan]
+    de: [Sudan]
+    es: [Sudán]
+    pt: [República do Sudão, Sudão]
+  capital:
+    fr: [Khartoum]
+    en: [Khartoum]
+    de: [Khartum]
+    es: [Jartum]
+    pt: [Cartum]
+  parent: AFRICA
+  numericCode: '729'
+
+- id: SR
+  name:
+    fr: [Suriname]
+    en: [Suriname]
+    de: [Suriname]
+    es: [Surinam]
+    pt: [República do Suriname, Suriname]
+  capital:
+    fr: [Paramaribo]
+    en: [Paramaribo]
+    de: [Paramaribo]
+    es: [Paramaribo]
+    pt: [Paramaribo]
+  parent: SOUTH_AMERICA
+  numericCode: '740'
+
+- id: SJ
+  name:
+    fr: [Svalbard and Jan Mayen]
+    en: [Svalbard and Jan Mayen]
+    de: [Spitzbergen und Jan Mayen]
+    es: [Svalbard y Jan Mayen]
+    pt: [Esvalbarde e Jan Mayen]
+  capital:
+    fr: [Longyearbyen]
+    en: [Longyearbyen]
+    de: [Longyearbyen]
+    es: [Longyearbyen]
+    pt: [Longyearbyen]
+  parent: EUROPE
+  numericCode: '744'
+
+- id: SE
+  name:
+    fr: [Suède]
+    en: [Sweden]
+    de: [Schweden]
+    es: [Suecia]
+    pt: [Reino da Suécia, Suécia]
+  capital:
+    fr: [Stockholm]
+    en: [Stockholm]
+    de: [Stockholm]
+    es: [Estocolmo]
+    pt: [Estocolmo]
+  parent: EUROPE
+  numericCode: '752'
+
+- id: CH
+  name:
+    fr: [Suisse]
+    en: [Switzerland]
+    de: [Schweiz]
+    es: [Suiza]
+    pt: [Confederação Suíça, Suíça]
+  capital:
+    fr: [Berne]
+    en: [Berne]
+    de: [Bern]
+    es: [Berna]
+    pt: [Berna]
+  parent: EUROPE
+  numericCode: '756'
+
+- id: SY
+  name:
+    fr: [Syrie]
+    en: [Syria, Syrian Arab Republic]
+    de: [Syrien, Syrische Arabische Republik]
+    es: [Siria, República Árabe Siria]
+    pt: [Síria, República Árabe Síria]
+  capital:
+    fr: [Damas]
+    en: [Damascus]
+    de: [Damaskus]
+    es: [Damasco]
+    pt: [Damasco]
+  parent: ASIA
+  numericCode: '760'
+
+- id: TW
+  name:
+    fr: [Taiwan]
+    en: [Taiwan, Taiwan Province of China]
+    de: [Taiwan]
+    es: [Taiwán]
+    pt: [República da China, Taiwan]
+  capital:
+    fr: [Taipei]
+    en: [Taipei]
+    de: [Taipeh]
+    es: [Taipéi]
+    pt: [Taipé]
+  parent: ASIA
+  numericCode: '158'
+
+- id: TJ
+  name:
+    fr: [Tadjikistan]
+    en: [Tajikistan]
+    de: [Tadschikistan]
+    es: [Tayikistán]
+    pt: [República do Tajiquistão, Tajiquistão, Tadjiquistão]
+  capital:
+    fr: [Douchanbé]
+    en: [Dushanbe]
+    de: [Duschanbe]
+    es: [Dusambé]
+    pt: [Duxambé]
+  parent: ASIA
+  numericCode: '762'
+
+- id: TZ
+  name:
+    fr: [Tanzanie]
+    en: [Tanzania, United Republic of Tanzania]
+    de: [Tansania, Vereinigte Republik Tansania]
+    es: [Tanzania]
+    pt: [República Unida da Tanzânia, Tanzânia]
+  capital:
+    fr: [Dodoma]
+    en: [Dodoma]
+    de: [Dodoma]
+    es: [Dodoma]
+    pt: [Dodoma]
+  parent: AFRICA
+  numericCode: '834'
+
+- id: TH
+  name:
+    fr: [Thaïland]
+    en: [Thailand]
+    de: [Thailand]
+    es: [Tailandia]
+    pt: [Reino da Tailândia, Tailândia]
+  capital:
+    fr: [Bangkok]
+    en: [Bangkok]
+    de: [Bangkok]
+    es: [Bangkok]
+    pt: [Banguecoque]
+  parent: ASIA
+  numericCode: '764'
+
+- id: TL
+  name:
+    fr: [Timor-Leste]
+    en: [Timor-Leste]
+    de: [Osttimor, Demokratische Republik Timor-Leste]
+    es: [Timor Oriental]
+    pt: [República Democrática de Timor-Leste, Timor-Leste]
+  capital:
+    fr: [Dili]
+    en: [Dili]
+    de: [Dili]
+    es: [Dili]
+    pt: [Díli]
+  parent: ASIA
+  numericCode: '626'
+
+- id: TG
+  name:
+    fr: [Togo]
+    en: [Togo]
+    de: [Togo]
+    es: [Togo]
+    pt: [Togo, República Togolesa]
+  capital:
+    fr: [Lomé]
+    en: [Lome]
+    de: [Lomé]
+    es: [Lomé]
+    pt: [Lomé]
+  parent: AFRICA
+  numericCode: '768'
+
+- id: TK
+  name:
+    fr: [Tokelau]
+    en: [Tokelau]
+    de: [Tokelau]
+    es: [Tokelau]
+    pt: [Toquelau]
+  capital:
+    fr: ['Aucune. Chacun des trois atolls (Atafu, Nukunonu et Fakaofo) possède son propre centre administratif', Atafu, Nukunonu, Fakaofo]
+    en: ['None. Each of the three atolls (Atafu, Nukunonu and Fakaofo) has its own administrative center', Atafu, Nukunonu, Fakaofo]
+    de: ['Keine. Jedes der drei Atolle (Atafu, Nukunonu und Fakaofo) hat sein eigenes Verwaltungszentrum', Atafu, Nukunonu, Fakaofo]
+    es: ['Ninguna. Cada uno de los tres atolones (Atafu, Nukunonu y Fakaofo) tiene su propio centro administrativo', Atafu, Nukunonu, Fakaofo]
+    pt: ['Nenhuma. Cada um dos três atóis (Atafu, Nukunonu e Fakaofo) tem o seu próprio centro administrativo', Atafu, Nukunonu, Fakaofo]
+  parent: OCEANIA
+  numericCode: '772'
+
+- id: TO
+  name:
+    fr: [Tonga]
+    en: [Tonga]
+    de: [Tonga]
+    es: [Tonga]
+    pt: [Reino de Tonga, Tonga]
+  capital:
+    fr: [Nukuʻalofa]
+    en: [Nuku'alofa]
+    de: [Nukuʻalofa]
+    es: [Nukualofa]
+    pt: [Nucualofa]
+  parent: OCEANIA
+  numericCode: '776'
+
+- id: TT
+  name:
+    fr: [Trinité-et-Tobago]
+    en: [Trinidad and Tobago]
+    de: [Trinidad und Tobago]
+    es: [Trinidad y Tobago]
+    pt: [República de Trindade e Tobago, Trindade e Tobago]
+  capital:
+    fr: [Port-d'Espagne, Port of Spain]
+    en: [Port of Spain]
+    de: [Port of Spain]
+    es: [Puerto España]
+    pt: [Port of Spain]
+  parent: NORTH_AMERICA
+  numericCode: '780'
+
+- id: TN
+  name:
+    fr: [Tunisie]
+    en: [Tunisia]
+    de: [Tunesien]
+    es: [Túnez]
+    pt: [República Tunisina, Tunísia]
+  capital:
+    fr: [Tunis]
+    en: [Tunis]
+    de: [Tunis]
+    es: [Túnez]
+    pt: [Tunes]
+  parent: AFRICA
+  numericCode: '788'
+
+- id: TR
+  name:
+    fr: [Turquie]
+    en: [Turkey]
+    de: [Türkei]
+    es: [Turquía]
+    pt: [República da Turquia, Turquia]
+  capital:
+    fr: [Ankara]
+    en: [Ankara]
+    de: [Ankara]
+    es: [Ankara]
+    pt: [Ancara]
+  parent: ASIA
+  numericCode: '792'
+
+- id: TM
+  name:
+    fr: [Turkménistan]
+    en: [Turkmenistan]
+    de: [Turkmenistan]
+    es: [Turkmenistán]
+    pt: [Turcomenistão, República do Turquemenistão, República do Turcomenistão, Turquemenistão]
+  capital:
+    fr: [Achgabat]
+    en: [Ashgabat]
+    de: [Aşgabat]
+    es: [Asjabad]
+    pt: [Asgabade]
+  parent: ASIA
+  numericCode: '795'
+
+- id: TC
+  name:
+    fr: [Îles Turques-et-Caïques]
+    en: [Turks and Caicos Islands]
+    de: [Turks- und Caicosinseln]
+    es: [Islas Turcas y Caicos]
+    pt: [Turcas e Caicos]
+  capital:
+    fr: [Cockburn Town]
+    en: [Cockburn Town]
+    de: [Cockburn Town]
+    es: [Cockburn Town]
+    pt: [Cockburn Town]
+  parent: NORTH_AMERICA
+  numericCode: '796'
+
+- id: TV
+  name:
+    fr: [Tuvalu]
+    en: [Tuvalu]
+    de: [Tuvalu]
+    es: [Tuvalu]
+    pt: [Tuvalu]
+  capital:
+    fr: [Funafuti]
+    en: [Funafuti]
+    de: [Funafuti]
+    es: [Funafuti]
+    pt: [Funafuti]
+  parent: OCEANIA
+  numericCode: '798'
+
+- id: UG
+  name:
+    fr: [Ouganda]
+    en: [Uganda]
+    de: [Uganda]
+    es: [Uganda]
+    pt: [República de Uganda, Uganda]
+  capital:
+    fr: [Kampala]
+    en: [Kampala]
+    de: [Kampala]
+    es: [Kampala]
+    pt: [Campala]
+  parent: AFRICA
+  numericCode: '800'
+
+- id: UA
+  name:
+    fr: [Ukraine]
+    en: [Ukraine]
+    de: [Ukraine]
+    es: [Ucrania]
+    pt: [Ucrânia]
+  capital:
+    fr: [Kyiv, Kiev, Kyjiw, Kyïv]
+    en: [Kyiv, Kiev]
+    de: [Kyiv, Kiev]
+    es: [Kyiv, Kiev]
+    pt: [Kyiv, Kiev, Quieve]
+  parent: EUROPE
+  numericCode: '804'
+
+- id: AE
+  name:
+    fr: [Émirats Arabes Unis]
+    en: [United Arab Emirates]
+    de: [Vereinigte Arabische Emirate]
+    es: [Emiratos Árabes Unidos]
+    pt: [Emirados Árabes Unidos]
+  capital:
+    fr: [Abou Dabi, Abu Dhabi, Abou Dhabi, Aboû Dabî]
+    en: [Abu Dhabi]
+    de: [Abu Dhabi]
+    es: [Abu Dabi]
+    pt: [Abu Dhabi]
+  parent: ASIA
+  numericCode: '784'
+
+- id: GB
+  name:
+    fr: [Royaume-Uni, Royaume-Uni de Grande Bretagne et d'Irlande du Nord]
+    en: [United Kingdom, United Kingdom of Great Britain and Northern Ireland]
+    de: [Vereinigtes Königreich, Vereinigtes Königreich von Großbritannien und Irland]
+    es: [Reino Unido, Reino Unido de Gran Bretaña e Irlanda del Norte]
+    pt: [Reino Unido da Grã-Bretanha e Irlanda do Norte, Reino Unido]
+  capital:
+    fr: [Londres]
+    en: [London]
+    de: [London]
+    es: [Londres]
+    pt: [Londres]
+  parent: EUROPE
+  numericCode: '826'
+
+- id: US
+  name:
+    fr: [États-Unis d'Amérique, USA, États-Unis]
+    en: [United States of America, USA, United-States]
+    de: [Vereinigte Staaten von Amerika, Vereinigte Staaten]
+    es: [Estados Unidos de América, Estados Unidos]
+    pt: [Estados Unidos da América, Estados Unidos]
+  capital:
+    fr: [Washington D.C., Washington]
+    en: [Washington D.C., Washington]
+    de: [Washington D.C., Washington]
+    es: [Washington D.C., Washington]
+    pt: [Washington D.C., Washington]
+  parent: NORTH_AMERICA
+  numericCode: '840'
+
+- id: UM
+  name:
+    fr: [Îles mineures éloignées des États-Unis]
+    en: [United States Minor Outlying Islands]
+    de: [United States Minor Outlying Islands]
+    es: [Islas Ultramarinas Menores de los Estados Unidos]
+    pt: [Ilhas Menores Distantes dos Estados Unidos, Ilhas Menores Afastadas dos Estados Unidos]
+  capital:
+    fr: [Atoll Johnston (seule ile habitée), Atoll Johnston]
+    en: [Johnston Atoll (only inhabited island), Johnston Atoll]
+    de: [Johnston-Atoll (einzige bewohnte Insel), Johnston-Atoll]
+    es: [Atolón Johnston (única isla habitada), Atolón Johnston]
+    pt: [Johnston Atoll (apenas ilha habitada), Atol Johnston]
+  parent: OCEANIA
+  numericCode: '581'
+
+- id: UY
+  name:
+    fr: [Uruguay]
+    en: [Uruguay]
+    de: [Uruguay]
+    es: [Uruguay]
+    pt: [República Oriental do Uruguai, Uruguai]
+  capital:
+    fr: [Montevideo]
+    en: [Montevideo]
+    de: [Montevideo]
+    es: [Montevideo]
+    pt: [Montevidéu]
+  parent: SOUTH_AMERICA
+  numericCode: '858'
+
+- id: UZ
+  name:
+    fr: [Ouzbékistan]
+    en: [Uzbekistan]
+    de: [Usbekistan]
+    es: [Uzbekistán]
+    pt: [República do Uzbequistão, Uzbequistão, Usbequistão]
+  capital:
+    fr: [Tachkent]
+    en: [Tashkent]
+    de: [Taschkent]
+    es: [Taskent, Tashkent]
+    pt: [Tasquente, Tashkent]
+  parent: ASIA
+  numericCode: '860'
+
+- id: VU
+  name:
+    fr: [Vanuatu]
+    en: [Vanuatu]
+    de: [Vanuatu]
+    es: [Vanuatu]
+    pt: [Vanuatu, República de Vanuatu]
+  capital:
+    fr: [Port-Vila]
+    en: [Port Vila]
+    de: [Port Vila]
+    es: [Port Vila]
+    pt: [Porto Vila]
+  parent: OCEANIA
+  numericCode: '548'
+
+- id: VE
+  name:
+    fr: [Vénézuéla, Venezuela]
+    en: [Venezuela, Bolivarian Republic of Venezuela]
+    de: [Venezuela, Bolivarische Republik Venezuela]
+    es: [Venezuela, República Bolivariana de Venezuela]
+    pt: [República Bolivariana da Venezuela, Venezuela]
+  capital:
+    fr: [Caracas]
+    en: [Caracas]
+    de: [Caracas]
+    es: [Caracas]
+    pt: [Caracas]
+  parent: SOUTH_AMERICA
+  numericCode: '862'
+
+- id: VN
+  name:
+    fr: [Viêt Nam, Vietnam]
+    en: [Vietnam, Viet Nam]
+    de: [Vietnam, Sozialistische Republik Vietnam]
+    es: [Vietnam, República Socialista de Vietnam]
+    pt: [Vietname, República Socialista do Vietname, República Socialista do Vietnã, Vietnã]
+  capital:
+    fr: [Hanoï]
+    en: [Hanoi]
+    de: [Hanoi]
+    es: [Hanói]
+    pt: [Hanói]
+  parent: ASIA
+  numericCode: '704'
+
+- id: VG
+  name:
+    fr: [Îles Vierges Britanniques]
+    en: [British Virgin Islands, Virgin Islands]
+    de: [Britische Jungferninseln]
+    es: [Islas Vírgenes Británicas]
+    pt: [Ilhas Virgens Britânicas]
+  capital:
+    fr: [Road Town]
+    en: [Road Town]
+    de: [Road Town]
+    es: [Road Town]
+    pt: [Road Town]
+  parent: NORTH_AMERICA
+  numericCode: '092'
+
+- id: VI
+  name:
+    fr: [Îles Vierges des États-Unis]
+    en: [U.S. Virgin Islands, Virgin Islands U.S.]
+    de: [Amerikanische Jungferninseln]
+    es: [Islas Vírgenes de los Estados Unidos]
+    pt: [Ilhas Virgens dos Estados Unidos, Ilhas Virgens Americanas]
+  capital:
+    fr: [Charlotte-Amélie]
+    en: [Charlotte Amalie]
+    de: [Charlotte Amalie]
+    es: [Charlotte Amalie, Carlota Amalia]
+    pt: [Charlotte Amalie, Carlota Amália)]
+  parent: NORTH_AMERICA
+  numericCode: '850'
+
+- id: WF
+  name:
+    fr: [Wallis-et-Futuna]
+    en: [Wallis and Futuna]
+    de: [Wallis und Futuna]
+    es: [Wallis y Futuna]
+    pt: [Território das Ilhas Wallis e Futuna, Wallis e Futuna]
+  capital:
+    fr: [Mata Utu]
+    en: [Mata Utu]
+    de: [Mata Utu]
+    es: [Mata Utu]
+    pt: [Mata Utu]
+  parent: OCEANIA
+  numericCode: '876'
+
+- id: EH
+  name:
+    fr: [Sahara Occidental]
+    en: [Western Sahara]
+    de: [Westsahara]
+    es: [República Árabe Saharaui Democrática]
+    pt: [Saara Ocidental, Sara Ocidental]
+  capital:
+    fr: [Laâyoune]
+    en: [El-Aaiun, Laâyoune]
+    de: [El Aaiún, Laâyoune]
+    es: [El Aaiún, Laâyoune]
+    pt: [El Aiune, Laâyoune]
+  parent: AFRICA
+  numericCode: '732'
+
+- id: YE
+  name:
+    fr: [Yémen]
+    en: [Yemen]
+    de: [Jemen]
+    es: [Yemen]
+    pt: [Iémen, República do Iémen]
+  capital:
+    fr: [Sanaa (gouvernement houthi) et Aden (gouvernement internationalement reconnu), Sanaa, Aden]
+    en: [Sana'a (Houthi government) and Aden (internationally recognized government), Sana'a, Aden]
+    de: [Sanaa (Huthi-Regierung) und Aden (international anerkannte Regierung), Sanaa, Aden]
+    es: [Sana'a (gobierno Houthi) y Aden (gobierno reconocido internacionalmente), Sana'a, Aden]
+    pt: [Sana'a (governo de Houthi) e Aden (governo internacionalmente reconhecido), Sana'a, Aden]
+  parent: ASIA
+  numericCode: '887'
+
+- id: ZM
+  name:
+    fr: [Zambie]
+    en: [Zambia]
+    de: [Sambia]
+    es: [Zambia]
+    pt: [República da Zâmbia, Zâmbia]
+  capital:
+    fr: [Lusaka]
+    en: [Lusaka]
+    de: [Lusaka]
+    es: [Lusaka]
+    pt: [Lusaca]
+  parent: AFRICA
+  numericCode: '894'
+
+- id: ZW
+  name:
+    fr: [Zimbabwe]
+    en: [Zimbabwe]
+    de: [Simbabwe]
+    es: [Zimbabue]
+    pt: [República do Zimbabwe, Zimbábue, Zimbaué, Zimbabwe]
+  capital:
+    fr: [Harare]
+    en: [Harare]
+    de: [Harare]
+    es: [Harare]
+    pt: [Harare]
+  parent: AFRICA
+  numericCode: '716'
+
+- id: EUROPE
+  name:
+    fr: [Europe]
+    en: [Europe]
+    de: [Europa]
+    es: [Europa]
+    pt: [Europa]
+
+- id: NORTH_AMERICA
+  name:
+    fr: [Amérique du Nord]
+    en: [North America]
+    de: [Nordamerika]
+    es: [América del Norte]
+    pt: [América do Norte]
+
+- id: SOUTH_AMERICA
+  name:
+    fr: [Amérique du Sud]
+    en: [North America]
+    de: [Südamerika]
+    es: [América del Sur]
+    pt: [América do Sul]
+
+- id: AFRICA
+  name:
+    fr: [Afrique]
+    en: [Africa]
+    de: [Afrika]
+    es: [África]
+    pt: [África]
+
+- id: ASIA
+  name:
+    fr: [Asie]
+    en: [Asia]
+    de: [Asien]
+    es: [Asia]
+    pt: [Ásia]
+
+- id: OCEANIA
+  name:
+    fr: [Océanie]
+    en: [Oceania]
+    de: [Ozeanien]
+    es: [Oceanía]
+    pt: [Oceânia]
+
+- id: ANTARCTICA
+  name:
+    fr: [Antarctique]
+    en: [Antartica]
+    de: [Antarktis]
+    es: [Antártida]
+    pt: [Antártida]
