@@ -6,13 +6,14 @@ describe('PageMetaService', () => {
   const head = () => document.head;
 
   beforeEach(() => {
-    TestBed.inject(PageMetaService).describe({ section: 'maps', title: 'France', description: 'The French maps.', slugs: { en: 'france', fr: 'france', de: 'frankreich', es: 'francia', pt: 'franca' } });
+    TestBed.inject(PageMetaService).describe({ section: 'maps', title: 'France', description: 'The French maps.', slugs: { en: 'france', fr: 'france', de: 'frankreich', es: 'francia', pt: 'franca' }, mapId: 'FRANCE_DEPARTMENTS' });
   });
 
   it('should give the page its title and description', () => {
     expect(document.title).toBe('France · Wanderways');
     expect(head().querySelector('meta[name="description"]')!.getAttribute('content')).toBe('The French maps.');
     expect(head().querySelector('meta[property="og:title"]')!.getAttribute('content')).toBe('France · Wanderways');
+    expect(head().querySelector('meta[property="og:image"]')!.getAttribute('content')).toBe('https://wanderways.pages.dev/assets/thumbnails/FRANCE_DEPARTMENTS/preview.jpg');
   });
 
   it('should give its address in each language, once', () => {

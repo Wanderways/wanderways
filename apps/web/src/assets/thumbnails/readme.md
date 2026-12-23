@@ -10,6 +10,7 @@ Thumbnails should follow those rules :
   - XL : 2640x640px
 - There should be duplicates such as for each a version in jpg and the other in WEBP. The WEBP version should be the one used.
 - The origin of each picture should be kept under source folder to retrieve more easily later
+- `preview.jpg`, 1200x630px, is shown when a page of the map is shared. It is cropped from one of the pictures of the source folder, and it is the only JPG copied into the site. A map without one gets the world's: add its id to `MAPS_WITH_PREVIEW` in `src/app/shared/utils/preview-image.ts`.
 
 To generate WEBP from jpg, use the following command :
 

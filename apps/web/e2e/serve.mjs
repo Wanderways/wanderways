@@ -7,7 +7,7 @@ import { fileURLToPath, URL } from 'node:url';
 const ROOT = fileURLToPath(new URL('../dist/wanderways', import.meta.url));
 const TYPES = {
   '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.ttf': 'font/ttf'
+  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.xml': 'application/xml', '.txt': 'text/plain', '.ttf': 'font/ttf'
 };
 
 const isFile = path => existsSync(path) && statSync(path).isFile();
