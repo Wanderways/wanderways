@@ -1,6 +1,7 @@
 import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TimeTrial } from '@wanderways/game-core';
 import { ExportedMap, ExportedTerritory } from '@wanderways/geo-data';
 import { Observable, of, Subscription } from 'rxjs';
 import { map, switchMap, takeUntil } from 'rxjs/operators';
@@ -9,6 +10,7 @@ import { HeaderDisplayService } from 'src/app/shared/services/header-display.ser
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { SnackbarService } from 'src/app/shared/services/snackbar.service';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
+import { EndScreenChoice, EndScreenComponent, FinishedGame } from './end-screen/end-screen.component';
 import { isOver, TimeTrialService } from './time-trial.service';
 
 const BLINK_MS = 1200;
@@ -20,15 +22,22 @@ const BLINK_MS = 1200;
   providers: [TimeTrialService]
 })
 export class TimeTrialComponent implements OnInit, OnDestroy {
-  @ViewChild('field') field?: ElementRef<HTMLInputElement>;
+  /** The field only exists during a game, and is ready to type in as soon as it appears. */
+  @ViewChild('field') set fieldRef(ref: ElementRef<HTMLInputElement> | undefined) {
+    this.field = ref?.nativeElement;
+    this.field?.focus();
+  }
 
   map?: ExportedMap;
   selected?: ExportedTerritory;
   blinking: readonly string[] = [];
+  /** Filled once the game is over. */
+  missed: readonly string[] = [];
   displaySideMenu = false;
   mobileDisplay = window.innerWidth < 1024;
 
-  private mapLoading?: Subscription;
+  private field?: HTMLInputElement;
+  private readonly subscriptions = new Subscription();
   private blinkTimeout?: number;
 
   constructor(
@@ -42,16 +51,17 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     setTimeout(() => this.headerDisplayService.setPosition("relative"));
-    this.mapLoading = this.route.queryParamMap.pipe(
+    this.subscriptions.add(this.timeTrial.ended$.subscribe(game => this.showEndScreen(game)));
+    this.subscriptions.add(this.route.queryParamMap.pipe(
       switchMap(params => this.mapCatalogService.getMap$(params.get("mapId") ?? ""))
     ).subscribe({
       next: loaded => this.startOn(loaded),
-      error: () => this.router.navigate(["/maps"])
-    });
+      error: () => this.backToMaps()
+    }));
   }
 
   ngOnDestroy(): void {
-    this.mapLoading?.unsubscribe();
+    this.subscriptions.unsubscribe();
     clearTimeout(this.blinkTimeout);
     this.headerDisplayService.setPosition("sticky");
   }
@@ -94,7 +104,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   onGiveUp() {
     this.confirmGiveUp().subscribe(confirmed => {
       if (confirmed) this.timeTrial.giveUp();
-      else this.field?.nativeElement.focus();
+      else this.field?.focus();
     });
   }
 
@@ -113,11 +123,34 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     return dialog.afterClosed().pipe(map(confirmed => confirmed === true));
   }
 
+  /** The same map again, empty and with all the time. */
+  playAgain() {
+    if (this.map) this.startOn(this.map);
+  }
+
+  private showEndScreen(game: TimeTrial) {
+    const territories = this.map?.territories ?? [];
+    this.missed = territories.map(({ id }) => id).filter(id => !game.found.includes(id));
+    this.displaySideMenu = false;
+    this.dialog.open<EndScreenComponent, FinishedGame, EndScreenChoice>(EndScreenComponent, {
+      data: { game, territories },
+      ariaLabelledBy: 'end-screen-title',
+      backdropClass: 'blurred-backdrop'
+    }).afterClosed().subscribe(choice => {
+      if (choice === 'play-again') this.playAgain();
+      if (choice === 'back-to-maps') this.backToMaps();
+    });
+  }
+
+  private backToMaps() {
+    this.router.navigate(["/maps"]);
+  }
+
   private startOn(loaded: ExportedMap) {
     this.map = loaded;
     this.selected = undefined;
+    this.missed = [];
     this.timeTrial.start(loaded.territories);
-    setTimeout(() => this.field?.nativeElement.focus());
   }
 
   private blink(territoryIds: readonly string[]) {

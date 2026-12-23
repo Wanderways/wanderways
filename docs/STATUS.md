@@ -108,3 +108,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Les 4 cartes de régions restent jouables par leur adresse, mais ne sont pas proposées (`listed: false`, #27).
 - **2026-12-23** : ESLint (code, Angular, accessibilité) et dependency-cruiser (architecture) sur chaque pull request (#36). Le menu et le choix de la langue sont devenus de vrais boutons. SonarQube Cloud prévu (#37), cartes populaires aussi (#35).
 - **2026-12-23** : abandon avec confirmation, aussi demandée avant de quitter la page (#9). Le champ de réponse reste visible quelle que soit la hauteur de la fenêtre, et le panneau de jeu suit la maquette (#12).
+- **2026-12-23** : écran de fin (#10) et exploration de la carte après la partie (#11). Les territoires manqués ont leur couleur, et on peut recommencer depuis la carte.

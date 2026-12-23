@@ -74,6 +74,7 @@ $svg-invert-white: 1;
   --map-land-selected: #fdfdfdff;
   --map-group-selected: #fdfdfd4f;
   --map-land-error: #be2d0dff;
+  --map-land-missed: #ff8a65ff;
   --map-land-won: #fccb1aff;
 
   --panel-background: #3f51b5;
@@ -197,6 +198,13 @@ img {
 .zone {
   stroke: white;
   stroke-width: var(--land-stroke);
+}
+
+.missed {
+  &.land,
+  .land {
+    fill: var(--map-land-missed);
+  }
 }
 
 .found {

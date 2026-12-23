@@ -10,6 +10,7 @@ import { SightseeingComponent } from './sightseeing/sightseeing.component';
 import { ComponentsModule } from '../shared/components/components.module';
 import { TimeTrialComponent } from './games/time-trial/time-trial.component';
 import { MatDialogModule } from '@angular/material/dialog';
+import { EndScreenComponent } from './games/time-trial/end-screen/end-screen.component';
 import { GiveUpDialogComponent } from './games/time-trial/give-up-dialog/give-up-dialog.component';
 import { MapTileComponent } from '../shared/components/map-tile/map-tile.component';
 
@@ -18,7 +19,8 @@ const components  = [
   MapsPageComponent,
   SightseeingComponent,
   TimeTrialComponent,
-  GiveUpDialogComponent
+  GiveUpDialogComponent,
+  EndScreenComponent
 ]
 
 const matModules  =[

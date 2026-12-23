@@ -16,9 +16,10 @@ export class MapGenericComponent implements OnChanges {
   @Input() territories: readonly ExportedTerritory[] = [];
   @Input() visibleBorder = true;
 
-  /** In game, territories that are not found yet reveal nothing. */
+  /** In game, territories reveal nothing until they are found, or missed at the end. */
   @Input() inGame = false;
   @Input() found: readonly string[] = [];
+  @Input() missed: readonly string[] = [];
   /** Territories to blink, because the player has just entered them again. */
   @Input() blinking: readonly string[] = [];
 
@@ -32,7 +33,7 @@ export class MapGenericComponent implements OnChanges {
   flagMissing = false;
 
   private areas: Record<AreaState, Set<string>> = {
-    found: new Set(), blinking: new Set(), selected: new Set(), neighbour: new Set()
+    found: new Set(), missed: new Set(), blinking: new Set(), selected: new Set(), neighbour: new Set()
   };
 
   /**
@@ -69,6 +70,7 @@ export class MapGenericComponent implements OnChanges {
     if (changes.selected) this.flagMissing = false;
     this.areas = {
       found: this.areasOf(({ id }) => this.found.includes(id)),
+      missed: this.areasOf(({ id }) => this.missed.includes(id)),
       blinking: this.areasOf(({ id }) => this.blinking.includes(id)),
       selected: this.areasOf(({ id }) => id === this.selected?.id),
       neighbour: this.areasOf(({ id, parent }) =>
@@ -86,7 +88,7 @@ export class MapGenericComponent implements OnChanges {
 
   areaClick(areaId: string): void {
     const territory = this.territories.find(({ areas }) => areas.includes(areaId));
-    if (this.inGame && !(territory && this.found.includes(territory.id))) return;
+    if (this.inGame && !(territory && [...this.found, ...this.missed].includes(territory.id))) return;
     this.selectedChange.emit(territory);
   }
 
@@ -269,7 +271,7 @@ export class MapGenericComponent implements OnChanges {
   }
 }
 
-type AreaState = 'found' | 'blinking' | 'selected' | 'neighbour';
+type AreaState = 'found' | 'missed' | 'blinking' | 'selected' | 'neighbour';
 
 interface MouseStates {
   isPanned: boolean,
