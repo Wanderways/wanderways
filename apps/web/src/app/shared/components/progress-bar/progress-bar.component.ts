@@ -7,17 +7,9 @@ import { Component, Input } from '@angular/core';
 })
 export class ProgressBarComponent {
 
-  @Input("currentFound")
-  set currentFound(value: number) {
-    this.currentPercentage = this.getAsPercentage(value, this.objective);
-    this.currentStage = this.stages.find(e =>
-      e.range[0] <= this.currentPercentage && e.range[1] >= this.currentPercentage
-    )?.state ?? "error";
-  }
+  @Input("currentFound") currentFound: number = 0;
   @Input("objective") objective: number = 0;
   @Input('progressBarWidth') progressBarWidth: string = "100px"
-  currentPercentage: number = 0;
-  currentStage: string = "low";
   stages = [
     {
       range: [0, 30],
@@ -33,7 +25,15 @@ export class ProgressBarComponent {
     }
   ]
 
-  constructor() { }
+  get currentPercentage(): number {
+    return this.getAsPercentage(this.currentFound, this.objective);
+  }
+
+  get currentStage(): string {
+    return this.stages.find(({ range: [from, to] }) =>
+      from <= this.currentPercentage && to >= this.currentPercentage
+    )?.state ?? "error";
+  }
 
   private getAsPercentage(currentFound: number, objective: number): number {
     if (objective < 0 || currentFound > objective) return -1;

@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  geo-data:
+  packages:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run typecheck -w @wanderways/geo-data
+      - run: npm run check:dependencies
+      - run: npm run typecheck
+      - run: npm run test -w @wanderways/game-core
       - run: npm run test -w @wanderways/geo-data
       - run: npm run build -w @wanderways/geo-data
       - name: Check that the outlines match their SVG sources
@@ -38,4 +40,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test -w @wanderways/web
-      - run: npm run build -w @wanderways/web
+      - run: npm run build

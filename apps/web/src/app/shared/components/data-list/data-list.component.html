@@ -6,9 +6,11 @@
 </table>
 <div #dataContainer class="data-container custom-scrollbar" [style.maxHeight]="maxHeight">
   <table #dataTable>
-    <tr id="data-list-row-{{d.id}}" class="data-row {{isRowDisplayable(d)?'displayed-row':''}}" *ngFor="let d of originList" (click)="isRowDisplayable(d) && onSelectedRow(d)" matRipple>
-      <td class="col-id" >{{isRowDisplayable(d) ? d.id : '--'}}</td>
-      <td class="col-name">{{isRowDisplayable(d) ? (d.label) : '--'}}</td>
+    <tr id="data-list-row-{{territory.id}}" class="data-row" *ngFor="let territory of territories"
+      [class.displayed-row]="isRowDisplayable(territory)"
+      (click)="isRowDisplayable(territory) && selectedChange.emit(territory)">
+      <td class="col-id">{{isRowDisplayable(territory) ? territory.id : '--'}}</td>
+      <td class="col-name">{{isRowDisplayable(territory) ? territory.answers[0] : '--'}}</td>
     </tr>
   </table>
 </div>

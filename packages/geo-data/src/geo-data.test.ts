@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { exportFiles, type ExportedMap, type MapSummary } from './export.js';
+import type { ExportedMap, MapSummary } from './contract.js';
+import { exportFiles } from './export.js';
 import { loadGeoData } from './load.js';
 import { validate } from './validate.js';
 

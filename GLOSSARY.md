@@ -28,6 +28,14 @@ _Avoid_: against the clock
 Un essai d'un joueur sur une carte dans un mode de jeu, du départ à la victoire, au temps écoulé ou à l'abandon.
 _Avoid_: session
 
+**Territoire manqué** (`missed territory`):
+Un territoire que le joueur n'a pas trouvé quand la partie se termine.
+_Avoid_: erreur, échec
+
+**Abandon** (`give-up`):
+Fin de partie choisie par le joueur avant la fin du temps. C'est une défaite.
+_Avoid_: pause, quitter
+
 **Taux de connaissance** (`average awareness`):
 Part des parties d'une carte où un territoire donné a été trouvé.
 _Avoid_: popularité, score

@@ -3,13 +3,12 @@ import { MatDialog as MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { HeaderDisplayService } from 'src/app/shared/services/header-display.service';
-import { MapData } from 'src/app/shared/interfaces/MapData.interface';
+import { ExportedMap, ExportedTerritory, MapSummary } from '@wanderways/geo-data';
 import { MapGroup } from 'src/app/shared/interfaces/map-group.interface';
 import { MapGroupService } from 'src/app/shared/services/map-group/map-group.service';
-import { Map } from 'src/app/shared/interfaces/Map.interface';
-import { MapService } from 'src/app/shared/services/map/map.service';
+import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { Observable, of, Subject } from 'rxjs';
-import { tap, switchMap } from 'rxjs/operators';
+import { map, tap, switchMap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-sightseeing',
@@ -19,16 +18,20 @@ import { tap, switchMap } from 'rxjs/operators';
 export class SightseeingComponent implements OnInit {
 
   mapGroup$: Observable<MapGroup | undefined> = of(undefined);
-  maps$: Observable<Map[]> = of([]);
-  selectedMap$: Subject<Map | undefined> = new Subject<Map | undefined>()
+  maps$: Observable<MapSummary[]> = of([]);
+  selectedMapId$ = new Subject<string>();
+  selectedMap$: Observable<ExportedMap> = this.selectedMapId$.pipe(
+    tap(() => this.areaSelected = undefined),
+    switchMap(id => this.mapCatalogService.getMap$(id))
+  );
 
-  areaSelected: MapData | undefined = undefined;
+  areaSelected: ExportedTerritory | undefined = undefined;
 
 
 
   constructor(public dialog: MatDialog,
     private mapGroupService: MapGroupService,
-    private mapService: MapService,
+    private mapCatalogService: MapCatalogService,
     private headerDisplayService: HeaderDisplayService,
     private route: ActivatedRoute,
     private router: Router) { }
@@ -39,8 +42,10 @@ export class SightseeingComponent implements OnInit {
       switchMap(queryParameter => this.mapGroupService.getEntryIfExists(queryParameter["map"]))
     );
     this.maps$ = this.mapGroup$.pipe(
-      switchMap(el => this.mapService.getMapsFromGroup(el!.mapGroupId)),
-      tap(el => this.selectedMap$.next(el[0]))
+      switchMap(group => this.mapCatalogService.getMaps$().pipe(
+        map(maps => maps.filter(map => map.group === group?.mapGroupId.toUpperCase()))
+      )),
+      tap(([first]) => first && this.selectedMapId$.next(first.id))
     );
   }
 
@@ -48,16 +53,7 @@ export class SightseeingComponent implements OnInit {
     this.headerDisplayService.setPosition("sticky");
   }
 
-  /**
-   * When an area is selected, get its data an display informations
-   * @param areaCommons An area data
-   */
-  onAreaSelected(areaCommons: MapData) {
-    this.areaSelected = areaCommons;
-  }
-
-
-  onPlay({ id }: Map): void {
+  onPlay({ id }: MapSummary): void {
     this.router.navigate(["/game/time-trial"], { queryParams: { mapId: id } })
   }
 }

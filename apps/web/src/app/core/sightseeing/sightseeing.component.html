@@ -31,15 +31,15 @@
         <p><span i18n="@@selected-map">Selected map</span> :</p>
         <div class="selectable-maps-container">
           <div *ngFor="let map of observables.maps" class="button-select-map">
-            <input type="radio" id="{{map.id}}" name="selection" value="{{map.id}}" (click)="selectedMap$.next(map)"
+            <input type="radio" id="{{map.id}}" name="selection" value="{{map.id}}" (click)="selectedMapId$.next(map.id)"
               [checked]="observables.selectedMap.id === map.id">
-            <label for="{{map.id}}" [class.selected]="observables.selectedMap.id === map.id">{{map.displayName}}</label>
+            <label for="{{map.id}}" [class.selected]="observables.selectedMap.id === map.id">{{map.name}}</label>
           </div>
         </div>
 
       </form>
-      <app-map-generic [mapId]="observables.selectedMap.id"
-        (areaSelected)="onAreaSelected($event)"></app-map-generic>
+      <app-map-generic [outline]="observables.selectedMap.outline"
+        [territories]="observables.selectedMap.territories" [(selected)]="areaSelected"></app-map-generic>
     </div>
   </ng-container>
 </ng-container>

@@ -11,10 +11,12 @@
     "node": ">=18"
   },
   "scripts": {
-    "start": "npm run fr -w @wanderways/web",
+    "build:data": "npm run build -w @wanderways/geo-data",
+    "start": "npm run build:data && npm run fr -w @wanderways/web",
     "validate": "npm run validate -w @wanderways/geo-data",
-    "build": "npm run build -w @wanderways/geo-data && npm run build -w @wanderways/web",
+    "build": "npm run build:data && npm run build -w @wanderways/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "check:dependencies": "node scripts/check-dependencies.mjs",
     "test": "npm run test --workspaces --if-present"
   }
 }

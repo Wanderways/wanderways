@@ -1,4 +1,4 @@
-<span>{{ currentReadableValue }}</span>
+<span>{{ readableValue }}</span>
 <svg
   id="svg"
   viewBox="0 0 200 200"
@@ -15,10 +15,10 @@
     cy="100"
     fill="transparent"
     transform="rotate(-90) translate(-200 0)"
-    [style.stroke]="currentStage"
+    [style.stroke]="color"
     [style.stroke-dasharray]="CIRCUMFERENCE"
     [style.stroke-dashoffset]="
-      ((100 - currentValueAsPercentage) / 100) * CIRCUMFERENCE
+      ((100 - percentage) / 100) * CIRCUMFERENCE
     "
   ></circle>
 </svg>

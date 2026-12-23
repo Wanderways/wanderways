@@ -10,14 +10,16 @@ Wanderways est un jeu web gratuit et open source pour apprendre les cartes : on 
 
 1. Lis `docs/STATUS.md` : ce qui marche, ce qui est cassé, ce qui reste à faire, les questions ouvertes.
 2. Lis `docs/CONTEXT.md` pour le produit, l'architecture et l'histoire.
-3. Pour toute interface, lis `docs/DESIGN.md` (maquettes Figma, quota limité).
-4. Ne repose pas une question tranchée dans `docs/adr/`.
+3. Pour le jeu, lis `docs/REGLES.md`.
+4. Pour toute interface, lis `docs/DESIGN.md` (maquettes Figma, quota limité).
+5. Ne repose pas une question tranchée dans `docs/adr/`.
 
 ## Organisation
 
 | Dossier | Contenu |
 |---|---|
 | `apps/web` | Site Angular 15 |
+| `packages/game-core` | Règles du jeu en TypeScript pur (`docs/adr/0006-regles-en-fonctions-pures.md`) |
 | `packages/geo-data` | Cartes et territoires : YAML, validation, export JSON, tracés. Lire son `README.md` |
 | `docs/archive` | Règles, feuille de route et statistiques de 2023, copiées de `wanderways-doc` |
 
@@ -31,13 +33,15 @@ Node 18 (`.nvmrc`), depuis la racine.
 npm ci
 npm start           # site en français, port 4201
 npm test            # tous les paquets ; ceux du site demandent Chrome
+npm run check:dependencies
 npm run validate    # contrôle des données géographiques
 npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
 ```
 
 ## Pièges
 
-- Le site lit encore les anciens JSON de `apps/web/src/assets/maps`, pas l'export de `geo-data` : ne corrige les données que dans `geo-data`.
+- Le site lit l'export de `geo-data` : relance `npm run build:data` après avoir modifié un YAML (`npm start` et `npm run build` le font).
+- L'accueil et la page Cartes appellent encore l'ancienne API, donc restent vides.
 - Rien ne va directement sur `main` : une branche et une pull request par changement, fusionnée par Arno.
 - Commits au format conventionnel (`git-conventional-commits.yaml`).
 - En dev, `apps/web/src/environments/environment.ts` pointe sur une IP locale de 2023.

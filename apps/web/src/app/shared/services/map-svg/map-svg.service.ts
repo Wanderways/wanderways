@@ -8,7 +8,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class MapSvgService {
 
-  private PATH : string = "./assets/maps/maps_svg/svg/";
+  private PATH : string = "./assets/geo-data/outlines/";
   private FILE_EXTENSION=".svg.json";
 
   constructor(private http: HttpClient) { }
