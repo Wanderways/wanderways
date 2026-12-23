@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { HomeComponent } from './home/home.component';
 
 import {MatRippleModule} from '@angular/material/core';
+import { AboutComponent } from './about/about.component';
 import { CreditsComponent } from './credits/credits.component';
 import { MapsPageComponent } from './maps-page/maps-page.component';
 import { RouterModule } from '@angular/router';
@@ -19,6 +20,7 @@ const components  = [
   HomeComponent,
   MapsPageComponent,
   CreditsComponent,
+  AboutComponent,
   SightseeingComponent,
   TimeTrialComponent,
   GiveUpDialogComponent,

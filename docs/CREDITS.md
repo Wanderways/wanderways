@@ -24,6 +24,7 @@ Les noms des photos viennent des fichiers sources (`apps/web/src/assets/thumbnai
 - La page « Sources et crédits » du site affiche tout cela. Un nouveau visuel s'y ajoute (`apps/web/src/app/core/credits/credits.ts`, ou `credits.json` pour un drapeau).
 - Hiroshima : le fichier du drapeau n'indique aucune licence, on montre l'emblème seul, qui est du domaine public. Haute-Savoie : drapeau de la Savoie. Guadeloupe, Guyane et La Réunion : drapeau français.
 - Les vignettes des capitales sont des montages de photos de Wikimedia Commons, partagés en CC BY-SA 4.0. Les photos d'origine sont dans `apps/web/src/assets/thumbnails/source`.
+- Les polices sont servies par le site lui-même (Roboto par le paquet `@fontsource/roboto`), pour ne pas donner l'adresse IP des visiteurs à Google.
 - Les icônes du site (`apps/web/src/assets/icons`) sont dessinées par Arno.
 - Les pages d'Unsplash et de SimpleMaps refusent les robots : leurs liens et la licence de SimpleMaps sont à vérifier à la main.
 

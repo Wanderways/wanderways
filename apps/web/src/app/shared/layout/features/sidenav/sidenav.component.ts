@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { SidenavService } from '../../data-access/sidenav.service';
 import { NavLink } from '../../utils/NavLink.interface';
-import { CREDITS_PATH, MAPS_PATH } from 'src/app/shared/addresses/addresses';
+import { ABOUT_PATH, CREDITS_PATH, MAPS_PATH } from 'src/app/shared/addresses/addresses';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -80,9 +80,9 @@ const footerLinks: NavLink[] = [
     disabled: false
   },
   {
-    link: "/learn-more",
+    link: `/${ABOUT_PATH}`,
     label: $localize`:@@sidenav-learn-more:Learn more`,
-    disabled: true
+    disabled: false
   },
   {
     link: "/announces",
