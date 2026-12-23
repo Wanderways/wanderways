@@ -37,7 +37,8 @@ describe('CreditsComponent', () => {
   });
 
   it('should give the source of the lists of territories once', () => {
-    expect(linkTo('https://un.example')!.textContent).toBe('United Nations');
-    expect(page.textContent).not.toContain('UN capitals');
+    const link = linkTo('https://un.example')!;
+    expect(link.textContent).toBe('United Nations');
+    expect(link.closest('section')!.textContent).not.toContain('UN capitals');
   });
 });

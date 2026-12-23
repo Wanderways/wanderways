@@ -28,11 +28,18 @@ export interface SourceCredit {
 
 const UNSPLASH: License = { name: 'Unsplash', url: 'https://unsplash.com/license' };
 const CC_BY_SA_2: License = { name: 'CC BY-SA 2.0', url: 'https://creativecommons.org/licenses/by-sa/2.0/' };
+const CC_BY_SA_3: License = { name: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/' };
+const CC_BY_SA_4: License = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' };
+const CC_BY_4: License = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
+const CC0: License = { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' };
 const MIT: License = { name: 'MIT', url: 'https://opensource.org/license/mit' };
 const OPEN_FONT: License = { name: 'OFL 1.1', url: 'https://openfontlicense.org' };
 
 const unsplash = (mapId: string, author: string, photoId: string): PictureCredit =>
   ({ mapId, author, url: `https://unsplash.com/photos/${photoId}`, license: UNSPLASH });
+
+const commons = (mapId: string, author: string, file: string, license: License): PictureCredit =>
+  ({ mapId, author, url: `https://commons.wikimedia.org/wiki/File:${file}`, license });
 
 export const PICTURES: readonly PictureCredit[] = [
   unsplash('FRANCE_DEPARTMENTS', 'Antony Bec', 'nD9tEn63suc'),
@@ -44,18 +51,23 @@ export const PICTURES: readonly PictureCredit[] = [
   unsplash('WORLD_COUNTRIES_ISO3166', 'J Balla Photography', '6wmFPgnd__Q'),
   unsplash('WORLD_COUNTRIES_ISO3166', 'Niko Photos', 'tGTVxeOr_Rs'),
   unsplash('WORLD_COUNTRIES_ISO3166', 'Or Hakim', 'aXHVRpXI2cg'),
-  {
-    mapId: 'WORLD_COUNTRIES_UN',
-    author: 'Tom Page',
-    url: 'https://commons.wikimedia.org/wiki/File:United_Nations_Flags_-_cropped.jpg',
-    license: CC_BY_SA_2
-  },
-  {
-    mapId: 'WORLD_COUNTRIES_UN',
-    author: 'Patrick Gruban, Pine',
-    url: 'https://commons.wikimedia.org/wiki/File:UN_General_Assembly_hall.jpg',
-    license: CC_BY_SA_2
-  }
+  commons('WORLD_COUNTRIES_UN', 'Tom Page', 'United_Nations_Flags_-_cropped.jpg', CC_BY_SA_2),
+  commons('WORLD_COUNTRIES_UN', 'Patrick Gruban, Pine', 'UN_General_Assembly_hall.jpg', CC_BY_SA_2),
+  commons('FRANCE_DEPARTMENTS_CAPITAL', 'Marc Ryckaert', 'Bordeaux_Bourse_R03.jpg', CC_BY_SA_3),
+  commons('FRANCE_DEPARTMENTS_CAPITAL', 'Terragio67', 'Annecy_-_palais_de_l%27Isle_vu_du_pont_Bacchus_-_2026-10-08_20-34-00_001.jpg', CC_BY_SA_4),
+  commons('FRANCE_DEPARTMENTS_CAPITAL', 'kallerna', 'Notre-Dame_de_la_Garde_Marseille_2024.jpg', CC_BY_SA_4),
+  commons('FRANCE_DEPARTMENTS_CAPITAL', 'Flocci Nivis', '20180914_Ponts_Couverts_Strasbourg_05.jpg', CC_BY_SA_4),
+  commons('JAPAN_PREFECTURES_CAPITAL', 'Basile Morin', 'Buildings_with_colorful_neon_street_signs_at_blue_hour,_Shinjuku,_Tokyo.jpg', CC_BY_SA_4),
+  commons('JAPAN_PREFECTURES_CAPITAL', 'Syced', 'Nagoya_Castle_(23700).jpg', CC0),
+  commons('JAPAN_PREFECTURES_CAPITAL', 'Jakub Hałun', 'Fushimi_Inari,_Kyoto,_20240818_1400_4476.jpg', CC_BY_4),
+  commons('WORLD_COUNTRIES_UN_CAPITAL', 'Jebulon', 'Arch_Colosseum_Rome_Italy.jpg', CC0),
+  commons('WORLD_COUNTRIES_UN_CAPITAL', 'Rhododendrites', 'Capitol_at_dusk_(87785p)2.jpg', CC_BY_SA_4),
+  commons('WORLD_COUNTRIES_UN_CAPITAL', 'Arjunfotografer', 'Humayun%E2%80%99s_Tomb_mirrored_in_still_waters,_with_three_pigeons_completing_the_frame_%E2%80%94_one_sipping_gently,_the_others_standing_guard.jpg', CC_BY_SA_4),
+  commons('WORLD_COUNTRIES_UN_CAPITAL', 'Saffron Blaze', 'Centre_Block_-_Parliament_Hill.jpg', CC_BY_SA_3),
+  commons('WORLD_COUNTRIES_ISO3166_CAPITAL', 'Diego Delso', 'El_caminito7_-_Buenos_Aires_-_Argentina.jpg', CC_BY_SA_3),
+  commons('WORLD_COUNTRIES_ISO3166_CAPITAL', 'Diego Delso', 'Castillo_de_Praga_y_puente_Carlos,_Praga,_Rep%C3%BAblica_Checa,_2022-07-01,_DD_17-19_HDR.jpg', CC_BY_SA_4),
+  commons('WORLD_COUNTRIES_ISO3166_CAPITAL', 'Jakub Hałun', '20190502_Budapeszt_parlament_0643_1852_DxO.jpg', CC_BY_SA_4),
+  commons('WORLD_COUNTRIES_ISO3166_CAPITAL', 'Diego Delso', 'Vista_de_Reikiavik_desde_Perlan,_Distrito_de_la_Capital,_Islandia,_2014-08-13,_DD_112-114_HDR.JPG', CC_BY_SA_4)
 ];
 
 export const OUTLINES: readonly SourceCredit[] = [

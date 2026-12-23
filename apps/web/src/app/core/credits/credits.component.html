@@ -23,7 +23,7 @@
 
 <section>
   <h2 i18n="@@credits-pictures">Pictures of the maps</h2>
-  <p i18n="@@credits-pictures-note">These photos were cropped and assembled. The picture made from CC BY-SA photos is shared under the same license.</p>
+  <p i18n="@@credits-pictures-note">These photos were cropped and assembled. The pictures made from CC BY-SA photos are shared under the same license.</p>
   <ul *ngIf="mapNames$ | async as names">
     <li *ngFor="let picture of pictures">
       {{ names[picture.mapId] }} :
