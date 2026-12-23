@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GeoData, MapDefinition, Territory } from './schema.js';
-import { normalize, validate } from './validate.js';
+import { validate } from './validate.js';
 
 const everywhere = <T>(value: T) => ({ fr: value, en: value, de: value, es: value, pt: value });
 const spelled = (...names: [string, ...string[]]) => everywhere(names);
@@ -95,12 +95,4 @@ describe('validate', () => {
       'territory B is its own ancestor',
     ]);
   });
-});
-
-describe('normalize', () => {
-  it.each([
-    ["Côte-d'Or", 'cotedor'],
-    ['  ÎLE de France ', 'iledefrance'],
-    ['Kyōto', 'kyoto'],
-  ])('turns %s into %s', (answer, expected) => expect(normalize(answer)).toBe(expected));
 });

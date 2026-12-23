@@ -1,13 +1,10 @@
+import { spellingsOf } from '@wanderways/game-core';
 import { Atlas } from './atlas.js';
 import { LANGUAGES, type GeoData, type MapDefinition } from './schema.js';
 
-/** Case, accents and punctuation never distinguish two answers. */
-export function normalize(answer: string): string {
-  return answer
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .replace(/[^\p{Letter}\p{Number}]/gu, '');
+/** The letters that designate an answer in the game, whatever its separators. */
+function lettersOf(answer: string): string[] {
+  return spellingsOf(answer).map(({ letters }) => letters);
 }
 
 function duplicates(values: string[]): string[] {
@@ -24,13 +21,12 @@ function hasParentCycle(atlas: Atlas, id: string): boolean {
 }
 
 function ambiguousAnswers(atlas: Atlas, map: MapDefinition): string[] {
-  const shared = new Set(map.sharedAnswers.map(normalize));
+  const shared = new Set(map.sharedAnswers.flatMap(lettersOf));
   return LANGUAGES.flatMap((language) => {
     const owners = new Map<string, Set<string>>();
     for (const territory of atlas.territoriesOf(map)) {
-      for (const answer of atlas.answersOf(map, territory, language)) {
-        const key = normalize(answer);
-        owners.set(key, (owners.get(key) ?? new Set()).add(territory.id));
+      for (const letters of atlas.answersOf(map, territory, language).flatMap(lettersOf)) {
+        owners.set(letters, (owners.get(letters) ?? new Set()).add(territory.id));
       }
     }
     return [...owners]

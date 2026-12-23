@@ -4,6 +4,7 @@
   "private": true,
   "description": "Maps and territories: YAML sources, validation and JSON export",
   "type": "module",
+  "types": "src/contract.ts",
   "scripts": {
     "build": "tsx src/cli.ts build",
     "validate": "tsx src/cli.ts validate",
@@ -12,6 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@wanderways/game-core": "*",
     "yaml": "^2.5.0",
     "zod": "^3.23.8"
   },
