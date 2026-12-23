@@ -145,22 +145,22 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "wanderways:build:production"
+              "buildTarget": "wanderways:build:production"
             },
             "fr-FR": {
-              "browserTarget": "wanderways:build:fr-FR"
+              "buildTarget": "wanderways:build:fr-FR"
             },
             "de-DE": {
-              "browserTarget": "wanderways:build:de-DE"
+              "buildTarget": "wanderways:build:de-DE"
             },
             "es-ES": {
-              "browserTarget": "wanderways:build:es-ES"
+              "buildTarget": "wanderways:build:es-ES"
             },
             "pt-PT": {
-              "browserTarget": "wanderways:build:pt-PT"
+              "buildTarget": "wanderways:build:pt-PT"
             },
             "development": {
-              "browserTarget": "wanderways:build:development"
+              "buildTarget": "wanderways:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -168,7 +168,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "wanderways:build"
+            "buildTarget": "wanderways:build"
           }
         },
         "test": {
