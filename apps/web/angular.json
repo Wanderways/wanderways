@@ -59,7 +59,12 @@
               {
                 "glob": "*.svg.json",
                 "input": "../../packages/geo-data/outlines",
-                "output": "/assets/maps/maps_svg/svg"
+                "output": "/assets/geo-data/outlines"
+              },
+              {
+                "glob": "**/*.json",
+                "input": "../../packages/geo-data/dist",
+                "output": "/assets/geo-data"
               }
             ],
             "styles": [
@@ -163,12 +168,7 @@
             "karmaConfig": "karma.conf.js",
             "inlineStyleLanguage": "scss",
             "assets": [
-              "src/assets",
-              {
-                "glob": "*.svg.json",
-                "input": "../../packages/geo-data/outlines",
-                "output": "/assets/maps/maps_svg/svg"
-              }
+              "src/assets"
             ],
             "styles": [
               "src/styles.scss"

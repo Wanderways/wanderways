@@ -1,45 +1,31 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-
-import { MapData } from '../../interfaces/MapData.interface';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { ExportedTerritory } from '@wanderways/geo-data';
 
 @Component({
-  selector: 'app-data-list[originList]',
+  selector: 'app-data-list[territories]',
   templateUrl: './data-list.component.html',
   styleUrls: ['./data-list.component.scss']
 })
-export class DataListComponent implements OnInit {
-  @ViewChild('dataContainer') dataContainer!: ElementRef;
-  @Input('maxHeight') maxHeight: string | undefined;
-  @Input('inGame') inGame: true | undefined = undefined;
-  @Input('originList') originList: MapData[] = [];
-  @Input('foundList') foundList: MapData[] = [];
-  @Input('currentSelected') currentSelected: MapData | undefined = undefined;
-  @Output('onSelectedRow') selectedRowEmmitter: EventEmitter<MapData> = new EventEmitter<MapData>();
+export class DataListComponent implements OnChanges {
+  @ViewChild('dataContainer') dataContainer?: ElementRef<HTMLElement>;
+  @Input() maxHeight: string | undefined;
+  @Input() territories: readonly ExportedTerritory[] = [];
+  /** In game, territories that are not found yet are shown as blank rows. */
+  @Input() inGame: boolean = false;
+  @Input() found: readonly string[] = [];
+  @Input() selected: ExportedTerritory | undefined = undefined;
+  @Output() selectedChange = new EventEmitter<ExportedTerritory>();
 
-  constructor() { }
-  ngOnInit(): void { }
-
-  ngOnChanges(simpleChanges: SimpleChanges) {
-    if (simpleChanges.currentSelected) if (simpleChanges.currentSelected.currentValue) this.onCurrentSelected(simpleChanges.currentSelected.currentValue)
+  ngOnChanges({ selected }: SimpleChanges) {
+    if (selected && this.selected) this.scrollToRow(this.selected);
   }
 
-  onCurrentSelected(mapData: MapData) {
-    this.scrollToRow(mapData);
+  isRowDisplayable({ id }: ExportedTerritory): boolean {
+    return !this.inGame || this.found.includes(id);
   }
 
-  onSelectedRow(mapData: MapData) {
-    this.selectedRowEmmitter.emit(mapData);
-    this.scrollToRow(mapData)
-  }
-
-  isDataFound(mapData: MapData): boolean {
-    return !!this.foundList.find(e => e.id === mapData.id);
-  }
-  scrollToRow(mapData: MapData) {
-    this.dataContainer.nativeElement.scrollTo(0, document.getElementById('data-list-row-' + mapData.id)?.offsetTop);
-  }
-
-  isRowDisplayable(mapData: MapData): boolean {
-    return !this.inGame || (this.inGame && this.isDataFound(mapData));
+  private scrollToRow({ id }: ExportedTerritory) {
+    const row = document.getElementById('data-list-row-' + id);
+    if (row) this.dataContainer?.nativeElement.scrollTo(0, row.offsetTop);
   }
 }

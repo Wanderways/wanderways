@@ -1,7 +1,6 @@
 <div class="title-tile">
   <h1>
-    <span class="map-name">{{
-      (currentMap$ | async)?.displayName }}</span>
+    <span class="map-name">{{ map?.name }}</span>
     <span class="game-name" i18n="@@game-time-trial">Time trial</span>
   </h1>
   <img *ngIf="mobileDisplay" (click)="displaySideMenu=true" src="assets/icons/open-sidemenu.svg" alt="Open sidemenu"
@@ -9,18 +8,17 @@
 </div>
 
 <div class="map-tile">
-  <app-map-generic class="map" *ngIf="(currentMap$ | async)" [visibleBorder]="true"
-    [mapId]="(currentMap$ | async)?.id ?? ''" [currentSelected]="currentSelected" [inGame]="true"
-    [foundList]="foundList" (areaSelected)="onAreaSelected($event)"></app-map-generic>
-  <input title="response" [formControl]="userInput" (keyup)="onInputChange()" autofocus type="text"
-    class="{{mobileDisplay?'outside':'inside'}}" />
+  <app-map-generic class="map" *ngIf="map" [visibleBorder]="true" [outline]="map.outline"
+    [territories]="map.territories" [inGame]="true" [found]="timeTrial.game.found" [blinking]="blinking"
+    [(selected)]="selected"></app-map-generic>
+  <input #field *ngIf="map" title="response" type="text" autofocus autocomplete="off" autocapitalize="off"
+    spellcheck="false" [disabled]="isOver" (input)="onInput(field)" class="{{mobileDisplay?'outside':'inside'}}" />
 </div>
 
 <div class="progress-tile">
-    <app-progress-bar [currentFound]="foundList.length" [objective]="originList.length"
-      [progressBarWidth]="mobileDisplay?'200px':'100px'"></app-progress-bar>
-    <app-timer [timerDuration]="originList.length*10"></app-timer>
-
+  <app-progress-bar [currentFound]="timeTrial.game.found.length" [objective]="map?.territoryCount ?? 0"
+    [progressBarWidth]="mobileDisplay?'200px':'100px'"></app-progress-bar>
+  <app-timer [durationMs]="timeTrial.game.durationMs" [remainingMs]="timeTrial.remainingMs"></app-timer>
 </div>
 
 <ng-container *ngIf="!mobileDisplay then datalist"></ng-container>
@@ -37,13 +35,9 @@
         <mat-panel-title i18n="@@results"><img src="assets/icons/datalist.svg"
             style="height: 0.75rem; filter: brightness(25);margin-right: 0.5rem;" alt=""> Results </mat-panel-title>
       </mat-expansion-panel-header>
-      <app-data-list [originList]="originList" [foundList]="foundList" [currentSelected]="currentSelected"
-        [inGame]="true" [maxHeight]="'10rem'" (onSelectedRow)="onSelectedRow($event)"></app-data-list>
+      <app-data-list [territories]="map?.territories ?? []" [found]="timeTrial.game.found" [inGame]="true"
+        [maxHeight]="'10rem'" [(selected)]="selected"></app-data-list>
     </mat-expansion-panel>
-    <!-- TEST START -->
-    <button (click)="testAdd(1)">Test 1</button>
-    <button (click)="testAdd(10)">Test 10</button>
-    <!-- TEST END -->
   </mat-accordion>
 
 </ng-template>

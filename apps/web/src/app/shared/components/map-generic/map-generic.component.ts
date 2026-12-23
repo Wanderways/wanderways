@@ -1,40 +1,40 @@
-import { Component, ElementRef, Input, OnInit, Output, EventEmitter, ViewChild, SimpleChanges } from '@angular/core';
-import { MapData } from '../../interfaces/MapData.interface';
+import { Component, ElementRef, Input, OnChanges, Output, EventEmitter, ViewChild, SimpleChanges } from '@angular/core';
+import { ExportedTerritory } from '@wanderways/geo-data';
 import { MapSvg } from '../../interfaces/maps_svg.interface';
-import { MapDataService } from '../../services/map-data/map-data.service';
 import { MapSvgService } from '../../services/map-svg/map-svg.service';
-import { AreaStatus } from './mapColorationUtils/AreaStatus.enum';
-import { colorArea } from './mapColorationUtils/colorArea';
-import { colorAreas } from './mapColorationUtils/colorAreas';
-
+import { flagUrl } from '../../utils/flag-url';
 import { pan, zoom, resetTransform, Coordinates } from './mapTransformUtils/index';
-import { removeLandsColoration } from './mapTransformUtils/removeLandsColoration';
 
 @Component({
   selector: 'app-map-generic',
   templateUrl: './map-generic.component.html',
   styleUrls: ['./map-generic.component.scss']
 })
-export class MapGenericComponent implements OnInit {
+export class MapGenericComponent implements OnChanges {
 
-  @Output('areaSelected') areaSelected: EventEmitter<MapData> = new EventEmitter<MapData>();
+  @Input() outline: string = "";
+  @Input() territories: readonly ExportedTerritory[] = [];
+  @Input() visibleBorder: boolean = true;
 
-  @Input('colorGroup') colorGroup: boolean = false;
+  /** In game, territories that are not found yet reveal nothing. */
+  @Input() inGame: boolean = false;
+  @Input() found: readonly string[] = [];
+  /** Territories to blink, because the player has just entered them again. */
+  @Input() blinking: readonly string[] = [];
 
-  @Input('inGame') inGame: true | undefined = undefined;
-  @Input('foundList') foundList: MapData[] = [];
+  @Input() selected: ExportedTerritory | undefined = undefined;
+  @Output() selectedChange = new EventEmitter<ExportedTerritory | undefined>();
 
   @ViewChild('mapRef') mapRef: ElementRef<SVGSVGElement> | undefined;
   @ViewChild('groupRef') groupRef: ElementRef<SVGGElement> | undefined;
 
-  @Input('mapId') mapId: string = "";
-
-  @Input('currentSelected') currentSelected: MapData | undefined = undefined;
-
-  @Input('visibleBorder') visibleBorder: boolean = true;
-
   loadedMap: MapSvg | undefined = undefined;
-  loadedData: MapData[] | undefined = undefined;
+  flagMissing: boolean = false;
+
+  private areas: Record<AreaState, Set<string>> = {
+    found: new Set(), blinking: new Set(), selected: new Set(), neighbour: new Set()
+  };
+
   /**
    * sets the consultation windows position on right or left of the map
    */
@@ -56,62 +56,50 @@ export class MapGenericComponent implements OnInit {
 
   pinchingTimeoutId: number | undefined = undefined;
 
-  currentSelectedArea: string = "";
-
   /**
    * Allows to know the state of the map :Panned, scaled or else.
    * Should never be null.
    */
   private currentMatrix!: DOMMatrix;
 
-  constructor(private mapSvgService: MapSvgService, private mapDataService: MapDataService) { }
-
-  ngOnInit(): void { }
+  constructor(private mapSvgService: MapSvgService) { }
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes.mapId) this.onMapIdChange(changes.mapId.currentValue);
-    if (changes.currentSelected) if (changes.currentSelected.currentValue !== undefined) this.areaClick((changes.currentSelected.currentValue as MapData).id);
+    if (changes.outline && this.outline) this.loadOutline();
+    if (changes.selected) this.flagMissing = false;
+    this.areas = {
+      found: this.areasOf(({ id }) => this.found.includes(id)),
+      blinking: this.areasOf(({ id }) => this.blinking.includes(id)),
+      selected: this.areasOf(({ id }) => id === this.selected?.id),
+      neighbour: this.areasOf(({ id, parent }) =>
+        !this.inGame && !!parent && parent === this.selected?.parent && id !== this.selected.id)
+    };
   }
 
-  /**
-   * Loads maps svg and related data
-   */
-  onMapIdChange(mapId: string) {
-    if (!mapId) return; // If there is no value then skip
-    this.loadMapSvg(mapId);
-    this.loadMapData(mapId);
+  is(state: AreaState, areaId: string): boolean {
+    return this.areas[state].has(areaId);
   }
 
+  get selectedFlagUrl(): string {
+    return this.selected ? flagUrl(this.outline, this.selected.id) : "";
+  }
 
-  /**
-   * Loads the svg for a given map
-   * @param mapId The map index entry corresponding to the wanted svg
-   */
-  private loadMapSvg(mapId: string) {
-    this.mapSvgService.getMapSvg(mapId).subscribe(svg => {
+  areaClick(areaId: string): void {
+    const territory = this.territories.find(({ areas }) => areas.includes(areaId));
+    if (this.inGame && !(territory && this.found.includes(territory.id))) return;
+    this.selectedChange.emit(territory);
+  }
+
+  private areasOf(accepts: (territory: ExportedTerritory) => boolean): Set<string> {
+    return new Set(this.territories.filter(accepts).flatMap(({ areas }) => areas));
+  }
+
+  private loadOutline() {
+    this.mapSvgService.getMapSvg(this.outline).subscribe(svg => {
       this.loadedMap = svg;
       // Make it so transform matrix wait for the map to be fully generated by Ivy before effectively be created
       setTimeout(() => { this.resetTransform(); }, 100);
     });
-  }
-  private loadMapData(mapId: string) {
-    this.mapDataService.getMapData(mapId).subscribe(data => {
-      this.loadedData = data;
-    });
-  }
-
-  /**
-   * On an area click, search on associated data list the corresponding id. Colors the area and its group
-   * @param event The mouse click event. We get the area node from it
-   */
-  areaClick(areaId: string): void {
-    removeLandsColoration();
-    this.currentSelected = this.loadedData!.find(e => e.id === areaId);
-    this.areaSelected.emit(this.currentSelected);
-    if (!this.currentSelected) return;
-
-    colorArea(areaId, AreaStatus.SELECTED);
-    colorAreas(this.currentSelected!.id, this.currentSelected!.group);
   }
 
   /**
@@ -279,15 +267,9 @@ export class MapGenericComponent implements OnInit {
   mouseEnterConsultation() {
     this.consultationSide = this.consultationSide === "left" ? "right" : "left";
   }
-
-  canCurrentSelectedBeDisplayed(mapData: MapData | undefined) {
-    if (!mapData) return false;
-    if (!this.inGame) return true;
-    if (this.foundList.find(e=>e.id === mapData.id)) return true;
-    return false;
-  }
 }
 
+type AreaState = 'found' | 'blinking' | 'selected' | 'neighbour';
 
 interface MouseStates {
   isPanned: boolean,

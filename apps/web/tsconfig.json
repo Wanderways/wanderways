@@ -17,10 +17,14 @@
     "target": "ES2022",
     "module": "es2020",
     "lib": [
-      "es2018",
+      "ES2022",
       "dom"
     ],
-    "useDefineForClassFields": false
+    "useDefineForClassFields": false,
+    // TypeScript does not compile sources found through node_modules, so point to them directly.
+    "paths": {
+      "@wanderways/game-core": ["../../packages/game-core/src/index.ts"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
