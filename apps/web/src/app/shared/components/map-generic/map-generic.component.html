@@ -23,17 +23,17 @@
     <div class="map-control-box">
       <button id="zoom-in" class="map-control-button" (pointerdown)="scaleClick(true)" (pointerup)="zoomStop()"
         (pointerleave)="zoomStop()">
-        <img id="zoom-in-icon" class="map-control-button-icon" src="./assets/icons/plus.svg" alt="zoom in button">
+        <img id="zoom-in-icon" class="map-control-button-icon" src="/assets/icons/plus.svg" alt="zoom in button">
       </button>
       <hr>
       <button id="zoom-out" class="map-control-button" (pointerdown)="scaleClick(false)" (pointerup)="zoomStop()"
         (pointerleave)="zoomStop()">
-        <img id="zoom-out-icon" class="map-control-button-icon" src="./assets/icons/minus.svg" alt="zoom out button">
+        <img id="zoom-out-icon" class="map-control-button-icon" src="/assets/icons/minus.svg" alt="zoom out button">
       </button>
     </div>
     <div class="map-control-box">
       <button id="reset-transform" class="map-control-button" (click)="resetTransform()">
-        <img id="reset-transform-icon" class="map-control-button-icon" src="./assets/icons/current_location.svg"
+        <img id="reset-transform-icon" class="map-control-button-icon" src="/assets/icons/current_location.svg"
           alt="reset transform button">
       </button>
     </div>

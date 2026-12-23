@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 /** Gives access to the maps exported by geo-data, in the language of the site. */
 @Injectable({ providedIn: 'root' })
 export class MapCatalogService {
-  private readonly path = `./assets/geo-data/${this.locale.split('-')[0]}`;
+  private readonly path = `/assets/geo-data/${this.locale.split('-')[0]}`;
 
   constructor(private http: HttpClient, @Inject(LOCALE_ID) private locale: string) { }
 

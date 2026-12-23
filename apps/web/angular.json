@@ -58,7 +58,9 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "ignore": [
-                  "thumbnails/source/**"
+                  "thumbnails/source/**",
+                  "thumbnails/**/*.jpg",
+                  "**/readme.md"
                 ],
                 "output": "/assets"
               },

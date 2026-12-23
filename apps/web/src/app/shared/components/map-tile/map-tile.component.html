@@ -1,10 +1,10 @@
-<img-loader src="./assets/thumbnails/{{map?.id}}/S.webp" srcset="./assets/thumbnails/{{map?.id}}/M.webp 2x">
+<img-loader src="/assets/thumbnails/{{map?.id}}/S.webp" srcset="/assets/thumbnails/{{map?.id}}/M.webp 2x">
 </img-loader>
 <h1>
   <img [src]="flagUrl" alt="">
   <span>{{map?.name}}</span>
 </h1>
 <a [routerLink]="link">
-  <img src="./assets/icons/pin.svg" alt="">
+  <img src="/assets/icons/pin.svg" alt="">
   <span i18n="@@play">Play</span>
 </a>

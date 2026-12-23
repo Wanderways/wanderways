@@ -51,9 +51,9 @@ describe('TimeTrialComponent', () => {
 
   const load = () => {
     fixture.detectChanges();
-    http.expectOne('./assets/geo-data/en/maps/loires.json').flush(map);
+    http.expectOne('/assets/geo-data/en/maps/loires.json').flush(map);
     fixture.detectChanges();
-    http.expectOne('./assets/geo-data/outlines/loires.svg.json').flush(outline);
+    http.expectOne('/assets/geo-data/outlines/loires.svg.json').flush(outline);
     fixture.detectChanges();
     tick(100);
     fixture.detectChanges();
@@ -255,7 +255,7 @@ describe('TimeTrialComponent', () => {
 
   it('should go back to the maps when the map does not exist', () => {
     fixture.detectChanges();
-    http.expectOne('./assets/geo-data/en/maps/loires.json').flush('', { status: 404, statusText: 'Not Found' });
+    http.expectOne('/assets/geo-data/en/maps/loires.json').flush('', { status: 404, statusText: 'Not Found' });
     expect(router.navigate).toHaveBeenCalledWith(['/', 'maps']);
   });
 });

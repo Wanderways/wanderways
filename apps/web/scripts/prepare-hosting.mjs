@@ -1,4 +1,4 @@
-// Completes the built site for a static host: home page of the root, page of each address, and headers.
+// Completes the built site for a static host: shared images, home page of the root, page of each address, and headers.
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
@@ -11,11 +11,16 @@ const { maps, credits } = read('../src/app/shared/addresses/addresses.json');
 
 const addressesIn = language => {
   // Maps that are not listed can be opened too, so read the folder rather than the catalogue.
-  const slugs = readdirSync(join(SITE, language, 'assets/geo-data', language, 'maps')).map(file => file.replace('.json', ''));
+  const slugs = readdirSync(join(SITE, 'assets/geo-data', language, 'maps')).map(file => file.replace('.json', ''));
   return [maps[language], credits[language], 'sightseeing', ...slugs.map(slug => `${maps[language]}/${slug}`)];
 };
 
+// Angular copies the same images and data into each language: keep one, at an address they all share.
+rmSync(join(SITE, 'assets'), { recursive: true, force: true });
+renameSync(join(SITE, LOCALES.en, 'assets'), join(SITE, 'assets'));
+
 for (const [language, locale] of Object.entries(LOCALES)) {
+  rmSync(join(SITE, locale, 'assets'), { recursive: true, force: true });
   // Angular names the folders after its locales.
   rmSync(join(SITE, language), { recursive: true, force: true });
   renameSync(join(SITE, locale), join(SITE, language));
