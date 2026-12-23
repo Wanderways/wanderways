@@ -1,8 +1,9 @@
+import { enterText, newTimeTrial, type TimeTrial } from '@wanderways/game-core';
 import { describe, expect, it } from 'vitest';
 import type { ExportedMap, ExportedMapGroup, MapSummary } from './contract.js';
 import { exportFiles } from './export.js';
 import { loadGeoData } from './load.js';
-import type { Language } from './schema.js';
+import { LANGUAGES, type Language } from './schema.js';
 import { validate } from './validate.js';
 
 const data = loadGeoData();
@@ -115,6 +116,26 @@ describe('published data', () => {
         'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_UN', 'WORLD_COUNTRIES_ISO3166_CAPITAL', 'WORLD_COUNTRIES_UN_CAPITAL',
       ]],
     ]);
+  });
+
+  it.each(LANGUAGES)('lets a player win every listed map in %s, typing letter by letter', (language) => {
+    // The game empties the field as soon as a territory is found, so "Loiret" may need to be typed again after "Loire".
+    const type = (game: TimeTrial, answer: string) =>
+      [...answer].reduce(
+        ({ game, field }, letter) => {
+          const turn = enterText(game, field + letter, 0);
+          return { game: turn.game, field: turn.reaction.type === 'none' ? field + letter : '' };
+        },
+        { game, field: '' },
+      ).game;
+
+    for (const { slug } of files[`${language}/maps.json`] as MapSummary[]) {
+      const { territories } = files[`${language}/maps/${slug}.json`] as ExportedMap;
+      let game = newTimeTrial(territories);
+      for (const { answers } of territories) game = type(type(game, answers[0]), answers[0]);
+      expect(territories.length - game.found.length, slug).toBe(0);
+      expect(game.status, slug).toBe('won');
+    }
   });
 
   it('expects the capital on capital maps, for the same territory', () => {
