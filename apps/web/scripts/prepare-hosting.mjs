@@ -8,6 +8,7 @@ const LOCALES = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', pt: 'pt-PT
 
 const read = path => JSON.parse(readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8'));
 const sections = read('../src/app/shared/addresses/addresses.json');
+const { origin } = read('../src/app/shared/addresses/site.json');
 
 const addressesIn = language => {
   // Maps that are not listed can be opened too, so read the folder rather than the catalogue.
@@ -37,6 +38,35 @@ for (const [language, locale] of Object.entries(LOCALES)) {
   renameSync(join(SITE, language, 'index.csr.html'), join(SITE, language, '404.html'));
 }
 rmSync(join(SITE, 'prerendered-routes.json'));
+
+// Every page in every language, for search engines: each address with the same page in the other languages.
+const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
+const pageAddress = (language, section, slugs) =>
+  `/${language}/${section === 'home' ? '' : [sections[section][language], ...(slugs ? [slugs[language]] : [])].join('/')}`;
+const mapsFolder = join(SITE, 'assets/geo-data/en/maps');
+const pages = [
+  ...['home', ...Object.keys(sections)].map(section => ({ section })),
+  ...readdirSync(mapsFolder).map(file => ({ section: 'maps', slugs: readJson(join(mapsFolder, file)).slugs })),
+  ...readJson(join(SITE, 'assets/geo-data/en/map-groups.json')).map(({ slugs }) => ({ section: 'maps', slugs }))
+];
+const languages = Object.keys(LOCALES);
+const urls = pages.flatMap(({ section, slugs }) => {
+  const alternates = [
+    ...languages.map(language => `<xhtml:link rel="alternate" hreflang="${language}" href="${origin}${pageAddress(language, section, slugs)}"/>`),
+    `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}/"/>`
+  ].join('');
+  return languages.map(language => `<url><loc>${origin}${pageAddress(language, section, slugs)}</loc>${alternates}</url>`);
+});
+writeFileSync(join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join('\n')}
+</urlset>
+`);
+writeFileSync(join(SITE, 'robots.txt'), `User-agent: *
+Allow: /
+
+Sitemap: ${origin}/sitemap.xml
+`);
 
 const links = Object.entries({ en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español', pt: 'Português' })
   .map(([language, name]) => `<li><a href="/${language}/" lang="${language}">${name}</a></li>`)

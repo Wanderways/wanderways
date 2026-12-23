@@ -86,6 +86,11 @@
     "start-game":"Start a game!",
     "explore":"Explore",
     "territory-sources":"List of territories:",
-    "map-groups":"Maps by place"
+    "map-groups":"Maps by place",
+    "page-home-description":"Free and open source game to learn maps: type the names of countries, departments or prefectures from memory, and watch them colour in on the map.",
+    "page-maps-description":"Every map of Wanderways: countries of the world, French departments, Japanese prefectures, and their capitals.",
+    "page-map-description":"Name them all from memory before the time runs out.",
+    "page-credits-description":"Where the lists of territories, map outlines, pictures, flags, code and fonts of Wanderways come from.",
+    "page-about-description":"How to play Wanderways, how your privacy is respected, and how to take part."
   }
 }

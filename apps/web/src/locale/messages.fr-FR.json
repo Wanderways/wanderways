@@ -86,6 +86,11 @@
     "start-game":"Commencez une partie !",
     "explore":"Consultation",
     "territory-sources":"Liste des territoires :",
-    "map-groups":"Cartes par lieu"
+    "map-groups":"Cartes par lieu",
+    "page-home-description":"Jeu gratuit et open source pour apprendre les cartes : tapez de mémoire les noms des pays, départements ou préfectures, et ils se colorent sur la carte.",
+    "page-maps-description":"Toutes les cartes de Wanderways : pays du monde, départements français, préfectures du Japon et leurs capitales.",
+    "page-map-description":"Trouvez-les tous de mémoire avant la fin du temps.",
+    "page-credits-description":"D'où viennent les listes de territoires, les tracés des cartes, les photos, les drapeaux, le code et les polices de Wanderways.",
+    "page-about-description":"Comment jouer à Wanderways, comment votre vie privée est respectée, et comment participer."
   }
 }

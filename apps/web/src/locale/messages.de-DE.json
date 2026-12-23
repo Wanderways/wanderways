@@ -86,6 +86,11 @@
     "start-game":"Starte ein Spiel!",
     "explore":"Erkunden",
     "territory-sources":"Liste der Gebiete:",
-    "map-groups":"Karten nach Ort"
+    "map-groups":"Karten nach Ort",
+    "page-home-description":"Kostenloses Open-Source-Spiel zum Lernen von Karten: Tippe die Namen von Ländern, Departements oder Präfekturen aus dem Gedächtnis ein und sieh zu, wie sie sich auf der Karte färben.",
+    "page-maps-description":"Alle Karten von Wanderways: Länder der Welt, französische Departements, japanische Präfekturen und ihre Hauptstädte.",
+    "page-map-description":"Finde sie alle aus dem Gedächtnis, bevor die Zeit abläuft.",
+    "page-credits-description":"Woher die Gebietslisten, Kartenumrisse, Bilder, Flaggen, der Code und die Schriften von Wanderways stammen.",
+    "page-about-description":"Wie man Wanderways spielt, wie deine Privatsphäre geschützt wird und wie du mitmachen kannst."
   }
 }

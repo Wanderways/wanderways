@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
 
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
+import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { CODE, COUNTRY_FLAGS, FlagCredit, FONTS, OUTLINES, PICTURES } from './credits';
 
 @Component({
@@ -28,7 +29,13 @@ export class CreditsComponent {
   readonly listedMaps$ = this.maps$.pipe(map(maps => maps.filter(({ answer }) => answer === 'name')));
   readonly mapNames$ = this.maps$.pipe(map(namesById));
 
-  constructor(private http: HttpClient, private mapCatalogService: MapCatalogService) { }
+  constructor(private http: HttpClient, private mapCatalogService: MapCatalogService, pageMeta: PageMetaService) {
+    pageMeta.describe({
+      section: 'credits',
+      title: $localize`:@@credits-title:Sources and credits`,
+      description: $localize`:@@page-credits-description:Where the lists of territories, map outlines, pictures, flags, code and fonts of Wanderways come from.`
+    });
+  }
 }
 
 function namesById(maps: readonly MapSummary[]): Record<string, string> {
