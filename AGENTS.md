@@ -44,6 +44,7 @@ npm run e2e         # parties complètes dans Chrome, sur le site construit
 - Le site lit l'export de `geo-data` : relance `npm run build:data` après avoir modifié un YAML (`npm start` et `npm run build` le font).
 - Rien ne va directement sur `main` : une branche et une pull request par changement, fusionnée par Arno.
 - Commits au format conventionnel (`git-conventional-commits.yaml`).
+- Chaque fusion sur `main` publie le site et, s'il y a un `feat`, un `fix` ou un `perf`, crée une version, son tag et sa release GitHub (`docs/adr/0007-versions-automatiques.md`). Pas de `!` ni de `BREAKING CHANGE` avant la 1.0.0.
 
 ## Méthode
 

@@ -2,7 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { SidenavService } from '../../data-access/sidenav.service';
 import { NavLink } from '../../utils/NavLink.interface';
 import { ABOUT_PATH, CREDITS_PATH, MAPS_PATH } from 'src/app/shared/addresses/addresses';
-import { environment } from 'src/environments/environment';
+import { releaseNotesUrl, siteVersion } from 'src/app/shared/utils/site-version';
 
 @Component({
   selector: 'app-sidenav',
@@ -12,7 +12,8 @@ import { environment } from 'src/environments/environment';
   standalone: false
 })
 export class SidenavComponent {
-  current_version = environment.version;
+  readonly version = siteVersion;
+  readonly releaseNotes = releaseNotesUrl(siteVersion);
   navLinks: NavLink[] = navLink;
   footerLinks: NavLink[] = footerLinks;
 

@@ -1,0 +1,12 @@
+# Versions automatiques avec semantic-release
+
+À chaque fusion sur `main`, la CI calcule la version suivante d'après les commits conventionnels, publie le site sous ce numéro, puis crée le tag et la release GitHub avec ses notes. `fix` et `perf` montent le dernier chiffre, `feat` celui du milieu, un changement incompatible le premier. Les autres types ne créent pas de version.
+
+Autre choix possible : release-please, qui garde ouverte une pull request de version à fusionner à la main. Écarté, car chaque fusion publie déjà le site : le numéro doit suivre sans une seconde action.
+
+## Conséquences
+
+- La version vit dans les tags git. Aucun commit de version ni de changelog sur `main`, et les `package.json` restent à `0.0.0`.
+- Une seule version, celle du site. `game-core` et `geo-data` ne sont pas publiés séparément.
+- La version 1.0.0 attend l'ouverture aux moteurs de recherche (#26). D'ici là, ne pas écrire `!` ni `BREAKING CHANGE` dans un commit : semantic-release passerait aussitôt à 1.0.0.
+- Le site construit sur une machine ou pour une pull request affiche `dev`.
