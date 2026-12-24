@@ -47,48 +47,66 @@ a {
   color: inherit;
   text-decoration: none;
 
-  // A frame of frosted glass: unlike a brighter photo, it does not burn the white clouds.
-  .picture::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 0.25rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(36, 59, 85, 0.35) 45%, rgba(255, 255, 255, 0.12));
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    // Only the edges are frosted: the middle of the photo stays sharp.
-    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 12px 12px, calc(100% - 12px) 12px, calc(100% - 12px) calc(100% - 12px), 12px calc(100% - 12px), 12px 12px);
-    opacity: 0;
-    transition: opacity 200ms ease-in-out;
+  .picture {
+    overflow: hidden;
   }
 
+  img {
+    transition: transform 500ms ease-out;
+  }
+
+  .name::after {
+    content: "→" / "";
+    display: inline-block;
+    margin-left: 0.5rem;
+    opacity: 0;
+    transform: translateX(-0.5rem);
+    transition: opacity 250ms ease-out, transform 250ms ease-out;
+  }
+
+  // The photo slowly grows inside its frame, and an arrow slides in next to the name.
   &:hover,
   &:focus-visible {
-    .picture::after {
-      opacity: 1;
+    img {
+      transform: scale(1.05);
     }
 
-    .name {
-      text-decoration: underline;
-      text-underline-offset: 0.25em;
+    .name::after {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img,
+    .name::after {
+      transition: none;
+    }
+
+    &:hover img,
+    &:focus-visible img {
+      transform: none;
     }
   }
 }
 
-.picture {
-  position: relative;
+.picture,
+img {
+  border-radius: 0.25rem;
 }
 
-// The photo fades into the page.
+// The photo fades into the page. The frame carries the fade, so that it stays still when the photo grows.
+a .picture,
+.upcoming img {
+  -webkit-mask-image: linear-gradient(#000 35%, rgba(0, 0, 0, 0.3));
+  mask-image: linear-gradient(#000 35%, rgba(0, 0, 0, 0.3));
+}
+
 img {
   display: block;
   width: 100%;
   height: 11rem;
   object-fit: cover;
-  border-radius: 0.25rem;
-  -webkit-mask-image: linear-gradient(#000 35%, rgba(0, 0, 0, 0.3));
-  mask-image: linear-gradient(#000 35%, rgba(0, 0, 0, 0.3));
 }
 
 .name {
