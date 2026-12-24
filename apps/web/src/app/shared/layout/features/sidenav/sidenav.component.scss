@@ -52,6 +52,10 @@ app-side-menu {
   .version {
     color: #ffffff88;
     font-size: 0.8rem;
+
+    a {
+      color: inherit;
+    }
   }
 }
 

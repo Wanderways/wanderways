@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A release must not stop halfway: on main, the next run waits.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   packages:
@@ -73,8 +74,37 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-  games:
+  version:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    permissions:
+      # semantic-release checks that it could push a tag, even when it only computes the version.
+      contents: write
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: next
+        run: |
+          version=$(node scripts/next-version.mjs)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  games:
+    needs: version
+    # The version is only computed on main: pull requests build the site without it.
+    if: ${{ !cancelled() && needs.version.result != 'failure' }}
+    runs-on: ubuntu-latest
+    env:
+      SITE_VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -100,7 +130,7 @@ jobs:
   deploy:
     needs: [packages, web, games]
     # Pull requests from forks have no access to the secrets.
-    if: vars.CLOUDFLARE_ACCOUNT_ID && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: ${{ !cancelled() && !failure() && vars.CLOUDFLARE_ACCOUNT_ID && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.event_name == 'push' && 'production' || 'preview' }}
@@ -119,3 +149,23 @@ jobs:
           node-version: 22
       - name: Publish on Cloudflare Pages
         run: npx --yes --ignore-scripts wrangler@4.177.0 pages deploy site --project-name=wanderways --branch="$BRANCH"
+
+  release:
+    needs: deploy
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Create the tag and the GitHub release
+        run: npx semantic-release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

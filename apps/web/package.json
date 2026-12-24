@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build --localize && node scripts/prepare-hosting.mjs",
+    "build": "ng build --localize --define \"SITE_VERSION='${SITE_VERSION:-dev}'\" && node scripts/prepare-hosting.mjs",
     "watch": "ng build --watch --configuration development",
     "en": "ng serve --port 4200",
     "fr": "ng serve --configuration=fr-FR --port 4201",
