@@ -115,10 +115,12 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
 
   .open-results {
     grid-area: results;
-    flex: none;
-    padding: 0.5rem;
-    border: 1px solid #ffffff66;
-    border-radius: 50%;
+    // The ring is part of the icon.
+    img {
+      display: block;
+      width: 40px;
+      height: 40px;
+    }
   }
 }
 
