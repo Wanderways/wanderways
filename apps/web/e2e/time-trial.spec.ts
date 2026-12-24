@@ -103,3 +103,13 @@ for (const [language, address] of [
     await expect(page.locator('app-found-territory')).toContainText(country.capital);
   });
 }
+
+test('a territory already found is told in a message that can be read over the map', async ({ page }) => {
+  await page.goto(DEPARTMENTS);
+  await enter(page, 'ain');
+  await enter(page, 'ain');
+  const message = page.locator('.mat-mdc-snackbar-surface');
+  await expect(message).toContainText('Ain');
+  await expect(message).toHaveCSS('background-color', 'rgb(42, 69, 99)');
+  await expect(message).toHaveCSS('color', 'rgb(255, 255, 255)');
+});
