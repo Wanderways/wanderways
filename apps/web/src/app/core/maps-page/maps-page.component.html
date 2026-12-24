@@ -7,7 +7,9 @@
       @for (group of section.groups; track group.id) {
         <li [class.wide]="group.kind === 'world'">
           <a [routerLink]="linkTo(group)">
-            <img [src]="'/assets/map-groups/' + group.id + '.webp'" alt="">
+            <div class="picture">
+              <img [src]="'/assets/map-groups/' + group.id + '.webp'" alt="">
+            </div>
             <span class="name">{{ group.name }}</span>
           </a>
         </li>
