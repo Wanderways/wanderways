@@ -130,14 +130,14 @@ describe('SideMenuComponent', () => {
   })
 
   describe("backdrop behavior", () => {
-    it("shouldn't be displayed in DOM when displaySideMenu is false", () => {
+    it("should not be shown when displaySideMenu is false", () => {
       viewport.set("mobile")
       component.displaySideMenu = false;
       component.behavior = "fixed";
       component.ngOnInit();
       fixture.detectChanges();
-      const mobileResponsiveSidemenu = fixture.debugElement.query(By.css("#side-menu-backdrop"));
-      expect(mobileResponsiveSidemenu).not.toBeTruthy()
+      const backdrop: HTMLElement = fixture.debugElement.query(By.css("#side-menu-backdrop")).nativeElement;
+      expect(backdrop.classList).not.toContain("shown");
     })
 
 
