@@ -1,4 +1,7 @@
 <section class="map-tile">
+  @if (!mobileDisplay) {
+    <app-leave-button (leave)="leave()"></app-leave-button>
+  }
   @if (map) {
     <app-map-generic class="map" [visibleBorder]="true" [outline]="map.outline"
       [territories]="map.territories" [inGame]="true" [showDetails]="isOver" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
@@ -25,7 +28,10 @@
 
 <aside class="panel">
   <header class="title-tile">
-    <div>
+    @if (mobileDisplay) {
+      <app-leave-button (leave)="leave()"></app-leave-button>
+    }
+    <div class="title">
       <h1 i18n="@@game-time-trial">Time trial</h1>
       <p>{{ map?.name }}</p>
     </div>

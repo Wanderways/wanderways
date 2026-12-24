@@ -1,8 +1,10 @@
+@import "/src/app/theming/breakpoints";
+
 :host {
   display: block;
   position: relative;
-  width: var(--timer-size, 92px);
-  height: var(--timer-size, 92px);
+  width: 92px;
+  height: 92px;
   flex: none;
 }
 
@@ -13,7 +15,7 @@ span {
   justify-content: center;
   align-items: center;
   font-family: 'Outfit', sans-serif;
-  font-size: var(--timer-font-size, 1.25rem);
+  font-size: 1.25rem;
   font-weight: 500;
 }
 
@@ -34,4 +36,24 @@ circle {
 .remaining {
   stroke-linecap: round;
   transition: stroke-dashoffset 0.2s linear, stroke 0.2s linear;
+}
+
+// On a small screen, only the time, in the colour of the ring.
+@media screen and (max-width: $large-screen) {
+  :host {
+    width: auto;
+    height: auto;
+  }
+
+  span {
+    position: static;
+    font-size: 1.625rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--time-color);
+  }
+
+  svg {
+    display: none;
+  }
 }

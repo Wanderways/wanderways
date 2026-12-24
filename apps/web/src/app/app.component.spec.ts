@@ -1,8 +1,12 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterTestingModule } from '@angular/router/testing';
+import { Router } from '@angular/router';
 import { AppComponent } from './app.component';
+
+@Component({ template: '', standalone: false })
+class PageComponent { }
 
 describe('AppComponent', () => {
   let component : AppComponent;
@@ -10,10 +14,14 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        RouterTestingModule
+        RouterTestingModule.withRoutes([
+          { path: 'maps', component: PageComponent },
+          { path: 'game', component: PageComponent, data: { immersive: true } }
+        ])
       ],
       declarations: [
-        AppComponent
+        AppComponent,
+        PageComponent
       ],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
@@ -40,6 +48,17 @@ describe('AppComponent', () => {
   it('should render the header component', () => {
     const headerElementDe = fixture.debugElement.query(By.css('app-header'));
     expect(headerElementDe.nativeElement).toBeTruthy();
+  });
+
+  it('should hide the header and the menu on an immersive page only', async () => {
+    const page: HTMLElement = fixture.nativeElement;
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/game');
+    fixture.detectChanges();
+    expect(page.querySelector('app-header, app-sidenav')).toBeNull();
+    await router.navigateByUrl('/maps');
+    fixture.detectChanges();
+    expect(page.querySelectorAll('app-header, app-sidenav').length).toBe(2);
   });
 
   it('should render the router outlet', () => {

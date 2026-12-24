@@ -1,0 +1,47 @@
+@import "/src/app/theming/breakpoints";
+
+button {
+  display: block;
+  padding: 0.5rem;
+  border-radius: 50%;
+}
+
+img {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media screen and (max-width: $large-screen) {
+  :host {
+    grid-area: leave;
+    margin-left: -0.5rem;
+  }
+}
+
+@media screen and (min-width: $large-screen) {
+  :host {
+    position: absolute;
+    top: 2.5rem;
+    left: 0.75rem;
+    z-index: 1;
+  }
+
+  button {
+    padding: 0.7rem;
+    border: 1.5px solid #ffffff73;
+    background-color: #2a45638c;
+
+    &:hover {
+      background-color: #2a4563;
+    }
+  }
+}
+
+// Above the map: see the game page.
+@media screen and (min-width: $large-screen) and (max-aspect-ratio: 7/5) {
+  :host {
+    top: 0.75rem;
+    left: 0;
+  }
+}

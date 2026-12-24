@@ -45,6 +45,35 @@ test('giving up, exploring the map, then playing again', async ({ page }) => {
   await expect(page.getByText('Aurillac')).toBeHidden();
 });
 
+for (const [device, viewport] of [['computer', { width: 1512, height: 982 }], ['phone', { width: 360, height: 640 }]] as const) {
+  test(`a game on a ${device} hides the header and the menu, and is left with the arrow`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    const site = page.locator('app-header, app-sidenav');
+    const arrow = page.getByRole('button', { name: 'Quitter la partie' });
+    await page.goto('/fr/cartes/france');
+    await expect(site).toHaveCount(2);
+    await page.getByRole('link', { name: 'Contre-la-montre' }).click();
+    await expect(field(page)).toBeFocused();
+    await expect(site).toHaveCount(0);
+
+    // Nothing to lose yet: no question.
+    await arrow.click();
+    await expect(page).toHaveURL('/fr/cartes/france');
+    await expect(site).toHaveCount(2);
+
+    await page.goto(DEPARTMENTS);
+    await enter(page, 'ain');
+    await arrow.click();
+    await page.keyboard.press('Escape');
+    await expect(field(page)).toBeFocused();
+    await expect(page).toHaveURL(DEPARTMENTS);
+
+    await arrow.click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Abandonner' }).click();
+    await expect(page).toHaveURL('/fr/cartes/france');
+  });
+}
+
 test('the list shows the last territory found', async ({ page }) => {
   await page.goto(DEPARTMENTS);
   await enter(page, 'lozere');

@@ -6,14 +6,14 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   --progress-color: #76ceff;
   display: grid;
   // The field must stay visible, so the game never exceeds the window.
-  height: calc(100vh - var(--header-height));
-  height: calc(100dvh - var(--header-height));
+  height: 100vh;
+  height: 100dvh;
 
   @media screen and (max-width: $large-screen) {
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas: "panel" "map";
     gap: 1rem;
-    padding: 0 1rem 1rem;
+    padding: 1rem;
   }
 
   @media screen and (min-width: $large-screen) {
@@ -37,23 +37,33 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
     z-index: 1;
     height: 100vh;
     height: 100dvh;
-    margin-top: calc(-1 * var(--header-height));
     padding: 44px 36px 36px;
     gap: 2rem;
     border-left: 1px solid #ffffff1f;
     background-color: #2e4a6b8c;
   }
 
-  // A card above the map.
+  // A card of one line above the map, to leave it most of the screen.
   @media screen and (max-width: $large-screen) {
-    --timer-size: 56px;
-    --timer-font-size: 0.875rem;
     --progress-bar-height: 5px;
-    gap: 0.75rem;
-    padding: 14px 18px 12px;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "leave score timer results" "progress progress progress progress";
+    align-items: center;
+    gap: 8px 14px;
+    padding: 10px 16px;
     border: 1px solid #ffffff24;
     border-radius: 12px;
     background-color: #2a4563f5;
+  }
+}
+
+// The items of these two blocks are laid out together in the card.
+.title-tile,
+.progress-tile {
+  @media screen and (max-width: $large-screen) {
+    display: contents !important;
   }
 }
 
@@ -72,24 +82,27 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
     background-image: $title-gradient;
     -webkit-background-clip: text;
     background-clip: text;
-
-    @media screen and (max-width: $large-screen) {
-      font-size: 1.375rem;
-    }
   }
 
   p {
     margin-top: 0.25rem;
     font-size: 1.125rem;
     color: #ffffffcc;
+  }
 
+  // The player knows what they play: only screen readers get the title.
+  .title {
     @media screen and (max-width: $large-screen) {
-      margin-top: 0;
-      font-size: 0.875rem;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
 
   .open-results {
+    grid-area: results;
     flex: none;
     padding: 0.5rem;
     border: 1px solid #ffffff66;
@@ -103,16 +116,26 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   align-items: center;
   row-gap: 18px;
 
-  @media screen and (max-width: $large-screen) {
-    row-gap: 8px;
-  }
-
   app-progress-bar {
     grid-column: 1 / -1;
+
+    @media screen and (max-width: $large-screen) {
+      grid-area: progress;
+    }
+  }
+
+  app-timer {
+    @media screen and (max-width: $large-screen) {
+      grid-area: timer;
+    }
   }
 }
 
 .score {
+  @media screen and (max-width: $large-screen) {
+    grid-area: score;
+  }
+
   .count {
     line-height: 1;
   }
@@ -157,8 +180,17 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   gap: 1rem;
   min-height: 0;
 
+  // The arrow is in the corner of the map: the description of a territory goes below it.
   @media screen and (min-width: $large-screen) {
-    padding-bottom: 2rem;
+    --consultation-top: 4.25rem;
+    position: relative;
+    padding: 1.75rem 0 2rem;
+  }
+
+  // In a window that is not wide, the map fills its corners: the arrow goes above it.
+  @media screen and (min-width: $large-screen) and (max-aspect-ratio: 7/5) {
+    --consultation-top: 0;
+    padding-top: 4.25rem;
   }
 
   .map {
@@ -183,8 +215,7 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   }
 
   // When the card is about as wide as the map, the buttons of the map stay above it.
-  // On a computer, the open menu takes 324px: below 1350px, too little is left beside the card.
-  @media screen and (max-width: 1350px) {
+  @media screen and (max-width: $large-screen) {
     .map {
       --map-controls-bottom: 2.75rem;
     }

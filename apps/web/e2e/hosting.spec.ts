@@ -34,12 +34,12 @@ test('an unknown map leads to the list of maps', async ({ page }) => {
   await expect(page).toHaveURL(/\/fr\/cartes$/);
 });
 
-test('changing the language keeps the map', async ({ page }) => {
+// A game shows neither the header nor the menu: the language is chosen before, on the page of the place.
+test('changing the language keeps the place', async ({ page }) => {
   await page.goto('/fr/cartes');
   await page.getByRole('link', { name: 'Japon' }).click();
-  await page.getByRole('link', { name: 'Contre-la-montre' }).click();
-  await expect(page).toHaveURL(/\/fr\/cartes\/prefectures-japon$/);
+  await expect(page).toHaveURL(/\/fr\/cartes\/japon$/);
 
   await page.locator('app-language-selector button[aria-expanded]').click();
-  await expect(page.locator('app-language-selector a').filter({ hasText: 'de' })).toHaveAttribute('href', '/de/karten/japanische-praefekturen');
+  await expect(page.locator('app-language-selector a').filter({ hasText: 'de' })).toHaveAttribute('href', '/de/karten/japan');
 });

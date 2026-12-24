@@ -9,6 +9,7 @@ import { of } from 'rxjs';
 import { ComponentsModule } from 'src/app/shared/components/components.module';
 import { SnackbarService } from 'src/app/shared/services/snackbar.service';
 import { EndScreenComponent } from './end-screen/end-screen.component';
+import { LeaveButtonComponent } from './leave-button/leave-button.component';
 import { FoundTerritoryComponent } from './found-territory/found-territory.component';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { TimeTrialComponent } from './time-trial.component';
@@ -44,8 +45,9 @@ describe('TimeTrialComponent', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     snackbar.addMessage.mockClear();
+    router.navigate.mockClear();
     TestBed.configureTestingModule({
-      declarations: [TimeTrialComponent, GiveUpDialogComponent, EndScreenComponent, FoundTerritoryComponent],
+      declarations: [TimeTrialComponent, GiveUpDialogComponent, EndScreenComponent, FoundTerritoryComponent, LeaveButtonComponent],
       imports: [ComponentsModule, MatDialogModule, NoopAnimationsModule],
       providers: [
         { provide: SnackbarService, useValue: snackbar },
@@ -64,6 +66,7 @@ describe('TimeTrialComponent', () => {
     fixture.detectChanges();
     http.expectOne('/assets/geo-data/en/maps/loires.json').flush(map);
     fixture.detectChanges();
+    http.expectOne('/assets/geo-data/en/map-groups.json').flush([{ id: 'FRANCE', slug: 'france', maps: [] }]);
     http.expectOne('/assets/geo-data/outlines/loires.svg.json').flush(outline);
     fixture.detectChanges();
     tick(100);
@@ -188,6 +191,22 @@ describe('TimeTrialComponent', () => {
     settle();
   });
 
+  it('should lead to the page of the place with the arrow', () => {
+    load();
+    click('#leave-game');
+    expect(router.navigate).toHaveBeenCalledWith(['/', 'maps', 'france']);
+  });
+
+  it('should lead to the maps when the place is unknown', () => {
+    fixture.detectChanges();
+    http.expectOne('/assets/geo-data/en/maps/loires.json').flush(map);
+    http.expectOne('/assets/geo-data/en/map-groups.json').flush('', { status: 500, statusText: 'Error' });
+    fixture.detectChanges();
+    expect(page.querySelector('input')).not.toBeNull();
+    click('#leave-game');
+    expect(router.navigate).toHaveBeenCalledWith(['/', 'maps']);
+  });
+
   describe('giving up', () => {
     const button = () => page.querySelector<HTMLButtonElement>('#give-up')!;
     const question = () => document.querySelector('app-give-up-dialog');
@@ -232,6 +251,7 @@ describe('TimeTrialComponent', () => {
       tick(1000);
       click('#give-up-cancel');
       expect(canLeave).toBe(false);
+      expect(document.activeElement).toBe(page.querySelector('input'));
       expect(fixture.componentInstance.timeTrial.game.status).toBe('playing');
       discardPeriodicTasks();
     });
