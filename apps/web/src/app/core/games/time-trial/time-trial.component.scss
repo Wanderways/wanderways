@@ -43,15 +43,15 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
     background-color: #2e4a6b8c;
   }
 
-  // A card of one line above the map, to leave it most of the screen.
+  // A small card above the map, to leave it most of the screen.
   @media screen and (max-width: $large-screen) {
     --progress-bar-height: 5px;
     position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto auto;
-    grid-template-areas: "leave score timer results" "progress progress progress progress";
+    grid-template-areas: "leave score timer results" "leave name name results" "progress progress progress progress";
     align-items: center;
-    gap: 8px 14px;
+    gap: 4px 14px;
     padding: 10px 16px;
     border: 1px solid #ffffff24;
     border-radius: 12px;
@@ -90,14 +90,26 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
     color: #ffffffcc;
   }
 
-  // The player knows what they play: only screen readers get the title.
-  .title {
-    @media screen and (max-width: $large-screen) {
+  // Only the name of the map, on two lines if needed: some names only differ by their end.
+  // The mode of the game is left to screen readers.
+  @media screen and (max-width: $large-screen) {
+    .title {
+      display: contents;
+    }
+
+    h1 {
       position: absolute;
       width: 1px;
       height: 1px;
       overflow: hidden;
       clip-path: inset(50%);
+    }
+
+    p {
+      grid-area: name;
+      margin: 0 0 4px;
+      font-size: 0.875rem;
+      line-height: 1.15;
     }
   }
 

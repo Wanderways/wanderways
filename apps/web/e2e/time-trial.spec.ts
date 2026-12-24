@@ -55,6 +55,7 @@ for (const [device, viewport] of [['computer', { width: 1512, height: 982 }], ['
     await page.getByRole('link', { name: 'Contre-la-montre' }).click();
     await expect(field(page)).toBeFocused();
     await expect(site).toHaveCount(0);
+    await expect(page.getByText('Départements français', { exact: true })).toBeInViewport();
 
     // Nothing to lose yet: no question.
     await arrow.click();
