@@ -6,6 +6,7 @@ import { map, shareReplay } from 'rxjs/operators';
 
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
+import { UPCOMING_PLACES } from 'src/app/shared/utils/upcoming-places';
 import { CODE, COUNTRY_FLAGS, FlagCredit, FONTS, OUTLINES, PICTURES } from './credits';
 
 @Component({
@@ -27,7 +28,7 @@ export class CreditsComponent {
   private readonly maps$ = this.mapCatalogService.getMaps$().pipe(shareReplay(1));
   /** Maps that play on the same territories share their sources: only the first one is listed. */
   readonly listedMaps$ = this.maps$.pipe(map(maps => maps.filter(({ answer }) => answer === 'name')));
-  readonly mapNames$ = this.maps$.pipe(map(namesById));
+  readonly mapNames$ = this.maps$.pipe(map(maps => namesById([...maps, ...UPCOMING_PLACES])));
 
   constructor(private http: HttpClient, private mapCatalogService: MapCatalogService, pageMeta: PageMetaService) {
     pageMeta.describe({
@@ -38,6 +39,6 @@ export class CreditsComponent {
   }
 }
 
-function namesById(maps: readonly MapSummary[]): Record<string, string> {
+function namesById(maps: readonly Pick<MapSummary, 'id' | 'name'>[]): Record<string, string> {
   return Object.fromEntries(maps.map(({ id, name }) => [id, name]));
 }

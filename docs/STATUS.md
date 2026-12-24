@@ -6,7 +6,7 @@
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Prochaine piste : les cartes des continents (#75 à #80, la donnée d'abord). Un continent s'ajoute à la page Cartes avec `kind: continent` dans `map-groups.yaml` et une photo dans `apps/web/src/assets/map-groups`.
+Prochaine piste : les cartes des continents (#75 à #80, la donnée d'abord). Les continents sont déjà annoncés sur la page Cartes : quand l'un est prêt, l'ajouter à `map-groups.yaml` avec `kind: continent` et le retirer de `apps/web/src/app/shared/utils/upcoming-places.ts`.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 

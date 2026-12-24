@@ -13,7 +13,7 @@ export interface FlagCredit {
 }
 
 export interface PictureCredit {
-  /** The map whose picture was made from this photo. */
+  /** The map, or the upcoming place, whose picture was made from this photo. */
   mapId: string;
   author: string;
   url: string;
@@ -67,7 +67,12 @@ export const PICTURES: readonly PictureCredit[] = [
   commons('WORLD_COUNTRIES_ISO3166_CAPITAL', 'Diego Delso', 'El_caminito7_-_Buenos_Aires_-_Argentina.jpg', CC_BY_SA_3),
   commons('WORLD_COUNTRIES_ISO3166_CAPITAL', 'Diego Delso', 'Castillo_de_Praga_y_puente_Carlos,_Praga,_Rep%C3%BAblica_Checa,_2022-07-01,_DD_17-19_HDR.jpg', CC_BY_SA_4),
   commons('WORLD_COUNTRIES_ISO3166_CAPITAL', 'Jakub Hałun', '20190502_Budapeszt_parlament_0643_1852_DxO.jpg', CC_BY_SA_4),
-  commons('WORLD_COUNTRIES_ISO3166_CAPITAL', 'Diego Delso', 'Vista_de_Reikiavik_desde_Perlan,_Distrito_de_la_Capital,_Islandia,_2014-08-13,_DD_112-114_HDR.JPG', CC_BY_SA_4)
+  commons('WORLD_COUNTRIES_ISO3166_CAPITAL', 'Diego Delso', 'Vista_de_Reikiavik_desde_Perlan,_Distrito_de_la_Capital,_Islandia,_2014-08-13,_DD_112-114_HDR.JPG', CC_BY_SA_4),
+  commons('AFRICA', 'Timothy A. Gonsalves', 'Acacia_Tree_Savanna_Serengeti_Nov26_A7CR_16374.jpg', CC_BY_SA_4),
+  commons('AMERICAS', 'King of Hearts', 'Forrest_Gump_Point_Monument_Valley_November_2018_001.jpg', CC_BY_SA_4),
+  commons('ASIA', 'NKSTTSSHNVN', 'NKS07164.jpg', CC_BY_SA_4),
+  commons('EUROPE', 'Berthold Werner', 'Ireland_Cliffs_of_Moher_BW_2025-09-11_14-27-51.jpg', CC_BY_SA_4),
+  commons('OCEANIA', 'Hush Neo', 'Whitehaven_Beach_-_Northern_End.jpg', CC_BY_SA_4)
 ];
 
 export const OUTLINES: readonly SourceCredit[] = [

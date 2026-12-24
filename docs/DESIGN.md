@@ -45,7 +45,7 @@ Faite le 2026-12-23 (#69) : le panneau de jeu d'une nouvelle maquette, et les é
 - Ces panneaux sont le seul effet de verre du site : les menus restent en fond uni.
 - Couleurs du jeu : panneau `#2E4A6B` à 55 %, progression `#76CEFF`, minuteur `#FCC82C` puis orange (`#FF8A65`) sur les 30 derniers pourcents, score vert `#6FD893` à la victoire et orange à la défaite.
 - Polices : Outfit (toutes les graisses) pour les titres, le panneau de jeu et la liste ; Roboto pour le reste.
-- Page Cartes (#74), d'après `Choix de la carte` en V3 (1807:19999, mobile 1807:21559) : une tuile par lieu, qui mène à la page du groupe, rangée dans « Monde et continents » ou « Pays ». Une seule photo par tuile, estompée vers le bas, le nom dessous. Le Monde prend deux colonnes. Sur mobile, chaque section défile sur le côté. Sans favoris (#35), recherche ni filtres (#32), ni tuiles « pas disponible ».
+- Page Cartes (#74), d'après `Choix de la carte` en V3 (1807:19999, mobile 1807:21559) : une tuile par lieu, qui mène à la page du groupe, rangée dans « Monde et continents » ou « Pays ». Une seule photo par tuile, estompée vers le bas, le nom dessous. Le Monde prend deux colonnes. Sur mobile, chaque section défile sur le côté. Les cinq continents à venir (#75 à #80) sont annoncés par une photo grisée et « Pas encore disponible », sans lien : décision d'Arno du 2026-12-24. Sans favoris (#35), recherche ni filtres (#32).
 
 ## Écrans de référence
 

@@ -6,11 +6,14 @@ import { map } from 'rxjs/operators';
 import { mapLink } from 'src/app/shared/addresses/addresses';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
+import { UPCOMING_PLACES, UpcomingPlace } from 'src/app/shared/utils/upcoming-places';
 
 interface MapsSection {
   title: string;
   text: string;
   groups: ExportedMapGroup[];
+  /** Places announced, but without a page yet. */
+  upcoming: readonly UpcomingPlace[];
 }
 
 /** The places to learn, each leading to its maps. */
@@ -27,12 +30,14 @@ export class MapsPageComponent {
       {
         title: $localize`:@@maps-world:World and continents`,
         text: $localize`:@@maps-world-text:Learn the countries and their capitals`,
-        groups: groups.filter(({ kind }) => kind !== 'country')
+        groups: groups.filter(({ kind }) => kind !== 'country'),
+        upcoming: UPCOMING_PLACES
       },
       {
         title: $localize`:@@maps-countries:Countries`,
         text: $localize`:@@maps-countries-text:Learn what each country is made of, such as its departments or prefectures`,
-        groups: groups.filter(({ kind }) => kind === 'country')
+        groups: groups.filter(({ kind }) => kind === 'country'),
+        upcoming: []
       }
     ])
   );
