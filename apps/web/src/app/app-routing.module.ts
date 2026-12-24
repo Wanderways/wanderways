@@ -21,13 +21,14 @@ const routes: Routes = [
   { path:'', component: HomeComponent },
   { path: MAPS_PATH, component: MapsPageComponent },
   { path: `${MAPS_PATH}/:slug`, component: MapGroupPageComponent, canMatch: [isMapGroup] },
-  { path: `${MAPS_PATH}/:slug`, component: TimeTrialComponent, canDeactivate: [canLeaveGame] },
+  { path: `${MAPS_PATH}/:slug`, component: TimeTrialComponent, canDeactivate: [canLeaveGame], data: { immersive: true } },
   { path: CREDITS_PATH, component: CreditsComponent },
   { path: ABOUT_PATH, component: AboutComponent }
 ];
 
+// The first page is known before the site is drawn: a game never shows the header, even for a moment.
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { initialNavigation: 'enabledBlocking' })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

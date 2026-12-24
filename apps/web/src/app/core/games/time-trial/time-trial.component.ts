@@ -2,12 +2,11 @@ import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, Chan
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TimeTrial } from '@wanderways/game-core';
-import { ExportedMap, ExportedTerritory } from '@wanderways/geo-data';
+import { ExportedMap, ExportedMapGroup, ExportedTerritory } from '@wanderways/geo-data';
 import { Observable, of, Subscription } from 'rxjs';
-import { map, switchMap, takeUntil } from 'rxjs/operators';
+import { catchError, map, switchMap, takeUntil, tap } from 'rxjs/operators';
 
-import { MAPS_PATH } from 'src/app/shared/addresses/addresses';
-import { HeaderDisplayService } from 'src/app/shared/services/header-display.service';
+import { MAPS_PATH, mapLink } from 'src/app/shared/addresses/addresses';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { SnackbarService } from 'src/app/shared/services/snackbar.service';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
@@ -36,6 +35,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   map?: ExportedMap;
+  private group?: ExportedMapGroup;
   selected?: ExportedTerritory;
   /** The territory described above the field, for a few seconds. */
   details?: ExportedTerritory;
@@ -53,7 +53,6 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   constructor(
     readonly timeTrial: TimeTrialService,
     private mapCatalogService: MapCatalogService,
-    private headerDisplayService: HeaderDisplayService,
     private snackbarService: SnackbarService,
     private dialog: MatDialog,
     private route: ActivatedRoute,
@@ -61,12 +60,14 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     private pageMeta: PageMetaService) { }
 
   ngOnInit(): void {
-    setTimeout(() => this.headerDisplayService.setPosition("relative"));
     this.subscriptions.add(this.timeTrial.ended$.subscribe(game => this.showEndScreen(game)));
     this.subscriptions.add(this.route.paramMap.pipe(
-      switchMap(params => this.mapCatalogService.getMap$(params.get("slug") ?? ""))
+      switchMap(params => this.mapCatalogService.getMap$(params.get("slug") ?? "")),
+      tap(loaded => this.startOn(loaded)),
+      // Without its group, the game still works: the arrow leads to the maps.
+      switchMap(loaded => this.mapCatalogService.groupOf$(loaded).pipe(catchError(() => of(undefined))))
     ).subscribe({
-      next: loaded => this.startOn(loaded),
+      next: group => this.group = group,
       error: () => this.backToMaps()
     }));
   }
@@ -75,7 +76,6 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.subscriptions.unsubscribe();
     clearTimeout(this.blinkTimeout);
     clearTimeout(this.detailsTimeout);
-    this.headerDisplayService.setPosition("sticky");
   }
 
   @HostListener('window:resize')
@@ -143,9 +143,15 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     });
   }
 
+  /** To the page of the place, such as France. */
+  leave() {
+    this.router.navigate(this.group ? mapLink(this.group.slug) : ["/", MAPS_PATH]);
+  }
+
   /** Leaving the page in the middle of a game means giving up. */
   canLeave(): Observable<boolean> {
-    return this.timeTrial.game.status === 'playing' ? this.confirmGiveUp() : of(true);
+    if (this.timeTrial.game.status !== 'playing') return of(true);
+    return this.confirmGiveUp().pipe(tap(confirmed => !confirmed && this.field?.focus()));
   }
 
   /** The time goes on during the question, which goes away if the game ends. */

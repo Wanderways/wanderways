@@ -12,6 +12,7 @@ import { MapGroupPageComponent } from './map-group-page/map-group-page.component
 import { ComponentsModule } from '../shared/components/components.module';
 import { TimeTrialComponent } from './games/time-trial/time-trial.component';
 import { MatDialogModule } from '@angular/material/dialog';
+import { LeaveButtonComponent } from './games/time-trial/leave-button/leave-button.component';
 import { FoundTerritoryComponent } from './games/time-trial/found-territory/found-territory.component';
 import { EndScreenComponent } from './games/time-trial/end-screen/end-screen.component';
 import { GiveUpDialogComponent } from './games/time-trial/give-up-dialog/give-up-dialog.component';
@@ -26,7 +27,8 @@ const components  = [
   TimeTrialComponent,
   GiveUpDialogComponent,
   EndScreenComponent,
-  FoundTerritoryComponent
+  FoundTerritoryComponent,
+  LeaveButtonComponent
 ]
 
 const matModules  =[
