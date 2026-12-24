@@ -167,9 +167,31 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
     min-height: 0;
   }
 
-  input {
+  .answer {
+    position: relative;
     width: 100%;
     max-width: 30rem;
+  }
+
+  // Over the map, so that nothing moves when it appears.
+  .details {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 1;
+  }
+
+  // When the card is about as wide as the map, the buttons of the map stay above it.
+  // On a computer, the open menu takes 324px: below 1350px, too little is left beside the card.
+  @media screen and (max-width: 1350px) {
+    .map {
+      --map-controls-bottom: 2.75rem;
+    }
+  }
+
+  input {
+    width: 100%;
     padding: 0.5rem 1rem;
     border-radius: 0.25rem;
     background-color: #99999955;

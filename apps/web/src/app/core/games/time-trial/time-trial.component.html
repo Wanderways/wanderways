@@ -1,12 +1,21 @@
 <section class="map-tile">
   @if (map) {
     <app-map-generic class="map" [visibleBorder]="true" [outline]="map.outline"
-      [territories]="map.territories" [inGame]="true" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
-      [(selected)]="selected"></app-map-generic>
+      [territories]="map.territories" [inGame]="true" [showDetails]="isOver" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
+      [selected]="selected" (selectedChange)="select($event)"></app-map-generic>
   }
   @if (map && !isOver) {
-    <input #field type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-      i18n-aria-label="@@answer" aria-label="Your answer" (input)="onInput(field)" />
+    <div class="answer">
+      <div class="details" role="status">
+        @if (details) {
+          <!-- The field keeps the focus, whatever is clicked in the card. -->
+          <app-found-territory [territory]="details" (mousedown)="$event.preventDefault()"
+            (mouseenter)="keepDetails()" (mouseleave)="hideDetailsLater()" (closed)="hideDetails()"></app-found-territory>
+        }
+      </div>
+      <input #field type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+        i18n-aria-label="@@answer" aria-label="Your answer" (input)="onInput(field)" />
+    </div>
   }
   @if (isOver) {
     <button type="button" id="play-again-from-map" class="button-primary" (click)="playAgain()"
@@ -59,7 +68,7 @@
   <div class="results">
     <h2 i18n="@@results">Results</h2>
     <app-data-list [territories]="map?.territories ?? []" [found]="timeTrial.game.found" [inGame]="!isOver"
-      [(selected)]="selected"></app-data-list>
+      [selected]="selected" (selectedChange)="select($event)"></app-data-list>
     @if (!isOver) {
       <button type="button" class="button-outline" id="give-up"
         [disabled]="timeTrial.game.status !== 'playing'" (click)="onGiveUp()" i18n="@@give-up">Give up</button>

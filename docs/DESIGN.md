@@ -40,12 +40,12 @@ Faite le 2026-12-23 (#69) : le panneau de jeu d'une nouvelle maquette, et les é
 | Défaite | 1819:41126 | 1819:41442 |
 | Victoire | 1819:41285 | 1819:41553 |
 | Cartes | 1883:28436 | 1883:29039 |
-| Territoire trouvé (#87, à faire) | 1883:29284 | 1883:29507 |
+| Territoire trouvé | 1883:29284 | 1883:29507 |
 
 - La défaite et la victoire ont la même disposition : un large panneau translucide (`#263D59` à 79 %, flou de 20 px) à bordure en dégradé jaune-rose, au centre. Décision d'Arno : le panneau de défaite à droite, dans la maquette V3, était une erreur.
-- Ces panneaux sont le seul effet de verre du site : les menus restent en fond uni.
+- Avec la fiche du territoire trouvé, ces panneaux sont le seul effet de verre du site : les menus restent en fond uni.
 - Couleurs du jeu : panneau `#2E4A6B` à 55 %, progression `#76CEFF`, minuteur `#FCC82C` puis orange (`#FF8A65`) sur les 30 derniers pourcents, score vert `#6FD893` à la victoire et orange à la défaite.
-- Territoire trouvé (#87) : une ligne translucide au-dessus du champ de réponse, à la place du bloc de `En jeu`. Captures : `design/found-territory-desktop.png` et `design/found-territory-mobile.png`.
+- Territoire trouvé (#87) : une ligne translucide au-dessus du champ de réponse, à la place du bloc de `En jeu`. Elle disparaît seule après 5 s, sauf sous le pointeur ; le territoire reste sélectionné. En fin de partie et sur la page d'un lieu, le panneau dans le coin de la carte reste. Captures : `design/found-territory-desktop.png` et `design/found-territory-mobile.png`.
 - Polices : Outfit (toutes les graisses) pour les titres, le panneau de jeu et la liste ; Roboto pour le reste.
 - Page Cartes (#74), d'après `Choix de la carte` en V3 (1807:19999, mobile 1807:21559) : une tuile par lieu, qui mène à la page du groupe, rangée dans « Monde et continents » ou « Pays ». Une seule photo par tuile, estompée vers le bas, le nom dessous. Le Monde prend deux colonnes. Au survol, la photo grandit lentement de 5 % dans son cadre et une flèche glisse à côté du nom. Écartés par Arno : éclaircir la photo (nuages brûlés) et le cadre en verre dépoli. Sur mobile, chaque section défile sur le côté. Les cinq continents à venir (#75 à #80) sont annoncés par une photo grisée et « Pas encore disponible », sans lien : décision d'Arno du 2026-12-24. Sans favoris (#35), recherche ni filtres (#32).
 
