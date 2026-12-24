@@ -30,6 +30,7 @@ function exportMap(atlas: Atlas, map: MapDefinition, language: Language): Export
 function exportGroups(data: GeoData, catalogue: MapSummary[], language: Language): ExportedMapGroup[] {
   return data.mapGroups.map((group) => ({
     id: group.id,
+    kind: group.kind,
     slug: group.slug[language],
     slugs: group.slug,
     name: group.name[language],

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('a group of maps, from the list of maps to a game', async ({ page }) => {
   await page.goto('/fr/cartes');
-  await page.getByRole('navigation', { name: 'Cartes par lieu' }).getByRole('link', { name: 'France' }).click();
+  await page.getByRole('link', { name: 'France' }).click();
   await expect(page).toHaveURL('/fr/cartes/france');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('France');
 

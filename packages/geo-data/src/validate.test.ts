@@ -30,6 +30,7 @@ const map = (extra: object = {}): MapDefinition => ({
 
 const group = (extra: Partial<MapGroup> = {}): MapGroup => ({
   id: 'GROUP',
+  kind: 'country',
   slug: everywhere('group'),
   name: everywhere('Group'),
   description: everywhere('A group'),

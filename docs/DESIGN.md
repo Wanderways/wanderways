@@ -2,7 +2,7 @@
 
 Fichier Figma : https://www.figma.com/design/e4CvCKWCVwQpbWYfnyG4O4/WanderWays (designer : Chloé Bidet).
 
-> **Quota** : le plan Figma gratuit limite fortement les appels MCP (atteint le 2026-12-22 après une quinzaine d'appels). Pars des identifiants ci-dessous, sans réexplorer le fichier, et ne demande qu'un écran à la fois.
+> **Accès** : le plugin `figma-local` pilote le fichier ouvert dans le Chrome d'Arno, sans quota. La page `Maquettes` ne se charge que si l'onglet Figma est au premier plan. À défaut, le MCP Figma officiel est limité par le plan gratuit (atteint le 2026-12-22 après une quinzaine d'appels) : pars des identifiants ci-dessous et ne demande qu'un écran à la fois.
 
 ## Où regarder
 
@@ -39,12 +39,13 @@ Faite le 2026-12-23 (#69) : le panneau de jeu d'une nouvelle maquette, et les é
 | Résultats en panneau latéral | | 1819:40790 |
 | Défaite | 1819:41126 | 1819:41442 |
 | Victoire | 1819:41285 | 1819:41553 |
+| Cartes | 1883:28436 | 1883:29039 |
 
 - La défaite et la victoire ont la même disposition : un large panneau translucide (`#263D59` à 79 %, flou de 20 px) à bordure en dégradé jaune-rose, au centre. Décision d'Arno : le panneau de défaite à droite, dans la maquette V3, était une erreur.
 - Ces panneaux sont le seul effet de verre du site : les menus restent en fond uni.
 - Couleurs du jeu : panneau `#2E4A6B` à 55 %, progression `#76CEFF`, minuteur `#FCC82C` puis orange (`#FF8A65`) sur les 30 derniers pourcents, score vert `#6FD893` à la victoire et orange à la défaite.
 - Polices : Outfit (toutes les graisses) pour les titres, le panneau de jeu et la liste ; Roboto pour le reste.
-- Prochain écran à dessiner en V7 : la page Cartes, d'après la disposition de `Choix de la carte` en V3 (1807:19999, mobile 1807:21559), voir #74.
+- Page Cartes (#74), d'après `Choix de la carte` en V3 (1807:19999, mobile 1807:21559) : une tuile par lieu, qui mène à la page du groupe, rangée dans « Monde et continents » ou « Pays ». Une seule photo par tuile, estompée vers le bas, le nom dessous. Le Monde prend deux colonnes. Sur mobile, chaque section défile sur le côté. Sans favoris (#35), recherche ni filtres (#32), ni tuiles « pas disponible ».
 
 ## Écrans de référence
 
@@ -61,7 +62,7 @@ Faite le 2026-12-23 (#69) : le panneau de jeu d'une nouvelle maquette, et les é
 
 Les écrans de fin montrent un message, deux boutons (dont rejouer) et un tableau : nom, taux de connaissance des joueurs, trouvé ou non.
 
-**Sans maquette** : la page Cartes et ses filtres (#74 reprendra la disposition V3). Le quizz n'a pas été repéré.
+**Sans maquette V7** : la recherche et les filtres de la page Cartes. Le quizz n'a pas été repéré.
 
 ### Identifiants dans Figma
 

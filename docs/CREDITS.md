@@ -21,6 +21,7 @@ Les noms des photos viennent des fichiers sources (`apps/web/src/assets/thumbnai
 
 ## À savoir
 
+- Les tuiles de la page Cartes (`apps/web/src/assets/map-groups`) sont des recadrages de trois photos déjà créditées : Dan Wilding (France), David Edelstein (Japon), Tom Page (Monde, CC BY-SA 2.0).
 - La page « Sources et crédits » du site affiche tout cela. Un nouveau visuel s'y ajoute (`apps/web/src/app/core/credits/credits.ts`, ou `credits.json` pour un drapeau).
 - Hiroshima : le fichier du drapeau n'indique aucune licence, on montre l'emblème seul, qui est du domaine public. Haute-Savoie : drapeau de la Savoie. Guadeloupe, Guyane et La Réunion : drapeau français.
 - Les vignettes des capitales sont des montages de photos de Wikimedia Commons, partagés en CC BY-SA 4.0. Les photos d'origine sont dans `apps/web/src/assets/thumbnails/source`.

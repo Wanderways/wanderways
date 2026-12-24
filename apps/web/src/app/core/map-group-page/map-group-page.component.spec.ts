@@ -15,7 +15,7 @@ const summary = (id: string, slug: string, name: string, source: string): MapSum
 });
 
 const japan: ExportedMapGroup = {
-  id: 'JAPAN', slug: 'japan', slugs: { en: 'japan' }, name: 'Japan', description: 'The 47 prefectures of Japan.', flag: 'JP',
+  id: 'JAPAN', kind: 'country', slug: 'japan', slugs: { en: 'japan' }, name: 'Japan', description: 'The 47 prefectures of Japan.', flag: 'JP',
   maps: [
     summary('JAPAN_PREFECTURES', 'japan-prefectures', 'Prefectures', 'Statistics Bureau'),
     summary('JAPAN_PREFECTURES_CAPITAL', 'japan-prefecture-capitals', 'Capitals', 'Wikipedia')

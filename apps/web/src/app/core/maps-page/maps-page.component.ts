@@ -1,12 +1,19 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { ExportedMapGroup, MapSummary } from '@wanderways/geo-data';
+import { ExportedMapGroup } from '@wanderways/geo-data';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 import { mapLink } from 'src/app/shared/addresses/addresses';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
-import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
 
+interface MapsSection {
+  title: string;
+  text: string;
+  groups: ExportedMapGroup[];
+}
+
+/** The places to learn, each leading to its maps. */
 @Component({
   selector: 'app-maps-page',
   templateUrl: './maps-page.component.html',
@@ -15,8 +22,20 @@ import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
   standalone: false
 })
 export class MapsPageComponent {
-  groups$: Observable<ExportedMapGroup[]> = this.mapCatalogService.getGroups$();
-  maps$: Observable<MapSummary[]> = this.mapCatalogService.getMaps$();
+  readonly sections$: Observable<MapsSection[]> = this.mapCatalogService.getGroups$().pipe(
+    map(groups => [
+      {
+        title: $localize`:@@maps-world:World and continents`,
+        text: $localize`:@@maps-world-text:Learn the countries and their capitals`,
+        groups: groups.filter(({ kind }) => kind !== 'country')
+      },
+      {
+        title: $localize`:@@maps-countries:Countries`,
+        text: $localize`:@@maps-countries-text:Learn what each country is made of, such as its departments or prefectures`,
+        groups: groups.filter(({ kind }) => kind === 'country')
+      }
+    ])
+  );
 
   constructor(private mapCatalogService: MapCatalogService, pageMeta: PageMetaService) {
     pageMeta.describe({
@@ -29,9 +48,5 @@ export class MapsPageComponent {
   /** Groups and maps share the same section of the site. */
   linkTo(group: ExportedMapGroup): string[] {
     return mapLink(group.slug);
-  }
-
-  flagOf(group: ExportedMapGroup): string {
-    return groupFlagUrl(group.flag);
   }
 }
