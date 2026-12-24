@@ -26,3 +26,10 @@ test('on a phone, only the sections scroll sideways', async ({ page }) => {
   expect(await countries.evaluate(list => list.scrollWidth > list.clientWidth)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('the continents are announced, without a link', async ({ page }) => {
+  await page.goto('/fr/cartes');
+  const upcoming = page.getByRole('listitem').filter({ hasText: 'Pas encore disponible' });
+  await expect(upcoming.locator('.name')).toHaveText(['Afrique', 'Amériques', 'Asie', 'Europe', 'Océanie']);
+  await expect(upcoming.getByRole('link')).toHaveCount(0);
+});

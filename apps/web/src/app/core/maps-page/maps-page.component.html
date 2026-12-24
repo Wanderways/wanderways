@@ -8,8 +8,17 @@
         <li [class.wide]="group.kind === 'world'">
           <a [routerLink]="linkTo(group)">
             <img [src]="'/assets/map-groups/' + group.id + '.webp'" alt="">
-            <span>{{ group.name }}</span>
+            <span class="name">{{ group.name }}</span>
           </a>
+        </li>
+      }
+      @for (place of section.upcoming; track place.id) {
+        <li class="upcoming">
+          <div class="picture">
+            <img [src]="'/assets/map-groups/' + place.id + '.webp'" alt="">
+            <span i18n="@@not-available-yet">Not available yet</span>
+          </div>
+          <span class="name">{{ place.name }}</span>
         </li>
       }
     </ul>
