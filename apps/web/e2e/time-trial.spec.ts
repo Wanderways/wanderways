@@ -57,6 +57,26 @@ test('the list shows the last territory found', async ({ page }) => {
   })).toBe(true);
 });
 
+for (const [device, viewport] of [['computer', { width: 1512, height: 982 }], ['laptop', { width: 1200, height: 800 }], ['phone', { width: 360, height: 640 }]] as const) {
+  test(`the card of a territory on a ${device} hides neither the field nor the buttons, and goes away`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(DEPARTMENTS);
+    const before = await field(page).boundingBox();
+    await enter(page, 'lozere');
+
+    const card = page.locator('app-found-territory');
+    await expect(card).toContainText('Mende');
+    await expect(field(page)).toBeFocused();
+    expect(await field(page).boundingBox()).toEqual(before);
+    const [cardBox, buttons] = [(await card.boundingBox())!, (await page.locator('#map-control-container').boundingBox())!];
+    expect(cardBox.y + cardBox.height).toBeLessThan(before!.y);
+    expect(buttons.y + buttons.height <= cardBox.y || buttons.x >= cardBox.x + cardBox.width).toBe(true);
+
+    await page.mouse.move(0, 0);
+    await expect(card).toBeHidden({ timeout: 8000 });
+  });
+}
+
 test('running out of time', async ({ page }) => {
   await page.clock.install();
   await page.goto(DEPARTMENTS);
@@ -69,9 +89,9 @@ test('running out of time', async ({ page }) => {
   await expect(endScreen(page)).toContainText('10:06');
 });
 
-for (const [language, address, answer] of [
-  ['en', 'maps/world-countries-un', 'Name'], ['fr', 'cartes/pays-du-monde-onu', 'Nom'], ['de', 'karten/laender-der-welt-un', 'Name'],
-  ['es', 'mapas/paises-del-mundo-onu', 'Nombre'], ['pt', 'mapas/paises-do-mundo-onu', 'Nome']
+for (const [language, address] of [
+  ['en', 'maps/world-countries-un'], ['fr', 'cartes/pays-du-monde-onu'], ['de', 'karten/laender-der-welt-un'],
+  ['es', 'mapas/paises-del-mundo-onu'], ['pt', 'mapas/paises-do-mundo-onu']
 ]) {
   test(`finding a country in ${language}`, async ({ page, request }) => {
     const { territories } = await (await request.get(`/assets/geo-data/${language}/maps/${address.split('/')[1]}.json`)).json();
@@ -79,7 +99,7 @@ for (const [language, address, answer] of [
 
     await page.goto(`/${language}/${address}`);
     await page.getByRole('textbox').pressSequentially(country.answers[0]);
-    await expect(page.locator('.consultation')).toContainText(answer);
-    await expect(page.locator('.consultation')).toContainText(country.name);
+    await expect(page.locator('app-found-territory')).toContainText(country.name);
+    await expect(page.locator('app-found-territory')).toContainText(country.capital);
   });
 }

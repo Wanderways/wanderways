@@ -18,6 +18,8 @@ export class MapGenericComponent implements OnChanges {
   @Input() outline = "";
   @Input() territories: readonly ExportedTerritory[] = [];
   @Input() visibleBorder = true;
+  /** Describes the selected territory in a corner of the map. */
+  @Input() showDetails = true;
 
   /** In game, territories reveal nothing until they are found, or missed at the end. */
   @Input() inGame = false;

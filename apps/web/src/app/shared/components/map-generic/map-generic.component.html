@@ -46,7 +46,7 @@
 } @else {
   <div id="loading"></div>
 }
-@if (selected) {
+@if (selected && showDetails) {
   <div class="consultation {{consultationSide}}" (mouseenter)="mouseEnterConsultation()">
     <div class="label" i18n="@@name">Name</div>
     <div class="value">{{ selected.name }}</div>

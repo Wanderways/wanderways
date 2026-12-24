@@ -1,0 +1,12 @@
+@if (flag) {
+  <img class="flag" [src]="flag" alt="" (error)="flag = undefined">
+}
+<p>
+  <strong>{{ answer }}</strong>
+  @if (other) {
+    <span>{{ other }}</span>
+  }
+</p>
+<button type="button" (click)="closed.emit()" i18n-aria-label="@@close" aria-label="Close">
+  <img src="/assets/icons/close.svg" alt="">
+</button>

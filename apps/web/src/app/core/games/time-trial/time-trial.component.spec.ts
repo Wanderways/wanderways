@@ -9,6 +9,7 @@ import { of } from 'rxjs';
 import { ComponentsModule } from 'src/app/shared/components/components.module';
 import { SnackbarService } from 'src/app/shared/services/snackbar.service';
 import { EndScreenComponent } from './end-screen/end-screen.component';
+import { FoundTerritoryComponent } from './found-territory/found-territory.component';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { TimeTrialComponent } from './time-trial.component';
 import { provideHttpClient, withXhr } from '@angular/common/http';
@@ -44,7 +45,7 @@ describe('TimeTrialComponent', () => {
     vi.useFakeTimers();
     snackbar.addMessage.mockClear();
     TestBed.configureTestingModule({
-      declarations: [TimeTrialComponent, GiveUpDialogComponent, EndScreenComponent],
+      declarations: [TimeTrialComponent, GiveUpDialogComponent, EndScreenComponent, FoundTerritoryComponent],
       imports: [ComponentsModule, MatDialogModule, NoopAnimationsModule],
       providers: [
         { provide: SnackbarService, useValue: snackbar },
@@ -89,6 +90,8 @@ describe('TimeTrialComponent', () => {
     fixture.detectChanges();
   };
 
+  const card = () => page.querySelector('app-found-territory');
+
   const timer = () => page.querySelector('app-timer span')!.textContent;
 
   it('should start the timer at the first letter', () => {
@@ -128,8 +131,51 @@ describe('TimeTrialComponent', () => {
     enter('loire');
     page.querySelector('path#FR-45')!.dispatchEvent(new Event('click'));
     fixture.detectChanges();
-    expect(page.querySelector('.consultation .value')!.textContent).toBe('Loire');
+    expect(card()!.textContent).toContain('Loire');
+    expect(card()!.textContent).not.toContain('Loiret');
+    expect(page.querySelector('.consultation')).toBeNull();
     discardPeriodicTasks();
+  });
+
+  describe('the card of a territory', () => {
+    const wait = (ms: number) => {
+      tick(ms);
+      fixture.detectChanges();
+    };
+
+    beforeEach(() => {
+      load();
+      enter('loire');
+    });
+
+    it('should go away by itself, and leave the territory selected', () => {
+      wait(4900);
+      expect(card()).not.toBeNull();
+      wait(200);
+      expect(card()).toBeNull();
+      expect(page.querySelector('path#FR-42')!.classList).toContain('selected');
+    });
+
+    it('should come back when the same territory is chosen again', () => {
+      wait(5100);
+      page.querySelector('path#FR-42')!.dispatchEvent(new Event('click'));
+      fixture.detectChanges();
+      expect(card()).not.toBeNull();
+    });
+
+    it('should stay under the pointer', () => {
+      card()!.dispatchEvent(new Event('mouseenter'));
+      wait(6000);
+      expect(card()).not.toBeNull();
+      card()!.dispatchEvent(new Event('mouseleave'));
+      wait(5100);
+      expect(card()).toBeNull();
+    });
+
+    it('should close at once with its button', () => {
+      click('app-found-territory button');
+      expect(card()).toBeNull();
+    });
   });
 
   it('should close the field once the time is over', () => {

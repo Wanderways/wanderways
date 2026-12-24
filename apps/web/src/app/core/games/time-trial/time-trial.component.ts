@@ -17,6 +17,8 @@ import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { windowWidth } from 'src/app/shared/utils/window-width';
 
 const BLINK_MS = 1200;
+/** Long enough to read two names, without hiding the map for long. */
+const DETAILS_MS = 5000;
 
 @Component({
   selector: 'app-time-trial',
@@ -35,6 +37,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
 
   map?: ExportedMap;
   selected?: ExportedTerritory;
+  /** The territory described above the field, for a few seconds. */
+  details?: ExportedTerritory;
   blinking: readonly string[] = [];
   /** Filled once the game is over. */
   missed: readonly string[] = [];
@@ -44,6 +48,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   private field?: HTMLInputElement;
   private readonly subscriptions = new Subscription();
   private blinkTimeout?: number;
+  private detailsTimeout?: number;
 
   constructor(
     readonly timeTrial: TimeTrialService,
@@ -69,6 +74,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
     clearTimeout(this.blinkTimeout);
+    clearTimeout(this.detailsTimeout);
     this.headerDisplayService.setPosition("sticky");
   }
 
@@ -96,7 +102,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     field.value = "";
     const territory = this.map?.territories.find(({ id }) => id === reaction.territoryIds[0]);
     if (reaction.type === 'found') {
-      this.selected = territory;
+      this.select(territory);
     } else {
       this.blink(reaction.territoryIds);
       this.snackbarService.addMessage({
@@ -105,6 +111,29 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
         options: { duration: 1500, verticalPosition: 'top' }
       });
     }
+  }
+
+  /** Found just now, or chosen on the map or in the list. */
+  select(territory: ExportedTerritory | undefined) {
+    this.selected = territory;
+    this.details = territory;
+    this.hideDetailsLater();
+  }
+
+  /** The territory stays selected on the map and in the list. */
+  hideDetails() {
+    clearTimeout(this.detailsTimeout);
+    this.details = undefined;
+  }
+
+  hideDetailsLater() {
+    clearTimeout(this.detailsTimeout);
+    this.detailsTimeout = window.setTimeout(() => this.details = undefined, DETAILS_MS);
+  }
+
+  /** The card stays while the pointer is over it. */
+  keepDetails() {
+    clearTimeout(this.detailsTimeout);
   }
 
   onGiveUp() {
@@ -138,6 +167,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     const territories = this.map?.territories ?? [];
     this.missed = territories.map(({ id }) => id).filter(id => !game.found.includes(id));
     this.displaySideMenu = false;
+    this.hideDetails();
     this.dialog.open<EndScreenComponent, FinishedGame, EndScreenChoice>(EndScreenComponent, {
       data: { game, territories },
       ariaLabelledBy: 'end-screen-title',
@@ -157,6 +187,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.pageMeta.describe({ section: 'maps', title: loaded.name, description: describeGame(loaded), slugs: loaded.slugs, mapId: loaded.id });
     this.map = loaded;
     this.selected = undefined;
+    this.hideDetails();
     this.missed = [];
     this.timeTrial.start(loaded.territories);
   }
