@@ -28,7 +28,7 @@ test('every address of the sitemap leads to a page', async ({ request }) => {
 
 test('the description follows the page in the browser', async ({ page }) => {
   await page.goto('/en/maps');
-  await page.getByRole('navigation', { name: 'Maps by place' }).getByRole('link', { name: 'Japan' }).click();
+  await page.getByRole('link', { name: 'Japan' }).click();
 
   await expect(page).toHaveTitle('Japan · Wanderways');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${ORIGIN}/en/maps/japan`);

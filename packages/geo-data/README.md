@@ -4,7 +4,7 @@ Source of truth for the maps and territories of the game.
 
 - `data/territories/*.yaml`: places, with their accepted spellings in each language, the first one being displayed
 - `data/maps/*.yaml`: the maps. A map lists its territories with its `sources`, or reuses those of another map with `territoriesFrom`
-- `data/map-groups.yaml`: the groups of maps about the same place, such as France, each with its page on the site
+- `data/map-groups.yaml`: the groups of maps about the same place, such as France, each with its page on the site; its `kind` (`world`, `continent` or `country`) places it on the maps page
 - `data/tags.yaml`: map filters
 - `outlines/`: map outlines, generated from `outlines/source/*.svg` with `npm run outlines`
   - France and Japan are drawn from open data (IGN Admin Express, Natural Earth) with `npm run outlines:draw`

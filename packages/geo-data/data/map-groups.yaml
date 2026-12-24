@@ -1,6 +1,8 @@
 # Map groups: the maps about the same place, presented together on one page.
 # `flag` is the id of the territory whose flag represents the group; without one, a globe is shown.
+# `kind` places the group on the maps page: the world and its continents, or the countries.
 - id: FRANCE
+  kind: country
   flag: FR
   slug:
     fr: france
@@ -21,6 +23,7 @@
     es: Los 101 departamentos de Francia, metropolitanos y de ultramar, y sus sedes.
     pt: Os 101 departamentos da França, metropolitanos e ultramarinos, e as suas sedes.
 - id: JAPAN
+  kind: country
   flag: JP
   slug:
     fr: japon
@@ -41,6 +44,7 @@
     es: Las 47 prefecturas de Japón y sus capitales.
     pt: As 47 prefeituras do Japão e as suas capitais.
 - id: WORLD
+  kind: world
   slug:
     fr: monde
     en: world

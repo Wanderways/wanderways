@@ -57,6 +57,7 @@ export const mapSchema = z.union([
 export const mapGroupSchema = z
   .object({
     id: z.string().regex(/^[A-Z0-9_]+$/),
+    kind: z.enum(['world', 'continent', 'country']),
     /** Its address on the site, among those of the maps. Never change a published one. */
     slug: perLanguage(slug),
     name: translation,

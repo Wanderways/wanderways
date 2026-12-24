@@ -37,6 +37,8 @@ export interface ExportedMap extends MapSummary {
 /** The maps about the same place, presented together on one page. */
 export interface ExportedMapGroup {
   id: string;
+  /** What the place is. */
+  kind: 'world' | 'continent' | 'country';
   /** Last part of the address of the group, in the language of the file. */
   slug: string;
   /** The slug of the group in each language. */

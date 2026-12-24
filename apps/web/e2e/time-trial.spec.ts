@@ -16,8 +16,8 @@ test('from the home page to victory', async ({ page, request }) => {
 
   await page.goto('/fr/');
   await page.getByText('Cartes', { exact: true }).click();
-  const departments = page.getByText('Départements français', { exact: true });
-  await page.getByRole('article').filter({ has: departments }).getByText('Jouer').click();
+  await page.getByRole('link', { name: 'France' }).click();
+  await page.getByRole('link', { name: 'Contre-la-montre' }).click();
   await expect(field(page)).toBeFocused();
   for (const { answers } of territories) await enter(page, answers[0]);
 

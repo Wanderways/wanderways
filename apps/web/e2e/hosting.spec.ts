@@ -36,7 +36,8 @@ test('an unknown map leads to the list of maps', async ({ page }) => {
 
 test('changing the language keeps the map', async ({ page }) => {
   await page.goto('/fr/cartes');
-  await page.getByRole('article').filter({ has: page.getByText('Préfectures du Japon', { exact: true }) }).getByText('Jouer').click();
+  await page.getByRole('link', { name: 'Japon' }).click();
+  await page.getByRole('link', { name: 'Contre-la-montre' }).click();
   await expect(page).toHaveURL(/\/fr\/cartes\/prefectures-japon$/);
 
   await page.locator('app-language-selector button[aria-expanded]').click();

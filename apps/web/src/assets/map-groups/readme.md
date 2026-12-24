@@ -1,0 +1,9 @@
+# Pictures of the map groups
+
+One WEBP per group, named by its id, shown on the maps page: 720x388px, or 1456x388px for the world, whose tile is twice as wide. Each is a crop of a single photo from `../thumbnails/source`:
+
+- `FRANCE`: Dan Wilding, Mont-Saint-Michel
+- `JAPAN`: David Edelstein, Mount Fuji
+- `WORLD`: Tom Page, flags of the United Nations (CC BY-SA 2.0), cropped from the full-size photo on Wikimedia Commons
+
+A new photo is credited in `src/app/core/credits/credits.ts`.

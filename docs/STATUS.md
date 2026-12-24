@@ -2,11 +2,11 @@
 
 > À mettre à jour à chaque fin de session.
 
-## En bref (23 décembre 2026)
+## En bref (24 décembre 2026)
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Prochaines pistes : les cartes des continents (#75 à #80, la donnée d'abord), la page Cartes au style V3 (#74), les versions automatiques (#73).
+Prochaine piste : les cartes des continents (#75 à #80, la donnée d'abord). Un continent s'ajoute à la page Cartes avec `kind: continent` dans `map-groups.yaml` et une photo dans `apps/web/src/assets/map-groups`.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -125,3 +125,6 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-23** : style V7 (#72, #69). Panneau de jeu d'après la nouvelle maquette (colonne bleu nuit, score et minuteur), écrans de fin au style V3 (panneau translucide à bordure en dégradé). Arno a tranché : la défaite a la même disposition que la victoire, le panneau à droite de la maquette V3 était une erreur. Police Outfit variable. Libellé « Masquer les résultats » traduit par l'agent, à relire.
 - **2026-12-23** : Figma : section V7 en haut de `Maquettes`, planche 12 de la présentation, planche 02 à sept versions, couleur du panneau de jeu mise à jour sur la planche 11. Détail dans `DESIGN.md`.
 - **2026-12-23** : nouveaux tickets. Versions automatiques d'après les conventional commits, avec un outil npm (#73, décidé par Arno ; reste le choix de l'outil). Page Cartes au style V3, validée par Arno (#74). Milestone « Continent maps » : choix des pays et tracés (#75), puis un ticket par continent (#76 à #80).
+- **2026-12-24** : descriptions des pages et libellé « Masquer les résultats » validés par Arno. Le domaine (#26) est encore repoussé.
+- **2026-12-24** : versions automatiques avec semantic-release (#73, pull request #82), détail dans `adr/0007-versions-automatiques.md`.
+- **2026-12-24** : page Cartes au style V3 (#74), maquettes ajoutées à la section V7 de Figma. Elle ne liste plus chaque carte, seulement les lieux : les cartes se choisissent sur la page du groupe. Textes des deux sections écrits par l'agent dans les 5 langues, à relire.
