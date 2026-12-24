@@ -50,11 +50,18 @@ mat-select {
 }
 
 
-.mat-snack-bar-container {
-  background-color: var(--light-background) !important;
+// The site has no Material theme: without these colours, the message would have no background.
+.mat-mdc-snack-bar-container {
+  --mat-snack-bar-container-color: #2a4563;
+  --mat-snack-bar-container-shape: 8px;
+  --mat-snack-bar-supporting-text-color: #ffffff;
+  --mat-snack-bar-supporting-text-font: 'Outfit', sans-serif;
+  --mat-snack-bar-supporting-text-size: 1rem;
+  --mat-snack-bar-supporting-text-weight: 400;
+  --mat-snack-bar-supporting-text-line-height: 1.25rem;
 
-  &.error {
-    background-color: var(--map-land-error) !important;
+  .mat-mdc-snackbar-surface {
+    border: 1px solid #ffffff24;
   }
 }
 
