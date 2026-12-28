@@ -59,6 +59,14 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   }
 }
 
+// The page is written in advance for a computer: on a phone, these must take no room until the site starts.
+.panel > .results,
+.map-tile > app-leave-button {
+  @media screen and (max-width: $large-screen - 1px) {
+    display: none;
+  }
+}
+
 // The items of these two blocks are laid out together in the card.
 .title-tile,
 .progress-tile {

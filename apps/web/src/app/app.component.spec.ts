@@ -71,6 +71,11 @@ describe('AppComponent', () => {
     await router.navigateByUrl('/maps');
     fixture.detectChanges();
     expect(overPage()).toBe(false);
+    await router.navigateByUrl('/game');
+    fixture.detectChanges();
+    await router.navigateByUrl('/group');
+    fixture.detectChanges();
+    expect(overPage()).toBe(true);
   });
 
   it('should render the router outlet', () => {
