@@ -4,7 +4,7 @@
     (click)="displaySideMenuEvent()"></button>
 }
 @if (displaySideMenu!==undefined) {
-  <div id="side-menu-container" class="{{direction}} slide-sidemenu-{{displaySideMenu ? 'show':'hide' }}">
+  <div id="side-menu-container" class="{{direction}} slide-sidemenu-{{displaySideMenu ? 'show':'hide' }}" [class.toggled]="toggled">
     <ng-content></ng-content>
   </div>
 }
