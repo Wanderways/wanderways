@@ -25,7 +25,7 @@ const toleranceOf = (outline: string, id: string) => (outline === 'world-country
 const ringsOf = (path: string): Point[][] =>
   path.split('M').slice(1).map((ring) => ring.replace('Z', '').split('L').map((point) => point.split(',').map(Number) as Point));
 
-/** Much faster than a distance, for the tests that try many points. */
+/** Much faster than a distance, for the tests that try many points. A point on a border may be on either side. */
 function isInside([x, y]: Point, rings: Point[][]): boolean {
   let inside = false;
   for (const ring of rings) {
