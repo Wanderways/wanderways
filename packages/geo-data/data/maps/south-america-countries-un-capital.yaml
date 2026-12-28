@@ -1,0 +1,24 @@
+id: SOUTH_AMERICA_COUNTRIES_UN_CAPITAL
+group: SOUTH_AMERICA
+answer: capital
+outline: south-america-un
+slug:
+  fr: capitales-d-amerique-du-sud-onu
+  en: capitals-of-south-america-un
+  de: hauptstaedte-suedamerikas-un
+  es: capitales-de-america-del-sur-onu
+  pt: capitais-da-america-do-sul-onu
+name:
+  fr: Capitales d'Amérique du Sud - ONU
+  en: Capitals of South America - UN
+  de: Hauptstädte Südamerikas - UN
+  es: Capitales de América del Sur - ONU
+  pt: Capitais da América do Sul - ONU
+description:
+  fr: Les capitales des 12 États membres de l'ONU situés en Amérique du Sud
+  en: The capitals of the 12 UN member states in South America
+  de: Die Hauptstädte der 12 UN-Mitgliedstaaten in Südamerika
+  es: Las capitales de los 12 Estados miembros de la ONU situados en América del Sur
+  pt: As capitais dos 12 Estados-membros da ONU situados na América do Sul
+tags: [SOUTH_AMERICA, CITIES]
+territoriesFrom: SOUTH_AMERICA_COUNTRIES_UN

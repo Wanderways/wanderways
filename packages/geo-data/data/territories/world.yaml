@@ -164,7 +164,7 @@
     en: [Argentina]
     de: [Argentinien]
     es: [Argentina]
-    pt: [República Argentina, Argentina]
+    pt: [Argentina, República Argentina]
   capital:
     fr: [Buenos Aires]
     en: [Buenos Aires]
@@ -708,7 +708,7 @@
     en: [Chile]
     de: [Chile]
     es: [Chile]
-    pt: [República do Chile, Chile]
+    pt: [Chile, República do Chile]
   capital:
     fr: [Santiago, Santiago du Chili]
     en: [Santiago, Santiago de Chile]
@@ -772,7 +772,7 @@
     en: [Colombia]
     de: [Kolumbien]
     es: [Colombia]
-    pt: [República da Colômbia, Colômbia]
+    pt: [Colômbia, República da Colômbia]
   capital:
     fr: [Bogota]
     en: [Bogotá]
@@ -1028,7 +1028,7 @@
     en: [Ecuador]
     de: [Ecuador]
     es: [Ecuador]
-    pt: [República do Equador, Equador]
+    pt: [Equador, República do Equador]
   capital:
     fr: [Quito]
     en: [Quito]
@@ -1524,7 +1524,7 @@
     en: [Guyana]
     de: [Guyana]
     es: [Guyana]
-    pt: [Guyana, República Cooperativa da Guiana, Guiana]
+    pt: [Guiana, Guyana, República Cooperativa da Guiana]
   capital:
     fr: [Georgetown]
     en: [Georgetown]
@@ -2788,10 +2788,10 @@
     en: [Paraguay]
     de: [Paraguay]
     es: [Paraguay]
-    pt: [República do Paraguai, Paraguai]
+    pt: [Paraguai, República do Paraguai]
   capital:
     fr: [Asuncion]
-    en: [Asuncion]
+    en: [Asunción, Asuncion]
     de: [Asunción]
     es: [Asunción]
     pt: [Assunção]
@@ -2804,7 +2804,7 @@
     en: [Peru]
     de: [Peru]
     es: [Perú]
-    pt: [República do Peru, Peru]
+    pt: [Peru, República do Peru]
   capital:
     fr: [Lima]
     en: [Lima]
@@ -3412,7 +3412,7 @@
     en: [Suriname]
     de: [Suriname]
     es: [Surinam]
-    pt: [República do Suriname, Suriname]
+    pt: [Suriname, República do Suriname]
   capital:
     fr: [Paramaribo]
     en: [Paramaribo]
@@ -3812,13 +3812,13 @@
     en: [Uruguay]
     de: [Uruguay]
     es: [Uruguay]
-    pt: [República Oriental do Uruguai, Uruguai]
+    pt: [Uruguai, República Oriental do Uruguai]
   capital:
     fr: [Montevideo]
     en: [Montevideo]
     de: [Montevideo]
     es: [Montevideo]
-    pt: [Montevidéu]
+    pt: [Montevideu, Montevidéu]
   parent: SOUTH_AMERICA
   numericCode: '858'
 
@@ -3856,11 +3856,11 @@
 
 - id: VE
   name:
-    fr: [Vénézuéla, Venezuela]
+    fr: [Venezuela, Vénézuéla]
     en: [Venezuela, Bolivarian Republic of Venezuela]
     de: [Venezuela, Bolivarische Republik Venezuela]
     es: [Venezuela, República Bolivariana de Venezuela]
-    pt: [República Bolivariana da Venezuela, Venezuela]
+    pt: [Venezuela, República Bolivariana da Venezuela]
   capital:
     fr: [Caracas]
     en: [Caracas]

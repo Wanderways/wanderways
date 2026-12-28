@@ -2,11 +2,11 @@
 
 > À mettre à jour à chaque fin de session.
 
-## En bref (24 décembre 2026)
+## En bref (28 décembre 2026)
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Prochaine piste : les cartes des continents (#75 à #80), cadrées dans `adr/0008-cartes-des-continents.md`. D'abord le socle (#75), puis un continent par pull request : Europe, Afrique, Amérique du Sud, Asie, Amérique du Nord, Océanie. L'Europe et la carte ONU du monde (#84) sont faites. Quand un continent est prêt, l'ajouter à `map-groups.yaml` avec `kind: continent` et le retirer de `apps/web/src/app/shared/utils/upcoming-places.ts`.
+Prochaine piste : les cartes des continents (#75 à #80), cadrées dans `adr/0008-cartes-des-continents.md`. D'abord le socle (#75), puis un continent par pull request : Europe, Afrique, Amérique du Sud, Asie, Amérique du Nord, Océanie. L'Europe, l'Afrique, l'Amérique du Sud et la carte ONU du monde (#84) sont faites. Quand un continent est prêt, l'ajouter à `map-groups.yaml` avec `kind: continent` et le retirer de `apps/web/src/app/shared/utils/upcoming-places.ts`.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -14,7 +14,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 - `npm ci` et le build des 5 langues, avec Node 24 et Angular 22.
 - Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, confirmation avant de quitter la page.
-- Les données (`packages/geo-data`) : 14 cartes et 427 territoires valides, un JSON par carte et par langue.
+- Les données (`packages/geo-data`) : 18 cartes et 427 territoires valides, un JSON par carte et par langue.
 - La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome.
 
 ## Ce qui est cassé
@@ -138,3 +138,7 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-28** : version 0.8.1 en ligne (continents selon M49, #101). Première carte de continent, l'Europe : pays et capitales selon l'ONU (#79), tracé par `npm run outlines:continents`, page avec l'explication du classement et l'avertissement, aussi dans « En savoir plus ». Textes et noms écrits par l'agent dans les 5 langues, à relire. Pour ajouter un continent : une entrée dans `packages/geo-data/scripts/draw-continents.mjs`, deux cartes, un groupe avec sa `note`, les images et les crédits.
 - **2026-12-28** : version 0.9.0 en ligne (Europe, #102). Cartes ONU du monde (#84) : 50 territoires se colorent avec leur pays, 5 restent neutres, avec leurs sources ; note et avertissement sur la page Monde ; les deux parties de Saint-Martin sont cliquables. L'avertissement n'est pas affiché pendant une partie. Note écrite par l'agent dans les 5 langues, à relire.
 - **2026-12-28** : version 0.10.0 en ligne (cartes ONU du monde, #103). Nouvelle façon de travailler : lots autonomes avec deux juges, `main` protégée (ADR 0009). Traductions : Arno ne les relit plus, `judge-spec` s'en charge. **Lot 1** : marque des capitales (#85) sur l'Europe, la France et le Japon, puis l'Afrique (#76), puis l'Amérique du Sud (#77). Le monde suivra, avec un tracé refait.
+- **2026-12-28** : lot 1. Marque des capitales (#105, version 0.11.0), Afrique (#106) et Amérique du Sud (#77, première moitié), avec deux juges par pull request.
+  - Une marque par ville du nom affiché : deux au Bénin, au Burundi ou aux Pays-Bas. Les cartes du monde n'en ont pas encore : leur tracé est à refaire.
+  - Zones disputées : `draw-continents.mjs` suit le serveur de cartes de l'ONU. Ilemi avec le Soudan du Sud, l'Essequibo et le haut Courantyne avec le Guyana ; Abyei, Halaib, Bir Tawil et le champ de glace de Patagonie sont neutres.
+  - Guinée équatoriale : la capitale est Ciudad de la Paz depuis le décret de janvier 2026, Malabo reste accepté. En portugais, les pays d'Afrique et d'Amérique du Sud s'affichent sous leur nom courant ; les autres restent à revoir avec leur continent.

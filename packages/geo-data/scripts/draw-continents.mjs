@@ -31,7 +31,8 @@ const SMALLEST_ISLAND = 0.3;
 /**
  * Disputed areas that the `iso` variant leaves out or gives to one side, and whom to draw them with.
  * Unless said otherwise, from the UN map (BNDA and BNDL layers): https://geoservices.un.org/arcgis/rest/services/ClearMap_WebTopo/MapServer
- * An area given to `null` is neutral: the UN map surrounds it with an administrative line, not with an international border.
+ * An area given to `null` is neutral. The UN map keeps Abyei apart; it colours the others with one country, but behind
+ * an administrative line instead of an international border.
  */
 const DISPUTED = {
   // UN General Assembly, resolution 68/262, Territorial integrity of Ukraine: https://undocs.org/A/RES/68/262
@@ -42,7 +43,11 @@ const DISPUTED = {
   'Bir Tawil': null, // Between Egypt and Sudan, claimed by neither
   'Halayib Triangle': null, // Egypt and Sudan
   'Ilemi Triangle': 'SS',
-  'Ilemi Triange': 'SS' // Misspelt in Natural Earth: its other side
+  'Ilemi Triange': 'SS', // Misspelt in Natural Earth: its other side
+  'West of Essequibo River': 'GY',
+  'Courantyne Headwaters': 'GY',
+  'Lawa Headwaters': 'SR',
+  'Southern Patagonian Ice Field': null // Argentina and Chile: a border not agreed yet, that Natural Earth does not draw
 };
 
 const CONTINENTS = [
@@ -65,6 +70,15 @@ const CONTINENTS = [
     around: [-70, -70, 105, 75],
     frame: [-4750000, -4350000, 4750000, 4150000],
     attached: { IO: 'MU' }
+  },
+  {
+    file: 'south-america-un.svg',
+    map: 'south-america-countries-un',
+    projection: '+proj=laea +lat_0=-20 +lon_0=-60',
+    around: [-130, -80, 10, 40],
+    // From the Galápagos, part of Ecuador, to South Georgia
+    frame: [-3750000, -4200000, 2950000, 3850000],
+    attached: {}
   }
 ];
 

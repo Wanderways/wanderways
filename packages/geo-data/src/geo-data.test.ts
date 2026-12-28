@@ -35,6 +35,8 @@ describe('published data', () => {
       JAPAN_PREFECTURES_CAPITAL: 47,
       JAPAN_REGIONS: 9,
       JAPAN_REGIONS_CAPITAL: 9,
+      SOUTH_AMERICA_COUNTRIES_UN: 12,
+      SOUTH_AMERICA_COUNTRIES_UN_CAPITAL: 12,
       WORLD_COUNTRIES_ISO3166: 250,
       WORLD_COUNTRIES_ISO3166_CAPITAL: 250,
       WORLD_COUNTRIES_UN: 195,
@@ -62,7 +64,7 @@ describe('published data', () => {
     expect(exported('fr', 'WORLD_COUNTRIES_ISO3166').territories.every(({ id, areas }) => areas.join() === id)).toBe(true);
   });
 
-  it.each(['EUROPE', 'AFRICA'])('lists all the UN countries of %s', (continent) => {
+  it.each(['EUROPE', 'AFRICA', 'SOUTH_AMERICA'])('lists all the UN countries of %s', (continent) => {
     const world = exported('fr', 'WORLD_COUNTRIES_UN').territories.filter(({ parent }) => parent === continent);
     const countries = exported('fr', `${continent}_COUNTRIES_UN`).territories;
     expect(countries.map(({ id }) => id).sort()).toEqual(world.map(({ id }) => id).sort());
@@ -70,7 +72,7 @@ describe('published data', () => {
 
   it('lists every map but those of regions', () => {
     const listed = (files['fr/maps.json'] as MapSummary[]).map(({ id }) => id);
-    expect(listed).toHaveLength(12);
+    expect(listed).toHaveLength(14);
     expect(listed.filter((id) => id.includes('REGIONS'))).toEqual([]);
   });
 
@@ -86,6 +88,8 @@ describe('published data', () => {
         "departements-francais",
         "capitales-prefectures-japon",
         "prefectures-japon",
+        "capitales-d-amerique-du-sud-onu",
+        "pays-d-amerique-du-sud-onu",
         "capitales-du-monde-iso-3166",
         "pays-du-monde-iso-3166",
         "capitales-du-monde-onu",
@@ -102,6 +106,8 @@ describe('published data', () => {
         "french-departments",
         "japan-prefecture-capitals",
         "japan-prefectures",
+        "capitals-of-south-america-un",
+        "countries-of-south-america-un",
         "world-capitals-iso-3166",
         "world-countries-iso-3166",
         "world-capitals-un",
@@ -118,6 +124,8 @@ describe('published data', () => {
         "franzoesische-departements",
         "hauptstaedte-japanische-praefekturen",
         "japanische-praefekturen",
+        "hauptstaedte-suedamerikas-un",
+        "laender-suedamerikas-un",
         "hauptstaedte-der-welt-iso-3166",
         "laender-der-welt-iso-3166",
         "hauptstaedte-der-welt-un",
@@ -134,6 +142,8 @@ describe('published data', () => {
         "departamentos-franceses",
         "capitales-prefecturas-japon",
         "prefecturas-japon",
+        "capitales-de-america-del-sur-onu",
+        "paises-de-america-del-sur-onu",
         "capitales-del-mundo-iso-3166",
         "paises-del-mundo-iso-3166",
         "capitales-del-mundo-onu",
@@ -150,6 +160,8 @@ describe('published data', () => {
         "departamentos-franceses",
         "capitais-prefeituras-japao",
         "prefeituras-japao",
+        "capitais-da-america-do-sul-onu",
+        "paises-da-america-do-sul-onu",
         "capitais-do-mundo-iso-3166",
         "paises-do-mundo-iso-3166",
         "capitais-do-mundo-onu",
@@ -168,6 +180,7 @@ describe('published data', () => {
       ]],
       ['europe', ['EUROPE_COUNTRIES_UN', 'EUROPE_COUNTRIES_UN_CAPITAL']],
       ['afrique', ['AFRICA_COUNTRIES_UN', 'AFRICA_COUNTRIES_UN_CAPITAL']],
+      ['amerique-du-sud', ['SOUTH_AMERICA_COUNTRIES_UN', 'SOUTH_AMERICA_COUNTRIES_UN_CAPITAL']],
     ]);
   });
 

@@ -70,11 +70,13 @@ export const PICTURES: readonly PictureCredit[] = [
   commons('WORLD_COUNTRIES_ISO3166_CAPITAL', 'Diego Delso', 'Vista_de_Reikiavik_desde_Perlan,_Distrito_de_la_Capital,_Islandia,_2014-08-13,_DD_112-114_HDR.JPG', CC_BY_SA_4),
   commons('AFRICA_COUNTRIES_UN', 'Timothy A. Gonsalves', 'Acacia_Tree_Savanna_Serengeti_Nov26_A7CR_16374.jpg', CC_BY_SA_4),
   commons('AFRICA_COUNTRIES_UN_CAPITAL', 'Petar Milošević', 'Fortifications_of_Rabat,_Kasbah_Udayas_(%D8%A3%D8%B3%D9%88%D8%A7%D8%B1_%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7).jpg', CC_BY_SA_4),
-  commons('AMERICAS', 'King of Hearts', 'Forrest_Gump_Point_Monument_Valley_November_2018_001.jpg', CC_BY_SA_4),
+  commons('NORTH_AMERICA', 'King of Hearts', 'Forrest_Gump_Point_Monument_Valley_November_2018_001.jpg', CC_BY_SA_4),
   commons('ASIA', 'NKSTTSSHNVN', 'NKS07164.jpg', CC_BY_SA_4),
   commons('EUROPE_COUNTRIES_UN', 'Berthold Werner', 'Ireland_Cliffs_of_Moher_BW_2025-09-11_14-27-51.jpg', CC_BY_SA_4),
   commons('EUROPE_COUNTRIES_UN_CAPITAL', 'Jakub Hałun', '20190502_Budapeszt_parlament_0643_1852_DxO.jpg', CC_BY_SA_4),
-  commons('OCEANIA', 'Hush Neo', 'Whitehaven_Beach_-_Northern_End.jpg', CC_BY_SA_4)
+  commons('OCEANIA', 'Hush Neo', 'Whitehaven_Beach_-_Northern_End.jpg', CC_BY_SA_4),
+  commons('SOUTH_AMERICA_COUNTRIES_UN', 'Pedro Szekely', 'Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg', CC_BY_SA_2),
+  commons('SOUTH_AMERICA_COUNTRIES_UN_CAPITAL', 'Diego Delso', 'El_caminito7_-_Buenos_Aires_-_Argentina.jpg', CC_BY_SA_3)
 ];
 
 export const OUTLINES: readonly SourceCredit[] = [

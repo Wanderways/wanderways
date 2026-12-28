@@ -1,0 +1,29 @@
+id: SOUTH_AMERICA_COUNTRIES_UN
+group: SOUTH_AMERICA
+answer: name
+outline: south-america-un
+slug:
+  fr: pays-d-amerique-du-sud-onu
+  en: countries-of-south-america-un
+  de: laender-suedamerikas-un
+  es: paises-de-america-del-sur-onu
+  pt: paises-da-america-do-sul-onu
+name:
+  fr: Pays d'Amérique du Sud - ONU
+  en: Countries of South America - UN
+  de: Länder Südamerikas - UN
+  es: Países de América del Sur - ONU
+  pt: Países da América do Sul - ONU
+description:
+  fr: Les 12 États membres de l'ONU situés en Amérique du Sud
+  en: The 12 UN member states in South America
+  de: Die 12 UN-Mitgliedstaaten in Südamerika
+  es: Los 12 Estados miembros de la ONU situados en América del Sur
+  pt: Os 12 Estados-membros da ONU situados na América do Sul
+tags: [SOUTH_AMERICA]
+sources:
+  - label: United Nations, Member States
+    url: https://www.un.org/en/about-us/member-states
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+territories: [AR, BO, BR, CL, CO, EC, GY, PY, PE, SR, UY, VE]
