@@ -20,6 +20,7 @@
     "lint:code": "eslint . --max-warnings 0",
     "lint:architecture": "depcruise apps/web/src packages/*/src",
     "e2e": "npm run e2e -w @wanderways/web",
+    "e2e:webkit": "npm run e2e:webkit -w @wanderways/web",
     "measure": "node apps/web/scripts/measure.mjs",
     "test": "npm run test --workspaces --if-present"
   },

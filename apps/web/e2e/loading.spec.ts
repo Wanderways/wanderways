@@ -9,7 +9,7 @@ const PAGES = [
 ] as const;
 
 for (const [address, content] of PAGES) {
-  test(`${address} keeps its content when the site starts, without waiting for its data`, async ({ page }) => {
+  test(`${address} keeps its content when the site starts, without waiting for its data`, { tag: '@webkit' }, async ({ page }) => {
     // The data never come: the site can only use what is written in the page.
     await page.route(/\.json$/, () => undefined);
     await page.addInitScript(selector => {

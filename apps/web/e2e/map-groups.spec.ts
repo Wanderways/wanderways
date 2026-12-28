@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('a group of maps, from the list of maps to a game', async ({ page }) => {
+test('a group of maps, from the list of maps to a game', { tag: '@webkit' }, async ({ page }) => {
   await page.goto('/fr/cartes');
   await page.getByRole('link', { name: 'France' }).click();
   await expect(page).toHaveURL('/fr/cartes/france');

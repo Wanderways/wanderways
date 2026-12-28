@@ -12,7 +12,8 @@
     "es": "ng serve --configuration=es-ES --port 4203",
     "pt": "ng serve --configuration=pt-PT --port 4204",
     "test": "ng test --watch=false",
-    "e2e": "playwright test"
+    "e2e": "playwright test --project=chrome",
+    "e2e:webkit": "playwright test --project=webkit"
   },
   "private": true,
   "dependencies": {

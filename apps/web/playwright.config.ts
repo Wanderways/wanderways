@@ -10,12 +10,16 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
-    channel: 'chrome',
     trace: 'retain-on-failure'
   },
   webServer: {
     command: `node e2e/serve.mjs ${PORT}`,
     url: `http://127.0.0.1:${PORT}/fr/`,
     reuseExistingServer: false
-  }
+  },
+  projects: [
+    { name: 'chrome', use: { channel: 'chrome' } },
+    // The engine of Safari, for a few tests only. Playwright has no version of it for every Linux: the CI runs it.
+    { name: 'webkit', use: { browserName: 'webkit' }, grep: /@webkit/, outputDir: './test-results/webkit' }
+  ]
 });
