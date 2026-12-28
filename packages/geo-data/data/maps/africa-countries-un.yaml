@@ -1,0 +1,29 @@
+id: AFRICA_COUNTRIES_UN
+group: AFRICA
+answer: name
+outline: africa-un
+slug:
+  fr: pays-d-afrique-onu
+  en: countries-of-africa-un
+  de: laender-afrikas-un
+  es: paises-de-africa-onu
+  pt: paises-de-africa-onu
+name:
+  fr: Pays d'Afrique - ONU
+  en: Countries of Africa - UN
+  de: Länder Afrikas - UN
+  es: Países de África - ONU
+  pt: Países de África - ONU
+description:
+  fr: Les 54 États membres de l'ONU situés en Afrique
+  en: The 54 UN member states in Africa
+  de: Die 54 UN-Mitgliedstaaten in Afrika
+  es: Los 54 Estados miembros de la ONU situados en África
+  pt: Os 54 Estados-membros da ONU situados em África
+tags: [AFRICA]
+sources:
+  - label: United Nations, Member States
+    url: https://www.un.org/en/about-us/member-states
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+territories: [DZ, AO, BJ, BW, BF, BI, CV, CM, CF, TD, KM, CG, CD, CI, DJ, EG, GQ, ER, SZ, ET, GA, GM, GH, GN, GW, KE, LS, LR, LY, MG, MW, ML, MR, MU, MA, MZ, NA, NE, NG, RW, ST, SN, SC, SL, SO, ZA, SS, SD, TZ, TG, TN, UG, ZM, ZW]

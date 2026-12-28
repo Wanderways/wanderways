@@ -8,8 +8,12 @@ import { parse } from 'yaml';
 const DATA = new URL('../data/', import.meta.url);
 const TERRITORIES = ['france', 'japan', 'world'];
 
-/** Capitals that Wikidata names or records differently, by the identifier of the city. */
+/** Capitals that Wikidata names or records differently, by the identifier of the city: every city our name of the capital gives. */
 const CITIES = {
+  BI: ['Q167551', 'Q3854'], // Gitega and Bujumbura, the economic capital
+  CG: ['Q3844', 'Q223920'], // Brazzaville and Pointe-Noire, the economic capital
+  CI: ['Q3768', 'Q1515'], // Yamoussoukro and Abidjan, the economic capital
+  NL: ['Q727', 'Q36600'], // Amsterdam and The Hague, the seat of government
   EH: 'Q47837', // Laâyoune
   FK: 'Q12245', // Stanley, "Port Stanley"
   'FR-75': 'Q90', // Paris, a city that is its own department
@@ -33,7 +37,7 @@ const capitals = property => `
 
 const cities = `
   SELECT ?city ?label ?position WHERE {
-    VALUES ?city { ${Object.values(CITIES).map(id => `wd:${id}`).join(' ')} }
+    VALUES ?city { ${Object.values(CITIES).flat().map(id => `wd:${id}`).join(' ')} }
     ?city wdt:P625 ?position; rdfs:label ?label. FILTER(LANG(?label) = 'en')
   }`;
 
@@ -59,7 +63,7 @@ for (const { id, capital } of TERRITORIES.flatMap(name => parse(readFileSync(new
   if (!capital) continue;
   const names = new Set(Object.values(capital).flat().map(lettersOf));
   const matches = CITIES[id]
-    ? chosen.filter(({ city }) => city === CITIES[id])
+    ? chosen.filter(({ city }) => [CITIES[id]].flat().includes(city))
     : found.filter(({ code, label }) => code === id && names.has(lettersOf(label)));
   const positions = new Map(matches.map(({ city, position }) => [city, position]));
   if (positions.size === 0) unknown.push(id);

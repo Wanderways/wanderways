@@ -15,21 +15,32 @@ const NPM = process.env.npm_execpath;
 if (!NPM) throw new Error('Run this script with npm run outlines:continents');
 const PACKAGE = new URL('../', import.meta.url);
 // Natural Earth, public domain. The `iso` variant follows the ISO list of countries: it does not separate Kosovo
-// from Serbia nor the north of Cyprus from Cyprus, and gives Crimea to nobody.
+// from Serbia, the north of Cyprus from Cyprus, nor Somaliland from Somalia. It leaves holes where countries disagree.
 const NATURAL_EARTH = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson';
 
 const WIDTH = 1000;
 /** Territories smaller than this, in units of the map, get a dotted circle to be seen and clicked. */
 const TINY = 9;
 const CIRCLE = 10;
+/** Islands no further apart than this share one circle. */
+const CLOSE = 40;
 const DOT = 1.5;
 /** Islands smaller than this, in square units of the map, are left out unless they are the whole territory. */
 const SMALLEST_ISLAND = 0.3;
 
-/** Disputed areas missing from the `iso` variant, and the country the UN attributes them to. */
+/**
+ * Disputed areas that the `iso` variant leaves out or gives to one side, and whom to draw them with.
+ * An area given to `null` is neutral: the UN takes no position between the countries that claim it.
+ */
 const DISPUTED = {
   // UN General Assembly, resolution 68/262, Territorial integrity of Ukraine: https://undocs.org/A/RES/68/262
-  Crimea: 'UA'
+  Crimea: 'UA',
+  // A Non-Self-Governing Territory without an administering power: https://www.un.org/dppa/decolonization/en/nsgt
+  'W. Sahara': 'EH',
+  Abyei: null, // Sudan and South Sudan
+  'Bir Tawil': null, // Between Egypt and Sudan, claimed by neither
+  'Halayib Triangle': null, // Egypt and Sudan
+  'Ilemi Triangle': null // Kenya and South Sudan
 };
 
 const CONTINENTS = [
@@ -44,6 +55,14 @@ const CONTINENTS = [
     frame: [-2300000, -1950000, 2750000, 2350000],
     /** Areas drawn as a part of their country, because it is on the same map. */
     attached: { AX: 'FI', FO: 'DK', GG: 'GB', IM: 'GB', JE: 'GB', SJ: 'NO' }
+  },
+  {
+    file: 'africa-un.svg',
+    map: 'africa-countries-un',
+    projection: '+proj=laea +lat_0=2 +lon_0=17',
+    around: [-70, -70, 105, 75],
+    frame: [-4750000, -4350000, 4750000, 4150000],
+    attached: { IO: 'MU' }
   }
 ];
 
@@ -53,12 +72,19 @@ async function featuresOf(name) {
   return (await response.json()).features;
 }
 
+/** Gives the disputed areas to the countries chosen above, whatever the side Natural Earth took. */
+const SETTLE = ['-erase', 'disputed', 'target=countries', '-merge-layers', 'target=countries,disputed', 'force'];
+
 /** Projects, frames and simplifies the countries together, so that their common borders still match. */
-function draw(features, { projection, around, frame }, height) {
+function draw(countries, disputed, { projection, around, frame }, height) {
   const folder = mkdtempSync(join(tmpdir(), 'continents-'));
-  const [input, output] = [join(folder, 'input.json'), join(folder, 'output.json')];
-  writeFileSync(input, JSON.stringify({ type: 'FeatureCollection', features }));
-  execFileSync(process.execPath, [NPM, 'exec', '--yes', '--', MAPSHAPER, input, 'snap', '-dissolve', 'id', '-clip', `bbox=${around}`, '-proj', projection,
+  const output = join(folder, 'output.json');
+  const inputs = Object.entries({ countries, disputed }).map(([name, features]) => {
+    const file = join(folder, `${name}.json`);
+    writeFileSync(file, JSON.stringify({ type: 'FeatureCollection', features }));
+    return file;
+  });
+  execFileSync(process.execPath, [NPM, 'exec', '--yes', '--', MAPSHAPER, '-i', ...inputs, 'combine-files', 'snap', ...SETTLE, '-dissolve', 'id', '-clip', `bbox=${around}`, '-proj', projection,
     '-clip', `bbox=${frame}`, '-simplify', `resolution=${WIDTH}x${height}`, 'keep-shapes',
     '-o', output, 'format=geojson', 'gj2008'], { stdio: ['ignore', 'ignore', 'inherit'] });
   const result = JSON.parse(readFileSync(output, 'utf8')).features;
@@ -70,6 +96,20 @@ const areaOf = ring => Math.abs(ring.reduce((sum, [x, y], i) => {
   const [nextX, nextY] = ring[(i + 1) % ring.length];
   return sum + x * nextY - nextX * y;
 }, 0)) / 2;
+
+/** What needs a circle: a tiny country, or an archipelago of tiny islands, around all of them if they are close. */
+function circled({ left, right, top, bottom }, mainIsland) {
+  const size = Math.max(right - left, bottom - top);
+  const [xs, ys] = [mainIsland.map(([x]) => x), mainIsland.map(([, y]) => y)];
+  const [west, east, north, south] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const together = size <= CLOSE;
+  return {
+    size,
+    tiny: Math.max(east - west, south - north) < TINY,
+    centre: together ? [(left + right) / 2, (top + bottom) / 2] : [(west + east) / 2, (north + south) / 2],
+    radius: together ? Math.max(CIRCLE, Math.round(size / 2 + 3)) : CIRCLE
+  };
+}
 
 const circle = (x, y, radius) =>
   `M${(x - radius).toFixed(1)},${y.toFixed(1)}a${radius},${radius} 0 1,0 ${2 * radius},0a${radius},${radius} 0 1,0 -${2 * radius},0`;
@@ -84,17 +124,16 @@ function shapeOf({ type, coordinates }, place) {
   const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   return {
     path: polygons.flat().map(ring => `M${ring.map(point => point.map(value => +value.toFixed(1)).join(',')).join('L')}Z`).join(''),
-    size: Math.max(right - left, bottom - top),
-    centre: [(left + right) / 2, (top + bottom) / 2]
+    ...circled({ left, right, top, bottom }, polygons[0][0])
   };
 }
 
-function elementOf(id, { path, size, centre }) {
-  if (size >= TINY) return `        <path class="land" id="${id}" d="${path}"></path>`;
+function elementOf(id, { path, size, tiny, centre, radius }) {
+  if (!tiny) return `        <path class="land" id="${id}" d="${path}"></path>`;
   const land = size < 2 * DOT ? circle(...centre, DOT) : path;
   return `        <g class="tiny" id="${id}">
             <path class="land" d="${land}"></path>
-            <path class="zone" d="${circle(...centre, CIRCLE)}"></path>
+            <path class="zone" d="${circle(...centre, radius)}"></path>
         </g>`;
 }
 
@@ -102,8 +141,9 @@ const countries = (await featuresOf('ne_10m_admin_0_countries_iso'))
   .map(({ properties, geometry }) => ({ id: properties.ISO_A2_EH, geometry }));
 const disputed = (await featuresOf('ne_10m_admin_0_disputed_areas'))
   .filter(({ properties }) => properties.BRK_NAME in DISPUTED)
-  .map(({ properties, geometry }) => ({ id: DISPUTED[properties.BRK_NAME], geometry }));
-if (disputed.length !== Object.keys(DISPUTED).length) throw new Error('A disputed area is missing from Natural Earth');
+  .map(({ properties, geometry }) => ({ name: properties.BRK_NAME, id: DISPUTED[properties.BRK_NAME] ?? properties.BRK_NAME, geometry }));
+const absent = Object.keys(DISPUTED).filter(name => !disputed.some(area => area.name === name));
+if (absent.length) throw new Error(`Natural Earth has no disputed area named ${absent.join(', ')}`);
 
 for (const continent of CONTINENTS) {
   const { territories } = parse(readFileSync(new URL(`data/maps/${continent.map}.yaml`, PACKAGE), 'utf8'));
@@ -111,9 +151,9 @@ for (const continent of CONTINENTS) {
   const scale = WIDTH / (right - left);
   const height = Math.round((top - bottom) * scale);
   const place = ([x, y]) => [(x - left) * scale, (top - y) * scale];
-  const features = [...countries, ...disputed].map(({ id, geometry }) =>
+  const featuresOfAreas = areas => areas.map(({ id, geometry }) =>
     ({ type: 'Feature', properties: { id: continent.attached[id] ?? id }, geometry }));
-  const shapes = draw(features, continent, height).map(({ properties: { id }, geometry }) =>
+  const shapes = draw(featuresOfAreas(countries), featuresOfAreas(disputed), continent, height).map(({ properties: { id }, geometry }) =>
     ({ id, ...shapeOf(geometry, place) }));
 
   const missing = territories.filter(id => !shapes.some(shape => shape.id === id));
@@ -125,7 +165,7 @@ for (const continent of CONTINENTS) {
   const drawn = shapes.filter(({ id }) => territories.includes(id)).sort((a, b) => b.size - a.size)
     .map(shape => elementOf(shape.id, shape));
   // A tiny country already has its circle.
-  const marked = shapes.filter(({ id, size }) => territories.includes(id) && size >= TINY).map(({ id }) => id);
+  const marked = shapes.filter(({ id, tiny }) => territories.includes(id) && !tiny).map(({ id }) => id);
   const marks = capitalMarks(marked, MAPSHAPER, continent.projection, place);
   writeFileSync(fileURLToPath(new URL(`outlines/source/${continent.file}`, PACKAGE)),
     `<svg viewBox="0 0 ${WIDTH} ${height}" id="map-container" xmlns="http://www.w3.org/2000/svg">

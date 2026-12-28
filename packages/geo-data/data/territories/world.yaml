@@ -468,7 +468,7 @@
     en: [Botswana]
     de: [Botswana]
     es: [Botsuana]
-    pt: [República do Botsuana, República do Botswana, Botsuana, Botswana]
+    pt: [Botsuana, República do Botsuana, República do Botswana, Botswana]
   capital:
     fr: [Gaborone]
     en: [Gaborone]
@@ -584,7 +584,7 @@
   capital:
     fr: [Gitega (politique) et Bujumbura (économique), Gitega, Bujumbura]
     en: [Gitega (political) and Bujumbura (economic), Gitega, Bujumbura]
-    de: [Gitega (politique) et Bujumbura (économique), Gitega, Bujumbura]
+    de: [Gitega (politisch) und Bujumbura (wirtschaftlich), Gitega, Bujumbura]
     es: [Gitega (político) y Bujumbura (económico), Gitega, Bujumbura]
     pt: [Gitega (político) e Bujumbura (económico), Gitega, Bujumbura]
   parent: AFRICA
@@ -628,7 +628,7 @@
     en: [Cameroon]
     de: [Kamerun]
     es: [Camerún]
-    pt: [República dos Camarões, Camarões]
+    pt: [Camarões, República dos Camarões]
   capital:
     fr: [Yaoundé]
     en: [Yaoundé]
@@ -672,11 +672,11 @@
 
 - id: CF
   name:
-    fr: [République Centrafricaine]
+    fr: [République centrafricaine]
     en: [Central African Republic]
     de: [Zentralafrikanische Republik]
     es: [República Centroafricana]
-    pt: [República Centro-Africana, República da África-Central e Centráfrica]
+    pt: [República Centro-Africana, Centráfrica]
   capital:
     fr: [Bangui]
     en: [Bangui]
@@ -788,7 +788,7 @@
     en: [Comoros]
     de: [Komoren]
     es: [Comoras]
-    pt: [União das Comores, Comores]
+    pt: [Comores, União das Comores]
   capital:
     fr: [Moroni]
     en: [Moroni]
@@ -868,12 +868,12 @@
     en: [Côte d'Ivoire]
     de: [Elfenbeinküste]
     es: [Costa de Marfil]
-    pt: [República da Costa do Marfim, Costa do Marfim]
+    pt: [Costa do Marfim, República da Costa do Marfim]
   capital:
     fr: [Yamoussoukro (politique) et Abidjan (économique), Yamoussoukro, Abidjan]
     en: [Yamoussoukro (political) and Abidjan (economic), Yamoussoukro, Abidjan]
     de: [Yamoussoukro (politisch) und Abidjan (wirtschaftlich), Yamoussoukro, Abidjan]
-    es: [Yamusukro (político) y Abiyán (económico), Yamoussoukro, Abidjan]
+    es: [Yamusukro (político) y Abiyán (económico), Yamoussoukro, Abidjan, Yamusukro, Abiyán]
     pt: [Yamoussoukro (político) e Abidjan (económico), Yamoussoukro, Abidjan]
   parent: AFRICA
   numericCode: '384'
@@ -980,7 +980,7 @@
     en: [Djibouti]
     de: [Dschibuti]
     es: [Yibuti]
-    pt: [República do Djibuti, Djibuti, Jibuti]
+    pt: [Djibuti, República do Djibuti, Jibuti]
   capital:
     fr: [Djibouti]
     en: [Djibouti]
@@ -1072,17 +1072,17 @@
 
 - id: GQ
   name:
-    fr: [Guinée Équatoriale]
+    fr: [Guinée équatoriale]
     en: [Equatorial Guinea]
     de: [Äquatorialguinea]
     es: [Guinea Ecuatorial]
-    pt: [República da Guiné Equatorial, Guiné Equatorial]
+    pt: [Guiné Equatorial, República da Guiné Equatorial]
   capital:
-    fr: [Malabo]
-    en: [Malabo]
-    de: [Malabo]
-    es: [Malabo]
-    pt: [Malabo]
+    fr: [Ciudad de la Paz, Malabo]
+    en: [Ciudad de la Paz, Malabo]
+    de: [Ciudad de la Paz, Malabo]
+    es: [Ciudad de la Paz, Malabo]
+    pt: [Ciudad de la Paz, Malabo]
   parent: AFRICA
   numericCode: '226'
 
@@ -1092,7 +1092,7 @@
     en: [Eritrea]
     de: [Eritrea]
     es: [Eritrea]
-    pt: [Estado da Eritreia, Eritreia]
+    pt: [Eritreia, Estado da Eritreia]
   capital:
     fr: [Asmara]
     en: [Asmara]
@@ -1140,7 +1140,7 @@
     en: [Ethiopia]
     de: [Äthiopien]
     es: [Etiopía]
-    pt: [República Democrática Federal da Etiópia, Etiópia]
+    pt: [Etiópia, República Democrática Federal da Etiópia]
   capital:
     fr: [Addis-Abeba]
     en: [Addis Ababa]
@@ -1284,7 +1284,7 @@
     en: [Gabon]
     de: [Gabun]
     es: [Gabón]
-    pt: [República Gabonesa, Gabão]
+    pt: [Gabão, República Gabonesa]
   capital:
     fr: [Libreville]
     en: [Libreville]
@@ -1300,7 +1300,7 @@
     en: [Gambia]
     de: [Gambia]
     es: [Gambia]
-    pt: [República da Gâmbia, Gâmbia]
+    pt: [Gâmbia, República da Gâmbia]
   capital:
     fr: [Banjul]
     en: [Banjul]
@@ -1860,13 +1860,13 @@
     en: [Kenya]
     de: [Kenia]
     es: [Kenia]
-    pt: [República do Quênia, Quênia]
+    pt: [Quénia, República do Quênia, Quênia]
   capital:
     fr: [Nairobi]
     en: [Nairobi]
     de: [Nairobi]
     es: [Nairobi]
-    pt: [Nairóbi]
+    pt: [Nairobi, Nairóbi]
   parent: AFRICA
   numericCode: '404'
 
@@ -2020,7 +2020,7 @@
     en: [Lesotho]
     de: [Lesotho]
     es: [Lesoto]
-    pt: [Reino do Lesoto, Lesoto, Lessoto]
+    pt: [Lesoto, Reino do Lesoto, Lessoto]
   capital:
     fr: [Maseru]
     en: [Maseru]
@@ -2052,10 +2052,10 @@
     en: [Libya]
     de: [Libyen]
     es: [Libia]
-    pt: [Estado da Líbia, Líbia]
+    pt: [Líbia, Estado da Líbia]
   capital:
     fr: [Tripoli]
-    en: [Tripolis]
+    en: [Tripoli, Tripolis]
     de: [Tripolis]
     es: [Trípoli]
     pt: [Trípoli]
@@ -2148,7 +2148,7 @@
     en: [Malawi]
     de: [Malawi]
     es: [Malaui]
-    pt: [República do Malawi, Maláui, Malawi]
+    pt: [Maláui, República do Malawi, Malawi]
   capital:
     fr: [Lilongwe]
     en: [Lilongwe]
@@ -2196,7 +2196,7 @@
     en: [Mali]
     de: [Mali]
     es: [Malí]
-    pt: [República do Mali, Mali]
+    pt: [Mali, República do Mali]
   capital:
     fr: [Bamako]
     en: [Bamako]
@@ -2260,7 +2260,7 @@
     en: [Mauritania]
     de: [Mauretanien]
     es: [Mauritania]
-    pt: [República Islâmica da Mauritânia, Mauritânia]
+    pt: [Mauritânia, República Islâmica da Mauritânia]
   capital:
     fr: [Nouakchott]
     en: [Nouakchott]
@@ -2420,7 +2420,7 @@
     en: [Morocco]
     de: [Marokko]
     es: [Marruecos]
-    pt: [Reino de Marrocos, Marrocos]
+    pt: [Marrocos, Reino de Marrocos]
   capital:
     fr: [Rabat]
     en: [Rabat]
@@ -2436,7 +2436,7 @@
     en: [Mozambique]
     de: [Mosambik]
     es: [Mozambique]
-    pt: [República de Moçambique, Moçambique]
+    pt: [Moçambique, República de Moçambique]
   capital:
     fr: [Maputo]
     en: [Maputo]
@@ -2468,7 +2468,7 @@
     en: [Namibia]
     de: [Namibia]
     es: [Namibia]
-    pt: [República da Namíbia, Namíbia]
+    pt: [Namíbia, República da Namíbia]
   capital:
     fr: [Windhoek]
     en: [Windhoek]
@@ -2580,7 +2580,7 @@
     en: [Niger]
     de: [Niger]
     es: [Níger]
-    pt: [República do Níger, Níger]
+    pt: [Níger, República do Níger]
   capital:
     fr: [Niamey]
     en: [Niamey]
@@ -2596,7 +2596,7 @@
     en: [Nigeria]
     de: [Nigeria]
     es: [Nigeria]
-    pt: [República Federal da Nigéria, Nigéria]
+    pt: [Nigéria, República Federal da Nigéria]
   capital:
     fr: [Abuja]
     en: [Abuja]
@@ -3156,7 +3156,7 @@
     en: [Senegal]
     de: [Senegal]
     es: [Senegal]
-    pt: [República do Senegal, Senegal]
+    pt: [Senegal, República do Senegal]
   capital:
     fr: [Dakar]
     en: [Dakar]
@@ -3204,7 +3204,7 @@
     en: [Sierra Leone]
     de: [Sierra Leone]
     es: [Sierra Leona]
-    pt: [República da Serra Leoa, Serra Leoa]
+    pt: [Serra Leoa, República da Serra Leoa]
   capital:
     fr: [Freetown]
     en: [Freetown]
@@ -3300,7 +3300,7 @@
     en: [Somalia]
     de: [Somalia]
     es: [Somalia]
-    pt: [República Federal da Somália, Somália]
+    pt: [Somália, República Federal da Somália]
   capital:
     fr: [Mogadiscio]
     en: [Mogadishu]
@@ -3316,7 +3316,7 @@
     en: [South Africa]
     de: [Südafrika]
     es: [Sudáfrica]
-    pt: [República da África do Sul, África do Sul]
+    pt: [África do Sul, República da África do Sul]
   capital:
     fr: [Pretoria]
     en: [Pretoria]
@@ -3344,11 +3344,11 @@
 
 - id: SS
   name:
-    fr: [Soudan du sud]
+    fr: [Soudan du Sud]
     en: [South Sudan]
     de: [Südsudan]
     es: [Sudán del Sur]
-    pt: [República do Sudão do Sul, Sudão do Sul, Sudão Meridional]
+    pt: [Sudão do Sul, República do Sudão do Sul, Sudão Meridional]
   capital:
     fr: [Djouba]
     en: [Juba]
@@ -3396,7 +3396,7 @@
     en: [Sudan]
     de: [Sudan]
     es: [Sudán]
-    pt: [República do Sudão, Sudão]
+    pt: [Sudão, República do Sudão]
   capital:
     fr: [Khartoum]
     en: [Khartoum]
@@ -3524,7 +3524,7 @@
     en: [Tanzania, United Republic of Tanzania]
     de: [Tansania, Vereinigte Republik Tansania]
     es: [Tanzania]
-    pt: [República Unida da Tanzânia, Tanzânia]
+    pt: [Tanzânia, República Unida da Tanzânia]
   capital:
     fr: [Dodoma]
     en: [Dodoma]
@@ -3636,7 +3636,7 @@
     en: [Tunisia]
     de: [Tunesien]
     es: [Túnez]
-    pt: [República Tunisina, Tunísia]
+    pt: [Tunísia, República Tunisina]
   capital:
     fr: [Tunis]
     en: [Tunis]
@@ -3716,7 +3716,7 @@
     en: [Uganda]
     de: [Uganda]
     es: [Uganda]
-    pt: [República de Uganda, Uganda]
+    pt: [Uganda, República de Uganda]
   capital:
     fr: [Kampala]
     en: [Kampala]
@@ -3972,7 +3972,7 @@
     en: [Zambia]
     de: [Sambia]
     es: [Zambia]
-    pt: [República da Zâmbia, Zâmbia]
+    pt: [Zâmbia, República da Zâmbia]
   capital:
     fr: [Lusaka]
     en: [Lusaka]
@@ -3988,7 +3988,7 @@
     en: [Zimbabwe]
     de: [Simbabwe]
     es: [Zimbabue]
-    pt: [República do Zimbabwe, Zimbábue, Zimbaué, Zimbabwe]
+    pt: [Zimbabué, República do Zimbabwe, Zimbábue, Zimbaué, Zimbabwe]
   capital:
     fr: [Harare]
     en: [Harare]
