@@ -64,7 +64,7 @@
 
 - id: AS
   name:
-    fr: [Samoa Américaines]
+    fr: [Samoa américaines]
     en: [American Samoa]
     de: [Amerikanisch-Samoa]
     es: [Samoa Americana]
@@ -945,7 +945,7 @@
 - id: CZ
   name:
     fr: [Tchéquie, République tchèque]
-    en: [Czechia]
+    en: [Czechia, Czech Republic]
     de: [Tschechien, Tschechische Republik]
     es: [Chequia, República Checa]
     pt: [Chéquia, República Checa, República Tcheca, Tchéquia]
@@ -996,7 +996,7 @@
     en: [Dominica]
     de: [Dominica]
     es: [Dominica]
-    pt: [Dominica, Comunidade da Dominica]
+    pt: [Domínica, Comunidade da Dominica]
   capital:
     fr: [Roseau]
     en: [Roseau]
@@ -1268,7 +1268,7 @@
     en: [French Southern Territories]
     de: [Französische Süd- und Antarktisgebiete]
     es: [Tierras Australes y Antárticas Francesas, Territorios Australes Franceses]
-    pt: [Território das Terras Austrais e Antárcticas Francesas, Terras Austrais e Antárticas Francesas, Territórios Austrais Franceses]
+    pt: [Terras Austrais e Antárticas Francesas, Território das Terras Austrais e Antárcticas Francesas, Territórios Austrais Franceses]
   capital:
     fr: [Port-aux-Français]
     en: [Port-aux-Francais]
@@ -1923,7 +1923,7 @@
     fr: [Kosovo]
     en: [Kosovo]
     de: [Kosovo]
-    es: [Kósovo, República de Kosovo]
+    es: [Kosovo, República de Kosovo]
     pt: [Kosovo, República do Kosovo, Kossovo, Cossovo, Cosovo]
   capital:
     fr: [Pristina]
@@ -2224,7 +2224,7 @@
 
 - id: MH
   name:
-    fr: [Îles  Marshall]
+    fr: [Îles Marshall]
     en: [Marshall Islands]
     de: [Marshallinseln]
     es: [Islas Marshall]
@@ -2532,7 +2532,7 @@
     en: [New Caledonia]
     de: [Neukaledonien]
     es: [Nueva Caledonia]
-    pt: [Nova Caledônia]
+    pt: [Nova Caledónia]
   capital:
     fr: [Nouméa]
     en: [Noumea]
@@ -2644,7 +2644,7 @@
     en: [North Macedonia]
     de: [Nordmazedonien]
     es: [Macedonia del Norte]
-    pt: [Macedônia do Norte]
+    pt: [Macedónia do Norte]
   capital:
     fr: [Skopje]
     en: [Skopje]
@@ -2931,8 +2931,8 @@
     fr: [Roumanie]
     en: [Romania]
     de: [Rumänien]
-    es: [Rumania]
-    pt: [Romênia]
+    es: [Rumanía]
+    pt: [Roménia]
   capital:
     fr: [Bucarest]
     en: [Bucharest]
@@ -3072,7 +3072,7 @@
 
 - id: VC
   name:
-    fr: [Saint-Vincent-et-les-Grenadines]
+    fr: [Saint-Vincent-et-les Grenadines]
     en: [Saint Vincent and the Grenadines, Saint Vincent and Grenadines]
     de: [St. Vincent und die Grenadinen, Sankt Vincent und die Grenadinen]
     es: [San Vicente y las Granadinas]
@@ -3127,7 +3127,7 @@
     pt: [São Tomé e Príncipe, República Democrática de São Tomé e Príncipe]
   capital:
     fr: [São Tomé]
-    en: [Sao Tome]
+    en: [São Tomé]
     de: [São Tomé]
     es: [Santo Tomé]
     pt: [São Tomé]
@@ -3328,7 +3328,7 @@
 
 - id: GS
   name:
-    fr: [Géorgie du Sud et les îles Sandwich du Sud, Géorgie du Sud, Îles Sandwich du Sud]
+    fr: [Géorgie du Sud-et-les Îles Sandwich du Sud, Géorgie du Sud, Îles Sandwich du Sud]
     en: [South Georgia and the South Sandwich Islands, South Georgia and South Sandwich Islands]
     de: [Südgeorgien und die Südlichen Sandwichinseln]
     es: [Islas Georgias del Sur y Sandwich del Sur, Islas Georgia del Sur y Sandwich del Sur]
@@ -3488,7 +3488,7 @@
 
 - id: TW
   name:
-    fr: [Taiwan]
+    fr: [Taïwan]
     en: [Taiwan, Taiwan Province of China]
     de: [Taiwan]
     es: [Taiwán]
@@ -3888,7 +3888,7 @@
 
 - id: VG
   name:
-    fr: [Îles Vierges Britanniques]
+    fr: [Îles Vierges britanniques]
     en: [British Virgin Islands, Virgin Islands]
     de: [Britische Jungferninseln]
     es: [Islas Vírgenes Británicas]
@@ -3936,7 +3936,7 @@
 
 - id: EH
   name:
-    fr: [Sahara Occidental]
+    fr: [Sahara occidental]
     en: [Western Sahara]
     de: [Westsahara]
     es: [Sáhara Occidental, República Árabe Saharaui Democrática]
@@ -4017,7 +4017,7 @@
 - id: SOUTH_AMERICA
   name:
     fr: [Amérique du Sud]
-    en: [North America]
+    en: [South America]
     de: [Südamerika]
     es: [América del Sur]
     pt: [América do Sul]
@@ -4049,7 +4049,7 @@
 - id: ANTARCTICA
   name:
     fr: [Antarctique]
-    en: [Antartica]
+    en: [Antarctica]
     de: [Antarktis]
     es: [Antártida]
     pt: [Antártida]

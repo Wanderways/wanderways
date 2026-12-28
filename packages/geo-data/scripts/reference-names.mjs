@@ -10,7 +10,7 @@ const LOCALES = { fr: 'fr', en: 'en', de: 'de', es: 'es', pt: 'pt-PT' };
 const { territories } = parse(readFileSync(new URL('../data/maps/world-countries-iso3166.yaml', import.meta.url), 'utf8'));
 const names = Object.fromEntries(Object.entries(LOCALES).map(([language, locale]) => {
   const [long, short] = ['long', 'short'].map((style) => new Intl.DisplayNames([locale], { type: 'region', style, fallback: 'none' }));
-  return [language, Object.fromEntries([...territories].sort().map((id) => [id, [...new Set([long.of(id), short.of(id)])].filter(Boolean)]))];
+  return [language, Object.fromEntries([...territories].sort((a, b) => (a < b ? -1 : 1)).map((id) => [id, [...new Set([long.of(id), short.of(id)])].filter(Boolean)]))];
 }));
 
 writeFileSync(new URL('../src/cldr-names.fixture.json', import.meta.url),
