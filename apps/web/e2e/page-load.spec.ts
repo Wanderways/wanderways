@@ -69,10 +69,11 @@ test('the fonts of symbols are only loaded for the arrow of the maps page', asyn
 test('the glass of the header fades in and out when the page scrolls, instead of flashing', async ({ page }) => {
   await page.goto('/fr/cartes/asie', { waitUntil: 'networkidle' });
   const glass = () => page.locator('#header').evaluate(header => {
-    const { opacity, backdropFilter, transitionProperty, transitionDuration } = getComputedStyle(header, '::before');
-    return { opacity, backdropFilter, transitionProperty, transitionDuration };
+    const { opacity, backdropFilter, transitionProperty, transitionDuration, zIndex } = getComputedStyle(header, '::before');
+    return { opacity, backdropFilter, transitionProperty, transitionDuration, zIndex };
   });
-  const look = { backdropFilter: 'blur(20px) brightness(0.6)', transitionProperty: 'opacity', transitionDuration: '0.3s' };
+  // Behind the logo and the buttons
+  const look = { zIndex: '-1', backdropFilter: 'blur(20px) brightness(0.6)', transitionProperty: 'opacity', transitionDuration: '0.3s' };
   // The blur is there from the start: only its opacity changes.
   expect(await glass()).toEqual({ ...look, opacity: '0' });
   await page.evaluate(() => scrollTo(0, 1));
@@ -83,4 +84,7 @@ test('the glass of the header fades in and out when the page scrolls, instead of
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect((await glass()).transitionDuration).toBe('0s');
+  // The line under the header, where it is not over a photo
+  await page.goto('/fr/cartes');
+  expect(await page.locator('#header').evaluate(header => getComputedStyle(header, '::after').transitionDuration)).toBe('0s');
 });
