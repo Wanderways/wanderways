@@ -12,7 +12,7 @@ img {
   height: 1.25rem;
 }
 
-@media screen and (max-width: $large-screen) {
+@media screen and (max-width: $below-large-screen) {
   :host {
     grid-area: leave;
     margin-left: -0.5rem;
