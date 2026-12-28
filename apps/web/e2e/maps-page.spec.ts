@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 for (const [language, maps, sections] of [
-  ['en', 'maps', { 'World and continents': ['World', 'Europe', 'Africa', 'South America', 'Asia'], Countries: ['France', 'Japan'] }],
-  ['fr', 'cartes', { 'Monde et continents': ['Monde', 'Europe', 'Afrique', 'Amérique du Sud', 'Asie'], Pays: ['France', 'Japon'] }],
-  ['de', 'karten', { 'Welt und Kontinente': ['Welt', 'Europa', 'Afrika', 'Südamerika', 'Asien'], Länder: ['Frankreich', 'Japan'] }],
-  ['es', 'mapas', { 'Mundo y continentes': ['Mundo', 'Europa', 'África', 'América del Sur', 'Asia'], Países: ['Francia', 'Japón'] }],
-  ['pt', 'mapas', { 'Mundo e continentes': ['Mundo', 'Europa', 'África', 'América do Sul', 'Ásia'], Países: ['França', 'Japão'] }]
+  ['en', 'maps', { 'World and continents': ['World', 'Europe', 'Africa', 'South America', 'Asia', 'North America'], Countries: ['France', 'Japan'] }],
+  ['fr', 'cartes', { 'Monde et continents': ['Monde', 'Europe', 'Afrique', 'Amérique du Sud', 'Asie', 'Amérique du Nord'], Pays: ['France', 'Japon'] }],
+  ['de', 'karten', { 'Welt und Kontinente': ['Welt', 'Europa', 'Afrika', 'Südamerika', 'Asien', 'Nordamerika'], Länder: ['Frankreich', 'Japan'] }],
+  ['es', 'mapas', { 'Mundo y continentes': ['Mundo', 'Europa', 'África', 'América del Sur', 'Asia', 'América del Norte'], Países: ['Francia', 'Japón'] }],
+  ['pt', 'mapas', { 'Mundo e continentes': ['Mundo', 'Europa', 'África', 'América do Sul', 'Ásia', 'América do Norte'], Países: ['França', 'Japão'] }]
 ] as const) {
   test(`the maps page shows each place in its section in ${language}`, async ({ page }) => {
     await page.goto(`/${language}/${maps}`);
@@ -30,6 +30,6 @@ test('on a phone, only the sections scroll sideways', async ({ page }) => {
 test('the continents are announced, without a link', async ({ page }) => {
   await page.goto('/fr/cartes');
   const upcoming = page.getByRole('listitem').filter({ hasText: 'Pas encore disponible' });
-  await expect(upcoming.locator('.name')).toHaveText(['Amérique du Nord', 'Océanie']);
+  await expect(upcoming.locator('.name')).toHaveText(['Océanie']);
   await expect(upcoming.getByRole('link')).toHaveCount(0);
 });

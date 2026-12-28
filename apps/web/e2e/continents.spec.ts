@@ -9,7 +9,8 @@ const CONTINENTS = [
   { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', target: '#VA .zone', selected: 'Vatican', neighbours: 19, absent: ['TR', 'CY'] },
   { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", target: '#SC .zone', selected: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] },
   { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 21, absent: ['GF', 'FK', 'PA'] },
-  { name: 'Asie', path: 'asie', slug: 'pays-d-asie-onu', count: 48, note: 'Taïwan est dessinée avec la Chine', target: '#SG .zone', selected: 'Singapour', neighbours: 37, absent: ['RU', 'EG', 'TW'] }
+  { name: 'Asie', path: 'asie', slug: 'pays-d-asie-onu', count: 48, note: 'Taïwan est dessinée avec la Chine', target: '#SG .zone', selected: 'Singapour', neighbours: 37, absent: ['RU', 'EG', 'TW'] },
+  { name: 'Amérique du Nord', path: 'amerique-du-nord', slug: 'pays-d-amerique-du-nord-onu', count: 23, note: "jusqu'au Panama", target: '#LC .zone', selected: 'Sainte-Lucie', neighbours: 34, absent: ['GL', 'PR', 'MQ', 'CO'] }
 ];
 
 for (const { name, path, slug, count, note, target, selected, neighbours, absent } of CONTINENTS) {
@@ -30,7 +31,8 @@ for (const { name, path, slug, count, note, target, selected, neighbours, absent
       svg.scrollIntoView({ block: 'center' });
       return ids.filter(id => {
         const area = svg.querySelector(`#${id}`)!;
-        const { left, top, width, height } = area.getBoundingClientRect();
+        // A country of an inset is drawn at two places: its zone is in the inset.
+        const { left, top, width, height } = (area.querySelector('.zone') ?? area).getBoundingClientRect();
         const steps = Array.from({ length: 40 }, (_, i) => (i + 0.5) / 40);
         return !steps.some(x => steps.some(y => {
           const target = document.elementFromPoint(left + x * width, top + y * height);
@@ -128,6 +130,9 @@ test('the capitals are marked on their maps, from the start of a game, at the sa
   // 48 countries, of which 3 have a circle, and 4 have two marks.
   await page.goto('/fr/cartes/capitales-d-asie-onu');
   await expect(marks).toHaveCount(49);
+  // 23 countries, of which 8 are in the inset, each with its zone.
+  await page.goto('/fr/cartes/capitales-d-amerique-du-nord-onu');
+  await expect(marks).toHaveCount(15);
   await page.goto('/fr/cartes/chefs-lieux-departements-francais');
   await expect(marks).toHaveCount(101);
   await page.goto('/fr/cartes/capitales-prefectures-japon');

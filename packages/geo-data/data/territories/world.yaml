@@ -153,8 +153,8 @@
     fr: [Saint John's, St. John's]
     en: [Saint John's, St. John's]
     de: [Saint John's]
-    es: [Saint John]
-    pt: [São João]
+    es: ['Saint John''s', Saint John]
+    pt: ['Saint John''s', São João]
   parent: NORTH_AMERICA
   numericCode: '028'
 
@@ -260,13 +260,13 @@
     en: [Bahamas]
     de: [Bahamas]
     es: [Bahamas]
-    pt: [Comunidade das Bahamas, Bahamas, Baamas]
+    pt: [Bahamas, Baamas, Comunidade das Bahamas]
   capital:
-    fr: [Nassau, Charles Town]
-    en: [Nassau, Charles Town]
-    de: [Nassau, Charles Town]
-    es: [Nasáu, Charles Town]
-    pt: [Nassau, Charles Town]
+    fr: [Nassau]
+    en: [Nassau]
+    de: [Nassau]
+    es: [Nasáu]
+    pt: [Nassau]
   parent: NORTH_AMERICA
   numericCode: '044'
 
@@ -304,7 +304,7 @@
 
 - id: BB
   name:
-    fr: [Barbade]
+    fr: [Barbade, La Barbade]
     en: [Barbados]
     de: [Barbados]
     es: [Barbados]
@@ -361,7 +361,7 @@
     fr: [Belmopan, Belmopán]
     en: [Belmopan]
     de: [Belmopan]
-    es: [Belmopan]
+    es: [Belmopán]
     pt: [Belmopan]
   parent: NORTH_AMERICA
   numericCode: '084'
@@ -650,7 +650,7 @@
     en: [Ottawa]
     de: [Ottawa]
     es: [Ottawa]
-    pt: [Ottawa]
+    pt: [Otava, Ottawa]
   parent: NORTH_AMERICA
   numericCode: '124'
 
@@ -852,13 +852,13 @@
     en: [Costa Rica]
     de: [Costa Rica]
     es: [Costa Rica]
-    pt: [República da Costa Rica, Costa Rica]
+    pt: [Costa Rica, República da Costa Rica]
   capital:
     fr: [San José]
     en: [San José]
     de: [San José]
     es: [San José]
-    pt: [San José, São José]
+    pt: [São José, San José]
   parent: NORTH_AMERICA
   numericCode: '188'
 
@@ -898,9 +898,9 @@
   name:
     fr: [Cuba, République de Cuba]
     en: [Cuba]
-    de: [Kuba, República de Cuba]
+    de: [Kuba, Republik Kuba]
     es: [Cuba, República de Cuba]
-    pt: [República de Cuba, Cuba]
+    pt: [Cuba, República de Cuba]
   capital:
     fr: [La Havane]
     en: [Havana]
@@ -996,7 +996,7 @@
     en: [Dominica]
     de: [Dominica]
     es: [Dominica]
-    pt: [Comunidade da Dominica, Dominica]
+    pt: [Dominica, Comunidade da Dominica]
   capital:
     fr: [Roseau]
     en: [Roseau]
@@ -1008,7 +1008,7 @@
 
 - id: DO
   name:
-    fr: [République Dominicaine]
+    fr: [République dominicaine]
     en: [Dominican Republic]
     de: [Dominikanische Republik]
     es: [República Dominicana]
@@ -1018,7 +1018,7 @@
     en: [Santo Domingo]
     de: [Santo Domingo]
     es: [Santo Domingo]
-    pt: [São Domingos]
+    pt: [São Domingos, Santo Domingo]
   parent: NORTH_AMERICA
   numericCode: '214'
 
@@ -1060,13 +1060,13 @@
     en: [El Salvador]
     de: [El Salvador]
     es: [El Salvador]
-    pt: [El Salvador, República de El Salvador, República do Salvador, Salvador]
+    pt: [Salvador, El Salvador, República do Salvador, República de El Salvador]
   capital:
     fr: [San Salvador]
     en: [San Salvador]
     de: [San Salvador]
     es: [San Salvador]
-    pt: [San Salvador]
+    pt: [São Salvador, San Salvador]
   parent: NORTH_AMERICA
   numericCode: '222'
 
@@ -1414,11 +1414,11 @@
     es: [Granada]
     pt: [Granada]
   capital:
-    fr: [Saint-Georges]
+    fr: [Saint-Georges, 'Saint George''s']
     en: [St. George's, Saint George's]
-    de: [St. George’s, Sankt George's]
-    es: [Saint George]
-    pt: [São Jorge]
+    de: ['St. George''s', 'Sankt George''s']
+    es: ['Saint George''s', Saint George, San Jorge]
+    pt: ['Saint George''s', São Jorge]
   parent: NORTH_AMERICA
   numericCode: '308'
 
@@ -1462,11 +1462,11 @@
     es: [Guatemala]
     pt: [Guatemala, República da Guatemala]
   capital:
-    fr: [Guatemala]
-    en: [Guatemala City]
-    de: [Guatemala-Stadt]
-    es: [Ciudad de Guatemala]
-    pt: [Cidade da Guatemala]
+    fr: [Guatemala, Guatemala Ciudad, Guatemala City]
+    en: [Guatemala City, Guatemala]
+    de: [Guatemala-Stadt, Guatemala]
+    es: [Ciudad de Guatemala, Guatemala]
+    pt: [Cidade da Guatemala, Guatemala]
   parent: NORTH_AMERICA
   numericCode: '320'
 
@@ -1545,8 +1545,8 @@
     fr: [Port-au-Prince]
     en: [Port-au-Prince]
     de: [Port-au-Prince]
-    es: [Puerto Príncipe]
-    pt: [Porto Príncipe]
+    es: [Puerto Príncipe, Port-au-Prince]
+    pt: [Porto Príncipe, Port-au-Prince]
   parent: NORTH_AMERICA
   numericCode: '332'
 
@@ -2307,14 +2307,14 @@
     fr: [Mexique]
     en: [Mexico]
     de: [Mexiko]
-    es: [México]
-    pt: [Estados Unidos Mexicanos, México]
+    es: [México, Méjico]
+    pt: [México, Estados Unidos Mexicanos]
   capital:
     fr: [Mexico, Ville de Mexico]
-    en: [Mexico, Mexico City]
-    de: [Mexiko-Stadt]
-    es: [Ciudad de México]
-    pt: [Cidade do México]
+    en: [Mexico City, Mexico]
+    de: [Mexiko-Stadt, Mexiko]
+    es: [Ciudad de México, México]
+    pt: [Cidade do México, México]
   parent: NORTH_AMERICA
   numericCode: '484'
 
@@ -2564,7 +2564,7 @@
     en: [Nicaragua]
     de: [Nicaragua]
     es: [Nicaragua]
-    pt: [República da Nicarágua, Nicarágua]
+    pt: [Nicarágua, República da Nicarágua]
   capital:
     fr: [Managua]
     en: [Managua]
@@ -2756,13 +2756,13 @@
     en: [Panama]
     de: [Panama]
     es: [Panamá]
-    pt: [República do Panamá, Panamá]
+    pt: [Panamá, República do Panamá]
   capital:
-    fr: [Panama]
-    en: [Panama City]
-    de: [Panama-Stadt]
-    es: [Ciudad de Panamá]
-    pt: [Cidade do Panamá]
+    fr: [Panama, Panama City]
+    en: [Panama City, Panama]
+    de: [Panama-Stadt, Panama]
+    es: [Ciudad de Panamá, Panamá]
+    pt: [Cidade do Panamá, Panamá]
   parent: NORTH_AMERICA
   numericCode: '591'
 
@@ -3008,11 +3008,11 @@
 
 - id: KN
   name:
-    fr: [Saint-Kitts-et-Nevis, Saint-Christophe-et-Nevis, Fédération de Saint-Christophe-et-Niévès]
-    en: [Saint Kitts and Nevis]
-    de: [Saint Kitts und Nevis, Sankt Christopher und Nevis]
+    fr: [Saint-Christophe-et-Niévès, Saint-Christophe-et-Nevis, Saint-Kitts-et-Nevis, Fédération de Saint-Christophe-et-Niévès]
+    en: [Saint Kitts and Nevis, Saint Christopher and Nevis]
+    de: [St. Kitts und Nevis, Sankt Christopher und Nevis]
     es: [San Cristóbal y Nieves]
-    pt: [São Cristóvão e Névis, Federação de São Cristóvão e Neves, São Cristóvão e Neves]
+    pt: [São Cristóvão e Neves, São Cristóvão e Névis, Federação de São Cristóvão e Neves]
   capital:
     fr: [Basseterre]
     en: [Basseterre]
@@ -3026,7 +3026,7 @@
   name:
     fr: [Sainte-Lucie]
     en: [Saint Lucia]
-    de: [Saint Lucia]
+    de: [St. Lucia]
     es: [Santa Lucía]
     pt: [Santa Lúcia]
   capital:
@@ -3072,9 +3072,9 @@
 
 - id: VC
   name:
-    fr: [Saint-Vincent-et-les Grenadines]
+    fr: [Saint-Vincent-et-les-Grenadines]
     en: [Saint Vincent and the Grenadines]
-    de: [San Vincent und die Grenadinen]
+    de: [St. Vincent und die Grenadinen]
     es: [San Vicente y las Granadinas]
     pt: [São Vicente e Granadinas]
   capital:
@@ -3620,13 +3620,13 @@
     en: [Trinidad and Tobago]
     de: [Trinidad und Tobago]
     es: [Trinidad y Tobago]
-    pt: [República de Trindade e Tobago, Trindade e Tobago]
+    pt: [Trindade e Tobago, Trinidad e Tobago, República de Trindade e Tobago]
   capital:
     fr: [Port-d'Espagne, Port of Spain]
     en: [Port of Spain]
     de: [Port of Spain]
-    es: [Puerto España]
-    pt: [Port of Spain]
+    es: [Puerto España, Port of Spain]
+    pt: [Porto de Espanha, Port of Spain]
   parent: NORTH_AMERICA
   numericCode: '780'
 
@@ -3776,16 +3776,16 @@
 
 - id: US
   name:
-    fr: [États-Unis d'Amérique, USA, États-Unis]
-    en: [United States of America, USA, United-States]
-    de: [Vereinigte Staaten von Amerika, Vereinigte Staaten]
-    es: [Estados Unidos de América, Estados Unidos]
-    pt: [Estados Unidos da América, Estados Unidos]
+    fr: [États-Unis, 'États-Unis d''Amérique', USA]
+    en: [United States, United States of America, USA]
+    de: [Vereinigte Staaten, Vereinigte Staaten von Amerika, USA]
+    es: [Estados Unidos, Estados Unidos de América, EE. UU., USA]
+    pt: [Estados Unidos, Estados Unidos da América, EUA, USA]
   capital:
     fr: [Washington D.C., Washington]
     en: [Washington D.C., Washington]
     de: [Washington D.C., Washington]
-    es: [Washington D.C., Washington]
+    es: [Washington D. C., Washington]
     pt: [Washington D.C., Washington]
   parent: NORTH_AMERICA
   numericCode: '840'

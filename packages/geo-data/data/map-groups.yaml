@@ -175,3 +175,29 @@
     de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Zypern, die Türkei, Georgien, Armenien und Aserbaidschan liegen in Asien, Russland dagegen in Europa und Ägypten in Afrika. Wie auf den Karten der UNO ist Taiwan mit China gezeichnet. Grau sind umstrittene Gebiete, die die UNO keinem Land zuordnet, wie Kaschmir oder Arunachal Pradesh."
     es: "En la clasificación de la ONU, cada país tiene un solo continente: Chipre, Turquía, Georgia, Armenia y Azerbaiyán están en Asia, mientras que Rusia está en Europa y Egipto en África. Como en los mapas de la ONU, Taiwán se dibuja con China. En gris, zonas en disputa que la ONU no atribuye a ningún país, como Cachemira o Arunachal Pradesh."
     pt: "Na classificação da ONU, cada país tem um só continente: Chipre, a Turquia, a Geórgia, a Arménia e o Azerbaijão ficam na Ásia, enquanto a Rússia fica na Europa e o Egito em África. Como nos mapas da ONU, Taiwan é desenhada com a China. A cinzento, zonas disputadas que a ONU não atribui a nenhum país, como Caxemira ou Arunachal Pradesh."
+- id: NORTH_AMERICA
+  kind: continent
+  slug:
+    fr: amerique-du-nord
+    en: north-america
+    de: nordamerika
+    es: america-del-norte
+    pt: america-do-norte
+  name:
+    fr: Amérique du Nord
+    en: North America
+    de: Nordamerika
+    es: América del Norte
+    pt: América do Norte
+  description:
+    fr: "Les 23 pays d'Amérique du Nord, d'Amérique centrale et des Caraïbes, et leurs capitales, selon l'ONU."
+    en: "The 23 countries of North America, Central America and the Caribbean, and their capitals, according to the UN."
+    de: "Die 23 Länder Nordamerikas, Mittelamerikas und der Karibik und ihre Hauptstädte, nach der UNO."
+    es: "Los 23 países de América del Norte, América Central y el Caribe, y sus capitales, según la ONU."
+    pt: "Os 23 países da América do Norte, da América Central e das Caraíbas, e as suas capitais, segundo a ONU."
+  note:
+    fr: "Dans le classement de l'ONU, l'Amérique du Nord comprend l'Amérique centrale et les Caraïbes, jusqu'au Panama et à Trinité-et-Tobago. Porto Rico et les îles Vierges américaines sont dessinés avec les États-Unis. Hawaï, loin dans le Pacifique, n'est pas sur la carte. En gris, les territoires qui dépendent d'un pays d'un autre continent, comme le Groenland ou la Martinique. L'encart agrandit les Petites Antilles."
+    en: "In the UN classification, North America includes Central America and the Caribbean, down to Panama and Trinidad and Tobago. Puerto Rico and the United States Virgin Islands are drawn with the United States. Hawaii, far away in the Pacific, is not on the map. In grey, the territories that depend on a country of another continent, such as Greenland or Martinique. The inset enlarges the Lesser Antilles."
+    de: "In der Einteilung der UNO umfasst Nordamerika auch Mittelamerika und die Karibik, bis nach Panama und Trinidad und Tobago. Puerto Rico und die Amerikanischen Jungferninseln sind mit den Vereinigten Staaten gezeichnet. Hawaii, weit draußen im Pazifik, ist nicht auf der Karte. Grau sind Gebiete, die von einem Land eines anderen Kontinents abhängen, wie Grönland oder Martinique. Der Kasten vergrößert die Kleinen Antillen."
+    es: "En la clasificación de la ONU, América del Norte incluye América Central y el Caribe, hasta Panamá y Trinidad y Tobago. Puerto Rico y las Islas Vírgenes de los Estados Unidos se dibujan con los Estados Unidos. Hawái, lejos en el Pacífico, no aparece en el mapa. En gris, los territorios que dependen de un país de otro continente, como Groenlandia o Martinica. El recuadro amplía las Antillas Menores."
+    pt: "Na classificação da ONU, a América do Norte inclui a América Central e as Caraíbas, até ao Panamá e a Trindade e Tobago. Porto Rico e as Ilhas Virgens Americanas são desenhados com os Estados Unidos. O Havai, longe no Pacífico, não está no mapa. A cinzento, os territórios que dependem de um país de outro continente, como a Gronelândia ou a Martinica. O quadro amplia as Pequenas Antilhas."

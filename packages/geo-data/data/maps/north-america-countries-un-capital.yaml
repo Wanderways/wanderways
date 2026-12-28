@@ -1,0 +1,24 @@
+id: NORTH_AMERICA_COUNTRIES_UN_CAPITAL
+group: NORTH_AMERICA
+answer: capital
+outline: north-america-un
+slug:
+  fr: capitales-d-amerique-du-nord-onu
+  en: capitals-of-north-america-un
+  de: hauptstaedte-nordamerikas-un
+  es: capitales-de-america-del-norte-onu
+  pt: capitais-da-america-do-norte-onu
+name:
+  fr: Capitales d'Amérique du Nord - ONU
+  en: Capitals of North America - UN
+  de: Hauptstädte Nordamerikas - UN
+  es: Capitales de América del Norte - ONU
+  pt: Capitais da América do Norte - ONU
+description:
+  fr: Les capitales des 23 États membres de l'ONU situés en Amérique du Nord, en Amérique centrale et dans les Caraïbes
+  en: The capitals of the 23 UN member states in North America, Central America and the Caribbean
+  de: Die Hauptstädte der 23 UN-Mitgliedstaaten in Nordamerika, Mittelamerika und der Karibik
+  es: Las capitales de los 23 Estados miembros de la ONU situados en América del Norte, América Central y el Caribe
+  pt: As capitais dos 23 Estados-membros da ONU situados na América do Norte, na América Central e nas Caraíbas
+tags: [NORTH_AMERICA, CITIES]
+territoriesFrom: NORTH_AMERICA_COUNTRIES_UN
