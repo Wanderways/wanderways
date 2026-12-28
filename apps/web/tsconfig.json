@@ -15,7 +15,7 @@
     "resolveJsonModule": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "es2020",
+    "module": "esnext",
     "useDefineForClassFields": false,
     "paths": {
       "src/*": ["./src/*"],

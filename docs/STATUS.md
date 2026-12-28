@@ -158,3 +158,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Page des crédits : elle s'affiche d'un coup, une fois ses listes chargées. Si une liste manque, le reste s'affiche quand même.
 - **2026-12-28** : lot 4 en ligne (version 0.20.1). **Lot 5**, en cours : mémoire et mesures de l'agent d'entretien (#132), photo floue en attendant la vraie (#133), affichage pendant le chargement (#134).
   - `npm run measure` attend que le site ait démarré, puis deux secondes de calme : avec un processeur ralenti, il peut rester silencieux avant de démarrer, et une mesure arrêtée trop tôt change d'une fois à l'autre.
+  - Photos : une version minuscule, floue par sa taille, s'affiche sous la vraie en attendant. Sur la page Cartes, elle est écrite dans la page (`tiny-photos.ts`) : en fichier, elle arrivait après la vraie sur un réseau lent.
