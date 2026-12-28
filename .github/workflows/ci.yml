@@ -102,8 +102,7 @@ jobs:
     needs: version
     # The version is only computed on main: pull requests build the site without it.
     if: ${{ !cancelled() && needs.version.result != 'failure' }}
-    # Playwright 1.55 has no WebKit for the next version of Ubuntu.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     env:
       SITE_VERSION: ${{ needs.version.outputs.version }}
     steps:
