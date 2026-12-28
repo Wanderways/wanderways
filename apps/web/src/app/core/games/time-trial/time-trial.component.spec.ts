@@ -317,6 +317,7 @@ describe('TimeTrialComponent', () => {
     it('should let the player explore the map, then start again', () => {
       giveUpAfterLoire();
       click('#see-map');
+      expect(document.activeElement).toBe(page.querySelector('#play-again-from-map'));
       const loiret = page.querySelector('path#FR-45')!;
       expect(loiret.classList).toContain('missed');
       loiret.dispatchEvent(new Event('click'));
@@ -335,6 +336,25 @@ describe('TimeTrialComponent', () => {
       click('#back-to-maps');
       expect(router.navigate).toHaveBeenCalledWith(['/', 'maps']);
     });
+  });
+
+  it('should give the focus back to the field after the question, unless the drawer of the results is open', () => {
+    load();
+    const game = fixture.componentInstance;
+    for (const [mobileDisplay, displaySideMenu, isBack] of [[false, false, true], [true, false, true], [false, true, true], [true, true, false]]) {
+      game.playAgain();
+      Object.assign(game, { mobileDisplay, displaySideMenu });
+      fixture.detectChanges();
+      enter('x');
+      for (const ask of [() => game.onGiveUp(), () => { game.canLeave().subscribe(); }]) {
+        page.querySelector('input')!.blur();
+        ask();
+        settle();
+        click('#give-up-cancel');
+        expect(document.activeElement === page.querySelector('input'), `${mobileDisplay} ${displaySideMenu}`).toBe(isBack);
+      }
+    }
+    discardPeriodicTasks();
   });
 
   it('should go back to the maps when the map does not exist', () => {
