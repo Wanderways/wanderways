@@ -16,6 +16,10 @@ _Avoid_: niveau, sous-carte
 Les cartes qui portent sur un même lieu, comme « France ».
 _Avoid_: carte (pour parler du lieu entier), page
 
+**Continent** (`continent`):
+Une région du monde au sens du classement M49 de l'ONU : Afrique, Amérique du Nord, Amérique du Sud, Asie, Europe ou Océanie. Un pays n'a qu'un continent : la Russie est en Europe, Chypre en Asie.
+_Avoid_: région (réservé aux régions d'un pays)
+
 **Réponse** (`answer`):
 Le nom attendu pour un territoire sur une carte donnée. Pour le territoire Creuse, c'est « Creuse » sur la carte des départements et « Guéret » sur celle des chefs-lieux.
 _Avoid_: label, data, territoire (pour parler d'une capitale)
