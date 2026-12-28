@@ -1,0 +1,126 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+
+import { MapSvgService } from '../../services/map-svg/map-svg.service';
+import { MapGenericComponent } from './map-generic.component';
+
+const outline = {
+  viewBox: { x: 0, y: 0, width: 100, height: 100 },
+  contentPath: [{ id: 'FR-42', class: 'land', d: 'M0 0H50V50H0Z' }],
+  contentGroup: []
+};
+
+describe('MapGenericComponent', () => {
+  let fixture: ComponentFixture<MapGenericComponent>;
+  let map: SVGSVGElement;
+
+  const hint = () => (fixture.nativeElement as HTMLElement).querySelector('.gesture-hint.shown')?.textContent?.trim();
+  const transform = () => {
+    const { a, e, f } = map.querySelector<SVGGElement>('#scaled-map-container')!.getCTM()!;
+    return [a, e, f].map(value => Math.round(value * 100) / 100).join(' ');
+  };
+  const send = (event: Event) => {
+    map.dispatchEvent(event);
+    fixture.detectChanges();
+    return event;
+  };
+  const wheel = (init: WheelEventInit = {}) => send(new WheelEvent('wheel', { deltaY: -150, clientX: 50, clientY: 50, cancelable: true, ...init }));
+  const finger = (type: string, pointerId: number, clientX: number, clientY: number) =>
+    send(new PointerEvent(type, { pointerId, clientX, clientY, pointerType: 'touch', cancelable: true }));
+  const touches = (count: number) => {
+    const fingers = Array.from({ length: count }, (_, identifier) => new Touch({ identifier, target: map }));
+    return send(new TouchEvent('touchmove', { touches: fingers, cancelable: true }));
+  };
+
+  const load = (pageScrolls: boolean) => {
+    vi.useFakeTimers();
+    TestBed.configureTestingModule({
+      declarations: [MapGenericComponent],
+      providers: [{ provide: MapSvgService, useValue: { getMapSvg: () => of(outline) } }]
+    });
+    fixture = TestBed.createComponent(MapGenericComponent);
+    fixture.componentRef.setInput('pageScrolls', pageScrolls);
+    fixture.componentRef.setInput('outline', 'loires');
+    fixture.detectChanges();
+    vi.advanceTimersByTime(100);
+    map = fixture.nativeElement.querySelector('#map-container');
+  };
+
+  afterEach(() => vi.useRealTimers());
+
+  describe('on a page that scrolls', () => {
+    beforeEach(() => load(true));
+
+    it('should leave the wheel to the page, and explain how to zoom for a moment', () => {
+      const before = transform();
+      expect(wheel().defaultPrevented).toBe(false);
+      expect(transform()).toBe(before);
+      expect(hint()).toContain('scroll to zoom the map');
+      vi.advanceTimersByTime(1200);
+      fixture.detectChanges();
+      expect(hint()).toBeUndefined();
+    });
+
+    it.each([{ ctrlKey: true }, { metaKey: true }])('should zoom with the wheel and %o', key => {
+      const before = transform();
+      expect(wheel(key).defaultPrevented).toBe(true);
+      expect(transform()).not.toBe(before);
+      expect(hint()).toBeUndefined();
+    });
+
+    it('should leave one finger to the page, and explain how to move the map', () => {
+      const before = transform();
+      finger('pointerdown', 1, 50, 80);
+      finger('pointermove', 1, 50, 70);
+      finger('pointermove', 1, 50, 60);
+      finger('pointercancel', 1, 50, 60);
+      expect(transform()).toBe(before);
+      expect(hint()).toBe('Use two fingers to move the map');
+    });
+
+    it('should move the map with two fingers', () => {
+      const before = transform();
+      finger('pointerdown', 1, 20, 80);
+      finger('pointerdown', 2, 60, 80);
+      finger('pointermove', 1, 20, 60);
+      finger('pointermove', 2, 60, 60);
+      expect(transform()).not.toBe(before);
+      expect(hint()).toBeUndefined();
+    });
+
+    it('should only keep the browser from scrolling with two fingers', () => {
+      expect(touches(1).defaultPrevented).toBe(false);
+      expect(touches(2).defaultPrevented).toBe(true);
+    });
+  });
+
+  describe('in a game', () => {
+    beforeEach(() => load(false));
+
+    it('should zoom with the wheel alone, without a hint', () => {
+      const before = transform();
+      expect(wheel().defaultPrevented).toBe(true);
+      expect(transform()).not.toBe(before);
+      expect(fixture.nativeElement.querySelector('.gesture-hint')).toBeNull();
+    });
+
+    it('should not explain anything when a finger is lost', () => {
+      finger('pointerdown', 1, 50, 80);
+      finger('pointercancel', 1, 50, 60);
+      expect(fixture.componentInstance.hint).toBeUndefined();
+    });
+  });
+
+  it('should zoom by one step from the keyboard, and leave a real click to the pointer', () => {
+    load(true);
+    const before = transform();
+    const button = fixture.nativeElement.querySelector('#zoom-in') as HTMLButtonElement;
+    button.dispatchEvent(new MouseEvent('click', { detail: 1 }));
+    expect(transform()).toBe(before);
+    button.dispatchEvent(new MouseEvent('click', { detail: 0 }));
+    const zoomed = transform();
+    expect(zoomed).not.toBe(before);
+    fixture.nativeElement.querySelector('#zoom-out').dispatchEvent(new MouseEvent('click', { detail: 0 }));
+    expect(transform()).not.toBe(zoomed);
+  });
+});
