@@ -7,6 +7,7 @@ import { mapLink } from 'src/app/shared/addresses/addresses';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { UPCOMING_PLACES, UpcomingPlace } from 'src/app/shared/utils/upcoming-places';
+import { TINY_PHOTOS } from './tiny-photos/tiny-photos';
 
 interface MapsSection {
   title: string;
@@ -53,5 +54,10 @@ export class MapsPageComponent {
   /** Groups and maps share the same section of the site. */
   linkTo(group: ExportedMapGroup): string[] {
     return mapLink(group.slug);
+  }
+
+  /** Shown until the real photo covers it. */
+  tinyPhotoOf({ id }: { id: string }): string {
+    return `url(${TINY_PHOTOS[id]})`;
   }
 }

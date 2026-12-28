@@ -107,6 +107,9 @@ img {
   width: 100%;
   height: 11rem;
   object-fit: cover;
+  // A tiny photo, blurred by its size, until the real one covers it.
+  background-position: center;
+  background-size: cover;
 }
 
 .name {

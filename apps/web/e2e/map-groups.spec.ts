@@ -44,13 +44,43 @@ for (const [device, viewport] of [['computer', { width: 1512, height: 982 }], ['
 for (const [device, viewport, photo] of [
   ['computer', { width: 1280, height: 800 }, 'XL.webp'], ['phone', { width: 390, height: 844 }, 'L.webp']
 ] as const) {
-  test(`on a ${device}, only the photo ${photo} is loaded at the top of the page of a place`, async ({ page }) => {
+  test(`on a ${device}, only the photo ${photo} and the tiny one are loaded at the top of the page of a place`, async ({ page }) => {
     await page.setViewportSize(viewport);
     const photos: string[] = [];
     page.on('request', request => { if (request.url().includes('/thumbnails/')) photos.push(new URL(request.url()).pathname); });
     await page.goto('/fr/cartes/asie');
     await expect(page.locator('#map-container')).toBeVisible();
     await page.waitForLoadState('networkidle');
-    expect([...new Set(photos)]).toEqual([`/assets/thumbnails/ASIA_COUNTRIES_UN/${photo}`]);
+    expect([...new Set(photos)].sort()).toEqual([photo, 'XS.webp'].map(name => `/assets/thumbnails/ASIA_COUNTRIES_UN/${name}`));
   });
 }
+
+for (const [address, selector, real] of [
+  ['/fr/cartes/asie', '.banner', /\/X?L\.webp$/],
+  ['/fr/cartes', 'app-maps-page img[src$="/ASIA.webp"]', /map-groups\/[A-Z_]+\.webp$/]
+] as const) {
+  test(`on ${address}, a tiny photo shows while the real one is loading`, async ({ page }) => {
+    // The real photo never comes.
+    await page.route(real, () => undefined);
+    await page.goto(address, { waitUntil: 'commit' });
+    const photo = page.locator(selector);
+    await expect(photo).toBeVisible();
+    // The colours of a photo: many of them, where an empty place has only one or a plain shade.
+    const colours = async () => page.evaluate(async data => {
+      const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const canvas = new OffscreenCanvas(16, 16).getContext('2d')!;
+      canvas.drawImage(image, 0, 0, image.width, image.height / 3, 0, 0, 16, 16);
+      const pixels = canvas.getImageData(0, 0, 16, 16).data;
+      return new Set(Array.from({ length: 256 }, (_, i) => pixels.slice(i * 4, i * 4 + 3).map(value => value >> 3).join())).size;
+    }, (await photo.screenshot({ animations: 'disabled', timeout: 3_000 })).toString('base64'));
+    // The site redraws the page when it starts, sometimes during the picture.
+    await expect(async () => expect(await colours()).toBeGreaterThan(20)).toPass({ timeout: 15_000 });
+  });
+}
+
+test('every place of the maps page has its tiny photo', async ({ page }) => {
+  await page.goto('/fr/cartes');
+  const photos = page.locator('app-maps-page img');
+  await expect(photos).not.toHaveCount(0);
+  for (const photo of await photos.all()) await expect(photo).toHaveCSS('background-image', /^url\("data:image\/webp/);
+});
