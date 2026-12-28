@@ -9,6 +9,39 @@
 
   border-radius: 10px;
 
+  .photo {
+    position: relative;
+    overflow: hidden;
+    height: 80px;
+
+    // Hides the colour of the tile, even before the tiny photo is drawn.
+    background-color: var(--theme-dark-background-light);
+    background-position: center;
+    background-size: cover;
+
+    // Only seen when the real photo takes long. It stops after a while: under a loaded photo, it would run for nothing.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 30%, #ffffff59 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: pass 1.4s ease-in-out 300ms 12;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+
+    img {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
   a,
   h1 {
     font-family: 'Outfit', sans-serif;
@@ -84,5 +117,11 @@
         filter: unset;
       }
     }
+  }
+}
+
+@keyframes pass {
+  to {
+    transform: translateX(100%);
   }
 }

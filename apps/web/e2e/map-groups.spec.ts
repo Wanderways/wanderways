@@ -58,7 +58,9 @@ for (const [device, viewport, photo] of [
 for (const [device, viewport, address, selector, real] of [
   ['computer', { width: 1280, height: 800 }, '/fr/cartes/asie', '.banner', /\/X?L\.webp$/],
   ['phone', { width: 390, height: 844 }, '/fr/cartes/asie', '.banner', /\/X?L\.webp$/],
-  ['computer', { width: 1280, height: 800 }, '/fr/cartes', 'app-maps-page img[src$="/ASIA.webp"]', /map-groups\/[A-Z_]+\.webp$/]
+  ['computer', { width: 1280, height: 800 }, '/fr/cartes', 'app-maps-page img[src$="/ASIA.webp"]', /map-groups\/[A-Z_]+\.webp$/],
+  ['computer', { width: 1280, height: 800 }, '/fr/', '.map-cards article:first-child .photo', /\/[SM]\.webp$/],
+  ['phone', { width: 390, height: 844 }, '/fr/', '.map-cards article:first-child .photo', /\/[SM]\.webp$/]
 ] as const) {
   test(`on ${address}, on a ${device}, a tiny photo shows while the real one is loading`, async ({ page }) => {
     await page.setViewportSize(viewport);

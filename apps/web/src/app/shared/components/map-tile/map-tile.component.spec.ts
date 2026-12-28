@@ -48,6 +48,11 @@ describe('MapTileComponent', () => {
       expect(link.getAttribute('href')).toBe('/maps/french-departments');
     });
 
+    it('its tiny photo, written in the page', () => {
+      const photo = fixture.nativeElement.querySelector('.photo') as HTMLElement;
+      expect(photo.style.backgroundImage).toMatch(/^url\("data:image\/webp/);
+    });
+
     it('with a calculated color', () => {
       const mapTileElement: HTMLElement = fixture.nativeElement;
       expect(mapTileElement.style.backgroundColor.length).toBeGreaterThan(0);

@@ -1,13 +1,12 @@
 import { Component, HostBinding, Input, ChangeDetectionStrategy } from '@angular/core';
-import { ImgLoaderComponent } from '../img-loader/img-loader.component';
 import { RouterModule } from '@angular/router';
 import { MapSummary } from '@wanderways/geo-data';
 import { mapLink } from '../../addresses/addresses';
 import { mapFlagUrl } from '../../utils/flag-url';
+import { TINY_TILE_PHOTOS } from './tiny-tile-photos';
 
 @Component({
   imports: [
-        ImgLoaderComponent,
         RouterModule
   ],
   selector: 'article[app-map-tile][map]',
@@ -27,6 +26,12 @@ export class MapTileComponent {
 
   get flagUrl(): string {
     return mapFlagUrl(this.map?.id ?? '');
+  }
+
+  /** Shown until the real photo covers it. */
+  get tinyPhoto(): string | null {
+    const photo = TINY_TILE_PHOTOS[this.map?.id ?? ''];
+    return photo ? `url(${photo})` : null;
   }
 
   get currentHue(): number {
