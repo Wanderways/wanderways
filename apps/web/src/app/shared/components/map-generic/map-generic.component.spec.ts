@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { NEVER, Observable, of, Subject } from 'rxjs';
 
 import { MapSvgService } from '../../services/map-svg/map-svg.service';
 import { MapGenericComponent } from './map-generic.component';
@@ -33,11 +33,11 @@ describe('MapGenericComponent', () => {
     return send(new TouchEvent('touchmove', { touches: fingers, cancelable: true }));
   };
 
-  const load = (pageScrolls: boolean) => {
+  const load = (pageScrolls: boolean, getMapSvg: () => Observable<typeof outline> = () => of(outline)) => {
     vi.useFakeTimers();
     TestBed.configureTestingModule({
       declarations: [MapGenericComponent],
-      providers: [{ provide: MapSvgService, useValue: { getMapSvg: () => of(outline) } }]
+      providers: [{ provide: MapSvgService, useValue: { getMapSvg } }]
     });
     fixture = TestBed.createComponent(MapGenericComponent);
     fixture.componentRef.setInput('pageScrolls', pageScrolls);
@@ -61,6 +61,30 @@ describe('MapGenericComponent', () => {
     fixture.componentRef.setInput('territories', [territory(['FR-42'])]);
     fixture.detectChanges();
     expect(area.classList).not.toContain('neutral');
+  });
+
+  it('should tell that the outline is loading, only when it takes long', () => {
+    const answer = new Subject<typeof outline>();
+    load(true, () => answer);
+    const message = () => (fixture.nativeElement as HTMLElement).querySelector('.loading')!.textContent!.trim();
+    expect(message()).toBe('');
+
+    vi.advanceTimersByTime(150);
+    fixture.detectChanges();
+    expect(message()).toBe('Loading the map…');
+
+    answer.next(outline);
+    answer.complete();
+    fixture.detectChanges();
+    expect(message()).toBe('');
+    expect(fixture.nativeElement.querySelector('#map-container')).not.toBeNull();
+  });
+
+  it('should forget the outline it waits for once it is gone', () => {
+    load(true, () => NEVER);
+    fixture.destroy();
+    vi.advanceTimersByTime(1000);
+    expect(fixture.componentInstance.isSlow).toBe(false);
   });
 
   it('should mark the capitals of its territories, only when asked', () => {

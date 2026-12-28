@@ -57,6 +57,10 @@
       </button>
     </div>
   </div>
-} @else {
-  <div id="loading"></div>
 }
+<!-- Always there, and filled later: a screen reader only reads what changes in it. -->
+<div class="loading" role="status">
+  @if (isSlow && !loadedMap) {
+    <p i18n="@@loading-map">Loading the map…</p>
+  }
+</div>
