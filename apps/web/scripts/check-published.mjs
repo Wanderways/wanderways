@@ -20,14 +20,18 @@ const PAGES = {
   '/fr/credits': 'fr/credits.html'
 };
 const DATA = ['assets/geo-data/fr/maps.json', 'assets/geo-data/outlines/asia-un.svg.json'];
+/** Two of those that `prepare-hosting.mjs` asks for: search engines stay away as long as the first one is there. */
+const HEADERS = { 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff' };
 /** Cloudflare can need a moment to give the new files everywhere. */
 const TRIES = 10;
 const BETWEEN_TRIES = 6000;
 const LONGEST_ANSWER = 10_000;
 
 const read = path => readFileSync(join(site, path));
-/** The scripts and the styles of a page: their names change with their content, and with the version. */
-const filesOf = html => [...new Set([...html.matchAll(/(?:src|href)="([^":]+\.(?:js|css))"/g)].map(([, name]) => name))].toSorted();
+/** Cloudflare adds its measure of visits at the end of each page, between two comments. */
+const withoutMeasure = html => html.replace(/<!-- Cloudflare Pages Analytics -->.*?<!-- Cloudflare Pages Analytics -->/s, '');
+/** The scripts and the styles of a page: their names change with their content. */
+const filesOf = html => [...new Set([...html.matchAll(/(?:src|href)="([^":]+\.(?:js|css))"/g)].map(([, name]) => name))];
 
 async function get(path, status = 200) {
   const response = await fetch(new URL(path, address), { signal: AbortSignal.timeout(LONGEST_ANSWER) });
@@ -36,9 +40,11 @@ async function get(path, status = 200) {
 }
 
 async function checkPage(path, file) {
-  // Cloudflare adds its measure of visits to the page: only the files it asks for can be compared.
-  const [published, built] = [await (await get(path)).text(), read(file).toString()].map(html => filesOf(html).join(' '));
-  if (published !== built) throw new Error(`${path} is not the page that was built: it asks for ${published || 'no file'} instead of ${built || 'none'}`);
+  const response = await get(path);
+  if (withoutMeasure(await response.text()) !== read(file).toString()) throw new Error(`${path} is not the page that was built`);
+  for (const [header, value] of Object.entries(HEADERS)) {
+    if (response.headers.get(header) !== value) throw new Error(`${path} does not have the header ${header}: ${value}`);
+  }
 }
 
 async function checkFile(path) {
