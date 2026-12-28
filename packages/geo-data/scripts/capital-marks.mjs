@@ -19,6 +19,7 @@ export function projectPoints(points, mapshaper, projection) {
   writeFileSync(input, JSON.stringify({ type: 'FeatureCollection', features }));
   execFileSync(process.execPath, [NPM, 'exec', '--yes', '--', mapshaper, input, '-proj', projection,
     '-o', output, 'format=geojson'], { stdio: ['ignore', 'ignore', 'inherit'] });
+  // Without properties, mapshaper writes plain geometries instead of features.
   const { features: projected, geometries = projected.map(({ geometry }) => geometry) } = JSON.parse(readFileSync(output, 'utf8'));
   rmSync(folder, { recursive: true });
   return geometries.map(({ coordinates }) => coordinates);
