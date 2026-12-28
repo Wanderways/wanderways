@@ -83,7 +83,11 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0;
+  // The blur only knows what is under its own layer. The layer goes on below the header, where the mask hides it:
+  // the light of what comes near is already there, instead of jumping in at the edge.
+  inset: 0 0 -60px;
+  -webkit-mask-image: linear-gradient(#000 var(--header-height), transparent var(--header-height));
+  mask-image: linear-gradient(#000 var(--header-height), transparent var(--header-height));
   pointer-events: none;
   opacity: 0;
   transition: opacity 300ms ease-out;
