@@ -317,12 +317,21 @@ function shapeOf({ type, coordinates }, place, tiny) {
   };
 }
 
-function elementOf(id, { path, dot, tiny, centre, radius }) {
+/** The circle of a tiny country, cut halfway to a small country that it would hide, such as Qatar next to Bahrain. */
+function zoneOf({ islands, centre, radius }, small) {
+  const group = { hull: hullOf(islands.flat()) };
+  const hidden = small.filter(({ hull }) => closest(hull, [centre]).distance < radius);
+  const zone = shared(around(centre, radius), group, hidden);
+  return hidden.length ? pathOf(zone) : circle(...centre, radius);
+}
+
+function elementOf(id, shape, small) {
+  const { path, dot, tiny, centre } = shape;
   if (!tiny) return `        <path class="land" id="${id}" d="${path}"></path>`;
   const land = dot ? circle(...centre, DOT) : path;
   return `        <g class="tiny" id="${id}">
             <path class="land" d="${land}"></path>
-            <path class="zone" d="${circle(...centre, radius)}"></path>
+            <path class="zone" d="${zoneOf(shape, small)}"></path>
         </g>`;
 }
 
@@ -375,15 +384,15 @@ for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.inc
 
   const scattered = shapes.filter(({ tiny }) => continent.scattered && tiny);
   scattered.forEach(shape => { shape.groups = groupsOf(shape.islands); });
-  // The zones also stop halfway to the small countries, such as Qatar next to Bahrain.
-  const small = shapes.filter(({ id, tiny, size }) => continent.scattered && territories.includes(id) && !tiny && size < 3 * CIRCLE)
+  // The zones also stop halfway to the small countries.
+  const small = shapes.filter(({ id, tiny, size }) => territories.includes(id) && !tiny && size < 3 * CIRCLE)
     .map(({ islands }) => ({ hull: hullOf(islands.flat()) }));
   const everyGroup = [...scattered.flatMap(({ groups }) => groups), ...small];
   const neighbours = shapes.filter(({ id }) => !territories.includes(id))
     .map(({ path }) => `        <path class="neighbour" d="${path}"></path>`);
   // Circles come last, to stay above the country around them.
   const drawn = shapes.filter(({ id }) => territories.includes(id)).sort((a, b) => b.size - a.size)
-    .map(shape => continent.scattered && shape.tiny ? scatteredElement(shape, everyGroup) : elementOf(shape.id, shape));
+    .map(shape => continent.scattered && shape.tiny ? scatteredElement(shape, everyGroup) : elementOf(shape.id, shape, small));
   // A tiny country already has its circle.
   const marked = shapes.filter(({ id, tiny }) => territories.includes(id) && !tiny).map(({ id }) => id);
   const marks = capitalMarks(marked, MAPSHAPER, continent.projection, place);

@@ -17,8 +17,8 @@ name:
 description:
   fr: Les capitales des 47 États membres de l'ONU situés en Asie, et de la Palestine, État observateur
   en: The capitals of the 47 UN member states in Asia, and of Palestine, an observer state
-  de: Die Hauptstädte der 47 UN-Mitgliedstaaten in Asien und Palästinas, eines Beobachterstaats
-  es: Las capitales de los 47 Estados miembros de la ONU situados en Asia y de Palestina, Estado observador
+  de: Die Hauptstädte der 47 UN-Mitgliedstaaten in Asien und des Beobachterstaats Palästina
+  es: Las capitales de los 47 Estados miembros de la ONU situados en Asia, y del Estado observador de Palestina
   pt: As capitais dos 47 Estados-membros da ONU situados na Ásia e da Palestina, Estado observador
 tags: [ASIA, CITIES]
 territoriesFrom: ASIA_COUNTRIES_UN
