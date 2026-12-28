@@ -94,6 +94,8 @@ html {
   color-scheme: var(--color-scheme);
 
   body {
+    // Under #app-background: tools that check the contrast do not see that layer.
+    background-color: var(--theme-dark-background-light);
     display: flex;
     flex-direction: column;
     margin: 0;

@@ -40,20 +40,20 @@
   }
   <div id="map-control-container">
     <div class="map-control-box">
-      <button id="zoom-in" class="map-control-button" (click)="keyboardZoom($event, true)" (pointerdown)="scaleClick(true)" (pointerup)="zoomStop()"
+      <button type="button" id="zoom-in" class="map-control-button" i18n-aria-label="@@zoom-in" aria-label="Zoom in" (click)="keyboardZoom($event, true)" (pointerdown)="scaleClick(true)" (pointerup)="zoomStop()"
         (pointerleave)="zoomStop()">
-        <img id="zoom-in-icon" class="map-control-button-icon" src="/assets/icons/plus.svg" alt="zoom in button">
+        <img id="zoom-in-icon" class="map-control-button-icon" src="/assets/icons/plus.svg" alt="">
       </button>
       <hr>
-      <button id="zoom-out" class="map-control-button" (click)="keyboardZoom($event, false)" (pointerdown)="scaleClick(false)" (pointerup)="zoomStop()"
+      <button type="button" id="zoom-out" class="map-control-button" i18n-aria-label="@@zoom-out" aria-label="Zoom out" (click)="keyboardZoom($event, false)" (pointerdown)="scaleClick(false)" (pointerup)="zoomStop()"
         (pointerleave)="zoomStop()">
-        <img id="zoom-out-icon" class="map-control-button-icon" src="/assets/icons/minus.svg" alt="zoom out button">
+        <img id="zoom-out-icon" class="map-control-button-icon" src="/assets/icons/minus.svg" alt="">
       </button>
     </div>
     <div class="map-control-box">
-      <button id="reset-transform" class="map-control-button" (click)="resetTransform()">
+      <button type="button" id="reset-transform" class="map-control-button" i18n-aria-label="@@whole-map" aria-label="Show the whole map" (click)="resetTransform()">
         <img id="reset-transform-icon" class="map-control-button-icon" src="/assets/icons/current_location.svg"
-          alt="reset transform button">
+          alt="">
       </button>
     </div>
   </div>

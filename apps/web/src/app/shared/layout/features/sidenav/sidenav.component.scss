@@ -1,7 +1,7 @@
 @import "/src/app/theming/breakpoints";
 
 app-side-menu {
-  header {
+  .menu-header {
     border-radius: 0.5rem;
     display: flex;
     align-items: center;
@@ -41,7 +41,7 @@ app-side-menu {
       opacity: 0.2;
     }
 
-    img {
+    > img {
       height: 25px;
       align-self: flex-start;
       margin-left: 8px;
@@ -50,7 +50,7 @@ app-side-menu {
   }
 
   .version {
-    color: #ffffff88;
+    color: #ffffffbf;
     font-size: 0.8rem;
 
     a {

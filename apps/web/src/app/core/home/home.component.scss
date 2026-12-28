@@ -31,6 +31,10 @@
         image-rendering: pixelated;
         animation: move-left 20s infinite;
         animation-timing-function: linear;
+
+        @media (prefers-reduced-motion: reduce) {
+          animation: none;
+        }
       }
     }
   }

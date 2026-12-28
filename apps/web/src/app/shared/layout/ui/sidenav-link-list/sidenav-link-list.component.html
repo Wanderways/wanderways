@@ -1,13 +1,23 @@
 <ul>
   @for (link of linkList; track link) {
-    <li class="menu-category" [attr.matRipple]="!link.disabled"
-      [routerLink]="link.link && !link.disabled ? link.link : null" routerLinkActive="active-link"
-      [routerLinkActiveOptions]="{ exact: true }" [class.disabled]="link.disabled" [class.link]="link.link"
-      [class.category]="link.icon">
-      @if (link.icon) {
-        <img src="{{ link.icon }}" alt="{{ link.label }} icon" />
+    <li [class.category]="link.icon">
+      @if (link.link && !link.disabled) {
+        <a class="entry" [class.category]="link.icon" [routerLink]="link.link" routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+          <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ $implicit: link }"></ng-container>
+        </a>
+      } @else {
+        <div class="entry" [class.category]="link.icon">
+          <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ $implicit: link }"></ng-container>
+        </div>
       }
-      <span>{{ link.label }}</span>
     </li>
   }
 </ul>
+
+<ng-template #content let-link>
+  @if (link.icon) {
+    <img [src]="link.icon" alt="">
+  }
+  <span>{{ link.label }}</span>
+</ng-template>
