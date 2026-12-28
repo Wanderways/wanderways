@@ -39,7 +39,10 @@ for (const [language, locale] of Object.entries(LOCALES)) {
     const path = join(SITE, language, file);
     const html = readFileSync(path, 'utf8');
     if (!html.includes('"/media/')) throw new Error(`No font to put in the folder of its language in /${language}/${file}.`);
-    writeFileSync(path, html.replaceAll('"/media/', `"/${language}/media/`));
+    // It also preloads the fonts of symbols, because it takes the line breaks of the page for symbols. The page asks for them if it needs them.
+    const light = html.replaceAll(/<link rel="preload" as="font"[^>]*\/roboto-symbols-[^>]*>/g, '');
+    if (light === html) throw new Error(`No font of symbols is preloaded any more in /${language}/${file}: remove this step.`);
+    writeFileSync(path, light.replaceAll('"/media/', `"/${language}/media/`));
   }
   // Any unknown address gets the closest 404.html: the page without content, that the site fills in the browser.
   renameSync(join(SITE, language, 'index.csr.html'), join(SITE, language, '404.html'));
