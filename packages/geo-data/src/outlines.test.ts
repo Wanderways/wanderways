@@ -79,6 +79,34 @@ describe('zones of the tiny territories of the world', () => {
   });
 });
 
+describe('circles of the tiny countries of a continent', () => {
+  /** Points around a zone, whether it is a whole circle or cut next to a small country. */
+  const zoneOf = (d: string): Point[] => {
+    const [, left, y, radius] = (/^M([\d.-]+),([\d.-]+)a([\d.]+)/.exec(d) ?? []).map(Number);
+    if (left === undefined || y === undefined || radius === undefined) return ringsOf(d)[0] ?? [];
+    return Array.from({ length: 24 }, (_, i): Point =>
+      [left + radius + radius * Math.cos(i * Math.PI / 12), y + radius * Math.sin(i * Math.PI / 12)]);
+  };
+  const steps = Array.from({ length: 30 }, (_, i) => (i + 0.5) / 30);
+
+  it.each(['europe-un', 'africa-un', 'south-america-un', 'asia-un'])('leave most of every other country of %s free', (name) => {
+    const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
+    const zones = outline.contentGroup.flatMap(({ contentPath }) => contentPath)
+      .filter((path) => path.class === 'zone').map(({ d }) => zoneOf(d));
+    const hidden = outline.contentPath.filter(({ id }) => id).filter(({ d }) => {
+      const rings = ringsOf(d);
+      const [xs, ys] = [rings.flat().map(([x]) => x), rings.flat().map(([, y]) => y)];
+      const [left, top] = [Math.min(...xs), Math.min(...ys)];
+      const points = steps.flatMap((x) => steps.map((y): Point =>
+        [left + x * (Math.max(...xs) - left), top + y * (Math.max(...ys) - top)]))
+        .filter((point) => distanceOutside(point, rings) === 0);
+      const covered = points.filter((point) => zones.some((zone) => distanceOutside(point, [zone]) === 0));
+      return covered.length > points.length / 4;
+    });
+    expect(hidden.map(({ id }) => id)).toEqual([]);
+  });
+});
+
 describe('disputed areas', () => {
   // A point of each area and its owner on the UN map, or none when it is neutral (docs/adr/0008-cartes-des-continents.md).
   it.each<[string, string, Point, string | undefined]>([

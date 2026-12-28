@@ -8,7 +8,7 @@
   capital:
     fr: [Kaboul]
     en: [Kabul]
-    de: [Kabul, Kaboul]
+    de: [Kabul]
     es: [Kabul]
     pt: [Cabul, Kabul]
   parent: ASIA
@@ -2166,11 +2166,11 @@
     es: [Malasia]
     pt: [Malásia]
   capital:
-    fr: [Kuala Lumpur et Putrajaya (capitales administratives), Kuala Lumpur, Putrajaya]
-    en: [Kuala Lumpur and Putrajaya (administrative capitals), Kuala Lumpur, Putrajaya]
-    de: [Kuala Lumpur und Putrajaya (Verwaltungshauptstädte), Kuala Lumpur, Putrajaya]
-    es: [Kuala Lumpur y Putrajaya (capitales administrativas), Kuala Lumpur, Putrajaya]
-    pt: [Kuala Lumpur e Putrajaya (capitais administrativas), Kuala Lumpur, Putrajaya]
+    fr: [Kuala Lumpur (constitutionnelle et législative) et Putrajaya (administrative et judiciaire), Kuala Lumpur, Putrajaya]
+    en: [Kuala Lumpur (constitutional and legislative) and Putrajaya (administrative and judicial), Kuala Lumpur, Putrajaya]
+    de: [Kuala Lumpur (Verfassung und Parlament) und Putrajaya (Verwaltung und Justiz), Kuala Lumpur, Putrajaya]
+    es: [Kuala Lumpur (constitucional y legislativa) y Putrajaya (administrativa y judicial), Kuala Lumpur, Putrajaya]
+    pt: [Kuala Lumpur (constitucional e legislativa) e Putrajaya (administrativa e judicial), Kuala Lumpur, Putrajaya]
   parent: ASIA
   numericCode: '458'
 
@@ -3139,7 +3139,7 @@
     fr: [Arabie saoudite]
     en: [Saudi Arabia]
     de: [Saudi-Arabien]
-    es: [Arabia Saudita, Arabia Saudí]
+    es: [Arabia Saudí, Arabia Saudita]
     pt: [Arábia Saudita, Reino da Arábia Saudita]
   capital:
     fr: [Riyad, Riyadh, Ryad]
@@ -3386,7 +3386,7 @@
     en: [Sri Jayawardenapura Kotte (political and administrative) and Colombo (economic), Sri Jayawardenapura Kotte, Colombo]
     de: [Sri Jayawardenapura Kotte (Politik und Verwaltung) und Colombo (Wirtschaft), Sri Jayawardenapura Kotte, Colombo]
     es: [Sri Jayawardenapura Kotte (política y administrativa) y Colombo (económica), Sri Jayawardenapura Kotte, Colombo]
-    pt: [Sri Jayawardenapura Kotte (política e administrativa) e Colombo (económica), Sri Jayawardenapura Kotte, Colombo, Kotte]
+    pt: [Sri Jayawardenapura Kotte (política e administrativa) e Colombo (económica), Sri Jayawardenapura Kotte, Colombo]
   parent: ASIA
   numericCode: '144'
 
