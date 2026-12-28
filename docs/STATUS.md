@@ -176,3 +176,8 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - SonarCloud ne compte que les tests unitaires dans la couverture : un comportement testé seulement dans Chrome le fait échouer.
   - Polices : 30 Ko de moins sur la plupart des pages. L'affichage principal gagne 0,15 s environ sur l'Asie, le monde et les crédits, et presque rien sur l'accueil, où 0,3 s étaient espérées.
   - **À reprendre** : la PR 156 (Playwright), relue et verte, reste à fusionner ; le choix d'Arno sur la durée maximale des jobs de la CI et sur les propositions restantes du lot 5, dans `ENTRETIEN.md`.
+- **2026-12-28** : deux demandes d'Arno après le lot 7.
+  - Page Cartes sur téléphone (#164, version 0.25.0) : deux colonnes sous le Monde, plus de défilement sur le côté.
+  - Bandeau en verre qui scintillait (#162) : le verre vient en fondu, et son calque continue de 60 px sous le bandeau, caché par un masque, sinon le flou saute quand un élément clair arrive au bord. Pas vu dans Safari ni sur un vrai téléphone.
+  - Un flou se mesure sur des captures entières : une capture partielle (`clip`) ne montre pas ce qui vient de l'extérieur du bandeau.
+  - **À reprendre** : sur téléphone, le menu ouvert écrase la page tant que le site n'a pas démarré (#166) ; la sélection de la semaine, sur l'accueil, défile encore sur le côté, question posée à Arno.
