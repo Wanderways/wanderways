@@ -1,0 +1,31 @@
+id: ASIA_COUNTRIES_UN
+group: ASIA
+answer: name
+outline: asia-un
+slug:
+  fr: pays-d-asie-onu
+  en: countries-of-asia-un
+  de: laender-asiens-un
+  es: paises-de-asia-onu
+  pt: paises-da-asia-onu
+name:
+  fr: Pays d'Asie - ONU
+  en: Countries of Asia - UN
+  de: Länder Asiens - UN
+  es: Países de Asia - ONU
+  pt: Países da Ásia - ONU
+description:
+  fr: Les 47 États membres de l'ONU situés en Asie, et la Palestine, État observateur
+  en: The 47 UN member states in Asia, and Palestine, an observer state
+  de: Die 47 UN-Mitgliedstaaten in Asien und Palästina, ein Beobachterstaat
+  es: Los 47 Estados miembros de la ONU situados en Asia y Palestina, Estado observador
+  pt: Os 47 Estados-membros da ONU situados na Ásia e a Palestina, Estado observador
+tags: [ASIA]
+sources:
+  - label: United Nations, Member States
+    url: https://www.un.org/en/about-us/member-states
+  - label: United Nations, Non-member States
+    url: https://www.un.org/en/about-us/non-member-states
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+territories: [AE, AF, AM, AZ, BD, BH, BN, BT, CN, CY, GE, ID, IL, IN, IQ, IR, JO, JP, KG, KH, KP, KR, KW, KZ, LA, LB, LK, MM, MN, MV, MY, NP, OM, PH, PK, PS, QA, SA, SG, SY, TH, TJ, TL, TM, TR, UZ, VN, YE]

@@ -130,6 +130,16 @@ const CONTINENTS = [
     attached: {}
   },
   {
+    file: 'asia-un.svg',
+    map: 'asia-countries-un',
+    projection: '+proj=laea +lat_0=25 +lon_0=90',
+    around: [-10, -60, 180, 88],
+    // From Turkey to the Indonesian side of New Guinea; Russia goes on to the north
+    frame: [-5200000, -3950000, 5850000, 3850000],
+    // Taiwan as on the UN map of the world
+    attached: { HK: 'CN', MO: 'CN', TW: 'CN' }
+  },
+  {
     file: 'world-country-iso.svg',
     map: 'world-countries-iso3166',
     width: 2000,

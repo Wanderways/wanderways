@@ -25,6 +25,8 @@ describe('published data', () => {
     expect(Object.fromEntries(counts)).toEqual({
       AFRICA_COUNTRIES_UN: 54,
       AFRICA_COUNTRIES_UN_CAPITAL: 54,
+      ASIA_COUNTRIES_UN: 48,
+      ASIA_COUNTRIES_UN_CAPITAL: 48,
       EUROPE_COUNTRIES_UN: 44,
       EUROPE_COUNTRIES_UN_CAPITAL: 44,
       FRANCE_DEPARTMENTS: 101,
@@ -64,7 +66,7 @@ describe('published data', () => {
     expect(exported('fr', 'WORLD_COUNTRIES_ISO3166').territories.every(({ id, areas }) => areas.join() === id)).toBe(true);
   });
 
-  it.each(['EUROPE', 'AFRICA', 'SOUTH_AMERICA'])('lists all the UN countries of %s', (continent) => {
+  it.each(['EUROPE', 'AFRICA', 'SOUTH_AMERICA', 'ASIA'])('lists all the UN countries of %s', (continent) => {
     const world = exported('fr', 'WORLD_COUNTRIES_UN').territories.filter(({ parent }) => parent === continent);
     const countries = exported('fr', `${continent}_COUNTRIES_UN`).territories;
     expect(countries.map(({ id }) => id).sort()).toEqual(world.map(({ id }) => id).sort());
@@ -72,7 +74,7 @@ describe('published data', () => {
 
   it('lists every map but those of regions', () => {
     const listed = (files['fr/maps.json'] as MapSummary[]).map(({ id }) => id);
-    expect(listed).toHaveLength(14);
+    expect(listed).toHaveLength(16);
     expect(listed.filter((id) => id.includes('REGIONS'))).toEqual([]);
   });
 
@@ -82,6 +84,8 @@ describe('published data', () => {
       [
         "capitales-d-afrique-onu",
         "pays-d-afrique-onu",
+        "capitales-d-asie-onu",
+        "pays-d-asie-onu",
         "capitales-d-europe-onu",
         "pays-d-europe-onu",
         "chefs-lieux-departements-francais",
@@ -100,6 +104,8 @@ describe('published data', () => {
       [
         "capitals-of-africa-un",
         "countries-of-africa-un",
+        "capitals-of-asia-un",
+        "countries-of-asia-un",
         "capitals-of-europe-un",
         "countries-of-europe-un",
         "french-department-capitals",
@@ -118,6 +124,8 @@ describe('published data', () => {
       [
         "hauptstaedte-afrikas-un",
         "laender-afrikas-un",
+        "hauptstaedte-asiens-un",
+        "laender-asiens-un",
         "hauptstaedte-europas-un",
         "laender-europas-un",
         "hauptstaedte-franzoesische-departements",
@@ -136,6 +144,8 @@ describe('published data', () => {
       [
         "capitales-de-africa-onu",
         "paises-de-africa-onu",
+        "capitales-de-asia-onu",
+        "paises-de-asia-onu",
         "capitales-de-europa-onu",
         "paises-de-europa-onu",
         "capitales-departamentos-franceses",
@@ -154,6 +164,8 @@ describe('published data', () => {
       [
         "capitais-de-africa-onu",
         "paises-de-africa-onu",
+        "capitais-da-asia-onu",
+        "paises-da-asia-onu",
         "capitais-da-europa-onu",
         "paises-da-europa-onu",
         "capitais-departamentos-franceses",
@@ -181,6 +193,7 @@ describe('published data', () => {
       ['europe', ['EUROPE_COUNTRIES_UN', 'EUROPE_COUNTRIES_UN_CAPITAL']],
       ['afrique', ['AFRICA_COUNTRIES_UN', 'AFRICA_COUNTRIES_UN_CAPITAL']],
       ['amerique-du-sud', ['SOUTH_AMERICA_COUNTRIES_UN', 'SOUTH_AMERICA_COUNTRIES_UN_CAPITAL']],
+      ['asie', ['ASIA_COUNTRIES_UN', 'ASIA_COUNTRIES_UN_CAPITAL']],
     ]);
   });
 

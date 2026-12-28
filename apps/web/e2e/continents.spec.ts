@@ -8,7 +8,8 @@ const DATA = join(__dirname, '../dist/wanderways/assets/geo-data/fr/maps');
 const CONTINENTS = [
   { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', target: '#VA .zone', selected: 'Vatican', neighbours: 19, absent: ['TR', 'CY'] },
   { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", target: '#SC .zone', selected: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] },
-  { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 21, absent: ['GF', 'FK', 'PA'] }
+  { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 21, absent: ['GF', 'FK', 'PA'] },
+  { name: 'Asie', path: 'asie', slug: 'pays-d-asie-onu', count: 48, note: 'Taïwan est dessinée avec la Chine', target: '#SG .zone', selected: 'Singapour', neighbours: 37, absent: ['RU', 'EG', 'TW'] }
 ];
 
 for (const { name, path, slug, count, note, target, selected, neighbours, absent } of CONTINENTS) {
@@ -124,6 +125,9 @@ test('the capitals are marked on their maps, from the start of a game, at the sa
   // 12 countries, and two marks in Bolivia.
   await page.goto('/fr/cartes/capitales-d-amerique-du-sud-onu');
   await expect(marks).toHaveCount(13);
+  // 48 countries, of which 3 have a circle, and 4 have two marks.
+  await page.goto('/fr/cartes/capitales-d-asie-onu');
+  await expect(marks).toHaveCount(49);
   await page.goto('/fr/cartes/chefs-lieux-departements-francais');
   await expect(marks).toHaveCount(101);
   await page.goto('/fr/cartes/capitales-prefectures-japon');

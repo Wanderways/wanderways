@@ -3,12 +3,12 @@
     fr: [Afghanistan, République islamique d'Afghanistan, Émirat Islamique d'Afghanistan]
     en: [Afghanistan, Islamic Republic of Afghanistan, Islamic Emirate of Afghanistan]
     de: [Afghanistan, Islamische Republik Afghanistan, Islamisches Emirat Afghanistan]
-    es: [Afganistán, Emirato Islámico de Afganistán, República Democrática de Afganistán]
+    es: [Afganistán, Emirato Islámico de Afganistán, República Islámica de Afganistán]
     pt: [Afeganistão, Emirado Islâmico do Afeganistão]
   capital:
     fr: [Kaboul]
     en: [Kabul]
-    de: [Kabul]
+    de: [Kabul, Kaboul]
     es: [Kabul]
     pt: [Cabul, Kabul]
   parent: ASIA
@@ -180,13 +180,13 @@
     en: [Armenia]
     de: [Armenien]
     es: [Armenia]
-    pt: [República da Arménia, Armênia]
+    pt: [Arménia, República da Arménia]
   capital:
     fr: [Erevan, Yerevan]
     en: [Yerevan, Erevan]
     de: [Jerewan, Eriwan, Erewan]
-    es: [Ereván]
-    pt: [Erevã, Erevan, Ierevan, Ierevã]
+    es: [Ereván, Yereván]
+    pt: [Erevan, Ierevan, Erevã, Ierevã]
   parent: ASIA
   numericCode: '051'
 
@@ -244,13 +244,13 @@
     en: [Azerbaijan]
     de: [Aserbaidschan]
     es: [Azerbaiyán]
-    pt: [República do Azerbaijão, Azerbaijão]
+    pt: [Azerbaijão, República do Azerbaijão]
   capital:
     fr: [Bakou, Bakı]
     en: [Baku, Bakı]
     de: [Baku, Bakı]
     es: [Bakú, Bakı]
-    pt: [Bacu, Baku, Bakı]
+    pt: [Baku, Bacu, Bakı]
   parent: ASIA
   numericCode: '031'
 
@@ -275,8 +275,8 @@
     fr: [Bahreïn, Bahrain]
     en: [Bahrain]
     de: [Bahrain]
-    es: [Baréin]
-    pt: [Reino do Barém, Barém, Bahrein, Barein, Bareine]
+    es: [Baréin, Bahréin, Bahrein]
+    pt: [Barém, Bahrein, Barein, Bareine, Reino do Barém]
   capital:
     fr: [Manama]
     en: [Manama]
@@ -290,15 +290,15 @@
   name:
     fr: [Bangladesh]
     en: [Bangladesh]
-    de: [Bangladesch]
-    es: [Bangladés]
-    pt: [República Popular do Bangladexe, Bangladexe, Bangladesh]
+    de: [Bangladesch, Bangladesh]
+    es: [Bangladés, Bangladesh]
+    pt: [Bangladesh, Bangladeche, Bangladexe, República Popular do Bangladesh]
   capital:
     fr: [Dacca, Dhaka]
-    en: [Dhaka]
-    de: [Dhaka]
-    es: [Daca, Dhaka]
-    pt: [Daca, Dhaka]
+    en: [Dhaka, Dacca]
+    de: [Dhaka, Dakka]
+    es: [Daca, Dhaka, Dacca]
+    pt: [Daca, Dhaka, Dacca]
   parent: ASIA
   numericCode: '050'
 
@@ -403,14 +403,14 @@
     fr: [Bhoutan]
     en: [Bhutan]
     de: [Bhutan]
-    es: [Bután]
-    pt: [Reino do Butão, Butão]
+    es: [Bután, Bhután]
+    pt: [Butão, Reino do Butão]
   capital:
-    fr: [Thimphou]
+    fr: [Thimphou, Thimphu, Thimbou]
     en: [Thimphu]
     de: [Thimphu]
-    es: [Timbu, Timbú]
-    pt: [Thimbu, Timbu, Timpu]
+    es: [Timbu, Thimphu]
+    pt: [Thimphu, Thimbu, Timbu, Timphu, Timpu]
   parent: ASIA
   numericCode: '064'
 
@@ -531,8 +531,8 @@
     fr: [Brunei, Brunei Darussalam]
     en: [Brunei, Brunei Darussalam]
     de: [Brunei, Brunei Darussalam]
-    es: [Brunéi, Estado de Brunéi Darussalam]
-    pt: [Brunei, 'Nação de Brunei, a Morada da Paz', Estado de Brunei Darussalam, Darussalã]
+    es: [Brunéi, Brunéi Darussalam, Estado de Brunéi Darussalam]
+    pt: [Brunei, Brunei Darussalam, Estado de Brunei Darussalam]
   capital:
     fr: [Bandar Seri Begawan]
     en: [Bandar Seri Begawan]
@@ -612,13 +612,13 @@
     en: [Cambodia]
     de: [Kambodscha]
     es: [Camboya]
-    pt: [Reino do Camboja, Camboja, Cambodja]
+    pt: [Camboja, Cambodja, Reino do Camboja]
   capital:
     fr: [Phnom Penh]
     en: [Phnom Penh]
     de: [Phnom Penh]
-    es: [Nom Pen]
-    pt: [Phnom Penh]
+    es: [Nom Pen, Phnom Penh]
+    pt: [Phnom Penh, Pnom Pene]
   parent: ASIA
   numericCode: '116'
 
@@ -721,9 +721,9 @@
 - id: CN
   name:
     fr: [Chine, République populaire de Chine]
-    en: [China]
+    en: [China, 'People''s Republic of China']
     de: [China, Volksrepublik China]
-    es: [China]
+    es: [China, República Popular China]
     pt: [China, República Popular da China]
   capital:
     fr: [Pékin, Beijing]
@@ -932,7 +932,7 @@
     en: [Cyprus]
     de: [Zypern]
     es: [Chipre]
-    pt: [República de Chipre, Chipre]
+    pt: [Chipre, República de Chipre]
   capital:
     fr: [Nicosie]
     en: [Nicosia]
@@ -1318,11 +1318,11 @@
     es: [Georgia]
     pt: [Geórgia]
   capital:
-    fr: [Tbilissi]
+    fr: [Tbilissi, Tbilisi]
     en: [Tbilisi]
-    de: [Tbilissi]
-    es: [Tbilissi]
-    pt: [Tbilissi]
+    de: [Tiflis, Tbilissi, Tbilisi]
+    es: [Tiflis, Tbilisi, Tbilissi]
+    pt: [Tbilissi, Tiblissi, Tbilisi, Tiflis]
   parent: ASIA
   numericCode: '268'
 
@@ -1652,13 +1652,13 @@
     en: [India]
     de: [Indien]
     es: [India]
-    pt: [República da Índia, Índia]
+    pt: [Índia, República da Índia]
   capital:
-    fr: [New Delhi]
-    en: [New Delhi]
-    de: [Neu-Delhi]
-    es: [Nueva Delhi]
-    pt: [Nova Deli]
+    fr: [New Delhi, Delhi]
+    en: [New Delhi, Delhi]
+    de: [Neu-Delhi, New Delhi, Delhi]
+    es: [Nueva Delhi, Delhi]
+    pt: [Nova Deli, Nova Délhi, Nova Delhi, Deli]
   parent: ASIA
   numericCode: '356'
 
@@ -1668,13 +1668,13 @@
     en: [Indonesia]
     de: [Indonesien]
     es: [Indonesia]
-    pt: [República da Indonésia, Indonésia]
+    pt: [Indonésia, República da Indonésia]
   capital:
-    fr: [Jakarta]
+    fr: [Jakarta, Djakarta]
     en: [Jakarta]
     de: [Jakarta]
-    es: [Yakarta]
-    pt: [Jacarta]
+    es: [Yakarta, Jakarta]
+    pt: [Jacarta, Jakarta]
   parent: ASIA
   numericCode: '360'
 
@@ -1684,29 +1684,29 @@
     en: [Iran, Islamic Republic of Iran]
     de: [Iran, Islamische Republik Iran]
     es: [Irán, República Islámica de Irán]
-    pt: [Irã, República Islâmica do Irã, República Islâmica do Irão, Irão]
+    pt: [Irão, Irã, República Islâmica do Irão, República Islâmica do Irã]
   capital:
     fr: [Téhéran]
-    en: [Tehran]
+    en: [Tehran, Teheran]
     de: [Teheran]
     es: [Teherán]
-    pt: [Teerã]
+    pt: [Teerão, Teerã, Teheran]
   parent: ASIA
   numericCode: '364'
 
 - id: IQ
   name:
-    fr: [Irak, République d'Irak]
-    en: [Iraq]
+    fr: [Irak, Iraq, 'République d''Irak']
+    en: [Iraq, Republic of Iraq]
     de: [Irak, Republik Irak]
-    es: [Irak]
+    es: [Irak, Iraq, República de Irak]
     pt: [Iraque, República do Iraque]
   capital:
-    fr: [Bagdad]
+    fr: [Bagdad, Baghdad]
     en: [Baghdad]
     de: [Bagdad]
     es: [Bagdad]
-    pt: [Bagdá]
+    pt: [Bagdade, Bagdá, Bagdad]
   parent: ASIA
   numericCode: '368'
 
@@ -1798,10 +1798,10 @@
     es: [Japón]
     pt: [Japão]
   capital:
-    fr: [Tokyo]
+    fr: [Tokyo, Tokio]
     en: [Tokyo]
     de: [Tokio]
-    es: [Tokio]
+    es: [Tokio, Tokyo]
     pt: [Tóquio]
   parent: ASIA
   numericCode: '392'
@@ -1828,13 +1828,13 @@
     en: [Jordan]
     de: [Jordanien]
     es: [Jordania]
-    pt: [Reino Haxemita da Jordânia, Jordânia]
+    pt: [Jordânia, Reino Haxemita da Jordânia]
   capital:
     fr: [Amman]
     en: [Amman]
-    de: [Amán]
-    es: [Amman]
-    pt: [Amã]
+    de: [Amman]
+    es: [Amán, Ammán]
+    pt: [Amã, Amman]
   parent: ASIA
   numericCode: '400'
 
@@ -1843,14 +1843,14 @@
     fr: [Kazakhstan]
     en: [Kazakhstan]
     de: [Kasachstan]
-    es: [Kazajistán]
-    pt: [República do Cazaquistão, Cazaquistão]
+    es: [Kazajistán, Kazajstán]
+    pt: [Cazaquistão, República do Cazaquistão]
   capital:
-    fr: [Nour-Soultan]
-    en: [Nur-Sultan, Astana]
-    de: [Nur-Sultan]
-    es: [Nursultán]
-    pt: [Nur-Sultã]
+    fr: [Astana, Nour-Soultan]
+    en: [Astana, Nur-Sultan]
+    de: [Astana, Nur-Sultan]
+    es: [Astaná, Nursultán]
+    pt: [Astana, Nur-Sultan, Nur-Sultã]
   parent: ASIA
   numericCode: '398'
 
@@ -1888,31 +1888,31 @@
 
 - id: KP
   name:
-    fr: [Corée du Nord]
+    fr: [Corée du Nord, République populaire démocratique de Corée]
     en: [North Korea, Democratic People's Republic of Korea]
     de: [Nordkorea, Demokratische Volksrepublik Korea]
     es: [Corea del Norte, República Popular Democrática de Corea]
-    pt: [República Popular Democrática da Coreia, Coreia do Norte]
+    pt: [Coreia do Norte, República Popular Democrática da Coreia]
   capital:
     fr: [Pyongyang]
     en: [Pyongyang]
-    de: [Pjöngjang]
-    es: [Pionyang]
-    pt: [Pyongyang]
+    de: [Pjöngjang, Pyongyang]
+    es: [Pionyang, Pyongyang]
+    pt: [Pyongyang, Pionguiangue]
   parent: ASIA
   numericCode: '408'
 
 - id: KR
   name:
-    fr: [Corée du sud]
-    en: [South Korea]
-    de: [Südkorea]
-    es: [Corea del Sur]
-    pt: [República da Coreia, Coreia do Sul]
+    fr: [Corée du Sud, République de Corée]
+    en: [South Korea, Republic of Korea]
+    de: [Südkorea, Republik Korea]
+    es: [Corea del Sur, República de Corea]
+    pt: [Coreia do Sul, República da Coreia]
   capital:
     fr: [Séoul]
     en: [Seoul]
-    de: [Seoul]
+    de: [Seoul, Söul]
     es: [Seúl]
     pt: [Seul]
   parent: ASIA
@@ -1940,35 +1940,35 @@
     en: [Kuwait]
     de: [Kuwait]
     es: [Kuwait]
-    pt: [Kuwait, Estado do Kuwait]
+    pt: [Kuwait, Koweit, Estado do Kuwait]
   capital:
-    fr: [Koweït]
-    en: [Kuwait]
-    de: [Kuwait]
-    es: [Kuwait]
-    pt: [Kuwait]
+    fr: [Koweït, Koweït City]
+    en: [Kuwait City, Kuwait]
+    de: [Kuwait-Stadt, Kuwait]
+    es: [Kuwait, Ciudad de Kuwait]
+    pt: [Kuwait, Cidade do Kuwait, Koweit, Cidade do Koweit]
   parent: ASIA
   numericCode: '414'
 
 - id: KG
   name:
-    fr: [Kirghizistan]
-    en: [Kyrgyzstan]
-    de: [Kirgisistan]
-    es: [Kirguistán]
-    pt: [Quirguízia, República Quirguiz, Quirguistão, Quirguizistão]
+    fr: [Kirghizistan, Kirghizstan, Kirghizie]
+    en: [Kyrgyzstan, Kyrgyz Republic]
+    de: [Kirgisistan, Kirgistan, Kirgisien]
+    es: [Kirguistán, Kirguizistán]
+    pt: [Quirguistão, Quirguízia, Quirguizistão, República Quirguiz]
   capital:
     fr: [Bichkek]
     en: [Bishkek]
     de: [Bischkek]
-    es: [Biskek]
-    pt: [Bisqueque]
+    es: [Biskek, Bishkek]
+    pt: [Bisqueque, Bishkek]
   parent: ASIA
   numericCode: '417'
 
 - id: LA
   name:
-    fr: [Laos]
+    fr: [Laos, République démocratique populaire lao]
     en: [Laos, Lao People's Democratic Republic]
     de: [Laos, Demokratische Volksrepublik Laos]
     es: [Laos, República Democrática Popular Lao]
@@ -1976,9 +1976,9 @@
   capital:
     fr: [Vientiane]
     en: [Vientiane]
-    de: [Vientiane]
-    es: [Vientián]
-    pt: [Vientiane]
+    de: [Vientiane, Viangchan]
+    es: [Vientián, Vientiane]
+    pt: [Vienciana, Vientiane]
   parent: ASIA
   numericCode: '418'
 
@@ -2004,7 +2004,7 @@
     en: [Lebanon]
     de: [Libanon]
     es: [Líbano]
-    pt: [República do Líbano, Líbano]
+    pt: [Líbano, República do Líbano]
   capital:
     fr: [Beyrouth]
     en: [Beirut]
@@ -2176,14 +2176,14 @@
 
 - id: MV
   name:
-    fr: [Maldives]
+    fr: [Maldives, Îles Maldives]
     en: [Maldives]
     de: [Malediven]
     es: [Maldivas]
-    pt: [República das Maldivas, Maldivas]
+    pt: [Maldivas, República das Maldivas]
   capital:
     fr: [Malé]
-    en: [Male]
+    en: [Malé]
     de: [Malé]
     es: [Malé]
     pt: [Malé]
@@ -2374,11 +2374,11 @@
     es: [Mongolia]
     pt: [Mongólia]
   capital:
-    fr: [Oulan-Bator]
-    en: [Ulan Bator]
-    de: [Ulaanbaatar]
-    es: [Ulán Bator]
-    pt: [Ulã Bator]
+    fr: [Oulan-Bator, Ulaanbaatar]
+    en: [Ulaanbaatar, Ulan Bator]
+    de: [Ulaanbaatar, Ulan Bator]
+    es: [Ulán Bator, Ulaanbaatar]
+    pt: [Ulan Bator, Ulã Bator, Ulaanbaatar]
   parent: ASIA
   numericCode: '496'
 
@@ -2448,17 +2448,17 @@
 
 - id: MM
   name:
-    fr: [Myanmar, Birmanie]
-    en: [Myanmar]
-    de: [Myanmar, Burma]
+    fr: [Birmanie, Myanmar]
+    en: [Myanmar, Burma]
+    de: [Myanmar, Birma, Burma]
     es: [Birmania, Myanmar, República de la Unión de Myanmar]
-    pt: [Mianmar, Birmânia, República da União de Myanmar]
+    pt: [Mianmar, Myanmar, Birmânia, República da União de Myanmar]
   capital:
-    fr: [Naypyidaw]
-    en: [Nay Pyi Taw]
-    de: [Naypyidaw]
-    es: [Naipyidó]
-    pt: [Nepiedó]
+    fr: [Naypyidaw, Nay Pyi Taw, Naypyitaw]
+    en: [Naypyidaw, Nay Pyi Taw, Naypyitaw]
+    de: [Naypyidaw, Nay Pyi Taw, Naypyitaw]
+    es: [Naipyidó, Naypyidaw, Nay Pyi Taw]
+    pt: [Nepiedó, Naypyidaw, Nay Pyi Taw]
   parent: ASIA
   numericCode: '104'
 
@@ -2500,13 +2500,13 @@
     en: [Nepal]
     de: [Nepal]
     es: [Nepal]
-    pt: [República Democrática Federal do Nepal, Nepal]
+    pt: [Nepal, República Democrática Federal do Nepal]
   capital:
-    fr: [Katmandou]
-    en: [Kathmandu]
+    fr: [Katmandou, Kathmandou, Kathmandu]
+    en: [Kathmandu, Katmandu]
     de: [Kathmandu]
-    es: [Katmandú]
-    pt: [Catmandu]
+    es: [Katmandú, Kathmandú]
+    pt: [Catmandu, Katmandu, Kathmandu]
   parent: ASIA
   numericCode: '524'
 
@@ -2692,11 +2692,11 @@
     en: [Oman]
     de: [Oman]
     es: [Omán]
-    pt: [Omã, Sultanato de Omã]
+    pt: [Omã, Oman, Sultanato de Omã]
   capital:
     fr: [Mascate]
     en: [Muscat]
-    de: [Muskat]
+    de: [Maskat, Muskat]
     es: [Mascate]
     pt: [Mascate]
   parent: ASIA
@@ -2708,7 +2708,7 @@
     en: [Pakistan]
     de: [Pakistan]
     es: [Pakistán]
-    pt: [República Islâmica do Paquistão, Paquistão]
+    pt: [Paquistão, República Islâmica do Paquistão]
   capital:
     fr: [Islamabad]
     en: [Islamabad]
@@ -2745,8 +2745,8 @@
     fr: [Jérusalem-Est (proclamée) et Ramallah (de facto), Jérusalem-Est, Ramallah]
     en: [East Jerusalem (proclaimed) and Ramallah (de facto), East Jerusalem, Ramallah]
     de: [Ost-Jerusalem (proklamiert) und Ramallah (de facto), Ost-Jerusalem, Ramallah]
-    es: [Jerusalén Este (proclamada) y Ramallah (de facto), Jerusalén Este, Ramallah]
-    pt: [Jerusalém Oriental (proclamada) e Ramallah (de facto), Jerusalém Oriental, Ramallah]
+    es: [Jerusalén Este (proclamada) y Ramala (de facto), Jerusalén Este, Jerusalén Oriental, Ramala, Ramallah]
+    pt: [Jerusalém Oriental (proclamada) e Ramala (de facto), Jerusalém Oriental, Jerusalém Leste, Ramala, Ramallah]
   parent: ASIA
   numericCode: '275'
 
@@ -2820,7 +2820,7 @@
     en: [Philippines]
     de: [Philippinen]
     es: [Filipinas]
-    pt: [República das Filipinas, Filipinas]
+    pt: [Filipinas, República das Filipinas]
   capital:
     fr: [Manille]
     en: [Manila]
@@ -2896,11 +2896,11 @@
 
 - id: QA
   name:
-    fr: [Qatar]
+    fr: [Qatar, Katar]
     en: [Qatar]
-    de: [Katar]
-    es: [Catar]
-    pt: [Estado do Catar, Catar, Qatar]
+    de: [Katar, Qatar]
+    es: [Catar, Qatar]
+    pt: [Catar, Qatar, Estado do Catar]
   capital:
     fr: [Doha]
     en: [Doha]
@@ -3136,17 +3136,17 @@
 
 - id: SA
   name:
-    fr: [Arabie Saoudite]
+    fr: [Arabie saoudite]
     en: [Saudi Arabia]
     de: [Saudi-Arabien]
-    es: [Arabia Saudita]
-    pt: [Reino da Arábia Saudita, Arábia Saudita]
+    es: [Arabia Saudita, Arabia Saudí]
+    pt: [Arábia Saudita, Reino da Arábia Saudita]
   capital:
-    fr: [Riyad]
+    fr: [Riyad, Riyadh, Ryad]
     en: [Riyadh]
     de: [Riad]
-    es: [Riad]
-    pt: [Riade]
+    es: [Riad, Riyad]
+    pt: [Riade, Riad, Riyadh]
   parent: ASIA
   numericCode: '682'
 
@@ -3223,7 +3223,7 @@
     pt: [Singapura, República de Singapura]
   capital:
     fr: [Singapour]
-    en: [Singapur]
+    en: [Singapore]
     de: [Singapur]
     es: [Singapur]
     pt: [Singapura]
@@ -3380,13 +3380,13 @@
     en: [Sri Lanka]
     de: [Sri Lanka]
     es: [Sri Lanka]
-    pt: [Sri Lanka, República Democrática Socialista do Sri Lanka, Sri Lanca, Seri Lanca]
+    pt: [Sri Lanka, Sri Lanca, Seri Lanca, República Democrática Socialista do Sri Lanka]
   capital:
     fr: [Sri Jayawardenapura Kotte (politique et administrative) et Colombo (économique), Sri Jayawardenapura Kotte, Colombo]
     en: [Sri Jayawardenapura Kotte (political and administrative) and Colombo (economic), Sri Jayawardenapura Kotte, Colombo]
     de: [Sri Jayawardenapura Kotte (Politik und Verwaltung) und Colombo (Wirtschaft), Sri Jayawardenapura Kotte, Colombo]
     es: [Sri Jayawardenapura Kotte (política y administrativa) y Colombo (económica), Sri Jayawardenapura Kotte, Colombo]
-    pt: [Sri Jayawardenapura Kotte (política e administrativa) e Colombo (económica), Sri Jayawardenapura Kotte, Colombo]
+    pt: [Sri Jayawardenapura Kotte (política e administrativa) e Colombo (económica), Sri Jayawardenapura Kotte, Colombo, Kotte]
   parent: ASIA
   numericCode: '144'
 
@@ -3507,14 +3507,14 @@
     fr: [Tadjikistan]
     en: [Tajikistan]
     de: [Tadschikistan]
-    es: [Tayikistán]
-    pt: [República do Tajiquistão, Tajiquistão, Tadjiquistão]
+    es: [Tayikistán, Tadjikistán]
+    pt: [Tajiquistão, Tadjiquistão, República do Tajiquistão]
   capital:
     fr: [Douchanbé]
     en: [Dushanbe]
     de: [Duschanbe]
-    es: [Dusambé]
-    pt: [Duxambé]
+    es: [Dusambé, Dusanbé, Dushanbe]
+    pt: [Duchambé, Duxambé, Dushanbe]
   parent: ASIA
   numericCode: '762'
 
@@ -3536,27 +3536,27 @@
 
 - id: TH
   name:
-    fr: [Thaïland]
+    fr: [Thaïlande]
     en: [Thailand]
     de: [Thailand]
     es: [Tailandia]
-    pt: [Reino da Tailândia, Tailândia]
+    pt: [Tailândia, Reino da Tailândia]
   capital:
     fr: [Bangkok]
     en: [Bangkok]
     de: [Bangkok]
     es: [Bangkok]
-    pt: [Banguecoque]
+    pt: [Banguecoque, Bangkok, Bancoque]
   parent: ASIA
   numericCode: '764'
 
 - id: TL
   name:
-    fr: [Timor-Leste]
-    en: [Timor-Leste]
-    de: [Osttimor, Demokratische Republik Timor-Leste]
-    es: [Timor Oriental]
-    pt: [República Democrática de Timor-Leste, Timor-Leste]
+    fr: [Timor oriental, Timor-Leste]
+    en: [Timor-Leste, East Timor]
+    de: [Osttimor, Timor-Leste, Demokratische Republik Timor-Leste]
+    es: [Timor Oriental, Timor-Leste]
+    pt: [Timor-Leste, República Democrática de Timor-Leste]
   capital:
     fr: [Dili]
     en: [Dili]
@@ -3649,16 +3649,16 @@
 - id: TR
   name:
     fr: [Turquie]
-    en: [Turkey]
+    en: [Turkey, Türkiye]
     de: [Türkei]
     es: [Turquía]
-    pt: [República da Turquia, Turquia]
+    pt: [Turquia, República da Turquia]
   capital:
     fr: [Ankara]
     en: [Ankara]
     de: [Ankara]
     es: [Ankara]
-    pt: [Ancara]
+    pt: [Ancara, Ankara]
   parent: ASIA
   numericCode: '792'
 
@@ -3668,13 +3668,13 @@
     en: [Turkmenistan]
     de: [Turkmenistan]
     es: [Turkmenistán]
-    pt: [Turcomenistão, República do Turquemenistão, República do Turcomenistão, Turquemenistão]
+    pt: [Turquemenistão, Turcomenistão, República do Turquemenistão]
   capital:
-    fr: [Achgabat]
+    fr: [Achgabat, Ashgabat]
     en: [Ashgabat]
-    de: [Aşgabat]
-    es: [Asjabad]
-    pt: [Asgabade]
+    de: [Aschgabat, Aşgabat, Ashgabat]
+    es: [Asjabad, Ashgabat]
+    pt: [Asgabate, Asgabade, Ashgabat, Achgabat]
   parent: ASIA
   numericCode: '795'
 
@@ -3744,17 +3744,17 @@
 
 - id: AE
   name:
-    fr: [Émirats Arabes Unis]
-    en: [United Arab Emirates]
-    de: [Vereinigte Arabische Emirate]
-    es: [Emiratos Árabes Unidos]
-    pt: [Emirados Árabes Unidos]
+    fr: [Émirats arabes unis, EAU]
+    en: [United Arab Emirates, UAE]
+    de: [Vereinigte Arabische Emirate, VAE]
+    es: [Emiratos Árabes Unidos, EAU]
+    pt: [Emirados Árabes Unidos, EAU]
   capital:
     fr: [Abou Dabi, Abu Dhabi, Abou Dhabi, Aboû Dabî]
     en: [Abu Dhabi]
     de: [Abu Dhabi]
-    es: [Abu Dabi]
-    pt: [Abu Dhabi]
+    es: [Abu Dabi, Abu Dhabi]
+    pt: [Abu Dhabi, Abu Dabi]
   parent: ASIA
   numericCode: '784'
 
@@ -3828,7 +3828,7 @@
     en: [Uzbekistan]
     de: [Usbekistan]
     es: [Uzbekistán]
-    pt: [República do Uzbequistão, Uzbequistão, Usbequistão]
+    pt: [Uzbequistão, Usbequistão, República do Uzbequistão]
   capital:
     fr: [Tachkent]
     en: [Tashkent]
@@ -3872,11 +3872,11 @@
 
 - id: VN
   name:
-    fr: [Viêt Nam, Vietnam]
+    fr: [Vietnam, Viêt Nam]
     en: [Vietnam, Viet Nam]
     de: [Vietnam, Sozialistische Republik Vietnam]
     es: [Vietnam, República Socialista de Vietnam]
-    pt: [Vietname, República Socialista do Vietname, República Socialista do Vietnã, Vietnã]
+    pt: [Vietname, Vietnã, Vietnam, República Socialista do Vietname, República Socialista do Vietnã]
   capital:
     fr: [Hanoï]
     en: [Hanoi]
@@ -3956,13 +3956,13 @@
     en: [Yemen]
     de: [Jemen]
     es: [Yemen]
-    pt: [Iémen, República do Iémen]
+    pt: [Iémen, Iêmen, República do Iémen]
   capital:
     fr: [Sanaa (gouvernement houthi) et Aden (gouvernement internationalement reconnu), Sanaa, Aden]
     en: [Sana'a (Houthi government) and Aden (internationally recognized government), Sana'a, Aden]
     de: [Sanaa (Huthi-Regierung) und Aden (international anerkannte Regierung), Sanaa, Aden]
-    es: [Sana'a (gobierno Houthi) y Aden (gobierno reconocido internacionalmente), Sana'a, Aden]
-    pt: [Sana'a (governo de Houthi) e Aden (governo internacionalmente reconhecido), Sana'a, Aden]
+    es: [Saná (Gobierno hutí) y Adén (Gobierno reconocido internacionalmente), Saná, 'Sana''a', Adén]
+    pt: [Saná (governo hutí) e Adém (governo reconhecido internacionalmente), Saná, 'Sana''a', Adém, Áden]
   parent: ASIA
   numericCode: '887'
 
