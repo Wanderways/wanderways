@@ -101,6 +101,7 @@ async function measurePages() {
     await Promise.all(Array.from({ length: TOGETHER }, async () => {
       for (let address = queue.shift(); address; address = queue.shift()) loads[address].push(await load(browser, address));
     }));
+    if (server.exitCode !== null) throw new Error('The server stopped during the measure');
     return Object.fromEntries(PAGES.map(address => {
       const of = (figure, digits = 0) => +middle(loads[address].map(one => one[figure])).toFixed(digits);
       return [address, { weight: of('weight'), requests: of('requests'), first: of('first'), display: of('display'), shift: of('shift', 3) }];
@@ -117,7 +118,7 @@ async function measureTests() {
     const gh = async (...args) => (await promisify(execFile)('gh', args, { maxBuffer: 1e9 })).stdout;
     const [{ databaseId }] = JSON.parse(await gh('run', 'list', '--branch', 'main', '--workflow', 'ci.yml', '--status', 'success', '--limit', '1', '--json', 'databaseId'));
     const log = stripVTControlCharacters(await gh('run', 'view', `${databaseId}`, '--log'));
-    const tests = [...log.matchAll(/✓\s+(?:\d+ )?(\S+\.(?:spec|test)\.ts.*?) \(?([\d.]+)(ms|s|m)\)?\s*$/gm)].map(([, name, duration, unit]) => ({
+    const tests = [...log.matchAll(/✓\s+(?:\d+ )?(?:wanderways \(chromium\)\s+)?(\S+\.(?:spec|test)\.ts.*?) \(?([\d.]+)(ms|s|m)\)?\s*$/gm)].map(([, name, duration, unit]) => ({
       isFile: / \(\d+ tests?.*\)$/.test(name),
       // Without the line, which moves, nor the number of tests
       name: name.replace(/:\d+:\d+/, '').replace(/ \(\d+ tests?.*\)$/, ''),

@@ -46,6 +46,6 @@
     "e2e/time-trial.spec.ts › from the home page to victory": 15.5,
     "src/outlines.test.ts": 2.5,
     "src/geo-data.test.ts": 1.8,
-    "src/names.test.ts": 0.1
+    "src/app/core/games/time-trial/time-trial.component.spec.ts": 1.5
   }
 }
