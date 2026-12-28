@@ -1,51 +1,51 @@
 {
-  "commit": "69f9f6d",
+  "commit": "d008758",
   "date": "2026-12-28",
   "pages": {
     "/fr/": {
-      "weight": 547,
-      "requests": 31,
-      "first": 556,
-      "display": 3048,
+      "weight": 549,
+      "requests": 30,
+      "first": 328,
+      "display": 3000,
       "shift": 0.005
     },
     "/fr/cartes": {
-      "weight": 838,
-      "requests": 31,
-      "first": 524,
-      "display": 5416,
+      "weight": 842,
+      "requests": 30,
+      "first": 324,
+      "display": 4752,
       "shift": 0
     },
     "/fr/cartes/asie": {
-      "weight": 615,
-      "requests": 27,
-      "first": 464,
-      "display": 3788,
+      "weight": 561,
+      "requests": 25,
+      "first": 332,
+      "display": 3240,
       "shift": 0.006
     },
     "/fr/cartes/pays-du-monde-onu": {
-      "weight": 610,
-      "requests": 27,
-      "first": 1428,
-      "display": 1428,
+      "weight": 513,
+      "requests": 24,
+      "first": 1336,
+      "display": 3036,
       "shift": 0
     },
     "/fr/credits": {
-      "weight": 433,
-      "requests": 24,
-      "first": 608,
-      "display": 3600,
+      "weight": 434,
+      "requests": 22,
+      "first": 348,
+      "display": 2732,
       "shift": 0
     }
   },
   "tests": {
-    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 33.1,
-    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 28.8,
-    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 25.2,
-    "e2e/every-map.spec.ts › pays-du-monde-onu can be won": 18.8,
-    "e2e/time-trial.spec.ts › from the home page to victory": 15.5,
-    "src/outlines.test.ts": 2.5,
-    "src/geo-data.test.ts": 1.8,
-    "src/app/core/games/time-trial/time-trial.component.spec.ts": 1.5
+    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 29.1,
+    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 24.1,
+    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 19.8,
+    "e2e/every-map.spec.ts › pays-du-monde-onu can be won": 15.5,
+    "e2e/time-trial.spec.ts › from the home page to victory": 12.1,
+    "src/outlines.test.ts": 4,
+    "src/geo-data.test.ts": 2.5,
+    "src/app/core/games/time-trial/time-trial.component.spec.ts": 1.1
   }
 }
