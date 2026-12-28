@@ -40,3 +40,17 @@ for (const [device, viewport] of [['computer', { width: 1512, height: 982 }], ['
     await expect(line).toBeHidden();
   });
 }
+
+for (const [device, viewport, photo] of [
+  ['computer', { width: 1280, height: 800 }, 'XL.webp'], ['phone', { width: 390, height: 844 }, 'L.webp']
+] as const) {
+  test(`on a ${device}, only the photo ${photo} is loaded at the top of the page of a place`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    const photos: string[] = [];
+    page.on('request', request => { if (request.url().includes('/thumbnails/')) photos.push(new URL(request.url()).pathname); });
+    await page.goto('/fr/cartes/asie');
+    await expect(page.locator('#map-container')).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    expect([...new Set(photos)]).toEqual([`/assets/thumbnails/ASIA_COUNTRIES_UN/${photo}`]);
+  });
+}

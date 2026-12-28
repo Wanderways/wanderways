@@ -1,7 +1,8 @@
 @if (group$ | async; as group) {
   @if (chosenMap$ | async; as chosen) {
     <div class="hero">
-      <div class="banner" [style.backgroundImage]="'url(/assets/thumbnails/' + chosen.id + '/XL.webp)'"></div>
+      <div class="banner" [style.--large-photo]="'url(/assets/thumbnails/' + chosen.id + '/XL.webp)'"
+        [style.--light-photo]="'url(/assets/thumbnails/' + chosen.id + '/L.webp)'"></div>
       <header class="page-flow">
         <img class="flag" [src]="flagOf(group)" alt="">
         <div>
