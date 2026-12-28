@@ -127,7 +127,7 @@ async function measureTests() {
     const [{ databaseId }] = JSON.parse(await gh('run', 'list', '--branch', 'main', '--workflow', 'ci.yml', '--status', 'success', '--limit', '1', '--json', 'databaseId'));
     // Recent versions of gh write the escape character of the colors as `^[`.
     const log = stripVTControlCharacters((await gh('run', 'view', `${databaseId}`, '--log')).replaceAll('^[', '\u001B'));
-    const tests = [...log.matchAll(/✓\s+(?:\d+ )?(?:wanderways \(chromium\)\s+)?(\S+\.(?:spec|test)\.ts.*?) \(?([\d.]+)(ms|s|m)\)?\s*$/gm)].map(([, name, duration, unit]) => ({
+    const tests = [...log.matchAll(/✓\s+(?:\d+ )?(?:wanderways \(chromium\)\s+|\[chrome\] › )?(\S+\.(?:spec|test)\.ts.*?) \(?([\d.]+)(ms|s|m)\)?\s*$/gm)].map(([, name, duration, unit]) => ({
       isFile: / \(\d+ tests?.*\)$/.test(name),
       // Without the line, which moves, nor the number of tests
       name: name.replace(/:\d+:\d+/, '').replace(/ \(\d+ tests?.*\)$/, ''),

@@ -6,7 +6,7 @@ for (const [drawer, address, open, inside] of [
   ['the menu of the site', '/fr/cartes', 'Ouvrir le menu', 'Accueil'],
   ['the results', '/fr/cartes/departements-francais', 'Afficher les résultats', 'Résultats']
 ]) {
-  test(`on a phone, ${drawer} opens over a page darkened everywhere, and closes with a tap beside it`, async ({ page }) => {
+  test(`on a phone, ${drawer} opens over a page darkened everywhere, and closes with a tap beside it`, { tag: '@webkit' }, async ({ page }) => {
     await page.goto(address);
     const content = page.locator('app-side-menu').getByText(inside, { exact: true });
     const backdrop = page.locator('#side-menu-backdrop.shown');

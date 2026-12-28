@@ -10,7 +10,7 @@ async function enter(page: Page, answer: string) {
   await field(page).pressSequentially(answer);
 }
 
-test('from the home page to victory', async ({ page, request }) => {
+test('from the home page to victory', { tag: '@webkit' }, async ({ page, request }) => {
   test.slow(); // 101 answers, typed letter by letter
   const { territories } = await (await request.get('/assets/geo-data/fr/maps/departements-francais.json')).json();
 
@@ -27,7 +27,7 @@ test('from the home page to victory', async ({ page, request }) => {
   await expect(page.locator('#map-container .found')).toHaveCount(territories.length);
 });
 
-test('giving up, exploring the map, then playing again', async ({ page }) => {
+test('giving up, exploring the map, then playing again', { tag: '@webkit' }, async ({ page }) => {
   await page.goto(DEPARTMENTS);
   await enter(page, 'ain');
   await page.getByRole('button', { name: 'Abandonner' }).click();
