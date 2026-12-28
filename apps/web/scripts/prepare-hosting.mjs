@@ -34,10 +34,12 @@ for (const [language, locale] of Object.entries(LOCALES)) {
     renameSync(join(folder, 'index.html'), `${folder}.html`);
     if (readdirSync(folder).length === 0) rmSync(folder, { recursive: true });
   }
-  // Angular writes the fonts of a page from the root of the site, while they are in the folder of its language.
-  for (const file of readdirSync(join(SITE, language), { recursive: true }).filter(name => name.endsWith('.html'))) {
+  // Angular writes the fonts of a generated page from the root of the site, while they are in the folder of its language.
+  for (const file of readdirSync(join(SITE, language), { recursive: true }).filter(name => name.endsWith('.html') && name !== 'index.csr.html')) {
     const path = join(SITE, language, file);
-    writeFileSync(path, readFileSync(path, 'utf8').replaceAll('"/media/', `"/${language}/media/`));
+    const html = readFileSync(path, 'utf8');
+    if (!html.includes('"/media/')) throw new Error(`No font to put in the folder of its language in /${language}/${file}.`);
+    writeFileSync(path, html.replaceAll('"/media/', `"/${language}/media/`));
   }
   // Any unknown address gets the closest 404.html: the page without content, that the site fills in the browser.
   renameSync(join(SITE, language, 'index.csr.html'), join(SITE, language, '404.html'));
