@@ -1,5 +1,6 @@
 # Map groups: the maps about the same place, presented together on one page.
 # `flag` is the id of the territory whose flag represents the group; without one, a globe is shown.
+# `note` explains the surprising choices of its list, if any.
 # `kind` places the group on the maps page: the world and its continents, or the countries.
 - id: FRANCE
   kind: country
@@ -63,3 +64,29 @@
     de: Die Länder der Welt und ihre Hauptstädte, nach der Norm ISO 3166 oder nach der UNO.
     es: Los países del mundo y sus capitales, según la norma ISO 3166 o según la ONU.
     pt: Os países do mundo e as suas capitais, segundo a norma ISO 3166 ou segundo a ONU.
+- id: EUROPE
+  kind: continent
+  slug:
+    fr: europe
+    en: europe
+    de: europa
+    es: europa
+    pt: europa
+  name:
+    fr: Europe
+    en: Europe
+    de: Europa
+    es: Europa
+    pt: Europa
+  description:
+    fr: "Les 44 pays d'Europe et leurs capitales, selon l'ONU."
+    en: "The 44 countries of Europe and their capitals, according to the UN."
+    de: "Die 44 Länder Europas und ihre Hauptstädte, nach der UNO."
+    es: "Los 44 países de Europa y sus capitales, según la ONU."
+    pt: "Os 44 países da Europa e as suas capitais, segundo a ONU."
+  note:
+    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : la Russie est en Europe, tandis que Chypre, la Turquie, la Géorgie, l'Arménie et l'Azerbaïdjan sont en Asie. Pour simplifier, quelques îles au statut particulier, comme Man ou les Féroé, sont dessinées avec le pays dont elles dépendent."
+    en: "In the UN classification, each country has only one continent: Russia is in Europe, while Cyprus, Turkey, Georgia, Armenia and Azerbaijan are in Asia. To keep it simple, a few islands with a special status, such as Man or the Faroes, are drawn with the country they depend on."
+    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Russland liegt in Europa, Zypern, die Türkei, Georgien, Armenien und Aserbaidschan dagegen in Asien. Zur Vereinfachung sind einige Inseln mit besonderem Status, wie Man oder die Färöer, mit dem Land gezeichnet, von dem sie abhängen."
+    es: "En la clasificación de la ONU, cada país tiene un solo continente: Rusia está en Europa, mientras que Chipre, Turquía, Georgia, Armenia y Azerbaiyán están en Asia. Para simplificar, algunas islas con un estatuto particular, como Man o las Feroe, se dibujan con el país del que dependen."
+    pt: "Na classificação da ONU, cada país tem um só continente: a Rússia fica na Europa, enquanto Chipre, a Turquia, a Geórgia, a Arménia e o Azerbaijão ficam na Ásia. Para simplificar, algumas ilhas com um estatuto particular, como Man ou as Féroe, são desenhadas com o país de que dependem."

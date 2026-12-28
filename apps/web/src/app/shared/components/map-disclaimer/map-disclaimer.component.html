@@ -1,0 +1,5 @@
+<span i18n="@@disclaimer">These maps are made for learning. Borders, names and the way territories are attached to a country express no opinion of Wanderways on their status.</span>
+<span i18n="@@disclaimer-more">To know more:</span>
+@for (link of links; track link; let last = $last) {
+  <a [href]="link.url">{{ link.name }}</a>{{ last ? '' : ', ' }}
+}

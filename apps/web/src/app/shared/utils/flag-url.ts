@@ -8,7 +8,7 @@ export function flagUrl(territoryId: string): string {
 export function mapFlagUrl(mapId: string): string {
   if (mapId.startsWith('FRANCE_')) return flagUrl('FR');
   if (mapId.startsWith('JAPAN_')) return flagUrl('JP');
-  if (mapId.startsWith('WORLD_COUNTRIES_UN')) return flagUrl('UN');
+  if (mapId.includes('_COUNTRIES_UN')) return flagUrl('UN');
   return '/assets/icons/globe.svg';
 }
 

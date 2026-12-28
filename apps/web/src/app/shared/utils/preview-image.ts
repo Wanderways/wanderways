@@ -2,6 +2,7 @@ import site from '../addresses/site.json';
 
 /** The maps with a picture of 1200×630, the size sites show when a page is shared. */
 const MAPS_WITH_PREVIEW = new Set([
+  'EUROPE_COUNTRIES_UN', 'EUROPE_COUNTRIES_UN_CAPITAL',
   'FRANCE_DEPARTMENTS', 'FRANCE_DEPARTMENTS_CAPITAL',
   'JAPAN_PREFECTURES', 'JAPAN_PREFECTURES_CAPITAL',
   'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_ISO3166_CAPITAL',

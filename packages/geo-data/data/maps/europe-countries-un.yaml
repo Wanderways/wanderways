@@ -1,0 +1,31 @@
+id: EUROPE_COUNTRIES_UN
+group: EUROPE
+answer: name
+outline: europe-un
+slug:
+  fr: pays-d-europe-onu
+  en: countries-of-europe-un
+  de: laender-europas-un
+  es: paises-de-europa-onu
+  pt: paises-da-europa-onu
+name:
+  fr: Pays d'Europe - ONU
+  en: Countries of Europe - UN
+  de: Länder Europas - UN
+  es: Países de Europa - ONU
+  pt: Países da Europa - ONU
+description:
+  fr: Les 43 États membres de l'ONU situés en Europe et le Vatican, État observateur
+  en: The 43 UN member states in Europe and Vatican City, an observer state
+  de: Die 43 UN-Mitgliedstaaten in Europa und die Vatikanstadt, ein Beobachterstaat
+  es: Los 43 Estados miembros de la ONU situados en Europa y la Ciudad del Vaticano, Estado observador
+  pt: Os 43 Estados-membros da ONU situados na Europa e o Vaticano, Estado observador
+tags: [EUROPE]
+sources:
+  - label: United Nations, Member States
+    url: https://www.un.org/en/about-us/member-states
+  - label: United Nations, Non-Member States
+    url: https://www.un.org/en/about-us/non-member-states
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+territories: [AL, AD, AT, BY, BE, BA, BG, HR, CZ, DK, EE, FI, FR, DE, GR, VA, HU, IS, IE, IT, LV, LI, LT, LU, MT, MD, MC, ME, NL, MK, 'NO', PL, PT, RO, RU, SM, RS, SK, SI, ES, SE, CH, UA, GB]

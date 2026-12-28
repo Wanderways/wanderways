@@ -23,6 +23,8 @@ describe('published data', () => {
   it('contains the expected number of territories', () => {
     const counts = data.maps.map(({ id }) => [id, exported('fr', id).territoryCount]);
     expect(Object.fromEntries(counts)).toEqual({
+      EUROPE_COUNTRIES_UN: 44,
+      EUROPE_COUNTRIES_UN_CAPITAL: 44,
       FRANCE_DEPARTMENTS: 101,
       FRANCE_DEPARTMENTS_CAPITAL: 101,
       FRANCE_REGIONS: 13,
@@ -46,9 +48,15 @@ describe('published data', () => {
     expect(countries.map(({ id, parent }) => [id, parent])).toEqual(countries.map(({ id }) => [id, expected.get(id)]));
   });
 
-  it('lists the eight maps of the first version', () => {
+  it('lists all the UN countries of Europe', () => {
+    const world = exported('fr', 'WORLD_COUNTRIES_UN').territories.filter(({ parent }) => parent === 'EUROPE');
+    const europe = exported('fr', 'EUROPE_COUNTRIES_UN').territories;
+    expect(europe.map(({ id }) => id).sort()).toEqual(world.map(({ id }) => id).sort());
+  });
+
+  it('lists every map but those of regions', () => {
     const listed = (files['fr/maps.json'] as MapSummary[]).map(({ id }) => id);
-    expect(listed).toHaveLength(8);
+    expect(listed).toHaveLength(10);
     expect(listed.filter((id) => id.includes('REGIONS'))).toEqual([]);
   });
 
@@ -56,6 +64,8 @@ describe('published data', () => {
     const addresses = (language: Language) => (files[`${language}/maps.json`] as MapSummary[]).map(({ slug }) => slug);
     expect(addresses('fr')).toMatchInlineSnapshot(`
       [
+        "capitales-d-europe-onu",
+        "pays-d-europe-onu",
         "chefs-lieux-departements-francais",
         "departements-francais",
         "capitales-prefectures-japon",
@@ -68,6 +78,8 @@ describe('published data', () => {
     `);
     expect(addresses('en')).toMatchInlineSnapshot(`
       [
+        "capitals-of-europe-un",
+        "countries-of-europe-un",
         "french-department-capitals",
         "french-departments",
         "japan-prefecture-capitals",
@@ -80,6 +92,8 @@ describe('published data', () => {
     `);
     expect(addresses('de')).toMatchInlineSnapshot(`
       [
+        "hauptstaedte-europas-un",
+        "laender-europas-un",
         "hauptstaedte-franzoesische-departements",
         "franzoesische-departements",
         "hauptstaedte-japanische-praefekturen",
@@ -92,6 +106,8 @@ describe('published data', () => {
     `);
     expect(addresses('es')).toMatchInlineSnapshot(`
       [
+        "capitales-de-europa-onu",
+        "paises-de-europa-onu",
         "capitales-departamentos-franceses",
         "departamentos-franceses",
         "capitales-prefecturas-japon",
@@ -104,6 +120,8 @@ describe('published data', () => {
     `);
     expect(addresses('pt')).toMatchInlineSnapshot(`
       [
+        "capitais-da-europa-onu",
+        "paises-da-europa-onu",
         "capitais-departamentos-franceses",
         "departamentos-franceses",
         "capitais-prefeituras-japao",
@@ -124,6 +142,7 @@ describe('published data', () => {
       ['monde', [
         'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_UN', 'WORLD_COUNTRIES_ISO3166_CAPITAL', 'WORLD_COUNTRIES_UN_CAPITAL',
       ]],
+      ['europe', ['EUROPE_COUNTRIES_UN', 'EUROPE_COUNTRIES_UN_CAPITAL']],
     ]);
   });
 

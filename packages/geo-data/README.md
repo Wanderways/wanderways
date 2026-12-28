@@ -7,6 +7,7 @@ Source of truth for the maps and territories of the game.
 - `data/map-groups.yaml`: the groups of maps about the same place, such as France, each with its page on the site; its `kind` (`world`, `continent` or `country`) places it on the maps page
 - `data/tags.yaml`: map filters
 - `outlines/`: map outlines, generated from `outlines/source/*.svg` with `npm run outlines`
+  - the continents are drawn from Natural Earth with `npm run outlines:continents` (`docs/adr/0008-cartes-des-continents.md`)
   - France and Japan are drawn from open data (IGN Admin Express, Natural Earth) with `npm run outlines:draw`
 
 `npm run build` validates everything, then writes to `dist/`, for each language, the catalogue of listed maps, the map groups, and one file per map.

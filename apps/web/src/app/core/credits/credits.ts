@@ -71,7 +71,8 @@ export const PICTURES: readonly PictureCredit[] = [
   commons('AFRICA', 'Timothy A. Gonsalves', 'Acacia_Tree_Savanna_Serengeti_Nov26_A7CR_16374.jpg', CC_BY_SA_4),
   commons('AMERICAS', 'King of Hearts', 'Forrest_Gump_Point_Monument_Valley_November_2018_001.jpg', CC_BY_SA_4),
   commons('ASIA', 'NKSTTSSHNVN', 'NKS07164.jpg', CC_BY_SA_4),
-  commons('EUROPE', 'Berthold Werner', 'Ireland_Cliffs_of_Moher_BW_2025-09-11_14-27-51.jpg', CC_BY_SA_4),
+  commons('EUROPE_COUNTRIES_UN', 'Berthold Werner', 'Ireland_Cliffs_of_Moher_BW_2025-09-11_14-27-51.jpg', CC_BY_SA_4),
+  commons('EUROPE_COUNTRIES_UN_CAPITAL', 'Jakub Hałun', '20190502_Budapeszt_parlament_0643_1852_DxO.jpg', CC_BY_SA_4),
   commons('OCEANIA', 'Hush Neo', 'Whitehaven_Beach_-_Northern_End.jpg', CC_BY_SA_4)
 ];
 

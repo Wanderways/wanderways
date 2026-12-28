@@ -33,6 +33,12 @@
           <a [href]="source.url">{{ source.label }}</a>{{ last ? '' : ', ' }}
         }
       </p>
+      @if (group.note) {
+        <p class="note">{{ group.note }}</p>
+      }
+      @if (group.kind === 'continent') {
+        <p class="note"><app-map-disclaimer></app-map-disclaimer></p>
+      }
     </section>
 
     @if (loadedMap$ | async; as loaded) {

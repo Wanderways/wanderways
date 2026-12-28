@@ -62,6 +62,8 @@ export const mapGroupSchema = z
     slug: perLanguage(slug),
     name: translation,
     description: translation,
+    /** Explains the surprising choices of its list of territories. */
+    note: translation.optional(),
     /** The territory whose flag represents the group. */
     flag: text.optional(),
   })

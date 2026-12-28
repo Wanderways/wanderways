@@ -45,6 +45,8 @@ export interface ExportedMapGroup {
   slugs: Record<string, string>;
   name: string;
   description: string;
+  /** Explains the surprising choices of its list of territories. */
+  note?: string;
   /** The territory whose flag represents the group. */
   flag?: string;
   /** Its listed maps, those asking for names first. */

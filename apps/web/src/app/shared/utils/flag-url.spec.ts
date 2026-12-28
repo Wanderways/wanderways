@@ -11,6 +11,7 @@ describe('flags', () => {
     expect(mapFlagUrl('FRANCE_DEPARTMENTS_CAPITAL')).toBe('/assets/flags/fr.svg');
     expect(mapFlagUrl('JAPAN_PREFECTURES')).toBe('/assets/flags/jp.svg');
     expect(mapFlagUrl('WORLD_COUNTRIES_UN')).toBe('/assets/flags/un.svg');
+    expect(mapFlagUrl('EUROPE_COUNTRIES_UN_CAPITAL')).toBe('/assets/flags/un.svg');
     expect(mapFlagUrl('WORLD_COUNTRIES_ISO3166')).toBe('/assets/icons/globe.svg');
   });
 
