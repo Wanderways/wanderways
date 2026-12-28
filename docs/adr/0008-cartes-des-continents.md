@@ -13,4 +13,4 @@ Décidé par Arno le 2026-12-28 (#75), et révisable si les essais montrent que 
 - **Tracé** : Natural Earth, dont la version par défaut suit le contrôle de fait (Crimée en Russie) et ne convient donc pas telle quelle.
 - **Cadrage** : la carte cadre le continent. La Russie est coupée après l'Oural, et les morceaux éloignés d'un pays déjà visible (Hawaï) ne sont pas dessinés. Un territoire à trouver est toujours dessiné, dans un encart s'il est hors du cadre.
 - **Voisins** : les pays des autres continents sont en gris discret, non cliquables. Sur les cartes ONU, un territoire se colore avec son pays si celui-ci est sur la même carte (Porto Rico), sinon il est neutre (Guyane).
-- **Petits pays** : un cercle cliquable, et un encart agrandi pour les Petites Antilles.
+- **Petits pays** : un cercle cliquable (sur la carte du monde, un contour qui suit chaque archipel), et un encart agrandi pour les Petites Antilles.
