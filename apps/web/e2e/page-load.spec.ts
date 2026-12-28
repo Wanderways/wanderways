@@ -42,3 +42,13 @@ test('on a computer, the menu slides when the player closes it, and stays closed
   await expect(menu).not.toHaveCSS('animation-name', 'none');
   await expect(menu).not.toBeInViewport();
 });
+
+test('the header lies over the photo of a group again after a game', async ({ page }) => {
+  await page.goto('/fr/cartes/asie');
+  const header = page.locator('app-header #header');
+  await expect(header).toHaveCSS('position', 'fixed');
+  await page.locator('.game-mode').first().click();
+  await expect(header).toHaveCount(0);
+  await page.goBack();
+  await expect(header).toHaveCSS('position', 'fixed');
+});
