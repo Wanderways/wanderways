@@ -1,5 +1,6 @@
 $large-screen : 1024px;
 // Just under a large screen, even when the browser zoom gives a width that is not whole: the two never apply together.
+// `isBelowLargeScreen` asks the same question in the code.
 $below-large-screen : $large-screen - 0.02px;
 $medium-screen : 800px;
 $small-screen : 600px;
