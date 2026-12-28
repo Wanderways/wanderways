@@ -20,7 +20,7 @@ const isMapGroup: CanMatchFn = (_route, [, slug]) =>
 const routes: Routes = [
   { path:'', component: HomeComponent },
   { path: MAPS_PATH, component: MapsPageComponent },
-  { path: `${MAPS_PATH}/:slug`, component: MapGroupPageComponent, canMatch: [isMapGroup] },
+  { path: `${MAPS_PATH}/:slug`, component: MapGroupPageComponent, canMatch: [isMapGroup], data: { headerOverPage: true } },
   { path: `${MAPS_PATH}/:slug`, component: TimeTrialComponent, canDeactivate: [canLeaveGame], data: { immersive: true } },
   { path: CREDITS_PATH, component: CreditsComponent },
   { path: ABOUT_PATH, component: AboutComponent }

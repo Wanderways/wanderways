@@ -16,6 +16,7 @@ describe('AppComponent', () => {
       imports: [
         RouterTestingModule.withRoutes([
           { path: 'maps', component: PageComponent },
+          { path: 'group', component: PageComponent, data: { headerOverPage: true } },
           { path: 'game', component: PageComponent, data: { immersive: true } }
         ])
       ],
@@ -59,6 +60,17 @@ describe('AppComponent', () => {
     await router.navigateByUrl('/maps');
     fixture.detectChanges();
     expect(page.querySelectorAll('app-header, app-sidenav').length).toBe(2);
+  });
+
+  it('should lay the header over the pages that ask for it only', async () => {
+    const router = TestBed.inject(Router);
+    const overPage = () => fixture.debugElement.query(By.css('app-header')).properties['overPage'];
+    await router.navigateByUrl('/group');
+    fixture.detectChanges();
+    expect(overPage()).toBe(true);
+    await router.navigateByUrl('/maps');
+    fixture.detectChanges();
+    expect(overPage()).toBe(false);
   });
 
   it('should render the router outlet', () => {

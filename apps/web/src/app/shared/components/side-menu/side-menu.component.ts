@@ -1,4 +1,4 @@
-import { Component, EventEmitter, HostBinding, HostListener, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, HostBinding, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { windowWidth } from '../../utils/window-width';
 
 @Component({
@@ -8,7 +8,7 @@ import { windowWidth } from '../../utils/window-width';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class SideMenuComponent implements OnInit {
+export class SideMenuComponent implements OnChanges, OnInit {
 
   @Input() direction: ('left' | 'right') = 'left';
 
@@ -27,6 +27,13 @@ export class SideMenuComponent implements OnInit {
   @Output() displaySideMenuChange = new EventEmitter<void>();
 
   isSmallDevice = false;
+
+  /** Whether the menu was opened or closed since it is displayed: a page that loads must not push its content. */
+  toggled = false;
+
+  ngOnChanges({ displaySideMenu }: SimpleChanges): void {
+    if (displaySideMenu && !displaySideMenu.firstChange) this.toggled = true;
+  }
 
   ngOnInit(): void {
     if (this.behavior === 'reactive') {// Depends on size

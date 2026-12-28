@@ -1,4 +1,4 @@
-<header id="header" #nav [style.position]="position$ | async" [class]="position$ | async" [class.isScrolled]="isScrolled">
+<header id="header" #nav [style.position]="overPage ? 'fixed' : 'sticky'" [class]="overPage ? 'fixed' : 'sticky'" [class.isScrolled]="isScrolled">
   <div id="header-content">
     <div id="open-sidenav-button-container">
       <button type="button" [style.visibility]="(sidenavService.isDisplayed$ | async) ? 'hidden' : ''"

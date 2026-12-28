@@ -1,11 +1,10 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ExportedMap, ExportedMapGroup, ExportedTerritory, MapSummary } from '@wanderways/geo-data';
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
 import { distinctUntilChanged, map, shareReplay, switchMap, tap } from 'rxjs/operators';
 
 import { mapLink } from 'src/app/shared/addresses/addresses';
-import { HeaderDisplayService } from 'src/app/shared/services/header-display.service';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
@@ -18,7 +17,7 @@ import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class MapGroupPageComponent implements OnInit, OnDestroy {
+export class MapGroupPageComponent {
 
   readonly group$: Observable<ExportedMapGroup | undefined> = this.route.paramMap.pipe(
     switchMap(params => this.mapCatalogService.getGroup$(params.get('slug') ?? '')),
@@ -45,17 +44,8 @@ export class MapGroupPageComponent implements OnInit, OnDestroy {
 
   constructor(
     private mapCatalogService: MapCatalogService,
-    private headerDisplayService: HeaderDisplayService,
     private route: ActivatedRoute,
     private pageMeta: PageMetaService) { }
-
-  ngOnInit(): void {
-    setTimeout(() => this.headerDisplayService.setPosition("fixed"));
-  }
-
-  ngOnDestroy(): void {
-    this.headerDisplayService.setPosition("sticky");
-  }
 
   flagOf(group: ExportedMapGroup): string {
     return groupFlagUrl(group.flag);

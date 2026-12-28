@@ -1,6 +1,4 @@
-import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { HeaderDisplayService } from '../../../services/header-display.service';
+import { Component, HostListener, Input, ChangeDetectionStrategy } from '@angular/core';
 import { SidenavService } from '../../data-access/sidenav.service';
 
 @Component({
@@ -10,18 +8,13 @@ import { SidenavService } from '../../data-access/sidenav.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent {
 
-
-  position$ : Observable<"sticky" | "relative" | "fixed"> = of("sticky");
+  /** Over the top of the page, which starts under it, instead of above the page. */
+  @Input() overPage = false;
   isScrolled = false;
 
-  constructor(private headerDisplayService: HeaderDisplayService,
-    public sidenavService : SidenavService) { }
-
-  ngOnInit(): void {
-    this.position$ = this.headerDisplayService.getPosition();
-  }
+  constructor(public sidenavService : SidenavService) { }
 
   /**
    * On scroll, if not top page, then blur header

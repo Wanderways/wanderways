@@ -179,6 +179,17 @@ describe('SideMenuComponent', () => {
     })
   })
 
+  it('should slide when it is opened or closed, not when it is first displayed', () => {
+    const menu = TestBed.createComponent(SideMenuComponent);
+    const container = () => menu.debugElement.query(By.css("#side-menu-container")).nativeElement as HTMLElement;
+    menu.componentRef.setInput('displaySideMenu', true);
+    menu.detectChanges();
+    expect(container().classList).not.toContain('toggled');
+    menu.componentRef.setInput('displaySideMenu', false);
+    menu.detectChanges();
+    expect(container().classList).toContain('toggled');
+  });
+
   it('should emit displaySideMenuEvent', () => {
     component.behavior = "fixed";
     component.ngOnInit();
