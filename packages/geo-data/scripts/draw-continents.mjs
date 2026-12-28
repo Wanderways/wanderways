@@ -119,12 +119,15 @@ function circled({ left, right, top, bottom }, points, mainIsland) {
   const size = Math.max(right - left, bottom - top);
   const [xs, ys] = [mainIsland.map(([x]) => x), mainIsland.map(([, y]) => y)];
   const [west, east, north, south] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const mainSize = Math.max(east - west, south - north);
   const together = size <= CLOSE;
   const centre = together ? [(left + right) / 2, (top + bottom) / 2] : [(west + east) / 2, (north + south) / 2];
   const farthest = Math.max(...points.map(([x, y]) => Math.hypot(x - centre[0], y - centre[1])));
   return {
     size,
-    tiny: Math.max(east - west, south - north) < TINY,
+    tiny: mainSize < TINY,
+    // Alone in its circle and too small to be seen
+    dot: mainSize < 2 * DOT && (!together || size < 2 * DOT),
     centre,
     radius: together ? Math.max(CIRCLE, Math.ceil(farthest + 1)) : CIRCLE
   };
@@ -147,9 +150,9 @@ function shapeOf({ type, coordinates }, place) {
   };
 }
 
-function elementOf(id, { path, size, tiny, centre, radius }) {
+function elementOf(id, { path, dot, tiny, centre, radius }) {
   if (!tiny) return `        <path class="land" id="${id}" d="${path}"></path>`;
-  const land = size < 2 * DOT ? circle(...centre, DOT) : path;
+  const land = dot ? circle(...centre, DOT) : path;
   return `        <g class="tiny" id="${id}">
             <path class="land" d="${land}"></path>
             <path class="zone" d="${circle(...centre, radius)}"></path>
