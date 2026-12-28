@@ -31,7 +31,7 @@ Rien de connu.
 
 ## Ce qui n'a jamais été fait (périmètre V1)
 
-- Cartes : 3 tracés SVG existent (départements, préfectures du Japon, pays ISO). Ils couvrent les 12 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
+- Cartes : 6 tracés SVG existent (départements, préfectures du Japon, monde, Europe, Afrique, Amérique du Sud). Ils couvrent les 18 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
 - Quizz, recherche de carte, vraie sélection de la semaine, FAQ, panneau d'administration.
 
 ## Branches
@@ -139,6 +139,9 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-28** : version 0.9.0 en ligne (Europe, #102). Cartes ONU du monde (#84) : 50 territoires se colorent avec leur pays, 5 restent neutres, avec leurs sources ; note et avertissement sur la page Monde ; les deux parties de Saint-Martin sont cliquables. L'avertissement n'est pas affiché pendant une partie. Note écrite par l'agent dans les 5 langues, à relire.
 - **2026-12-28** : version 0.10.0 en ligne (cartes ONU du monde, #103). Nouvelle façon de travailler : lots autonomes avec deux juges, `main` protégée (ADR 0009). Traductions : Arno ne les relit plus, `judge-spec` s'en charge. **Lot 1** : marque des capitales (#85) sur l'Europe, la France et le Japon, puis l'Afrique (#76), puis l'Amérique du Sud (#77). Le monde suivra, avec un tracé refait.
 - **2026-12-28** : lot 1. Marque des capitales (#105, version 0.11.0), Afrique (#106) et Amérique du Sud (#77, première moitié), avec deux juges par pull request.
-  - Une marque par ville du nom affiché : deux au Bénin, au Burundi ou aux Pays-Bas. Les cartes du monde n'en ont pas encore : leur tracé est à refaire.
+  - Une marque par ville du nom affiché : deux au Bénin, au Burundi ou aux Pays-Bas. Les cartes du monde n'en avaient pas encore : voir le lot 2.
   - Zones disputées : `draw-continents.mjs` suit le serveur de cartes de l'ONU. Ilemi avec le Soudan du Sud, l'Essequibo et le haut Courantyne avec le Guyana, le haut Lawa avec la Guyane, le champ de glace de Patagonie avec l'Argentine ; Abyei, Halaib et Bir Tawil sont neutres.
   - Guinée équatoriale : la capitale est Ciudad de la Paz depuis le décret de janvier 2026, Malabo reste accepté. En portugais, les pays d'Afrique et d'Amérique du Sud s'affichent sous leur nom courant ; les autres restent à revoir avec leur continent.
+- **2026-12-28** : lot 1 en ligne (version 0.13.0). Arno garde le point jaune des capitales. **Lot 2** : tracé du monde, puis l'Asie (#78), puis l'Amérique du Nord (#77).
+  - Tracé du monde refait depuis Natural Earth par `npm run outlines:continents` (projection de Robinson, coupée au détroit de Béring), à la place de celui de SimpleMaps. Les capitales y sont marquées, chaque archipel a son contour, et les zones disputées suivent l'ONU : Cachemire, Aksai Chin, Arunachal Pradesh et Kouriles du Sud sont neutres.
+  - La Transnistrie était un trou sur la carte d'Europe : elle est dessinée avec la Moldavie.

@@ -60,7 +60,9 @@ for (const [name, slug] of WORLD_MAPS) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
     const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, `${slug}.json`), 'utf8'));
     const neutral = slug.endsWith('onu') ? 5 : 0;
-    await expect(page.locator('#map-container .neutral')).toHaveCount(neutral);
+    // Without the disputed border areas, that belong to no list.
+    await expect(page.locator('#map-container .neutral:not(.neighbour)')).toHaveCount(neutral);
+    await expect(page.locator('#map-container .neighbour')).toHaveCount(7);
 
     // Enlarges the map on each area in turn, then clicks a point of it that nothing covers.
     const shown = await page.locator('#map-container').evaluate(async svg => {
@@ -68,7 +70,7 @@ for (const [name, slug] of WORLD_MAPS) {
       const group = svg.querySelector<SVGGElement>('#scaled-map-container')!;
       const frame = svg.getBoundingClientRect();
       const names: Record<string, string> = {};
-      for (const area of Array.from(group.querySelectorAll<SVGGraphicsElement>(':scope > [id]'))) {
+      for (const area of Array.from(group.querySelectorAll<SVGGraphicsElement>(':scope > [id]:not([id=""])'))) {
         const box = area.getBBox();
         const scale = Math.min(8, 300 / Math.max(box.width, box.height));
         group.setAttribute('transform', `scale(${scale})`);
@@ -143,4 +145,12 @@ test('a country too small to be seen is drawn as a dot in its circle', async ({ 
   await page.goto('/fr/cartes/afrique');
   const width = await page.locator('#SC .land').evaluate((land: SVGGraphicsElement) => land.getBBox().width);
   expect(width).toBeCloseTo(3);
+});
+
+test('the capitals of the world are marked on both of its lists', async ({ page }) => {
+  const marks = page.locator('#map-container .capital');
+  for (const [slug, count] of [['capitales-du-monde-iso-3166', 185], ['capitales-du-monde-onu', 174]] as const) {
+    await page.goto(`/fr/cartes/${slug}`);
+    await expect(marks).toHaveCount(count);
+  }
 });

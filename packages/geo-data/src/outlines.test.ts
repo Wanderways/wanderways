@@ -13,6 +13,8 @@ const data = loadGeoData();
 const atlas = new Atlas(data);
 /** A capital by the sea can fall just outside its coast, which is simplified. */
 const TOLERANCE = 1;
+/** The world has fewer points, and a unit is 17 km there. */
+const WORLD_TOLERANCE = 1.5;
 /** Conakry and Dakar are on peninsulas that the simplified coast loses. */
 const PENINSULAS = new Map([['GN', 2], ['SN', 2]]);
 
@@ -35,24 +37,34 @@ function distanceOutside([x, y]: Point, rings: Point[][]): number {
 }
 
 describe('marks of the capitals', () => {
-  // The world comes from another source, without a known projection: it has no mark yet.
-  const maps = data.maps.filter(({ answer, listed, outline }) => answer === 'capital' && listed && outline !== 'world-country-iso');
+  const maps = data.maps.filter(({ answer, listed }) => answer === 'capital' && listed);
 
   it.each(maps.map((map) => [map.id, map] as const))('has every capital of %s inside its territory', (_, map) => {
     const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${map.outline}.svg.json`, import.meta.url), 'utf8'));
     const paths = new Map(outline.contentPath.map(({ id, d }) => [id, d]));
-    const misplaced = (outline.capitals ?? []).filter(({ id, x, y }) => distanceOutside([x, y], ringsOf(paths.get(id) ?? '')) > (PENINSULAS.get(id) ?? TOLERANCE));
+    const misplaced = (outline.capitals ?? []).filter(({ id, x, y }) => distanceOutside([x, y], ringsOf(paths.get(id) ?? '')) > (map.outline === 'world-country-iso' ? WORLD_TOLERANCE : PENINSULAS.get(id) ?? TOLERANCE));
     expect(misplaced).toEqual([]);
 
-    // Tiny territories are drawn as a group, with a circle instead of a mark.
+    // Tiny territories are drawn as a group, with a circle instead of a mark. Antarctica has no capital.
     const marked = new Set(outline.capitals?.map(({ id }) => id));
-    expect(atlas.territoriesOf(map).filter(({ id }) => paths.has(id) && !marked.has(id)).map(({ id }) => id)).toEqual([]);
+    expect(atlas.territoriesOf(map).filter(({ id }) => paths.has(id) && id !== 'AQ' && !marked.has(id)).map(({ id }) => id)).toEqual([]);
   });
 });
 
 describe('disputed areas', () => {
   // A point of each area and its owner on the UN map, or none when it is neutral (docs/adr/0008-cartes-des-continents.md).
   it.each<[string, string, Point, string | undefined]>([
+    ['Kashmir', 'world-country-iso', [1332.6, 272.8], undefined],
+    ['the Aksai Chin', 'world-country-iso', [1350.8, 270.3], undefined],
+    ['Arunachal Pradesh', 'world-country-iso', [1438.7, 313.9], undefined],
+    ['the Golan Heights', 'world-country-iso', [1124.5, 284.3], 'SY'],
+    ['Crimea', 'world-country-iso', [1109.9, 207.8], 'UA'],
+    ['Western Sahara', 'world-country-iso', [863.2, 337.0], 'EH'],
+    ['Kosovo', 'world-country-iso', [1044.6, 224.7], 'XK'],
+    ['Taiwan', 'world-country-iso', [1585.7, 341.4], 'TW'],
+    ['Crimea', 'europe-un', [751.9, 574.1], 'UA'],
+    ['Transnistria', 'europe-un', [672.6, 555.2], 'MD'],
+    ['Kosovo', 'europe-un', [551.6, 669.4], 'RS'],
     ['Western Sahara', 'africa-un', [173.3, 163.1], undefined],
     ['Abyei', 'africa-un', [631.6, 347.1], undefined],
     ['the Halaib Triangle', 'africa-un', [700.2, 195.3], undefined],
@@ -69,5 +81,8 @@ describe('disputed areas', () => {
     const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
     const owners = outline.contentPath.filter(({ id, d }) => id && d && distanceOutside(point, ringsOf(d)) === 0).map(({ id }) => id);
     expect(owners).toEqual(owner ? [owner] : []);
+    // A neutral area is drawn in grey, without an identifier: it is not a hole.
+    const drawn = outline.contentPath.filter(({ d }) => d && distanceOutside(point, ringsOf(d)) === 0);
+    expect(drawn).toHaveLength(1);
   });
 });

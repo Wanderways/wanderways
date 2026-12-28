@@ -89,11 +89,6 @@ export const OUTLINES: readonly SourceCredit[] = [
     name: 'Natural Earth',
     url: 'https://www.naturalearthdata.com/',
     license: { name: 'Public domain', url: 'https://www.naturalearthdata.com/about/terms-of-use/' }
-  },
-  {
-    name: 'SimpleMaps',
-    url: 'https://simplemaps.com/resources/svg-world',
-    license: { name: 'SimpleMaps', url: 'https://simplemaps.com/resources/svg-license' }
   }
 ];
 
