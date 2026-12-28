@@ -27,3 +27,24 @@ sources:
   - label: United Nations, Non-Member States
     url: https://www.un.org/en/about-us/non-member-states
 territories: [AF, AL, DZ, AD, AO, AG, AR, AM, AU, AT, AZ, BS, BH, BD, BB, BY, BE, BZ, BJ, BT, BO, BA, BW, BR, BN, BG, BF, BI, CV, KH, CM, CA, CF, TD, CL, CN, CO, KM, CG, CD, CR, CI, HR, CU, CY, CZ, DK, DJ, DM, DO, EC, EG, SV, GQ, ER, EE, SZ, ET, FJ, FI, FR, GA, GM, GE, DE, GH, GR, GD, GT, GN, GW, GY, HT, VA, HN, HU, IS, IN, ID, IR, IQ, IE, IL, IT, JM, JP, JO, KZ, KE, KI, KP, KR, KW, KG, LA, LV, LB, LS, LR, LY, LI, LT, LU, MG, MW, MY, MV, ML, MT, MH, MR, MU, MX, FM, MD, MC, MN, ME, MA, MZ, MM, NA, NR, NP, NL, NZ, NI, NE, NG, MK, 'NO', OM, PK, PW, PS, PA, PG, PY, PE, PH, PL, PT, QA, RO, RU, RW, KN, LC, VC, WS, SM, ST, SA, SN, RS, SC, SL, SG, SK, SI, SB, SO, ZA, SS, ES, LK, SD, SR, SE, CH, SY, TJ, TZ, TH, TL, TG, TO, TT, TN, TR, TM, TV, UG, UA, AE, GB, US, UY, UZ, VU, VE, VN, YE, ZM, ZW]
+# Areas of the outline coloured and selected with a country. The UN sources, read on 2026-12-28:
+# - Non-Self-Governing Territories, with the power that administers them: https://www.un.org/dppa/decolonization/en/nsgt
+#   Drawing them with that power is a simplification: the UN gives them a distinct status.
+# - TW with China, XK with Serbia: questions and answers of the M49 standard, https://unstats.un.org/unsd/methodology/m49/
+# - IO (Chagos) with Mauritius: General Assembly resolution 73/295, https://undocs.org/A/RES/73/295
+# - the others depend on a member state. CK and NU are self-governing, in free association with New Zealand.
+# Left neutral, because the UN attributes them to no country or notes a dispute over their sovereignty:
+# AQ, EH (no administering power), FK, GI and GS.
+attached:
+  AU: [CC, CX, HM, NF]
+  CN: [HK, MO, TW]
+  DK: [FO, GL]
+  FI: [AX]
+  FR: [BL, GF, GP, MF, MQ, NC, PF, PM, RE, TF, WF, YT]
+  GB: [AI, BM, GG, IM, JE, KY, MS, PN, SH, TC, VG]
+  MU: [IO]
+  NL: [AW, BQ, CW, SX]
+  'NO': [BV, SJ]
+  NZ: [CK, NU, TK]
+  RS: [XK]
+  US: [AS, GU, MP, PR, UM, VI]

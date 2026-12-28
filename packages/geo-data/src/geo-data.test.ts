@@ -48,6 +48,18 @@ describe('published data', () => {
     expect(countries.map(({ id, parent }) => [id, parent])).toEqual(countries.map(({ id }) => [id, expected.get(id)]));
   });
 
+  it.each(['WORLD_COUNTRIES_UN', 'WORLD_COUNTRIES_UN_CAPITAL'])('attaches every remote area to a country on %s, or leaves it neutral', (id) => {
+    const map = exported('fr', id);
+    expect(find(map, 'DK')?.areas).toEqual(['DK', 'FO', 'GL']);
+    const used = map.territories.flatMap(({ areas }) => areas);
+    const neutral = (data.outlines['world-country-iso'] ?? []).filter((area) => !used.includes(area));
+    expect(neutral.sort()).toEqual(['AQ', 'EH', 'FK', 'GI', 'GS']);
+  });
+
+  it('attaches nothing on the ISO map, where every area is a territory', () => {
+    expect(exported('fr', 'WORLD_COUNTRIES_ISO3166').territories.every(({ id, areas }) => areas.join() === id)).toBe(true);
+  });
+
   it('lists all the UN countries of Europe', () => {
     const world = exported('fr', 'WORLD_COUNTRIES_UN').territories.filter(({ parent }) => parent === 'EUROPE');
     const europe = exported('fr', 'EUROPE_COUNTRIES_UN').territories;

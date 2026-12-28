@@ -36,7 +36,7 @@
       @if (group.note) {
         <p class="note">{{ group.note }}</p>
       }
-      @if (group.kind === 'continent') {
+      @if (group.kind !== 'country') {
         <p class="note"><app-map-disclaimer></app-map-disclaimer></p>
       }
     </section>

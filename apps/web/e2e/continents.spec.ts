@@ -41,3 +41,58 @@ test('the neighbours of Europe cannot be selected', async ({ page }) => {
   await expect(page.locator('#map-container .neighbour')).toHaveCount(19);
   await expect(page.locator('#map-container #TR, #map-container #CY')).toHaveCount(0);
 });
+
+const WORLD_MAPS = [['Pays du monde - ISO-3166', 'pays-du-monde-iso-3166'], ['Pays du monde - ONU', 'pays-du-monde-onu']] as const;
+
+for (const [name, slug] of WORLD_MAPS) {
+  test(`every area of the map "${name}" can be clicked and shows its country, or is neutral`, async ({ page }) => {
+    test.slow(); // 250 areas
+    await page.goto('/fr/cartes/monde');
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
+    const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, `${slug}.json`), 'utf8'));
+    const neutral = slug.endsWith('onu') ? 5 : 0;
+    await expect(page.locator('#map-container .neutral')).toHaveCount(neutral);
+
+    // Enlarges the map on each area in turn, then clicks a point of it that nothing covers.
+    const shown = await page.locator('#map-container').evaluate(async svg => {
+      svg.scrollIntoView({ block: 'center' });
+      const group = svg.querySelector<SVGGElement>('#scaled-map-container')!;
+      const frame = svg.getBoundingClientRect();
+      const names: Record<string, string> = {};
+      for (const area of Array.from(group.querySelectorAll<SVGGraphicsElement>(':scope > [id]'))) {
+        const box = area.getBBox();
+        const scale = Math.min(8, 300 / Math.max(box.width, box.height));
+        group.setAttribute('transform', `scale(${scale})`);
+        const before = area.getBoundingClientRect();
+        const ratio = svg.getScreenCTM()!.a;
+        const [x, y] = [frame.x + frame.width / 2 - before.x - before.width / 2, frame.y + frame.height / 2 - before.y - before.height / 2];
+        group.setAttribute('transform', `translate(${x / ratio} ${y / ratio}) scale(${scale})`);
+        const { left, top, width, height } = area.getBoundingClientRect();
+        let target: Element | null = null;
+        // Stops at the first point found: most areas need only a few.
+        for (let i = 0; i < 1600 && !target; i++) {
+          const [column, row] = [(i * 17) % 40, Math.floor(i / 40)];
+          const element = document.elementFromPoint(left + (column + 0.5) / 40 * width, top + (((row * 17 + 20) % 40) + 0.5) / 40 * height);
+          if (element && area.contains(element)) target = element;
+        }
+        target?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        await new Promise(resolve => setTimeout(resolve));
+        names[area.id] = target ? document.querySelector('app-territory-line')?.textContent?.trim() ?? '' : 'covered';
+      }
+      return names;
+    });
+
+    expect(Object.keys(shown)).toHaveLength(250);
+    const owners = new Map(territories.flatMap(({ areas, name: owner }) => areas.map(area => [area, owner] as const)));
+    const wrong = Object.entries(shown).filter(([area, text]) => owners.has(area) ? !text.includes(owners.get(area)!) : text !== '');
+    expect(wrong).toEqual([]);
+    expect(Object.keys(shown).filter(area => !owners.has(area))).toHaveLength(neutral);
+  });
+}
+
+test('the page of the world explains its two lists and takes no position', async ({ page }) => {
+  await page.goto('/fr/cartes/monde');
+  await expect(page.getByText('Les deux listes diffèrent')).toBeVisible();
+  await expect(page.getByText("n'expriment aucune opinion de Wanderways")).toBeVisible();
+});

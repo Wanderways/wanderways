@@ -215,6 +215,19 @@ img {
   stroke-width: var(--land-stroke);
 }
 
+.neutral {
+  &.land,
+  .land {
+    fill: #80808014;
+  }
+
+  &.land,
+  .land,
+  .zone {
+    stroke: #ffffff40;
+  }
+}
+
 .missed {
   &.land,
   .land {
