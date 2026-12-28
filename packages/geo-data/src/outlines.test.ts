@@ -11,8 +11,10 @@ interface Outline {
 
 const data = loadGeoData();
 const atlas = new Atlas(data);
-/** A capital by the sea can fall just outside its simplified coast, which loses the peninsulas of Dakar and Conakry: less than the radius of a mark. */
-const TOLERANCE = 2;
+/** A capital by the sea can fall just outside its coast, which is simplified. */
+const TOLERANCE = 1;
+/** Conakry and Dakar are on peninsulas that the simplified coast loses. */
+const PENINSULAS = new Map([['GN', 2], ['SN', 2]]);
 
 const ringsOf = (path: string): Point[][] =>
   path.split('M').slice(1).map((ring) => ring.replace('Z', '').split('L').map((point) => point.split(',').map(Number) as Point));
@@ -39,7 +41,7 @@ describe('marks of the capitals', () => {
   it.each(maps.map((map) => [map.id, map] as const))('has every capital of %s inside its territory', (_, map) => {
     const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${map.outline}.svg.json`, import.meta.url), 'utf8'));
     const paths = new Map(outline.contentPath.map(({ id, d }) => [id, d]));
-    const misplaced = (outline.capitals ?? []).filter(({ id, x, y }) => distanceOutside([x, y], ringsOf(paths.get(id) ?? '')) > TOLERANCE);
+    const misplaced = (outline.capitals ?? []).filter(({ id, x, y }) => distanceOutside([x, y], ringsOf(paths.get(id) ?? '')) > (PENINSULAS.get(id) ?? TOLERANCE));
     expect(misplaced).toEqual([]);
 
     // Tiny territories are drawn as a group, with a circle instead of a mark.

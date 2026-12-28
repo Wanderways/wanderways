@@ -30,7 +30,8 @@ const SMALLEST_ISLAND = 0.3;
 
 /**
  * Disputed areas that the `iso` variant leaves out or gives to one side, and whom to draw them with.
- * An area given to `null` is neutral: the UN takes no position between the countries that claim it.
+ * Unless said otherwise, from the UN map (BNDA and BNDL layers): https://geoservices.un.org/arcgis/rest/services/ClearMap_WebTopo/MapServer
+ * An area given to `null` is neutral: the UN map surrounds it with an administrative line, not with an international border.
  */
 const DISPUTED = {
   // UN General Assembly, resolution 68/262, Territorial integrity of Ukraine: https://undocs.org/A/RES/68/262
@@ -40,7 +41,8 @@ const DISPUTED = {
   Abyei: null, // Sudan and South Sudan
   'Bir Tawil': null, // Between Egypt and Sudan, claimed by neither
   'Halayib Triangle': null, // Egypt and Sudan
-  'Ilemi Triangle': null // Kenya and South Sudan
+  'Ilemi Triangle': 'SS',
+  'Ilemi Triange': 'SS' // Misspelt in Natural Earth: its other side
 };
 
 const CONTINENTS = [
@@ -85,7 +87,8 @@ function draw(countries, disputed, { projection, around, frame }, height) {
     return file;
   });
   execFileSync(process.execPath, [NPM, 'exec', '--yes', '--', MAPSHAPER, '-i', ...inputs, 'combine-files', 'snap', ...SETTLE, '-dissolve', 'id', '-clip', `bbox=${around}`, '-proj', projection,
-    '-clip', `bbox=${frame}`, '-simplify', `resolution=${WIDTH}x${height}`, 'keep-shapes',
+    // Island by island, to keep them all: `keep-shapes` alone keeps only one per country.
+    '-clip', `bbox=${frame}`, '-explode', '-simplify', `resolution=${WIDTH}x${height}`, 'keep-shapes', '-dissolve', 'id',
     '-o', output, 'format=geojson', 'gj2008'], { stdio: ['ignore', 'ignore', 'inherit'] });
   const result = JSON.parse(readFileSync(output, 'utf8')).features;
   rmSync(folder, { recursive: true });
@@ -98,16 +101,18 @@ const areaOf = ring => Math.abs(ring.reduce((sum, [x, y], i) => {
 }, 0)) / 2;
 
 /** What needs a circle: a tiny country, or an archipelago of tiny islands, around all of them if they are close. */
-function circled({ left, right, top, bottom }, mainIsland) {
+function circled({ left, right, top, bottom }, points, mainIsland) {
   const size = Math.max(right - left, bottom - top);
   const [xs, ys] = [mainIsland.map(([x]) => x), mainIsland.map(([, y]) => y)];
   const [west, east, north, south] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   const together = size <= CLOSE;
+  const centre = together ? [(left + right) / 2, (top + bottom) / 2] : [(west + east) / 2, (north + south) / 2];
+  const farthest = Math.max(...points.map(([x, y]) => Math.hypot(x - centre[0], y - centre[1])));
   return {
     size,
     tiny: Math.max(east - west, south - north) < TINY,
-    centre: together ? [(left + right) / 2, (top + bottom) / 2] : [(west + east) / 2, (north + south) / 2],
-    radius: together ? Math.max(CIRCLE, Math.round(size / 2 + 3)) : CIRCLE
+    centre,
+    radius: together ? Math.max(CIRCLE, Math.ceil(farthest + 1)) : CIRCLE
   };
 }
 
@@ -124,7 +129,7 @@ function shapeOf({ type, coordinates }, place) {
   const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   return {
     path: polygons.flat().map(ring => `M${ring.map(point => point.map(value => +value.toFixed(1)).join(',')).join('L')}Z`).join(''),
-    ...circled({ left, right, top, bottom }, polygons[0][0])
+    ...circled({ left, right, top, bottom }, points, polygons[0][0])
   };
 }
 
