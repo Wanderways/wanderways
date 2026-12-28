@@ -82,6 +82,12 @@ test('the glass of the header fades in and out when the page scrolls, instead of
   await expect.poll(glass).toEqual({ ...look, opacity: '0' });
   await expect(page.locator('#header')).toHaveCSS('backdrop-filter', 'none');
 
+  // The blur also knows what comes near, under the header, but only shows on the header.
+  expect(await page.locator('#header').evaluate(header => {
+    const { height, maskImage } = getComputedStyle(header, '::before');
+    return { below: parseFloat(height) - header.clientHeight, cutAtTheEdge: maskImage.includes(`${header.clientHeight}px, rgba(0, 0, 0, 0) ${header.clientHeight}px`) };
+  })).toEqual({ below: 60, cutAtTheEdge: true });
+
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect((await glass()).transitionDuration).toBe('0s');
   // The line under the header, where it is not over a photo
