@@ -99,9 +99,6 @@ const DISPLAYED_OTHERWISE: Record<string, Record<string, string>> = {
     'pt/CI': 'Costa do Marfim',
     'pt/VA': 'Vaticano',
   },
-  'another name, as common': {
-    'fr/FK': 'Îles Falkland',
-  },
   'another usual spelling, the one of the reference being accepted too': {
     'de/AX': 'Åland',
     'en/AX': 'Åland',
