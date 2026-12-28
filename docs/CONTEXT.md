@@ -17,7 +17,7 @@ Remettre le jeu en ligne **au moindre coût**. Deux pistes données par Arno :
 
 **Contre la montre** est le jeu principal. Dans le code, il s'appelle `time-trial` côté front et `AGAINST_CLOCK` côté API.
 
-- Durée : 10 secondes par territoire (101 départements = 16 min 50).
+- Durée : 6 secondes par territoire (101 départements = 10 min 6), voir `REGLES.md`. C'était 10 secondes en 2023.
 - La réponse est validée à chaque frappe, sans touche Entrée. Accents et ponctuation sont normalisés.
 - Cas « Loire / Loiret » : si un nom déjà trouvé est le début d'un autre pas encore trouvé, pas d'erreur.
 - Fin de partie : tout trouvé, temps écoulé ou abandon.

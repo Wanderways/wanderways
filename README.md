@@ -6,7 +6,7 @@ A free, open source game to learn maps: type the names of countries or departmen
 
 **[Play Wanderways](https://wanderways.pages.dev)**, in English, French, German, Spanish or Portuguese.
 
-> **Status**: being revived after a stop in 2023. The time trial can be played on eight maps. Progress is tracked in [docs/STATUS.md](docs/STATUS.md) (in French).
+> **Status**: revived in December 2026 after a stop in 2023. The time trial can be played on 24 maps: the world, its continents, France and Japan. Progress is tracked in [docs/STATUS.md](docs/STATUS.md) (in French).
 
 ## Repository
 
@@ -21,7 +21,7 @@ Dependencies go one way: the application uses the packages, never the other way 
 
 ## Getting started
 
-Requires Node 18 (see `.nvmrc`).
+Requires Node 24 (see `.nvmrc`).
 
 ```sh
 npm ci
@@ -38,4 +38,4 @@ Arno Bidet and Arthur Manneville (development), Chloé Bidet (design), Corentin 
 
 ## License
 
-[MIT](LICENSE) for the code. Photos, flags and map outlines keep their own licenses; their credits are being gathered.
+[MIT](LICENSE) for the code. Photos, flags and map outlines keep their own licenses, listed on the [credits page](https://wanderways.pages.dev/en/credits).
