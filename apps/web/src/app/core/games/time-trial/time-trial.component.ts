@@ -12,7 +12,7 @@ import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component
 import { EndScreenChoice, EndScreenComponent, FinishedGame } from './end-screen/end-screen.component';
 import { isOver, TimeTrialService } from './time-trial.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
-import { windowWidth } from 'src/app/shared/utils/window-width';
+import { isBelowLargeScreen } from 'src/app/shared/utils/window-width';
 
 const BLINK_MS = 1200;
 const ALREADY_FOUND_MS = 1500;
@@ -45,7 +45,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   /** Filled once the game is over. */
   missed: readonly string[] = [];
   displaySideMenu = false;
-  mobileDisplay = windowWidth() < 1024;
+  mobileDisplay = isBelowLargeScreen();
 
   private field?: HTMLInputElement;
   private readonly subscriptions = new Subscription();
@@ -83,7 +83,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
 
   @HostListener('window:resize')
   onResize() {
-    this.mobileDisplay = windowWidth() < 1024;
+    this.mobileDisplay = isBelowLargeScreen();
   }
 
   /** The browser asks for confirmation before leaving, since the game would be lost. */

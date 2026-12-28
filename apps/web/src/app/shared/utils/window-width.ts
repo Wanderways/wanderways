@@ -10,3 +10,11 @@ export function inBrowser(): boolean {
 export function windowWidth(): number {
   return inBrowser() ? window.innerWidth : DESKTOP_WIDTH;
 }
+
+/**
+ * Whether the window is below `$large-screen`, exactly like `$below-large-screen` in the styles.
+ * The width in pixels is not enough: with the zoom of the browser, it can be 1023.6 and be rounded to 1024.
+ */
+export function isBelowLargeScreen(): boolean {
+  return inBrowser() && window.matchMedia('(max-width: 1023.98px)').matches;
+}
