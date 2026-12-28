@@ -34,10 +34,11 @@ for (const [address, content] of PAGES) {
   });
 }
 
-test('from the maps to a place, the frame of the map is there at once and tells that a slow map is loading', async ({ page }) => {
+test('from the maps to a place, the frame of the map comes before its data, and tells that a slow map is loading', async ({ page }) => {
   await page.goto('/fr/cartes');
   const { promise: asked, resolve: send } = Promise.withResolvers<void>();
-  await page.route('**/outlines/asia-un.svg.json', async route => {
+  // Neither the outline nor the territories
+  await page.route(/(asia-un\.svg|maps\/[^/]+)\.json$/, async route => {
     await asked;
     await route.continue();
   });
