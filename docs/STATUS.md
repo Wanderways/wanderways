@@ -6,7 +6,7 @@
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Prochaine piste : les cartes des continents (#75 à #80, la donnée d'abord). Les continents sont déjà annoncés sur la page Cartes : quand l'un est prêt, l'ajouter à `map-groups.yaml` avec `kind: continent` et le retirer de `apps/web/src/app/shared/utils/upcoming-places.ts`.
+Prochaine piste : les cartes des continents (#75 à #80), cadrées dans `adr/0008-cartes-des-continents.md`. D'abord le socle (#75), puis un continent par pull request : Europe, Afrique, Amérique du Sud, Asie, Amérique du Nord, Océanie. La #84 vient juste après l'Europe. Quand un continent est prêt, l'ajouter à `map-groups.yaml` avec `kind: continent` et le retirer de `apps/web/src/app/shared/utils/upcoming-places.ts`.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -134,3 +134,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-24** : version 0.6.0 en ligne : partie immersive (#90), fond du message « déjà trouvé » (#91), menus latéraux sur une page assombrie en fondu (#92). Puis un seul cercle autour du bouton des résultats sur mobile (#93). Fusionner plusieurs pull requests d'affilée ne donne qu'une version : semantic-release ne publie rien si `main` a déjà avancé.
   - À relire par Arno : le nom de la flèche « Quitter la partie » et « Pas encore disponible », traduits par l'agent.
 - **2026-12-28** : version 0.6.1 en ligne. La ligne translucide sert aussi après la partie et sur la page d'un lieu, et le message « déjà trouvé » s'affiche au-dessus du champ (#94). Sur la page d'un lieu, la molette et un doigt font défiler la page, Ctrl + molette et deux doigts agissent sur la carte (#86). Messages des gestes traduits par l'agent, à relire.
+- **2026-12-28** : version 0.8.0 en ligne, tests des gestes de la carte (#97). Cartes des continents cadrées avec Arno (ADR 0008). Trouvé en préparant : dans `world.yaml`, l'Équateur est rangé en Amérique du Nord et la Moldavie en Asie, à corriger avec le socle.
