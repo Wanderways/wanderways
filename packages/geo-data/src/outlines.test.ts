@@ -144,6 +144,19 @@ describe('circles of the tiny countries of a continent', () => {
     expect(zones.length).toBeGreaterThan(11);
     expect(covered.map(({ id }) => id)).toEqual([]);
   });
+
+  it('surround every island of the archipelagos of Oceania, and none of another one', () => {
+    const { contentGroup }: Outline = JSON.parse(readFileSync(new URL('../outlines/oceania-un.svg.json', import.meta.url), 'utf8'));
+    type Group = Outline['contentGroup'][number];
+    const ringsOfClass = (group: Group, name: string) =>
+      group.contentPath.filter((path) => path.class === name).flatMap(({ d }) => ringsOf(d));
+    // A zone stops halfway to an island of another country: a dot may stick out a little.
+    const isIn = (group: Group, [corner]: Point[], margin: number) =>
+      ringsOfClass(group, 'zone').some((zone) => distanceOutside(corner!, [zone]) <= margin);
+    const misplaced = contentGroup.filter((group) => ringsOfClass(group, 'land').some((island) =>
+      !isIn(group, island, 3) || contentGroup.some((other) => other !== group && isIn(other, island, 0))));
+    expect(misplaced.map(({ id }) => id)).toEqual([]);
+  });
 });
 
 describe('disputed areas', () => {
