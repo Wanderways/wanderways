@@ -6,16 +6,7 @@ const PAGES = ['/fr/', '/fr/cartes', '/fr/cartes/asie', '/fr/cartes/departements
 /** What axe finds on the page as it is displayed. */
 async function problemsOf(page: Page): Promise<string[]> {
   const { violations } = await new AxeBuilder({ page }).analyze();
-  const problems: string[] = [];
-  for (const { id, impact, nodes } of violations) {
-    for (const { target } of nodes) {
-      const selector = target.join(' ');
-      // The white texts of the bright tiles of the home page: their colors are a choice of design, to discuss.
-      if (id === 'color-contrast' && await page.locator('.map-cards').locator(selector).count() > 0) continue;
-      problems.push(`${id} (${impact}): ${selector}`);
-    }
-  }
-  return problems;
+  return violations.flatMap(({ id, impact, nodes }) => nodes.map(({ target }) => `${id} (${impact}): ${target.join(' ')}`));
 }
 
 for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], ['a phone', { width: 390, height: 844 }]] as const) {
@@ -28,6 +19,14 @@ for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], 
     });
   }
 }
+
+test('the texts of every tile of the home page are readable', async ({ page }) => {
+  for (let week = 0; week < 5; week++) {
+    await page.clock.setFixedTime(Date.parse('2026-12-28T12:00:00Z') + week * 7 * 24 * 60 * 60 * 1000);
+    await page.goto('/fr/', { waitUntil: 'networkidle' });
+    expect(await problemsOf(page), `week ${week}`).toEqual([]);
+  }
+});
 
 test('on a phone, the open menu can be used with a screen reader', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
