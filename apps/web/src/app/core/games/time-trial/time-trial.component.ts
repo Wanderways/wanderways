@@ -144,8 +144,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   onGiveUp() {
     this.confirmGiveUp().subscribe(confirmed => {
       if (confirmed) this.timeTrial.giveUp();
-      // On a phone, the question goes back to the drawer it came from.
-      else if (!this.displaySideMenu) this.field?.focus();
+      else this.returnToGame();
     });
   }
 
@@ -157,7 +156,12 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   /** Leaving the page in the middle of a game means giving up. */
   canLeave(): Observable<boolean> {
     if (this.timeTrial.game.status !== 'playing') return of(true);
-    return this.confirmGiveUp().pipe(tap(confirmed => !confirmed && this.field?.focus()));
+    return this.confirmGiveUp().pipe(tap(confirmed => !confirmed && this.returnToGame()));
+  }
+
+  /** Ready to type again, unless the results are open over the game: the focus stays in their drawer. */
+  private returnToGame() {
+    if (!(this.mobileDisplay && this.displaySideMenu)) this.field?.focus();
   }
 
   /** The time goes on during the question, which goes away if the game ends. */
