@@ -5,6 +5,7 @@ import { loadGeoData } from './load.js';
 
 type Point = [number, number];
 interface Outline {
+  contentGroup: { id: string; contentPath: { class: string; d: string }[] }[];
   contentPath: { id: string; d: string }[];
   capitals?: { id: string; x: number; y: number }[];
 }
@@ -17,6 +18,8 @@ const TOLERANCE = 1;
 const WORLD_TOLERANCE = 1.5;
 /** Conakry and Dakar are on peninsulas that the simplified coast loses. */
 const PENINSULAS = new Map([['GN', 2], ['SN', 2]]);
+
+const toleranceOf = (outline: string, id: string) => (outline === 'world-country-iso' ? WORLD_TOLERANCE : PENINSULAS.get(id) ?? TOLERANCE);
 
 const ringsOf = (path: string): Point[][] =>
   path.split('M').slice(1).map((ring) => ring.replace('Z', '').split('L').map((point) => point.split(',').map(Number) as Point));
@@ -42,12 +45,37 @@ describe('marks of the capitals', () => {
   it.each(maps.map((map) => [map.id, map] as const))('has every capital of %s inside its territory', (_, map) => {
     const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${map.outline}.svg.json`, import.meta.url), 'utf8'));
     const paths = new Map(outline.contentPath.map(({ id, d }) => [id, d]));
-    const misplaced = (outline.capitals ?? []).filter(({ id, x, y }) => distanceOutside([x, y], ringsOf(paths.get(id) ?? '')) > (map.outline === 'world-country-iso' ? WORLD_TOLERANCE : PENINSULAS.get(id) ?? TOLERANCE));
+    const misplaced = (outline.capitals ?? []).filter(({ id, x, y }) => distanceOutside([x, y], ringsOf(paths.get(id) ?? '')) > toleranceOf(map.outline, id));
     expect(misplaced).toEqual([]);
 
     // Tiny territories are drawn as a group, with a circle instead of a mark. Antarctica has no capital.
     const marked = new Set(outline.capitals?.map(({ id }) => id));
     expect(atlas.territoriesOf(map).filter(({ id }) => paths.has(id) && id !== 'AQ' && !marked.has(id)).map(({ id }) => id)).toEqual([]);
+  });
+});
+
+describe('zones of the tiny territories of the world', () => {
+  const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/world-country-iso.svg.json', import.meta.url), 'utf8'));
+  const ringsOfClass = (group: Outline['contentGroup'][number], name: string) =>
+    group.contentPath.filter((path) => path.class === name).flatMap(({ d }) => ringsOf(d));
+  const centreOf = (ring: Point[]): Point =>
+    [ring.reduce((sum, [x]) => sum + x, 0) / ring.length, ring.reduce((sum, [, y]) => sum + y, 0) / ring.length];
+  const within = (point: Point, rings: Point[][]) => rings.some((ring) => distanceOutside(point, [ring]) === 0);
+
+  it('surround every island of their territory', () => {
+    const outside = outline.contentGroup.filter((group) => {
+      const zones = ringsOfClass(group, 'zone');
+      return ringsOfClass(group, 'land').some((island) => !within(centreOf(island), zones));
+    });
+    expect(outside.map(({ id }) => id)).toEqual([]);
+  });
+
+  it('leave the main island of the others free', () => {
+    const covered = outline.contentGroup.filter((group, index) => {
+      const main = centreOf(ringsOfClass(group, 'land')[0] as Point[]);
+      return outline.contentGroup.some((other, rank) => rank > index && within(main, ringsOfClass(other, 'zone')));
+    });
+    expect(covered.map(({ id }) => id)).toEqual([]);
   });
 });
 
@@ -62,6 +90,12 @@ describe('disputed areas', () => {
     ['Western Sahara', 'world-country-iso', [863.2, 337.0], 'EH'],
     ['Kosovo', 'world-country-iso', [1044.6, 224.7], 'XK'],
     ['Taiwan', 'world-country-iso', [1585.7, 341.4], 'TW'],
+    ['Abyei', 'world-country-iso', [1090.0, 429.9], undefined],
+    ['Bir Tawil', 'world-country-iso', [1117.3, 353.4], undefined],
+    ['the Halaib Triangle', 'world-country-iso', [1125.5, 350.1], undefined],
+    ['Kunashir', 'world-country-iso', [1664.7, 213.7], undefined],
+    ['Iturup', 'world-country-iso', [1670.9, 209.6], 'RU'],
+    ['the northwest of Bhutan', 'world-country-iso', [1411.9, 314.6], 'CN'],
     ['Crimea', 'europe-un', [751.9, 574.1], 'UA'],
     ['Transnistria', 'europe-un', [672.6, 555.2], 'MD'],
     ['Kosovo', 'europe-un', [551.6, 669.4], 'RS'],

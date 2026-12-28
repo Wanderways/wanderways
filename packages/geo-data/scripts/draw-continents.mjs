@@ -28,11 +28,13 @@ const CLOSE = 40;
 const DOT = 1.5;
 /** Islands smaller than this, in square units of the map, are left out unless they are the whole territory. */
 const SMALLEST_ISLAND = 0.3;
+/** The same for the islands of a scattered territory: a smaller one cannot be seen, even enlarged. */
+const SMALLEST_ISLET = 0.01;
 
 /**
  * Disputed areas that the `iso` variant leaves out or gives to one side, and whom to draw them with.
  * Unless said otherwise, from the UN map (BNDA and BNDL layers): https://geoservices.un.org/arcgis/rest/services/ClearMap_WebTopo/MapServer
- * An area given to anything but a country is neutral. The UN map keeps most of them apart; it colours the Halaib
+ * A function chooses the owner of each polygon of an area. An area given to anything but a country is neutral. The UN map keeps most of them apart; it colours the Halaib
  * Triangle and Bir Tawil with one country, but behind an administrative line instead of an international border.
  */
 const DISPUTED = {
@@ -49,10 +51,11 @@ const DISPUTED = {
   'Azad Kashmir': 'Kashmir',
   'Gilgit-Baltistan': 'Kashmir',
   'Siachen Glacier': 'Kashmir',
-  Demchok: 'Kashmir',
+  Demchok: 'Kashmir', // Partly in China on the UN map, too small to be split here
   'Aksai Chin': 'Aksai Chin', // China and India
   'Arunachal Pradesh': 'Arunachal Pradesh', // China and India
-  'Kuril Is.': 'Kuril Islands', // Japan and Russia, for the southern ones
+  // Japan and Russia: the UN map keeps Kunashir, Shikotan and Habomai apart, and gives Iturup, east of them, to Russia.
+  'Kuril Is.': ([outer]) => outer.some(([longitude]) => longitude > 147) ? 'RU' : 'Kuril Islands',
 
   // Africa
   'Ilemi Triangle': 'SS',
@@ -72,14 +75,15 @@ const DISPUTED = {
   'Shebaa Farms': 'SY', // Shared with Lebanon on the UN map, too small to be split here
   'East Jerusalem': 'PS',
   'Mount Scopus': 'PS',
-  "No Man's Land (Fort Latrun)": 'PS',
-  "No Man's Land (Jerusalem)": 'IL',
+  "No Man's Land (Fort Latrun)": 'IL',
+  "No Man's Land (Jerusalem)": 'PS',
   'Tiran and Sanafir Is.': 'SA',
   'Korean Demilitarized Zone (north)': 'KP',
   'Korean Demilitarized Zone (south)': 'KR',
   'Korean islands under UN jurisdiction': 'KR',
   'Shaksam Valley': 'CN',
   'Tirpani Valleys': 'CN',
+  'Bhutan (northwest valleys)': 'CN',
   'Samdu Valleys': 'IN',
   'Bara Hotii Valleys': 'IN',
   'Junagadh and Manavadar': 'IN',
@@ -219,35 +223,63 @@ function groupsOf(islands, gap = 12) {
   const groups = [];
   for (const island of islands) {
     const [left, top, right, bottom] = boxOf(island);
-    const near = groups.filter(points => {
-      const [l, t, r, b] = boxOf(points);
+    const near = groups.filter(group => {
+      const [l, t, r, b] = boxOf(group.flat());
       return left - r <= gap && l - right <= gap && top - b <= gap && t - bottom <= gap;
     });
     near.forEach(group => groups.splice(groups.indexOf(group), 1));
-    groups.push([...island, ...near.flat()]);
+    groups.push([island, ...near.flat()]);
   }
-  return groups.map(points => {
+  return groups.map(group => {
+    const points = group.flat();
+    const largest = group.reduce((main, island) => areaOf(island) > areaOf(main) ? island : main);
     const [left, top, right, bottom] = boxOf(points);
     const centre = [(left + right) / 2, (top + bottom) / 2];
     const farthest = Math.max(...points.map(([x, y]) => Math.hypot(x - centre[0], y - centre[1])));
     const hull = hullOf(points);
     return {
       centre, hull,
-      seen: farthest >= DOT,
+      // Where a dot shows a group too small to be seen
+      dot: farthest < DOT ? centre : areaOf(largest) < SMALLEST_ISLET ? largest[0] : undefined,
       zone: farthest + 1 <= CIRCLE ? around(centre, CIRCLE) : hullOf(hull.flatMap(point => around(point, CIRCLE / 2)))
     };
   });
 }
 
+/** The closest points of two hulls, `a` on the first and `b` on the second: a corner of one and a point of a side of the other. */
+function closest(first, second) {
+  const toSides = (corners, ring) => corners.flatMap(corner => ring.map((start, i) => {
+    const end = ring[(i + 1) % ring.length];
+    const [dx, dy] = [end[0] - start[0], end[1] - start[1]];
+    const along = ((corner[0] - start[0]) * dx + (corner[1] - start[1]) * dy) / (dx * dx + dy * dy || 1);
+    const kept = Math.max(0, Math.min(1, along));
+    const point = [start[0] + kept * dx, start[1] + kept * dy];
+    return { corner, point, distance: Math.hypot(corner[0] - point[0], corner[1] - point[1]) };
+  }));
+  const pairs = [
+    ...toSides(first, second).map(({ corner, point, distance }) => ({ a: corner, b: point, distance })),
+    ...toSides(second, first).map(({ corner, point, distance }) => ({ a: point, b: corner, distance }))
+  ];
+  return pairs.reduce((nearest, pair) => pair.distance < nearest.distance ? pair : nearest);
+}
+
+const contains = (ring, [x, y]) => ring.reduce((inside, [x1, y1], i) => {
+  const [x2, y2] = ring[(i + 1) % ring.length];
+  return (y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1 ? !inside : inside;
+}, false);
+const meet = (first, second, distance) => distance < 0.01 || first.some(point => contains(second, point)) || second.some(point => contains(first, point));
+
 /** Cuts a ring halfway to the other groups of islands, so that none covers another. */
-function shared(ring, { hull }, others) {
+function shared(ring, group, others) {
   return others.reduce((points, other) => {
-    const pairs = hull.flatMap(a => other.hull.map(b => ({ a, b, distance: Math.hypot(a[0] - b[0], a[1] - b[1]) })));
-    const { a: [ax, ay], b: [bx, by] } = pairs.reduce((nearest, pair) => pair.distance < nearest.distance ? pair : nearest);
-    // One surrounds or touches the other: there is no middle.
-    if (Math.hypot(ax - bx, ay - by) < 0.01) return points;
+    let { a, b, distance } = closest(group.hull, other.hull);
+    if (meet(group.hull, other.hull, distance)) {
+      // Two halves of an island, such as Saint Martin, are cut halfway between their centres; a circle stays on the land around it.
+      if (!other.centre) return points;
+      [a, b] = [group.centre, other.centre];
+    }
     // Above 0 on the side of the other group
-    const side = ([x, y]) => (x - (ax + bx) / 2) * (bx - ax) + (y - (ay + by) / 2) * (by - ay);
+    const side = ([x, y]) => (x - (a[0] + b[0]) / 2) * (b[0] - a[0]) + (y - (a[1] + b[1]) / 2) * (b[1] - a[1]);
     return points.flatMap((point, i) => {
       const next = points[(i + 1) % points.length];
       const [from, to] = [side(point), side(next)];
@@ -292,17 +324,24 @@ function disputedOf(owners) {
   const absent = Object.keys(owners).filter(name => !disputed.some(({ properties }) => properties.BRK_NAME === name));
   if (absent.length) throw new Error(`Natural Earth has no disputed area named ${absent.join(', ')}`);
   return disputed.filter(({ properties }) => properties.BRK_NAME in owners)
-    .map(({ properties, geometry }) => ({ id: owners[properties.BRK_NAME], geometry }));
+    .flatMap(({ properties, geometry }) => {
+      const owner = owners[properties.BRK_NAME];
+      if (typeof owner === 'string') return [{ id: owner, geometry }];
+      const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+      return polygons.map(coordinates => ({ id: owner(coordinates), geometry: { type: 'Polygon', coordinates } }));
+    });
 }
 
 /** A territory of tiny islands far from each other: a zone, shared with its neighbours, around each group of islands. */
 function scatteredElement({ id, islands, groups }, everyGroup) {
   const others = everyGroup.filter(group => !groups.includes(group));
-  const zones = groups.map(group => pathOf(shared(group.zone, group, others), 1)).join('');
-  const dots = groups.filter(({ seen }) => !seen).map(group => pathOf(shared(around(group.centre, DOT).filter((_, i) => i % 2 === 0), group, others), 2)).join('');
+  const zones = groups.map(group => shared(group.zone, group, others));
+  const dots = groups.filter(({ dot }) => dot).map(group => shared(around(group.dot, DOT), group, others));
+  // The main island first
+  const land = islands.filter(island => areaOf(island) >= SMALLEST_ISLET);
   return `        <g class="tiny" id="${id}">
-            <path class="land" d="${islands.map(ring => pathOf(ring, 2)).join('')}${dots}"></path>
-            <path class="zone" d="${zones}"></path>
+            <path class="land" d="${[...land, ...dots].map(ring => pathOf(ring, 2)).join('')}"></path>
+            <path class="zone" d="${zones.map(ring => pathOf(ring)).join('')}"></path>
         </g>`;
 }
 
