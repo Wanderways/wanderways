@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { parse } from 'yaml';
+import { capitalMarks } from './capital-marks.mjs';
 
 const MAPSHAPER = 'mapshaper@0.6.102';
 /** The npm running this script, by its full path: nothing is looked up in the PATH. */
@@ -109,10 +110,11 @@ for (const continent of CONTINENTS) {
   const [left, bottom, right, top] = continent.frame;
   const scale = WIDTH / (right - left);
   const height = Math.round((top - bottom) * scale);
+  const place = ([x, y]) => [(x - left) * scale, (top - y) * scale];
   const features = [...countries, ...disputed].map(({ id, geometry }) =>
     ({ type: 'Feature', properties: { id: continent.attached[id] ?? id }, geometry }));
   const shapes = draw(features, continent, height).map(({ properties: { id }, geometry }) =>
-    ({ id, ...shapeOf(geometry, ([x, y]) => [(x - left) * scale, (top - y) * scale]) }));
+    ({ id, ...shapeOf(geometry, place) }));
 
   const missing = territories.filter(id => !shapes.some(shape => shape.id === id));
   if (missing.length) throw new Error(`${continent.file} does not show ${missing.join(', ')}`);
@@ -122,10 +124,13 @@ for (const continent of CONTINENTS) {
   // Circles come last, to stay above the country around them.
   const drawn = shapes.filter(({ id }) => territories.includes(id)).sort((a, b) => b.size - a.size)
     .map(shape => elementOf(shape.id, shape));
+  // A tiny country already has its circle.
+  const marked = shapes.filter(({ id, size }) => territories.includes(id) && size >= TINY).map(({ id }) => id);
+  const marks = capitalMarks(marked, MAPSHAPER, continent.projection, place);
   writeFileSync(fileURLToPath(new URL(`outlines/source/${continent.file}`, PACKAGE)),
     `<svg viewBox="0 0 ${WIDTH} ${height}" id="map-container" xmlns="http://www.w3.org/2000/svg">
     <g id="scaled-map-container">
-${[...neighbours, ...drawn].join('\n')}
+${[...neighbours, ...drawn, ...marks].join('\n')}
     </g>
 </svg>
 `);

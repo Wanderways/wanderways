@@ -6,6 +6,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
+import { capitalMarks } from './capital-marks.mjs';
 
 const MAPSHAPER = 'mapshaper@0.6.102';
 const SOURCES = fileURLToPath(new URL('../outlines/source/', import.meta.url));
@@ -113,14 +114,16 @@ for (const map of MAPS) {
   const polygonsById = await readPolygons(map);
   const apart = new Set(map.groups.flatMap(({ codes }) => codes ?? []));
   const paths = new Map();
+  const marks = [];
   for (const group of map.groups) {
     const members = new Map([...polygonsById].filter(([id]) => group.codes ? group.codes.includes(id) : !apart.has(id)));
     const simplified = simplify(members, group);
     const place = placeIn(group.box, [...simplified.values()].flat(3));
     for (const [id, polygons] of simplified) paths.set(id, pathOf(polygons, place));
+    marks.push(...capitalMarks([...simplified.keys()], MAPSHAPER, group.projection, place));
   }
 
-  const svg = readFileSync(SOURCES + map.file, 'utf8');
+  const svg = readFileSync(SOURCES + map.file, 'utf8').replace(/^ *<circle class="capital".*\n/gm, '');
   const drawn = new Set();
   const redrawn = svg.replace(/(<path[^>]*\bid="([^"]+)"[^>]*\sd=")[^"]*"/g, (path, start, id) => {
     if (!paths.has(id)) return path;
@@ -129,6 +132,7 @@ for (const map of MAPS) {
   });
   const missing = [...paths.keys()].filter(id => !drawn.has(id));
   if (missing.length) throw new Error(`${map.file} has no path for ${missing.join(', ')}`);
-  writeFileSync(SOURCES + map.file, redrawn);
+  const end = redrawn.lastIndexOf('    </g>');
+  writeFileSync(SOURCES + map.file, `${redrawn.slice(0, end)}${marks.join('\n')}\n${redrawn.slice(end)}`);
   console.log(`${map.file}: ${drawn.size} territories drawn`);
 }

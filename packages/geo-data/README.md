@@ -6,6 +6,7 @@ Source of truth for the maps and territories of the game.
 - `data/maps/*.yaml`: the maps. A map lists its territories with its `sources`, or reuses those of another map with `territoriesFrom`
 - `data/map-groups.yaml`: the groups of maps about the same place, such as France, each with its page on the site; its `kind` (`world`, `continent` or `country`) places it on the maps page
 - `data/tags.yaml`: map filters
+- `data/capital-positions.yaml`: where the capitals are, from Wikidata, with `npm run capitals:locate`. The scripts that draw the outlines turn them into marks, shown on the capitals maps
 - `outlines/`: map outlines, generated from `outlines/source/*.svg` with `npm run outlines`
   - the continents are drawn from Natural Earth with `npm run outlines:continents` (`docs/adr/0008-cartes-des-continents.md`)
   - France and Japan are drawn from open data (IGN Admin Express, Natural Earth) with `npm run outlines:draw`

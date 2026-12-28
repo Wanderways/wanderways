@@ -13,6 +13,7 @@ Recherche du 2026-12-23 pour la page de crédits ([#16](https://github.com/Wande
 | Tracé du monde | [SimpleMaps](https://simplemaps.com/resources/svg-world) : le début du tracé est identique pour 83 des 160 identifiants communs | [Usage libre](https://simplemaps.com/resources/svg-license), à confirmer sur la page de la licence |
 | Tracé des départements | IGN, Admin Express COG 2018, via [france-geojson](https://github.com/gregoiredavid/france-geojson) | Licence Ouverte : source à citer |
 | Tracé de l'Europe | [Natural Earth](https://www.naturalearthdata.com/), avec la Crimée rattachée à l'Ukraine (`docs/adr/0008-cartes-des-continents.md`) | Domaine public |
+| Position des capitales | [Wikidata](https://www.wikidata.org/) | CC0 |
 | Tracé des préfectures | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
 | Drapeaux des départements et préfectures | Wikimedia Commons, liste dans `apps/web/src/assets/flags/credits.json` | Domaine public, CC0 ou CC BY-SA : auteurs à citer |
 | Drapeaux des pays et de l'ONU | [flag-icons](https://github.com/lipis/flag-icons) | MIT |

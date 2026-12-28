@@ -44,7 +44,7 @@
     @if (loadedMap$ | async; as loaded) {
       <div class="map">
         <app-map-generic [pageScrolls]="true" [outline]="loaded.outline" [territories]="loaded.territories"
-          [(selected)]="selected"></app-map-generic>
+          [showCapitals]="loaded.answer === 'capital'" [(selected)]="selected"></app-map-generic>
         <div class="over-map" role="status">
           @if (selected) {
             <app-territory-line [territory]="selected" (closed)="selected = undefined"></app-territory-line>

@@ -4,7 +4,7 @@
   }
   @if (map) {
     <app-map-generic class="map" [visibleBorder]="true" [outline]="map.outline"
-      [territories]="map.territories" [inGame]="true" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
+      [territories]="map.territories" [showCapitals]="map.answer === 'capital'" [inGame]="true" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
       [selected]="selected" (selectedChange)="select($event)"></app-map-generic>
   }
   @if (map) {

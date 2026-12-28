@@ -96,3 +96,20 @@ test('the page of the world explains its two lists and takes no position', async
   await expect(page.getByText('Les deux listes diffèrent')).toBeVisible();
   await expect(page.getByText("n'expriment aucune opinion de Wanderways")).toBeVisible();
 });
+
+test('the capitals are marked on their maps, from the start of a game, at the same size whatever the zoom', async ({ page }) => {
+  await page.goto('/fr/cartes/pays-d-europe-onu');
+  await expect(page.locator('#map-container #FR')).toBeVisible();
+  await expect(page.locator('#map-container .capital')).toHaveCount(0);
+
+  await page.goto('/fr/cartes/capitales-d-europe-onu');
+  // 44 countries, of which 6 are tiny and already have a circle.
+  const marks = page.locator('#map-container .capital');
+  await expect(marks).toHaveCount(38);
+  await expect(marks.first()).toHaveCSS('vector-effect', 'non-scaling-stroke');
+
+  await page.goto('/fr/cartes/chefs-lieux-departements-francais');
+  await expect(marks).toHaveCount(101);
+  await page.goto('/fr/cartes/capitales-prefectures-japon');
+  await expect(marks).toHaveCount(47);
+});

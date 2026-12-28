@@ -94,6 +94,9 @@ export const OUTLINES: readonly SourceCredit[] = [
   }
 ];
 
+/** Where the capitals are. */
+export const CAPITALS: SourceCredit = { name: 'Wikidata', url: 'https://www.wikidata.org/', license: CC0 };
+
 export const COUNTRY_FLAGS: SourceCredit =
   { name: 'flag-icons', url: 'https://github.com/lipis/flag-icons', license: MIT };
 
