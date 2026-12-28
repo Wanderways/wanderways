@@ -8,7 +8,7 @@ const DATA = join(__dirname, '../dist/wanderways/assets/geo-data/fr/maps');
 const CONTINENTS = [
   { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', target: '#VA .zone', selected: 'Vatican', neighbours: 19, absent: ['TR', 'CY'] },
   { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", target: '#SC .zone', selected: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] },
-  { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 22, absent: ['GF', 'FK', 'PA'] }
+  { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 21, absent: ['GF', 'FK', 'PA'] }
 ];
 
 for (const { name, path, slug, count, note, target, selected, neighbours, absent } of CONTINENTS) {
@@ -137,4 +137,10 @@ test('the capitals are marked on their maps, from the start of a game, at the sa
   await expect(marks).toHaveCount(0);
   await page.getByRole('button', { name: "Capitales d'Europe - ONU" }).click();
   await expect(marks).toHaveCount(39);
+});
+
+test('a country too small to be seen is drawn as a dot in its circle', async ({ page }) => {
+  await page.goto('/fr/cartes/afrique');
+  const width = await page.locator('#SC .land').evaluate((land: SVGGraphicsElement) => land.getBBox().width);
+  expect(width).toBeCloseTo(3);
 });
