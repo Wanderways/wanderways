@@ -9,4 +9,4 @@ import OCEANIA from './OCEANIA.webp' with { loader: 'dataurl' };
 import SOUTH_AMERICA from './SOUTH_AMERICA.webp' with { loader: 'dataurl' };
 import WORLD from './WORLD.webp' with { loader: 'dataurl' };
 
-export const TINY_PHOTOS: Readonly<Record<string, string>> = { AFRICA, ASIA, EUROPE, FRANCE, JAPAN, NORTH_AMERICA, OCEANIA, SOUTH_AMERICA, WORLD };
+export const TINY_PHOTOS: Readonly<Partial<Record<string, string>>> = { AFRICA, ASIA, EUROPE, FRANCE, JAPAN, NORTH_AMERICA, OCEANIA, SOUTH_AMERICA, WORLD };
