@@ -17,7 +17,7 @@ Comment les lire :
 |---|---|---|
 | 2026-12-28 | `56fe0fe` | Tout le projet : dette, lenteurs, contrôles qui manquent |
 | 2026-12-28 | `1d59136` | Ce que le lot 4 a changé, sécurité de la CI, dépendances, versions automatiques, durée de la CI |
-| 2026-12-28 | Fusion de #134 | Ce que le lot 5 a changé, polices et images chargées, coût des traces |
+| 2026-12-28 | `d008758` | Ce que le lot 5 a changé, polices et images chargées, coût des traces |
 
 ## Vérifié et sain
 
