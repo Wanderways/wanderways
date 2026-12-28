@@ -44,7 +44,7 @@ Comment les lire :
 | Code et textes inutilisés, documents faux | Fait (#123) |
 | Lecteur d'écran, animation de l'accueil | #124 |
 | Rien ne contrôle le site après sa publication, ni WebKit | #125 |
-| Alertes de sécurité de GitHub désactivées ; 32 paquets signalés par `npm audit`, des outils | Alertes activées le 2026-12-28 ; correctifs : #138 |
+| Alertes de sécurité de GitHub désactivées ; 32 paquets signalés par `npm audit`, des outils | Alertes activées le 2026-12-28 ; correctifs simples faits (#138), 30 paquets restent, voir plus bas |
 | Seuil de 1 024 px : le menu et les pages comptent 1 024 px comme un petit écran, le jeu non | #137 |
 | Action SonarQube désignée par une étiquette et non par un commit ; Node 22 au déploiement, 24 ailleurs | Proposé à Arno |
 | `npm run measure` comptait les images écrites dans la page (`data:`) comme des requêtes | Corrigé à la fin du lot 5 |
@@ -66,6 +66,7 @@ Ne pas reproposer sans fait nouveau.
 | Répartir les parties de la CI sur deux machines | Environ une minute gagnée, personne n'attend devant |
 | Ne plus rejouer les tests sur `main` | Utile : une branche peut être fusionnée sans être à jour |
 | Exempter la documentation de la CI | 9 commits sur 84 : peu de gain, contrôles obligatoires plus compliqués |
+| Les 30 paquets que `npm audit` signale encore après #138 | Aucun n'arrive chez les joueurs, et chacun demande une version majeure. 26 viennent de `semantic-release` 25, surtout du `npm` qu'il contient (`tar`, `minimatch`, `promzard`…) : la version 26 demande Node 26. 3 viennent de `angular-eslint` 19 (avec `semver`), et le dernier est `zod` 3, qui ne lit que nos propres YAML |
 | `semantic-release` 26 | Demande Node 26, le projet est en Node 24 |
 | `angular-eslint` 19 avec Angular 22 | Connu |
 | `UPCOMING_PLACES` vide | Voulu : sert à annoncer un lieu |
