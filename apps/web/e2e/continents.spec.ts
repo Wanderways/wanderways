@@ -7,7 +7,7 @@ const DATA = join(__dirname, '../dist/wanderways/assets/geo-data/fr/maps');
 
 const CONTINENTS = [
   { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', tiny: 'VA', tinyName: 'Vatican', neighbours: 19, absent: ['TR', 'CY'] },
-  { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", tiny: 'SC', tinyName: 'Seychelles', neighbours: 37, absent: ['EH', 'ES'] }
+  { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", tiny: 'SC', tinyName: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] }
 ];
 
 for (const { name, path, slug, count, note, tiny, tinyName, neighbours, absent } of CONTINENTS) {

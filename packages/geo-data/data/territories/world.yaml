@@ -377,8 +377,8 @@
     fr: [Porto-Novo (politique) et Cotonou (économique), Porto-Novo, Cotonou]
     en: [Porto-Novo (political) and Cotonou (economic), Porto-Novo, Cotonou]
     de: [Porto-Novo (politisch) und Cotonou (wirtschaftlich), Porto-Novo, Cotonou]
-    es: [Porto-Novo (político) y Cotonú (económico), Porto-Novo, Cotonú]
-    pt: [Porto-Novo (político) e Cotonou (económico), Porto-Novo, Cotonou]
+    es: [Porto-Novo (política) y Cotonú (económica), Porto-Novo, Cotonú, Cotonou]
+    pt: [Porto-Novo (política) e Cotonou (económica), Porto-Novo, Cotonou]
   parent: AFRICA
   numericCode: '204'
 
@@ -425,8 +425,8 @@
     fr: [Sucre (constitutionnelle et judiciaire) et La Paz (administrative), Sucre, La Paz]
     en: [Sucre (constitutional and judicial) and La Paz (executive and legislative), Sucre, La Paz]
     de: [Sucre (Hauptstadt) und La Paz (Regierungssitz), Sucre, La Paz]
-    es: [Sucre (constitucional y judicial) y La Paz (ejecutivo y legislativo), Sucre, La Paz]
-    pt: [Sucre (constitucional e judicial) e La Paz (executivo e legislativo), Sucre, La Paz]
+    es: [Sucre (constitucional y judicial) y La Paz (ejecutiva y legislativa), Sucre, La Paz]
+    pt: [Sucre (constitucional e judicial) e La Paz (executiva e legislativa), Sucre, La Paz]
   parent: SOUTH_AMERICA
   numericCode: '068'
 
@@ -466,7 +466,7 @@
   name:
     fr: [Botswana]
     en: [Botswana]
-    de: [Botswana]
+    de: [Botswana, Botsuana]
     es: [Botsuana]
     pt: [Botsuana, República do Botsuana, República do Botswana, Botswana]
   capital:
@@ -564,13 +564,13 @@
     en: [Burkina Faso]
     de: [Burkina Faso]
     es: [Burkina Faso]
-    pt: [Burquina Fasso, Burquina Faso]
+    pt: [Burquina Fasso, Burquina Faso, Burkina Faso]
   capital:
     fr: [Ouagadougou]
     en: [Ouagadougou]
     de: [Ouagadougou]
-    es: [Uagadugú]
-    pt: [Uagadugu]
+    es: [Uagadugú, Ouagadougou]
+    pt: [Uagadugu, Ouagadougou]
   parent: AFRICA
   numericCode: '854'
 
@@ -585,8 +585,8 @@
     fr: [Gitega (politique) et Bujumbura (économique), Gitega, Bujumbura]
     en: [Gitega (political) and Bujumbura (economic), Gitega, Bujumbura]
     de: [Gitega (politisch) und Bujumbura (wirtschaftlich), Gitega, Bujumbura]
-    es: [Gitega (político) y Bujumbura (económico), Gitega, Bujumbura]
-    pt: [Gitega (político) e Bujumbura (económico), Gitega, Bujumbura]
+    es: [Gitega (política) y Bujumbura (económica), Gitega, Bujumbura]
+    pt: [Gitega (política) e Bujumbura (económica), Gitega, Bujumbura]
   parent: AFRICA
   numericCode: '108'
 
@@ -633,8 +633,8 @@
     fr: [Yaoundé]
     en: [Yaoundé]
     de: [Yaoundé]
-    es: [Yaundé]
-    pt: [Iaundé]
+    es: [Yaundé, Yaoundé]
+    pt: [Iaundé, Yaoundé]
   parent: AFRICA
   numericCode: '120'
 
@@ -672,7 +672,7 @@
 
 - id: CF
   name:
-    fr: [République centrafricaine]
+    fr: [République centrafricaine, Centrafrique]
     en: [Central African Republic]
     de: [Zentralafrikanische Republik]
     es: [República Centroafricana]
@@ -695,10 +695,10 @@
     pt: [Chade]
   capital:
     fr: [N'Djaména]
-    en: [N'Djaména]
-    de: [N'Djaména]
-    es: [Yamena]
-    pt: [Jamena]
+    en: [N'Djamena]
+    de: [N'Djamena]
+    es: [Yamena, N'Djamena]
+    pt: [Jamena, N'Djamena]
   parent: AFRICA
   numericCode: '148'
 
@@ -809,8 +809,8 @@
     fr: [Brazzaville (politique) et Pointe-Noire (économique), Brazzaville, Pointe-Noire]
     en: [Brazzaville (political) and Pointe-Noire (economic), Brazzaville, Pointe-Noire]
     de: [Brazzaville (politisch) und Pointe-Noire (wirtschaftlich), Brazzaville, Pointe-Noire]
-    es: [Brazzaville (político) y Pointe-Noire (económico), Brazzaville, Pointe-Noire]
-    pt: [Brazzaville (político) e Pointe-Noire (económico), Brazzaville, Pointe-Noire]
+    es: [Brazzaville (política) y Pointe-Noire (económica), Brazzaville, Pointe-Noire]
+    pt: [Brazzaville (política) e Pointe-Noire (económica), Brazzaville, Pointe-Noire]
   parent: AFRICA
   numericCode: '178'
 
@@ -865,7 +865,7 @@
 - id: CI
   name:
     fr: [Côte d'Ivoire]
-    en: [Côte d'Ivoire]
+    en: [Côte d'Ivoire, Ivory Coast]
     de: [Elfenbeinküste]
     es: [Costa de Marfil]
     pt: [Costa do Marfim, República da Costa do Marfim]
@@ -873,8 +873,8 @@
     fr: [Yamoussoukro (politique) et Abidjan (économique), Yamoussoukro, Abidjan]
     en: [Yamoussoukro (political) and Abidjan (economic), Yamoussoukro, Abidjan]
     de: [Yamoussoukro (politisch) und Abidjan (wirtschaftlich), Yamoussoukro, Abidjan]
-    es: [Yamusukro (político) y Abiyán (económico), Yamoussoukro, Abidjan, Yamusukro, Abiyán]
-    pt: [Yamoussoukro (político) e Abidjan (económico), Yamoussoukro, Abidjan]
+    es: [Yamusukro (política) y Abiyán (económica), Yamoussoukro, Abidjan, Yamusukro, Abiyán]
+    pt: [Yamoussoukro (política) e Abidjan (económica), Yamoussoukro, Abidjan]
   parent: AFRICA
   numericCode: '384'
 
@@ -986,7 +986,7 @@
     en: [Djibouti]
     de: [Dschibuti]
     es: [Yibuti]
-    pt: [Djibouti]
+    pt: [Djibuti, Djibouti, Jibuti]
   parent: AFRICA
   numericCode: '262'
 
@@ -1122,15 +1122,15 @@
   name:
     fr: [Eswatini, Royaume d'Eswatini, Swaziland]
     en: [Eswatini, Swaziland]
-    de: [Eswatini, Königreich Eswatini]
+    de: [Eswatini, Königreich Eswatini, Swasiland]
     es: [Esuatini, Suazilandia, Eswatini, Reino de Suazilandia, Reino de Esuatini]
-    pt: [Essuatíni, Reino de Essuatíni]
+    pt: [Essuatíni, Reino de Essuatíni, Suazilândia]
   capital:
     fr: [Mbabane (administrative et judiciaire) et Lobamba (royale et législative), Mbabane, Lobamba]
     en: [Mbabane (administrative and judicial) and Lobamba (royal and legislative), Mbabane, Lobamba]
-    de: [Mbabane (Verwaltungs- und Gerichtsbezirk) und Lobamba (königlicher und gesetzgebender Bezirk), Mbabane, Lobamba]
-    es: [Mbabane (administrativo y judicial) y Lobamba (real y legislativo), Mbabane, Lobamba]
-    pt: [Mbabane (administrativo e judicial) e Lobamba (real e legislativo), Mbabane, Lobamba]
+    de: [Mbabane (Verwaltung und Justiz) und Lobamba (Königshaus und Parlament), Mbabane, Lobamba]
+    es: [Mbabane (administrativa y judicial) y Lobamba (real y legislativa), Mbabane, Lobamba]
+    pt: [Mbabane (administrativa e judicial) e Lobamba (real e legislativa), Mbabane, Lobamba]
   parent: AFRICA
   numericCode: '748'
 
@@ -1354,7 +1354,7 @@
     en: [Accra]
     de: [Accra]
     es: [Acra]
-    pt: [Acra]
+    pt: [Acra, Accra]
   parent: AFRICA
   numericCode: '288'
 
@@ -1492,13 +1492,13 @@
     en: [Guinea]
     de: [Guinea]
     es: [Guinea]
-    pt: [Guiné-Conacri, República da Guiné]
+    pt: [Guiné-Conacri, República da Guiné, Guiné]
   capital:
     fr: [Conakry]
     en: [Conakry]
     de: [Conakry]
-    es: [Conakri]
-    pt: [Conacri]
+    es: [Conakri, Conakry]
+    pt: [Conacri, Conakry]
   parent: AFRICA
   numericCode: '324'
 
@@ -2153,8 +2153,8 @@
     fr: [Lilongwe]
     en: [Lilongwe]
     de: [Lilongwe]
-    es: [Lilongüe]
-    pt: [Lilongué]
+    es: [Lilongüe, Lilongwe]
+    pt: [Lilongué, Lilongwe]
   parent: AFRICA
   numericCode: '454'
 
@@ -2265,14 +2265,14 @@
     fr: [Nouakchott]
     en: [Nouakchott]
     de: [Nouakchott]
-    es: [Nuakchot]
-    pt: [Nuaquexote]
+    es: [Nuakchot, Nouakchott]
+    pt: [Nuaquexote, Nouakchott]
   parent: AFRICA
   numericCode: '478'
 
 - id: MU
   name:
-    fr: [Maurice]
+    fr: [Maurice, Île Maurice]
     en: [Mauritius]
     de: [Mauritius]
     es: [Mauricio]
@@ -2280,9 +2280,9 @@
   capital:
     fr: [Port-Louis]
     en: [Port Louis]
-    de: [Port-Louis]
-    es: [Port-Louis]
-    pt: [Porto Luís]
+    de: [Port Louis]
+    es: [Port Louis]
+    pt: [Porto Luís, Port Louis]
   parent: AFRICA
   numericCode: '480'
 
@@ -2474,7 +2474,7 @@
     en: [Windhoek]
     de: [Windhoek]
     es: [Windhoek]
-    pt: [Vinduque]
+    pt: [Vinduque, Windhoek]
   parent: AFRICA
   numericCode: '516'
 
@@ -2586,7 +2586,7 @@
     en: [Niamey]
     de: [Niamey]
     es: [Niamey]
-    pt: [Niamei]
+    pt: [Niamei, Niamey]
   parent: AFRICA
   numericCode: '562'
 
@@ -2601,7 +2601,7 @@
     fr: [Abuja]
     en: [Abuja]
     de: [Abuja]
-    es: [Abuya]
+    es: [Abuya, Abuja]
     pt: [Abuja]
   parent: AFRICA
   numericCode: '566'
@@ -2970,7 +2970,7 @@
     en: [Kigali]
     de: [Kigali]
     es: [Kigali]
-    pt: [Quigali]
+    pt: [Quigali, Kigali]
   parent: AFRICA
   numericCode: '646'
 
@@ -3162,7 +3162,7 @@
     en: [Dakar]
     de: [Dakar]
     es: [Dakar]
-    pt: [Dacar]
+    pt: [Dacar, Dakar]
   parent: AFRICA
   numericCode: '686'
 
@@ -3385,8 +3385,8 @@
     fr: [Sri Jayawardenapura Kotte (politique et administrative) et Colombo (économique), Sri Jayawardenapura Kotte, Colombo]
     en: [Sri Jayawardenapura Kotte (political and administrative) and Colombo (economic), Sri Jayawardenapura Kotte, Colombo]
     de: [Sri Jayawardenapura Kotte (Politik und Verwaltung) und Colombo (Wirtschaft), Sri Jayawardenapura Kotte, Colombo]
-    es: [Sri Jayawardenapura Kotte (político y administrativo) y Colombo (económico), Sri Jayawardenapura Kotte, Colombo]
-    pt: [Sri Jayawardenapura Kotte (político e administrativo) e Colombo (económico), Sri Jayawardenapura Kotte, Colombo]
+    es: [Sri Jayawardenapura Kotte (política y administrativa) y Colombo (económica), Sri Jayawardenapura Kotte, Colombo]
+    pt: [Sri Jayawardenapura Kotte (política e administrativa) e Colombo (económica), Sri Jayawardenapura Kotte, Colombo]
   parent: ASIA
   numericCode: '144'
 
@@ -3401,8 +3401,8 @@
     fr: [Khartoum]
     en: [Khartoum]
     de: [Khartum]
-    es: [Jartum]
-    pt: [Cartum]
+    es: [Jartum, Khartoum]
+    pt: [Cartum, Khartoum]
   parent: AFRICA
   numericCode: '729'
 
@@ -3642,7 +3642,7 @@
     en: [Tunis]
     de: [Tunis]
     es: [Túnez]
-    pt: [Tunes]
+    pt: [Tunes, Tunis]
   parent: AFRICA
   numericCode: '788'
 
@@ -3722,7 +3722,7 @@
     en: [Kampala]
     de: [Kampala]
     es: [Kampala]
-    pt: [Campala]
+    pt: [Campala, Kampala]
   parent: AFRICA
   numericCode: '800'
 
@@ -3978,7 +3978,7 @@
     en: [Lusaka]
     de: [Lusaka]
     es: [Lusaka]
-    pt: [Lusaca]
+    pt: [Lusaca, Lusaka]
   parent: AFRICA
   numericCode: '894'
 
