@@ -1,51 +1,51 @@
 {
-  "commit": "d008758",
+  "commit": "dd88631",
   "date": "2026-12-28",
   "pages": {
     "/fr/": {
-      "weight": 549,
-      "requests": 30,
-      "first": 328,
-      "display": 3000,
-      "shift": 0.005
+      "weight": 553,
+      "requests": 26,
+      "first": 316,
+      "display": 2800,
+      "shift": 0
     },
     "/fr/cartes": {
-      "weight": 842,
+      "weight": 846,
       "requests": 30,
-      "first": 324,
-      "display": 4752,
+      "first": 328,
+      "display": 4772,
       "shift": 0
     },
     "/fr/cartes/asie": {
-      "weight": 561,
+      "weight": 565,
       "requests": 25,
-      "first": 332,
-      "display": 3240,
+      "first": 336,
+      "display": 3268,
       "shift": 0.006
     },
     "/fr/cartes/pays-du-monde-onu": {
-      "weight": 513,
+      "weight": 516,
       "requests": 24,
-      "first": 1336,
-      "display": 3036,
+      "first": 1324,
+      "display": 3048,
       "shift": 0
     },
     "/fr/credits": {
-      "weight": 434,
+      "weight": 438,
       "requests": 22,
-      "first": 348,
-      "display": 2732,
+      "first": 344,
+      "display": 2744,
       "shift": 0
     }
   },
   "tests": {
-    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 29.1,
-    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 24.1,
-    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 19.8,
-    "e2e/every-map.spec.ts › pays-du-monde-onu can be won": 15.5,
-    "e2e/time-trial.spec.ts › from the home page to victory": 12.1,
-    "src/outlines.test.ts": 4,
-    "src/geo-data.test.ts": 2.5,
-    "src/app/core/games/time-trial/time-trial.component.spec.ts": 1.1
+    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 33.4,
+    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 29.1,
+    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 26,
+    "e2e/every-map.spec.ts › pays-du-monde-onu can be won": 18,
+    "e2e/time-trial.spec.ts › from the home page to victory": 16.5,
+    "src/outlines.test.ts": 3.3,
+    "src/geo-data.test.ts": 2.4,
+    "src/app/core/games/time-trial/time-trial.component.spec.ts": 1
   }
 }
