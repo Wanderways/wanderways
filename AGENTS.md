@@ -37,6 +37,7 @@ npm run lint        # code (ESLint) et sens des dépendances (dependency-cruiser
 npm run validate    # contrôle des données géographiques
 npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
 npm run e2e         # parties complètes dans Chrome, sur le site construit
+npm run e2e:webkit  # quelques-unes de ces parties dans le moteur de Safari ; tourne surtout dans la CI
 npm run measure     # poids et vitesse du site construit sur un téléphone lent simulé, comparés au dernier lot
 ```
 

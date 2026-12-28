@@ -129,8 +129,8 @@ async function measureTests() {
     const log = stripVTControlCharacters((await gh('run', 'view', `${databaseId}`, '--log')).replaceAll('^[', '\u001B'));
     const tests = [...log.matchAll(/✓\s+(?:\d+ )?(?:wanderways \(chromium\)\s+|\[chrome\] › )?(\S+\.(?:spec|test)\.ts.*?) \(?([\d.]+)(ms|s|m)\)?\s*$/gm)].map(([, name, duration, unit]) => ({
       isFile: / \(\d+ tests?.*\)$/.test(name),
-      // Without the line, which moves, nor the number of tests
-      name: name.replace(/:\d+:\d+/, '').replace(/ \(\d+ tests?.*\)$/, ''),
+      // Without the line, which moves, nor the tag, nor the number of tests
+      name: name.replace(/:\d+:\d+/, '').replace(/ @webkit$/, '').replace(/ \(\d+ tests?.*\)$/, ''),
       duration: +(duration * { ms: 0.001, s: 1, m: 60 }[unit]).toFixed(1)
     })).toSorted((a, b) => b.duration - a.duration);
     const slowest = [...tests.filter(({ isFile }) => !isFile).slice(0, SLOWEST.games), ...tests.filter(({ isFile }) => isFile).slice(0, SLOWEST.files)];

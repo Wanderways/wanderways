@@ -2,7 +2,7 @@
 
 La CI publie le site sur Cloudflare Pages (`adr/0002-cloudflare-pages.md`) une fois les tests passés : `main` sur `wanderways.pages.dev`, chaque pull request sur `pr-<numéro>.wanderways.pages.dev`. Sans la variable `CLOUDFLARE_ACCOUNT_ID`, cette étape est sautée.
 
-Juste après, `apps/web/scripts/check-published.mjs` demande quelques pages et fichiers à l'adresse publiée, et les compare au site construit. Il réessaie pendant une minute, le temps que Cloudflare les donne partout. S'il échoue sur `main`, la CI est rouge et la version n'est pas créée, mais le site est déjà en ligne : revenir au déploiement d'avant dans Cloudflare, *Workers & Pages > wanderways > Deployments > Rollback*.
+Juste après, `apps/web/scripts/check-published.mjs` demande quelques pages et fichiers à l'adresse publiée, et les compare au site construit. Il réessaie pendant une minute environ, un peu plus si le site ne répond pas, le temps que Cloudflare les donne partout. S'il échoue sur `main`, la CI est rouge et la version n'est pas créée, mais le site est déjà en ligne : revenir au déploiement d'avant dans Cloudflare, *Workers & Pages > wanderways > Deployments > Rollback*.
 
 ## À faire une seule fois
 
