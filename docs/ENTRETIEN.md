@@ -41,8 +41,8 @@ Comment les lire :
 | Code et textes inutilisés, documents faux | Fait (#123) |
 | Lecteur d'écran, animation de l'accueil | #124 |
 | Rien ne contrôle le site après sa publication, ni WebKit | #125 |
-| Alertes de sécurité de GitHub désactivées ; 32 paquets signalés par `npm audit`, tous des outils, aucun sur le site publié | Proposé à Arno |
-| Seuil de 1 024 px : le menu et les pages comptent 1 024 px comme un petit écran, le jeu non | Proposé à Arno |
+| Alertes de sécurité de GitHub désactivées ; 32 paquets signalés par `npm audit`, des outils | Alertes activées le 2026-12-28 ; correctifs : #138 |
+| Seuil de 1 024 px : le menu et les pages comptent 1 024 px comme un petit écran, le jeu non | #137 |
 | Action SonarQube désignée par une étiquette et non par un commit ; Node 22 au déploiement, 24 ailleurs | Proposé à Arno |
 
 ## Écarté ou en attente
