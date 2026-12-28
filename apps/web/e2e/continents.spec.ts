@@ -64,8 +64,8 @@ for (const [name, slug] of WORLD_MAPS) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
     const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, `${slug}.json`), 'utf8'));
     const neutral = slug.endsWith('onu') ? 5 : 0;
-    // Without the disputed border areas, that belong to no list.
-    await expect(page.locator('#map-container .neutral:not(.neighbour)')).toHaveCount(neutral);
+    // Without the disputed border areas, that belong to no list, nor the ocean and its grid.
+    await expect(page.locator('#map-container .neutral:not(.neighbour, .ocean, .grid)')).toHaveCount(neutral);
     await expect(page.locator('#map-container .neighbour')).toHaveCount(7);
 
     // Enlarges the map on each area in turn, then clicks a point of it that nothing covers.
@@ -166,4 +166,34 @@ test('the capitals of the world are marked on both of its lists', async ({ page 
     await page.goto(`/fr/cartes/${slug}`);
     await expect(marks).toHaveCount(count);
   }
+});
+
+for (const [device, viewport] of [['a computer', { width: 1280, height: 800 }], ['a phone', { width: 390, height: 844 }]] as const) {
+  test(`the whole edge of the world is visible on ${device}, and the ocean cannot be clicked`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/fr/cartes/pays-du-monde-onu');
+    const edge = page.locator('#map-container .ocean');
+    await expect(edge).toBeVisible();
+    // The shape itself: Chrome adds room around the line to the box that it gives.
+    const inner = await edge.evaluate((path: SVGGraphicsElement) => {
+      const [{ x, y, width, height }, { a, d, e, f }] = [path.getBBox(), path.getScreenCTM()!];
+      return { x: x * a + e, y: y * d + f, width: width * a, height: height * d };
+    });
+    const outer = (await page.locator('#map-container').boundingBox())!;
+    // Half of the line is outside the shape.
+    expect(inner.x - 0.5).toBeGreaterThanOrEqual(outer.x);
+    expect(inner.y - 0.5).toBeGreaterThanOrEqual(outer.y);
+    expect(inner.x + inner.width + 0.5).toBeLessThanOrEqual(outer.x + outer.width);
+    expect(inner.y + inner.height + 0.5).toBeLessThanOrEqual(outer.y + outer.height);
+    // In the south of the Indian Ocean
+    const under = await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.id,
+      [inner.x + inner.width * 0.7, inner.y + inner.height * 0.8]);
+    expect(under).toBe('map-container');
+  });
+}
+
+test('the maps of the continents have no edge', async ({ page }) => {
+  await page.goto('/fr/cartes/pays-d-oceanie-onu');
+  await expect(page.locator('#map-container .land').first()).toBeVisible();
+  await expect(page.locator('#map-container .ocean')).toHaveCount(0);
 });

@@ -90,6 +90,8 @@ export const CONTINENTS = [
     scattered: true,
     tiny: 5,
     lakes: true,
+    // The ocean and the edge of the Earth, where the map is cut
+    globe: true,
     // Fewer points than on a continent, for a lighter file
     detail: 0.6
   }

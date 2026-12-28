@@ -187,6 +187,25 @@ img {
   }
 }
 
+/* The Earth behind the map of the world, up to the edge where the map is cut */
+.ocean,
+.grid {
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.ocean {
+  fill: #4a78a838;
+  stroke: #9fc3e85c;
+  stroke-width: 1px;
+}
+
+.grid {
+  fill: none;
+  stroke: #ffffff12;
+  stroke-width: 0.5px;
+}
+
 .separator {
   fill: none;
   stroke: white;

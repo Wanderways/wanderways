@@ -5,6 +5,7 @@ import { loadGeoData } from './load.js';
 
 type Point = [number, number];
 interface Outline {
+  viewBox: { x: string; y: string; width: string; height: string };
   contentGroup: { id: string; contentPath: { class: string; d: string }[] }[];
   contentPath: { id: string; class: string; d: string }[];
   capitals?: { id: string; x: number; y: number }[];
@@ -159,6 +160,27 @@ describe('circles of the tiny countries of a continent', () => {
   });
 });
 
+describe('edge of the world map', () => {
+  const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/world-country-iso.svg.json', import.meta.url), 'utf8'));
+  const [edge] = ringsOf(outline.contentPath.find((path) => path.class === 'ocean')!.d);
+
+  it('is drawn first, behind the grid and the countries', () => {
+    expect(outline.contentPath.slice(0, 3).map((path) => path.class)).toEqual(['ocean', 'grid', 'neighbour']);
+  });
+
+  it('fits in the frame of the map', () => {
+    const { x, y, width, height } = outline.viewBox;
+    const outside = edge!.filter((point) => point[0] <= +x || point[0] >= +x + +width || point[1] <= +y || point[1] >= +y + +height);
+    expect(outside).toEqual([]);
+  });
+
+  it('surrounds every country', () => {
+    const paths = [...outline.contentPath, ...outline.contentGroup.flatMap(({ id, contentPath }) => contentPath.map((path) => ({ ...path, id })))];
+    const outside = paths.filter((path) => path.class === 'land' && ringsOf(path.d).some(([corner]) => distanceOutside(corner!, [edge!]) > 1));
+    expect(outside.map(({ id }) => id)).toEqual([]);
+  });
+});
+
 describe('disputed areas', () => {
   // A point of each area and its owner on the UN map, or none when it is neutral (docs/adr/0008-cartes-des-continents.md).
   it.each<[string, string, Point, string | undefined]>([
@@ -208,7 +230,7 @@ describe('disputed areas', () => {
     const owners = outline.contentPath.filter(({ id, d }) => id && d && distanceOutside(point, ringsOf(d)) === 0).map(({ id }) => id);
     expect(owners).toEqual(owner ? [owner] : []);
     // A neutral area is drawn in grey, without an identifier: it is not a hole.
-    const drawn = outline.contentPath.filter(({ d }) => d && distanceOutside(point, ringsOf(d)) === 0);
+    const drawn = outline.contentPath.filter(({ class: name, d }) => !['ocean', 'grid'].includes(name) && d && distanceOutside(point, ringsOf(d)) === 0);
     expect(drawn).toHaveLength(1);
   });
 });

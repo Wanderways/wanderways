@@ -11,21 +11,25 @@ if (!NPM) throw new Error('Run this script with npm run');
 
 const POSITIONS = parse(readFileSync(new URL('../data/capital-positions.yaml', import.meta.url), 'utf8'));
 
-/** The marks of the capitals of these territories, projected then placed on the map, ready for the outline. */
-export function capitalMarks(ids, mapshaper, projection, place) {
-  const located = ids.filter(id => POSITIONS[id]);
-  if (located.length === 0) return [];
-  const folder = mkdtempSync(join(tmpdir(), 'capitals-'));
+/** Where these points of the Earth are with this projection, in the same order. */
+export function projectPoints(points, mapshaper, projection) {
+  const folder = mkdtempSync(join(tmpdir(), 'points-'));
   const [input, output] = [join(folder, 'input.json'), join(folder, 'output.json')];
-  const features = located.flatMap(id => POSITIONS[id].map(coordinates =>
-    ({ type: 'Feature', properties: { id }, geometry: { type: 'Point', coordinates } })));
+  const features = points.map(coordinates => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates } }));
   writeFileSync(input, JSON.stringify({ type: 'FeatureCollection', features }));
   execFileSync(process.execPath, [NPM, 'exec', '--yes', '--', mapshaper, input, '-proj', projection,
     '-o', output, 'format=geojson'], { stdio: ['ignore', 'ignore', 'inherit'] });
-  const projected = JSON.parse(readFileSync(output, 'utf8')).features;
+  const { features: projected, geometries = projected.map(({ geometry }) => geometry) } = JSON.parse(readFileSync(output, 'utf8'));
   rmSync(folder, { recursive: true });
-  return projected.map(({ properties: { id }, geometry }) => {
-    const [x, y] = place(geometry.coordinates).map(value => +value.toFixed(1));
-    return `        <circle class="capital" data-territory="${id}" cx="${x}" cy="${y}"></circle>`;
+  return geometries.map(({ coordinates }) => coordinates);
+}
+
+/** The marks of the capitals of these territories, projected then placed on the map, ready for the outline. */
+export function capitalMarks(ids, mapshaper, projection, place) {
+  const located = ids.filter(id => POSITIONS[id]).flatMap(id => POSITIONS[id].map(position => ({ id, position })));
+  if (located.length === 0) return [];
+  return projectPoints(located.map(({ position }) => position), mapshaper, projection).map((point, i) => {
+    const [x, y] = place(point).map(value => +value.toFixed(1));
+    return `        <circle class="capital" data-territory="${located[i].id}" cx="${x}" cy="${y}"></circle>`;
   });
 }
