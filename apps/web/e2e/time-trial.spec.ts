@@ -94,7 +94,7 @@ for (const [device, viewport] of [['computer', { width: 1512, height: 982 }], ['
     const before = await field(page).boundingBox();
     await enter(page, 'lozere');
 
-    const card = page.locator('app-found-territory');
+    const card = page.locator('app-territory-line');
     await expect(card).toContainText('Mende');
     await expect(field(page)).toBeFocused();
     expect(await field(page).boundingBox()).toEqual(before);
@@ -129,17 +129,20 @@ for (const [language, address] of [
 
     await page.goto(`/${language}/${address}`);
     await page.getByRole('textbox').pressSequentially(country.answers[0]);
-    await expect(page.locator('app-found-territory')).toContainText(country.name);
-    await expect(page.locator('app-found-territory')).toContainText(country.capital);
+    await expect(page.locator('app-territory-line')).toContainText(country.name);
+    await expect(page.locator('app-territory-line')).toContainText(country.capital);
   });
 }
 
-test('a territory already found is told in a message that can be read over the map', async ({ page }) => {
+test('on a phone, a territory already found is told right above the field, not over the score', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
   await page.goto(DEPARTMENTS);
   await enter(page, 'ain');
   await enter(page, 'ain');
-  const message = page.locator('.mat-mdc-snackbar-surface');
-  await expect(message).toContainText('Ain');
-  await expect(message).toHaveCSS('background-color', 'rgb(42, 69, 99)');
-  await expect(message).toHaveCSS('color', 'rgb(255, 255, 255)');
+  const message = page.getByText("Vous avez déjà trouvé 'Ain'");
+  await expect(message).toBeVisible();
+  const [box, fieldBox, score] = [(await message.boundingBox())!, (await field(page).boundingBox())!, (await page.locator('.panel').boundingBox())!];
+  expect(box.y + box.height).toBeLessThan(fieldBox.y);
+  expect(box.y).toBeGreaterThan(score.y + score.height);
+  await expect(message).toBeHidden();
 });

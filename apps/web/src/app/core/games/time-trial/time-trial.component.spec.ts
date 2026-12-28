@@ -7,10 +7,8 @@ import { ExportedMap } from '@wanderways/geo-data';
 import { of } from 'rxjs';
 
 import { ComponentsModule } from 'src/app/shared/components/components.module';
-import { SnackbarService } from 'src/app/shared/services/snackbar.service';
 import { EndScreenComponent } from './end-screen/end-screen.component';
 import { LeaveButtonComponent } from './leave-button/leave-button.component';
-import { FoundTerritoryComponent } from './found-territory/found-territory.component';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { TimeTrialComponent } from './time-trial.component';
 import { provideHttpClient, withXhr } from '@angular/common/http';
@@ -37,20 +35,17 @@ describe('TimeTrialComponent', () => {
   let fixture: ComponentFixture<TimeTrialComponent>;
   let http: HttpTestingController;
   let page: HTMLElement;
-  const snackbar = { addMessage: vi.fn() };
   const router = { navigate: vi.fn() };
 
   afterEach(() => vi.useRealTimers());
 
   beforeEach(() => {
     vi.useFakeTimers();
-    snackbar.addMessage.mockClear();
     router.navigate.mockClear();
     TestBed.configureTestingModule({
-      declarations: [TimeTrialComponent, GiveUpDialogComponent, EndScreenComponent, FoundTerritoryComponent, LeaveButtonComponent],
+      declarations: [TimeTrialComponent, GiveUpDialogComponent, EndScreenComponent, LeaveButtonComponent],
       imports: [ComponentsModule, MatDialogModule, NoopAnimationsModule],
       providers: [
-        { provide: SnackbarService, useValue: snackbar },
         { provide: Router, useValue: router },
         { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'loires' })) } },
         provideHttpClient(withXhr()),
@@ -93,7 +88,7 @@ describe('TimeTrialComponent', () => {
     fixture.detectChanges();
   };
 
-  const card = () => page.querySelector('app-found-territory');
+  const card = () => page.querySelector('app-territory-line');
 
   const timer = () => page.querySelector('app-timer span')!.textContent;
 
@@ -124,7 +119,7 @@ describe('TimeTrialComponent', () => {
     load();
     enter('loire');
     expect(enter('loire').value).toBe('loire');
-    expect(snackbar.addMessage).not.toHaveBeenCalled();
+    expect(page.querySelector('.already-found')).toBeNull();
     expect(enter('loiret').value).toBe('');
     expect(page.querySelectorAll('path.found').length).toBe(2);
   });
@@ -136,7 +131,17 @@ describe('TimeTrialComponent', () => {
     fixture.detectChanges();
     expect(card()!.textContent).toContain('Loire');
     expect(card()!.textContent).not.toContain('Loiret');
-    expect(page.querySelector('.consultation')).toBeNull();
+    discardPeriodicTasks();
+  });
+
+  it('should tell that a territory is already found, for a moment', () => {
+    load();
+    enter('loiret');
+    enter('loiret');
+    expect(page.querySelector('.already-found')!.textContent).toContain('Loiret');
+    tick(1600);
+    fixture.detectChanges();
+    expect(page.querySelector('.already-found')).toBeNull();
     discardPeriodicTasks();
   });
 
@@ -176,7 +181,7 @@ describe('TimeTrialComponent', () => {
     });
 
     it('should close at once with its button', () => {
-      click('app-found-territory button');
+      click('app-territory-line button');
       expect(card()).toBeNull();
     });
   });
@@ -316,7 +321,10 @@ describe('TimeTrialComponent', () => {
       expect(loiret.classList).toContain('missed');
       loiret.dispatchEvent(new Event('click'));
       fixture.detectChanges();
-      expect(page.querySelector('.consultation .value')!.textContent).toBe('Loiret');
+      expect(card()!.textContent).toContain('Loiret');
+      tick(6000);
+      fixture.detectChanges();
+      expect(card()).not.toBeNull();
       click('#play-again-from-map');
       expect(page.querySelector('input')).not.toBeNull();
       expect(fixture.componentInstance.timeTrial.game.status).toBe('ready');

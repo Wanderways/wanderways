@@ -139,12 +139,30 @@ h2 {
   }
 }
 
+.map {
+  position: relative;
+}
+
+.over-map {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
 app-map-generic {
   height: 80vh;
   background-color: rgba(36, 59, 85, 0.6);
 }
 
 @media screen and (max-width: $large-screen) {
+  // The buttons of the map stay above the line.
+  .map {
+    --map-controls-bottom: 3.375rem;
+  }
+
   .hero header {
     min-height: 0;
     gap: 1rem;

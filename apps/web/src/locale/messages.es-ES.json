@@ -2,8 +2,6 @@
   "locale": "es-ES",
   "translations": {
     "name":"Nombre",
-    "flag":"Bandera",
-    "main-city":"Ciudad principal",
     "results":"Resultados",
     "lets-go": "Vamos",
     "selected-map":"Mapa seleccionado",
@@ -84,7 +82,7 @@
     "sidenav-roadmap":"Roadmap",
     "sidenav-learn-more":"Más información",
     "sidenav-announces":"Anuncia",
-    "time-trial-area-already-found":"Ya has encontrado '{$PH}'",
+    "time-trial-area-already-found":"Ya has encontrado '{$INTERPOLATION}'",
     "start-game":"¡Empieza una partida!",
     "explore":"Explorar",
     "territory-sources":"Lista de territorios:",

@@ -46,20 +46,3 @@
 } @else {
   <div id="loading"></div>
 }
-@if (selected && showDetails) {
-  <div class="consultation {{consultationSide}}" (mouseenter)="mouseEnterConsultation()">
-    <div class="label" i18n="@@name">Name</div>
-    <div class="value">{{ selected.name }}</div>
-    @if (!flagMissing) {
-      <hr>
-      <div class="label" i18n="@@flag">Flag</div>
-      <img class="flag" [src]="selectedFlagUrl" (error)="flagMissing = true" alt="Flag of {{ selected.name }}">
-    }
-    @if (selected.capital) {
-      <hr>
-      <div class="label" i18n="@@main-city">Main city</div>
-      <div class="value">{{ selected.capital }}</div>
-    }
-  </div>
-}
-

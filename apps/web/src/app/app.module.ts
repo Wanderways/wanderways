@@ -10,14 +10,12 @@ import { MatSelectModule as MatSelectModule } from '@angular/material/select';
 import { CoreModule } from './core/core.module';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
-import { MatSnackBarModule as MatSnackBarModule } from '@angular/material/snack-bar';
 import { LayoutModule } from './shared/layout/layout.module';
 
 const matModules = [
   MatRippleModule,
   MatDialogModule,
-  MatSelectModule,
-  MatSnackBarModule
+  MatSelectModule
 ]
 
 
