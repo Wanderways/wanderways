@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { ExportedMap, ExportedMapGroup, MapSummary } from './contract.js';
 import { exportFiles } from './export.js';
 import { loadGeoData } from './load.js';
+import { M49_CONTINENTS } from './m49.fixture.js';
 import { LANGUAGES, type Language } from './schema.js';
 import { validate } from './validate.js';
 
@@ -35,6 +36,14 @@ describe('published data', () => {
       WORLD_COUNTRIES_UN: 195,
       WORLD_COUNTRIES_UN_CAPITAL: 195,
     });
+  });
+
+  it('places every country in its continent of the UN geoscheme', () => {
+    const expected = new Map(Object.entries(M49_CONTINENTS).flatMap(([continent, ids]) => ids.map((id) => [id, continent])));
+    // The UN geoscheme has no continent for these three (docs/adr/0008-cartes-des-continents.md).
+    expected.set('TW', 'ASIA').set('XK', 'EUROPE').set('AQ', 'ANTARCTICA');
+    const countries = exported('fr', 'WORLD_COUNTRIES_ISO3166').territories;
+    expect(countries.map(({ id, parent }) => [id, parent])).toEqual(countries.map(({ id }) => [id, expected.get(id)]));
   });
 
   it('lists the eight maps of the first version', () => {
