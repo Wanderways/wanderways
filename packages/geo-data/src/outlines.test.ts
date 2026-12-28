@@ -134,6 +134,16 @@ describe('circles of the tiny countries of a continent', () => {
     });
     expect(hidden.map(({ id }) => id)).toEqual([]);
   });
+
+  it('leave every island of the large countries of Oceania free, such as Bougainville', () => {
+    const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/oceania-un.svg.json', import.meta.url), 'utf8'));
+    const zones = outline.contentGroup.flatMap(({ contentPath }) => contentPath)
+      .filter((path) => path.class === 'zone').flatMap(({ d }) => ringsOf(d));
+    const covered = outline.contentPath.filter(({ id }) => id).filter(({ d }) =>
+      ringsOf(d).flat().some((point) => zones.some((zone) => distanceOutside(point, [zone]) === 0)));
+    expect(zones.length).toBeGreaterThan(11);
+    expect(covered.map(({ id }) => id)).toEqual([]);
+  });
 });
 
 describe('disputed areas', () => {
@@ -179,6 +189,7 @@ describe('disputed areas', () => {
     ['the Corner of Artigas', 'south-america-un', [617.6, 757.7], 'BR'],
     ['the Southern Patagonian Ice Field', 'south-america-un', [412.1, 1066.8], 'AR'],
     ['the Falkland Islands', 'south-america-un', [570.4, 1095.7], undefined],
+    ['Bougainville', 'oceania-un', [444.4, 276.7], 'PG'],
   ])('draws %s of %s as the UN does', (_, name, point, owner) => {
     const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
     const owners = outline.contentPath.filter(({ id, d }) => id && d && distanceOutside(point, ringsOf(d)) === 0).map(({ id }) => id);

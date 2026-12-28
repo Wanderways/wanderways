@@ -370,7 +370,10 @@ for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.inc
   // The zones also stop halfway to the small countries.
   const small = shapes.filter(({ id, tiny, size }) => territories.includes(id) && !tiny && size < 3 * CIRCLE)
     .map(({ islands }) => ({ hull: hullOf(islands.flat()) }));
-  const everyGroup = [...scattered.flatMap(({ groups }) => groups), ...small];
+  // On the maps with wide zones, they also stop halfway to each island of the large countries, such as Bougainville.
+  const islands = continent.atolls ? shapes.filter(({ id, tiny }) => territories.includes(id) && !tiny)
+    .flatMap(shape => shape.islands).filter(island => areaOf(island) >= SMALLEST_ISLAND).map(island => ({ hull: hullOf(island) })) : [];
+  const everyGroup = [...scattered.flatMap(({ groups }) => groups), ...small, ...islands];
   const inset = continent.inset && insetOf(continent, areas, shapes, territories, place, scale);
   const neighbours = [...shapes.filter(({ id }) => !territories.includes(id))
     .map(({ path }) => `        <path class="neighbour" d="${path}"></path>`), ...(inset?.neighbours ?? [])];

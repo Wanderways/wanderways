@@ -66,7 +66,8 @@ export const CONTINENTS = [
     around: [-180, -90, 180, 90],
     // From Australia to the last islands of Kiribati, and from the Marshall Islands to New Zealand
     frame: [-5300000, -5250000, 4600000, 2050000],
-    attached: { NF: 'AU', CC: 'AU', CX: 'AU' },
+    // As on the UN map of the world
+    attached: { NF: 'AU', CC: 'AU', CX: 'AU', CK: 'NZ', NU: 'NZ', TK: 'NZ' },
     scattered: true,
     // The islands of Fiji, the Solomon Islands and Vanuatu are too thin for a finger
     tiny: 40,
