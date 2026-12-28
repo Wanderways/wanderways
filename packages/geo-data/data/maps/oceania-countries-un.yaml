@@ -1,0 +1,29 @@
+id: OCEANIA_COUNTRIES_UN
+group: OCEANIA
+answer: name
+outline: oceania-un
+slug:
+  fr: pays-d-oceanie-onu
+  en: countries-of-oceania-un
+  de: laender-ozeaniens-un
+  es: paises-de-oceania-onu
+  pt: paises-da-oceania-onu
+name:
+  fr: Pays d'Océanie - ONU
+  en: Countries of Oceania - UN
+  de: Länder Ozeaniens - UN
+  es: Países de Oceanía - ONU
+  pt: Países da Oceânia - ONU
+description:
+  fr: Les 14 États membres de l'ONU situés en Océanie
+  en: The 14 UN member states in Oceania
+  de: Die 14 UN-Mitgliedstaaten in Ozeanien
+  es: Los 14 Estados miembros de la ONU situados en Oceanía
+  pt: Os 14 Estados-membros da ONU situados na Oceânia
+tags: [OCEANIA]
+sources:
+  - label: United Nations, Member States
+    url: https://www.un.org/en/about-us/member-states
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+territories: [AU, FJ, FM, KI, MH, NR, NZ, PG, PW, SB, TO, TV, VU, WS]

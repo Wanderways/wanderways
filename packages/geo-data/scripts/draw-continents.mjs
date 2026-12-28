@@ -27,6 +27,8 @@ const DOT = 1.5;
 const SMALLEST_ISLAND = 0.3;
 /** The same for the islands of a scattered territory: a smaller one cannot be seen, even enlarged. */
 const SMALLEST_ISLET = 0.01;
+/** Smaller islands get a dot on the maps with `atolls`. */
+const SMALLEST_ATOLL = 2;
 
 /**
  * Disputed areas that the `iso` variant leaves out or gives to one side, and whom to draw them with.
@@ -290,13 +292,23 @@ function disputedOf(owners) {
     });
 }
 
+/** Where to put a dot on the islands of a group that are too small to be seen: one for those of an atoll. */
+function atollsOf(islands) {
+  const seen = islands.filter(island => areaOf(island) >= SMALLEST_ATOLL).flat();
+  return islands.filter(island => areaOf(island) < SMALLEST_ATOLL).map(island => island[0]).reduce((dots, [x, y]) =>
+    [...seen, ...dots].some(([otherX, otherY]) => Math.hypot(x - otherX, y - otherY) < 3 * DOT) ? dots : [...dots, [x, y]], []);
+}
+
 /** A territory of tiny islands far from each other: a zone, shared with its neighbours, around each group of islands. */
-function scatteredElement({ id, islands, groups }, everyGroup) {
+function scatteredElement({ id, islands, groups }, everyGroup, atolls) {
   const others = everyGroup.filter(group => !groups.includes(group));
   const zones = groups.map(group => shared(group.zone, group, others));
-  const dots = groups.filter(({ dot }) => dot).map(group => shared(around(group.dot, DOT), group, others));
+  const marked = atolls ? atollsOf(islands) : [];
+  const isMarked = ([[x, y]]) => marked.some(([dotX, dotY]) => Math.hypot(x - dotX, y - dotY) < DOT);
+  const dots = atolls ? marked.map(dot => around(dot, DOT))
+    : groups.filter(({ dot }) => dot).map(group => shared(around(group.dot, DOT), group, others));
   // The main island first
-  const land = islands.filter(island => areaOf(island) >= SMALLEST_ISLET);
+  const land = islands.filter(island => areaOf(island) >= SMALLEST_ISLET && !isMarked(island));
   return `        <g class="tiny" id="${id}">
             <path class="land" d="${[...land, ...dots].map(ring => pathOf(ring, 2)).join('')}"></path>
             <path class="zone" d="${zones.map(ring => pathOf(ring)).join('')}"></path>
@@ -354,7 +366,7 @@ for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.inc
   if (missing.length) throw new Error(`${continent.file} does not show ${missing.join(', ')}`);
 
   const scattered = shapes.filter(({ tiny }) => continent.scattered && tiny);
-  scattered.forEach(shape => { shape.groups = groupsOf(shape.islands); });
+  scattered.forEach(shape => { shape.groups = groupsOf(shape.islands, continent.gap); });
   // The zones also stop halfway to the small countries.
   const small = shapes.filter(({ id, tiny, size }) => territories.includes(id) && !tiny && size < 3 * CIRCLE)
     .map(({ islands }) => ({ hull: hullOf(islands.flat()) }));
@@ -364,7 +376,7 @@ for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.inc
     .map(({ path }) => `        <path class="neighbour" d="${path}"></path>`), ...(inset?.neighbours ?? [])];
   // Circles come last, to stay above the country around them.
   const alone = shapes.filter(({ id }) => territories.includes(id) && !inset?.ids.includes(id)).sort((a, b) => b.size - a.size)
-    .map(shape => continent.scattered && shape.tiny ? scatteredElement(shape, everyGroup) : elementOf(shape.id, shape, small));
+    .map(shape => continent.scattered && shape.tiny ? scatteredElement(shape, everyGroup, continent.atolls) : elementOf(shape.id, shape, small));
   const drawn = [...alone, ...(inset?.elements ?? [])];
   // A tiny country already has its circle.
   const marked = shapes.filter(({ id, tiny }) => territories.includes(id) && !tiny && !inset?.ids.includes(id)).map(({ id }) => id);

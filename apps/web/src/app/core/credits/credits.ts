@@ -76,7 +76,8 @@ export const PICTURES: readonly PictureCredit[] = [
   commons('ASIA_COUNTRIES_UN_CAPITAL', 'Arjunfotografer', 'Humayun%E2%80%99s_Tomb_mirrored_in_still_waters,_with_three_pigeons_completing_the_frame_%E2%80%94_one_sipping_gently,_the_others_standing_guard.jpg', CC_BY_SA_4),
   commons('EUROPE_COUNTRIES_UN', 'Berthold Werner', 'Ireland_Cliffs_of_Moher_BW_2025-09-11_14-27-51.jpg', CC_BY_SA_4),
   commons('EUROPE_COUNTRIES_UN_CAPITAL', 'Jakub Hałun', '20190502_Budapeszt_parlament_0643_1852_DxO.jpg', CC_BY_SA_4),
-  commons('OCEANIA', 'Hush Neo', 'Whitehaven_Beach_-_Northern_End.jpg', CC_BY_SA_4),
+  commons('OCEANIA_COUNTRIES_UN_CAPITAL', 'Thennicke', 'Parliament_House_at_dusk,_Canberra_ACT.jpg', CC_BY_SA_4),
+  commons('OCEANIA_COUNTRIES_UN', 'Hush Neo', 'Whitehaven_Beach_-_Northern_End.jpg', CC_BY_SA_4),
   commons('SOUTH_AMERICA_COUNTRIES_UN', 'Pedro Szekely', 'Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg', CC_BY_SA_2),
   commons('SOUTH_AMERICA_COUNTRIES_UN_CAPITAL', 'Diego Delso', 'El_caminito7_-_Buenos_Aires_-_Argentina.jpg', CC_BY_SA_3)
 ];

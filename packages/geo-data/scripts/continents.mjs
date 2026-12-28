@@ -59,6 +59,23 @@ export const CONTINENTS = [
     attached: { HK: 'CN', MO: 'CN', TW: 'CN' }
   },
   {
+    file: 'oceania-un.svg',
+    map: 'oceania-countries-un',
+    // Like the world, but cut in the Atlantic Ocean: the 180th meridian crosses this map
+    projection: '+proj=robin +lon_0=165',
+    around: [-180, -90, 180, 90],
+    // From Australia to the last islands of Kiribati, and from the Marshall Islands to New Zealand
+    frame: [-5300000, -5250000, 4600000, 2050000],
+    attached: { NF: 'AU', CC: 'AU', CX: 'AU' },
+    scattered: true,
+    // The islands of Fiji, the Solomon Islands and Vanuatu are too thin for a finger
+    tiny: 40,
+    /** Islands no further apart than this share one zone, in units of the map: here, one for most countries. */
+    gap: 45,
+    /** A dot on each atoll: most cannot be seen. */
+    atolls: true
+  },
+  {
     file: 'world-country-iso.svg',
     map: 'world-countries-iso3166',
     width: 2000,

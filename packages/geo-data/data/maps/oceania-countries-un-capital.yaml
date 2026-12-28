@@ -1,0 +1,24 @@
+id: OCEANIA_COUNTRIES_UN_CAPITAL
+group: OCEANIA
+answer: capital
+outline: oceania-un
+slug:
+  fr: capitales-d-oceanie-onu
+  en: capitals-of-oceania-un
+  de: hauptstaedte-ozeaniens-un
+  es: capitales-de-oceania-onu
+  pt: capitais-da-oceania-onu
+name:
+  fr: Capitales d'Océanie - ONU
+  en: Capitals of Oceania - UN
+  de: Hauptstädte Ozeaniens - UN
+  es: Capitales de Oceanía - ONU
+  pt: Capitais da Oceânia - ONU
+description:
+  fr: Les capitales des 14 États membres de l'ONU situés en Océanie
+  en: The capitals of the 14 UN member states in Oceania
+  de: Die Hauptstädte der 14 UN-Mitgliedstaaten in Ozeanien
+  es: Las capitales de los 14 Estados miembros de la ONU situados en Oceanía
+  pt: As capitais dos 14 Estados-membros da ONU situados na Oceânia
+tags: [OCEANIA, CITIES]
+territoriesFrom: OCEANIA_COUNTRIES_UN

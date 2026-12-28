@@ -14,6 +14,7 @@ L'agent avance seul sur les tickets écrits avec Arno, fusionne lui-même, et re
 - Trois à cinq tickets d'un même thème, ou moins si un nouveau choix visuel doit être vu avant d'être répété.
 - L'agent fusionne une pull request quand les contrôles sont verts et que les deux juges l'approuvent. Elle est aussitôt en ligne. Si une publication casse le site, il revient à la version d'avant.
 - Une vraie question met le ticket de côté : elle est notée dans le ticket, et l'agent passe au suivant. Il s'arrête si tout le lot est bloqué, ou si les juges refusent deux fois la même pull request.
+- Avant de rendre le lot, un agent d'entretien relit le projet sans rien modifier : dette technique, lenteurs, contrôles qui manquent. Ses propositions vont dans le message de fin ; Arno choisit celles qui deviennent des tickets. Décidé par Arno le 2026-12-28, après un essai.
 - À la fin, un seul message : les liens à ouvrir, ce qu'il faut regarder, les choix faits à la place d'Arno, les questions en attente. Puis l'agent attend son retour.
 
 ## Ce qui remonte à Arno

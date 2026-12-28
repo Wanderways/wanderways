@@ -6,7 +6,7 @@
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Prochaine piste : les cartes des continents (#75 à #80), cadrées dans `adr/0008-cartes-des-continents.md`. D'abord le socle (#75), puis un continent par pull request : Europe, Afrique, Amérique du Sud, Asie, Amérique du Nord, Océanie. L'Europe, l'Afrique, l'Amérique du Sud, l'Asie, l'Amérique du Nord et la carte ONU du monde (#84) sont faites. Quand un continent est prêt, l'ajouter à `map-groups.yaml` avec `kind: continent` et le retirer de `apps/web/src/app/shared/utils/upcoming-places.ts`.
+Les cartes ONU du monde et des six continents sont en ligne, pays et capitales (`adr/0008-cartes-des-continents.md`). Prochaines pistes de ce thème : les listes ISO 3166 (#98), l'Union européenne et Schengen (#99). `UPCOMING_PLACES` est vide : y ajouter un lieu l'annonce « pas encore disponible » sur la page des cartes.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -14,7 +14,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 - `npm ci` et le build des 5 langues, avec Node 24 et Angular 22.
 - Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, confirmation avant de quitter la page.
-- Les données (`packages/geo-data`) : 22 cartes et 427 territoires valides, un JSON par carte et par langue.
+- Les données (`packages/geo-data`) : 24 cartes et 427 territoires valides, un JSON par carte et par langue.
 - La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome.
 
 ## Ce qui est cassé
@@ -31,7 +31,7 @@ Rien de connu.
 
 ## Ce qui n'a jamais été fait (périmètre V1)
 
-- Cartes : 8 tracés SVG existent (départements, préfectures du Japon, monde, Europe, Afrique, Amérique du Sud, Asie, Amérique du Nord). Ils couvrent les 22 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
+- Cartes : 9 tracés SVG existent (départements, préfectures du Japon, monde et les six continents). Ils couvrent les 24 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
 - Quizz, recherche de carte, vraie sélection de la semaine, FAQ, panneau d'administration.
 
 ## Branches
@@ -52,7 +52,7 @@ Aucun travail important hors de `main`.
 6. Mise à jour d'Angular : [milestone 3](https://github.com/Wanderways/wanderways/milestone/3).
 7. Référencement et domaine : [milestone 4](https://github.com/Wanderways/wanderways/milestone/4). Pages générées au build (#24) et décrites (#25) ; le domaine (#26) est repoussé par Arno.
 8. Après la V1 : cartes de régions, meilleur résultat, taux de connaissance, contenus préparés avec l'IA, page Cartes au style V3, versions automatiques : [milestone 5](https://github.com/Wanderways/wanderways/milestone/5).
-9. Cartes des continents : Afrique, Amériques, Asie, Europe, Océanie : [milestone 6](https://github.com/Wanderways/wanderways/milestone/6).
+9. ✅ Cartes ONU des continents : Afrique, Amériques, Asie, Europe, Océanie : [milestone 6](https://github.com/Wanderways/wanderways/milestone/6).
 
 Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wanderways/wanderways/issues), en anglais. Ce fichier garde l'état général, les décisions et le journal.
 
@@ -149,3 +149,6 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Amérique du Nord (#77) : 23 pays et leurs capitales, avec l'Amérique centrale et les Caraïbes. Un encart agrandit les Petites Antilles (`inset` dans `draw-continents.mjs`) : les 8 pays y sont dessinés une seconde fois, dans la même zone, et se colorent aux deux endroits. Porto Rico et les îles Vierges américaines suivent les États-Unis, Hawaï n'est pas dessiné. Il reste l'Océanie (#80).
 - **2026-12-28** : lot 2 en ligne (version 0.16.0), approuvé par Arno : monde redessiné, Asie, Amérique du Nord. **Lot 3** : saut de page (#111), noms selon la liste Unicode (#112), comparaison avec l'ONU par script (#113), puis l'Océanie (#80).
   - Au chargement, le menu ne rejoue plus son ouverture, l'en-tête sait dès le départ s'il passe sur la photo (`headerOverPage` dans les routes), et les polices sont demandées dans le dossier de la langue. `e2e/page-load.spec.ts` le vérifie.
+  - Les noms des pays sont comparés à la liste Unicode dans les 5 langues (`names.test.ts`). En portugais, une soixantaine de noms officiels ont laissé la place aux noms usuels. La capitale d'Israël s'affiche « Jérusalem (proclamée) ».
+  - `npm run outlines:compare -w @wanderways/geo-data` compare les tracés avec la carte de l'ONU : 99,57 à 99,97 % d'accord.
+  - Océanie : 14 pays et leurs capitales. La carte est coupée dans l'Atlantique, donc rien n'est séparé au 180e méridien. Chaque archipel a une zone en pointillé et un point par atoll (`gap` et `atolls` dans `continents.mjs`).

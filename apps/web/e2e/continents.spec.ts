@@ -10,7 +10,8 @@ const CONTINENTS = [
   { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", target: '#SC .zone', selected: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] },
   { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 21, absent: ['GF', 'FK', 'PA'] },
   { name: 'Asie', path: 'asie', slug: 'pays-d-asie-onu', count: 48, note: 'Taïwan est dessinée avec la Chine', target: '#SG .zone', selected: 'Singapour', neighbours: 37, absent: ['RU', 'EG', 'TW'] },
-  { name: 'Amérique du Nord', path: 'amerique-du-nord', slug: 'pays-d-amerique-du-nord-onu', count: 23, note: "jusqu'au Panama", target: '#LC .zone', selected: 'Sainte-Lucie', neighbours: 33, absent: ['GL', 'PR', 'MQ', 'CO'] }
+  { name: 'Amérique du Nord', path: 'amerique-du-nord', slug: 'pays-d-amerique-du-nord-onu', count: 23, note: "jusqu'au Panama", target: '#LC .zone', selected: 'Sainte-Lucie', neighbours: 33, absent: ['GL', 'PR', 'MQ', 'CO'] },
+  { name: 'Océanie', path: 'oceanie', slug: 'pays-d-oceanie-onu', count: 14, note: "l'Indonésie est en Asie", target: '#NR .zone', selected: 'Nauru', neighbours: 18, absent: ['ID', 'NC', 'GU', 'PF'] }
 ];
 
 for (const { name, path, slug, count, note, target, selected, neighbours, absent } of CONTINENTS) {
@@ -133,6 +134,9 @@ test('the capitals are marked on their maps, from the start of a game, at the sa
   // 23 countries, of which 8 are in the inset, each with its zone.
   await page.goto('/fr/cartes/capitales-d-amerique-du-nord-onu');
   await expect(marks).toHaveCount(15);
+  // 14 countries, of which 11 are archipelagos with their zones.
+  await page.goto('/fr/cartes/capitales-d-oceanie-onu');
+  await expect(marks).toHaveCount(3);
   await page.goto('/fr/cartes/chefs-lieux-departements-francais');
   await expect(marks).toHaveCount(101);
   await page.goto('/fr/cartes/capitales-prefectures-japon');
