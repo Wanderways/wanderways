@@ -16,10 +16,10 @@
 
 - id: AX
   name:
-    fr: [Åland]
+    fr: [Îles Åland, Åland]
     en: [Åland, Åland Islands]
-    de: [Åland, Landskapet Åland]
-    es: [Åland]
+    de: [Åland, Landskapet Åland, Ålandinseln]
+    es: [Islas Åland, Åland]
     pt: [Ilhas Åland, Aland, Alanda]
   capital:
     fr: [Mariehamn, Maarianhamina]
@@ -212,7 +212,7 @@
     en: [Australia]
     de: [Australien]
     es: [Australia]
-    pt: [Comunidade da Austrália, Austrália]
+    pt: [Austrália, Comunidade da Austrália]
   capital:
     fr: [Canberra]
     en: [Canberra]
@@ -228,7 +228,7 @@
     en: [Austria]
     de: [Österreich]
     es: [Austria]
-    pt: [República da Áustria, Áustria]
+    pt: [Áustria, República da Áustria]
   capital:
     fr: [Vienne, Wien]
     en: [Vienna, Wien]
@@ -324,7 +324,7 @@
     en: [Belarus]
     de: [Belarus, Republik Belarus]
     es: [Bielorrusia]
-    pt: [República de Belarus, República da Bielorrússia, Bielorrússia, Belarus]
+    pt: [Bielorrússia, República de Belarus, República da Bielorrússia, Belarus]
   capital:
     fr: [Minsk]
     en: [Minsk]
@@ -340,7 +340,7 @@
     en: [Belgium]
     de: [Belgien]
     es: [Bélgica]
-    pt: [Reino da Bélgica, Bélgica]
+    pt: [Bélgica, Reino da Bélgica]
   capital:
     fr: [Bruxelles, Ville de Bruxelles]
     en: [Brussels, City of Brussels]
@@ -466,7 +466,7 @@
   name:
     fr: [Botswana]
     en: [Botswana]
-    de: [Botswana, Botsuana]
+    de: [Botsuana, Botswana]
     es: [Botsuana]
     pt: [Botsuana, República do Botsuana, República do Botswana, Botswana]
   capital:
@@ -564,7 +564,7 @@
     en: [Burkina Faso]
     de: [Burkina Faso]
     es: [Burkina Faso]
-    pt: [Burquina Fasso, Burquina Faso, Burkina Faso]
+    pt: [Burquina Faso, Burquina Fasso, Burkina Faso]
   capital:
     fr: [Ouagadougou]
     en: [Ouagadougou]
@@ -656,11 +656,11 @@
 
 - id: KY
   name:
-    fr: [Îles Cayman]
+    fr: [Îles Caïmans, Îles Cayman]
     en: [Cayman Islands]
-    de: [Cayman Islands, Kaimaninseln]
+    de: [Kaimaninseln, Cayman Islands]
     es: [Islas Caimán]
-    pt: [ilhas Caimã, Ilhas Caimão, Ilhas Cayman]
+    pt: [Ilhas Caimão, ilhas Caimã, Ilhas Cayman]
   capital:
     fr: [George Town]
     en: [George Town]
@@ -740,7 +740,7 @@
     en: [Christmas Island]
     de: [Weihnachtsinsel]
     es: [Isla de Navidad]
-    pt: [Ilha Christmas, Território da Ilha Christmas, Território da Ilha do Natal, Ilha do Natal]
+    pt: [Ilha do Natal, Ilha Christmas, Território da Ilha Christmas, Território da Ilha do Natal]
   capital:
     fr: [Flying Fish Cove]
     en: [Flying Fish Cove]
@@ -753,10 +753,10 @@
 - id: CC
   name:
     fr: [Îles Cocos, îles Keeling]
-    en: [Cocos Islands, Keeling Islands]
+    en: [Cocos Islands, Keeling Islands, Cocos Keeling Islands]
     de: [Kokosinseln, Keelinginseln]
     es: [Islas Cocos, Islas Keeling]
-    pt: [Território das Ilhas Cocos, Ilhas Cocos, Ilhas dos Cocos, Ilhas Keeling]
+    pt: [Ilhas dos Cocos, Território das Ilhas Cocos, Ilhas Cocos, Ilhas Keeling]
   capital:
     fr: [West Island]
     en: [West Island]
@@ -802,7 +802,7 @@
   name:
     fr: [République du Congo, Congo]
     en: [Republic of the Congo, Congo]
-    de: [Republik Kongo]
+    de: [Republik Kongo, Kongo-Brazzaville]
     es: [República del Congo, Congo]
     pt: [República do Congo, Congo-Brazavile, Congo-Brazzaville]
   capital:
@@ -866,9 +866,9 @@
   name:
     fr: [Côte d'Ivoire]
     en: [Côte d'Ivoire, Ivory Coast]
-    de: [Elfenbeinküste]
-    es: [Costa de Marfil]
-    pt: [Costa do Marfim, República da Costa do Marfim]
+    de: [Elfenbeinküste, 'Côte d''Ivoire']
+    es: [Costa de Marfil, 'Côte d''Ivoire']
+    pt: [Costa do Marfim, República da Costa do Marfim, 'Côte d''Ivoire']
   capital:
     fr: [Yamoussoukro (politique) et Abidjan (économique), Yamoussoukro, Abidjan]
     en: [Yamoussoukro (political) and Abidjan (economic), Yamoussoukro, Abidjan]
@@ -884,7 +884,7 @@
     en: [Croatia]
     de: [Kroatien, Republik Kroatien]
     es: [Croacia]
-    pt: [República da Croácia, Croácia]
+    pt: [Croácia, República da Croácia]
   capital:
     fr: [Zagreb]
     en: [Zagreb]
@@ -944,11 +944,11 @@
 
 - id: CZ
   name:
-    fr: [République tchèque, Tchéquie]
+    fr: [Tchéquie, République tchèque]
     en: [Czechia]
     de: [Tschechien, Tschechische Republik]
-    es: [República Checa]
-    pt: [República Checa, República Tcheca, Chéquia, Tchéquia]
+    es: [Chequia, República Checa]
+    pt: [Chéquia, República Checa, República Tcheca, Tchéquia]
   capital:
     fr: [Prague]
     en: [Prague]
@@ -964,7 +964,7 @@
     en: [Denmark]
     de: [Dänemark]
     es: [Dinamarca]
-    pt: [Reino da Dinamarca, Dinamarca]
+    pt: [Dinamarca, Reino da Dinamarca]
   capital:
     fr: [Copenhague]
     en: [Copenhagen]
@@ -1108,7 +1108,7 @@
     en: [Estonia]
     de: [Estland]
     es: [Estonia]
-    pt: [República da Estónia, Estónia]
+    pt: [Estónia, República da Estónia]
   capital:
     fr: [Tallinn]
     en: [Tallinn]
@@ -1156,7 +1156,7 @@
     en: [Falkland Islands, Malvinas]
     de: [Falklandinseln, Malwinen]
     es: [Islas Malvinas]
-    pt: [Ilhas Malvinas, Ilhas Falkland, Falklands]
+    pt: [Ilhas Falkland, Ilhas Malvinas, Falklands]
   capital:
     fr: [Stanley]
     en: [Stanley]
@@ -1172,7 +1172,7 @@
     en: [Faroe Islands]
     de: [Färöer]
     es: [Islas Feroe]
-    pt: [Ilhas Feroé, Ilhas Féroe]
+    pt: [Ilhas Faroé, Ilhas Feroé, Ilhas Féroe]
   capital:
     fr: [Tórshavn]
     en: [Torshavn]
@@ -1188,7 +1188,7 @@
     en: [Fiji]
     de: [Fidschi]
     es: [Fiyi]
-    pt: [República das Fíji, Fiji]
+    pt: [Fiji, República das Fíji]
   capital:
     fr: [Suva]
     en: [Suva]
@@ -1204,7 +1204,7 @@
     en: [Finland]
     de: [Finnland, Republik Finnland]
     es: [Finlandia]
-    pt: [República da Finlândia, Finlândia]
+    pt: [Finlândia, República da Finlândia]
   capital:
     fr: [Helsinki]
     en: [Helsinki]
@@ -1220,7 +1220,7 @@
     en: [France]
     de: [Frankreich]
     es: [Francia]
-    pt: [República Francesa, França]
+    pt: [França, República Francesa]
   capital:
     fr: [Paris]
     en: [Paris]
@@ -1232,7 +1232,7 @@
 
 - id: GF
   name:
-    fr: [Guyane]
+    fr: [Guyane, Guyane française]
     en: [French Guiana]
     de: [Französisch-Guayana]
     es: [Guayana Francesa]
@@ -1264,11 +1264,11 @@
 
 - id: TF
   name:
-    fr: [Terres australes et antarctiques françaises, Terres australes et antarctiques]
+    fr: [Terres australes et antarctiques françaises, Terres australes et antarctiques, Terres australes françaises]
     en: [French Southern Territories]
     de: [Französische Süd- und Antarktisgebiete]
-    es: [Tierras Australes y Antárticas Francesas]
-    pt: [Território das Terras Austrais e Antárcticas Francesas, Terras Austrais e Antárticas Francesas]
+    es: [Tierras Australes y Antárticas Francesas, Territorios Australes Franceses]
+    pt: [Território das Terras Austrais e Antárcticas Francesas, Terras Austrais e Antárticas Francesas, Territórios Austrais Franceses]
   capital:
     fr: [Port-aux-Français]
     en: [Port-aux-Francais]
@@ -1332,7 +1332,7 @@
     en: [Germany]
     de: [Deutschland]
     es: [Alemania]
-    pt: [República Federal da Alemanha, Alemanha]
+    pt: [Alemanha, República Federal da Alemanha]
   capital:
     fr: [Berlin]
     en: [Berlin]
@@ -1380,7 +1380,7 @@
     en: [Greece]
     de: [Griechenland]
     es: [Grecia]
-    pt: [República Helênica, Grécia]
+    pt: [Grécia, República Helênica]
   capital:
     fr: [Athènes]
     en: [Athens]
@@ -1396,7 +1396,7 @@
     en: [Greenland]
     de: [Grönland]
     es: [Groenlandia]
-    pt: [Groenlândia, Gronelândia, Groelândia]
+    pt: [Gronelândia, Groenlândia, Groelândia]
   capital:
     fr: [Nuuk]
     en: [Nuuk]
@@ -1475,7 +1475,7 @@
     fr: [Guernesey]
     en: [Guernsey]
     de: [Guernsey, Kanalinsel]
-    es: [Guernsey]
+    es: [Guernsey, Guernesey]
     pt: [Guernsey, Guernesey, Bailiado de Guernsey, Bailiado de Guernesey, Guernesei]
   capital:
     fr: [Saint-Pierre-Port]
@@ -1553,10 +1553,10 @@
 - id: HM
   name:
     fr: [Îles Heard-et-MacDonald]
-    en: [Heard Island and McDonald Islands]
+    en: [Heard Island and McDonald Islands, Heard and McDonald Islands]
     de: [Heard und McDonaldinseln]
     es: [Islas Heard y McDonald]
-    pt: [Ilha Heard e Ilhas McDonald, Território das Ilhas Heard e McDonald]
+    pt: [Ilhas Heard e McDonald, Ilha Heard e Ilhas McDonald, Território das Ilhas Heard e McDonald]
   capital:
     fr: ['Heard (nom arbitraire, pas de villes, inhabité)', Heard]
     en: ['Heard (arbitrary name, no cities, uninhabited)', Heard]
@@ -1568,7 +1568,7 @@
 
 - id: VA
   name:
-    fr: [Vatican]
+    fr: [Vatican, Cité du Vatican, État de la Cité du Vatican]
     en: [Vatican, Holy See]
     de: [Vatikanstadt]
     es: [Ciudad del Vaticano]
@@ -1750,11 +1750,11 @@
     es: [Israel]
     pt: [Israel, Estado de Israel]
   capital:
-    fr: [Jérusalem]
-    en: [Jerusalem]
-    de: [Jerusalem]
-    es: [Jerusalén]
-    pt: [Jerusalém]
+    fr: [Jérusalem (proclamée), Jérusalem]
+    en: [Jerusalem (proclaimed), Jerusalem]
+    de: [Jerusalem (proklamiert), Jerusalem]
+    es: [Jerusalén (proclamada), Jerusalén]
+    pt: [Jerusalém (proclamada), Jerusalém]
   parent: ASIA
   numericCode: '376'
 
@@ -1764,7 +1764,7 @@
     en: [Italy]
     de: [Italien]
     es: [Italia]
-    pt: [República Italiana, Itália]
+    pt: [Itália, República Italiana]
   capital:
     fr: [Rome]
     en: [Rome]
@@ -1812,7 +1812,7 @@
     en: [Jersey]
     de: [Jersey]
     es: [Jersey]
-    pt: [Bailiado de Jersey, Jersey]
+    pt: [Jersey, Bailiado de Jersey]
   capital:
     fr: [Saint-Hélier]
     en: [Saint Helier]
@@ -1876,7 +1876,7 @@
     en: [Kiribati]
     de: [Kiribati]
     es: [Kiribati]
-    pt: [República de Kiribati, Quiribáti, Kiribati]
+    pt: [Quiribáti, República de Kiribati, Kiribati]
   capital:
     fr: [Tarawa-Sud]
     en: [South Tarawa]
@@ -1924,7 +1924,7 @@
     en: [Kosovo]
     de: [Kosovo]
     es: [Kósovo, República de Kosovo]
-    pt: [República do Kosovo, Kosovo, Kossovo, Cossovo, Cosovo]
+    pt: [Kosovo, República do Kosovo, Kossovo, Cossovo, Cosovo]
   capital:
     fr: [Pristina]
     en: [Pristina]
@@ -1943,8 +1943,8 @@
     pt: [Kuwait, Koweit, Estado do Kuwait]
   capital:
     fr: [Koweït, Koweït City]
-    en: [Kuwait City, Kuwait]
-    de: [Kuwait-Stadt, Kuwait]
+    en: [Kuwait City]
+    de: [Kuwait-Stadt]
     es: [Kuwait, Ciudad de Kuwait]
     pt: [Kuwait, Cidade do Kuwait, Koweit, Cidade do Koweit]
   parent: ASIA
@@ -1988,7 +1988,7 @@
     en: [Latvia]
     de: [Lettland]
     es: [Letonia]
-    pt: [República da Letônia, Letônia]
+    pt: [Letónia, República da Letônia, Letônia]
   capital:
     fr: [Riga]
     en: [Riga]
@@ -2068,7 +2068,7 @@
     en: [Liechtenstein]
     de: [Liechtenstein]
     es: [Liechtenstein]
-    pt: [Principado de Liechtenstein, Listenstaine, Liechtenstein]
+    pt: [Liechtenstein, Principado de Liechtenstein, Listenstaine]
   capital:
     fr: [Vaduz]
     en: [Vaduz]
@@ -2084,7 +2084,7 @@
     en: [Lithuania]
     de: [Litauen]
     es: [Lituania]
-    pt: [República da Lituânia, Lituânia]
+    pt: [Lituânia, República da Lituânia]
   capital:
     fr: [Vilnius]
     en: [Vilnius]
@@ -2212,7 +2212,7 @@
     en: [Malta]
     de: [Malta]
     es: [Malta]
-    pt: [República de Malta, Malta]
+    pt: [Malta, República de Malta]
   capital:
     fr: [La Valette]
     en: [Valletta]
@@ -2228,7 +2228,7 @@
     en: [Marshall Islands]
     de: [Marshallinseln]
     es: [Islas Marshall]
-    pt: [República das Ilhas Marshall, Ilhas Marshall]
+    pt: [Ilhas Marshall, República das Ilhas Marshall]
   capital:
     fr: [Majuro]
     en: [Majuro]
@@ -2292,7 +2292,7 @@
     en: [Mayotte]
     de: [Mayotte]
     es: [Mayotte]
-    pt: [Departamento de Maiote, Maiote]
+    pt: [Maiote, Departamento de Maiote]
   capital:
     fr: [Dzaoudzi (de jure) et Mamoudzou (de facto), Dzaoudzi, Mamoudzou]
     en: [Mamoudzou]
@@ -2338,9 +2338,9 @@
   name:
     fr: [Moldavie]
     en: [Moldova, Republic of Moldova]
-    de: [Moldau, Moldawien]
+    de: [Moldau, Republik Moldau, Moldawien]
     es: [Moldavia, República de Moldavia]
-    pt: [República da Moldávia, Moldávia, Moldova]
+    pt: [Moldávia, República da Moldávia, Moldova]
   capital:
     fr: [Chișinău]
     en: [Chisinau]
@@ -2356,7 +2356,7 @@
     en: [Monaco]
     de: [Monaco]
     es: [Mónaco]
-    pt: [Principado do Mónaco, Mônaco]
+    pt: [Mónaco, Principado do Mónaco, Mônaco]
   capital:
     fr: [Monaco]
     en: [Monaco]
@@ -2484,7 +2484,7 @@
     en: [Nauru]
     de: [Nauru]
     es: [Nauru]
-    pt: [República de Nauru, Nauru]
+    pt: [Nauru, República de Nauru]
   capital:
     fr: [Yaren]
     en: [Yaren]
@@ -2628,7 +2628,7 @@
     en: [Norfolk Island]
     de: [Norfolkinsel]
     es: [Isla Norfolk]
-    pt: [Território da Ilha Norfolk, Ilha Norfolque, Ilha Norfolk]
+    pt: [Ilha Norfolk, Território da Ilha Norfolk, Ilha Norfolque]
   capital:
     fr: [Kingston]
     en: [Kingston]
@@ -2676,7 +2676,7 @@
     en: [Norway]
     de: [Norwegen]
     es: [Noruega]
-    pt: [Reino da Noruega, Noruega]
+    pt: [Noruega, Reino da Noruega]
   capital:
     fr: [Oslo]
     en: [Oslo]
@@ -2720,11 +2720,11 @@
 
 - id: PW
   name:
-    fr: [Palau]
+    fr: [Palaos, Palau]
     en: [Palau]
     de: [Palau]
     es: [Palaos]
-    pt: [República de Palau, Palau]
+    pt: [Palau, República de Palau]
   capital:
     fr: [Melekeok]
     en: [Melekeok]
@@ -2772,7 +2772,7 @@
     en: [Papua New Guinea]
     de: [Papua-Neuguinea]
     es: [Papúa Nueva Guinea]
-    pt: [Papuásia-Nova Guiné, Estado Independente da Papua-Nova Guiné, Papua-Nova Guiné]
+    pt: [Papua-Nova Guiné, Papuásia-Nova Guiné, Estado Independente da Papua-Nova Guiné]
   capital:
     fr: [Port Moresby]
     en: [Port Moresby]
@@ -2832,11 +2832,11 @@
 
 - id: PN
   name:
-    fr: [Pitcairn]
-    en: [Pitcairn]
+    fr: [Pitcairn, Îles Pitcairn]
+    en: [Pitcairn Islands, Pitcairn]
     de: [Pitcairninseln]
     es: [Islas Pitcairn]
-    pt: [Ilhas Picárnia, 'Ilhas Pitcairn, Henderson, Ducie e Oeno', Grupo de Ilhas Pitcairn, Ilhas Pitcairn]
+    pt: [Ilhas Pitcairn, Ilhas Picárnia, 'Ilhas Pitcairn, Henderson, Ducie e Oeno', Grupo de Ilhas Pitcairn]
   capital:
     fr: [Adamstown]
     en: [Adamstown]
@@ -2852,7 +2852,7 @@
     en: [Poland]
     de: [Polen]
     es: [Polonia]
-    pt: [República da Polónia, Polônia]
+    pt: [Polónia, República da Polónia, Polônia]
   capital:
     fr: [Varsovie]
     en: [Warsaw]
@@ -2868,7 +2868,7 @@
     en: [Portugal]
     de: [Portugal]
     es: [Portugal]
-    pt: [República Portuguesa, Portugal]
+    pt: [Portugal, República Portuguesa]
   capital:
     fr: [Lisbonne]
     en: [Lisbon]
@@ -2884,7 +2884,7 @@
     en: [Puerto Rico]
     de: [Puerto Rico]
     es: [Puerto Rico]
-    pt: [Estado Livre Associado de Porto Rico, Porto Rico]
+    pt: [Porto Rico, Estado Livre Associado de Porto Rico]
   capital:
     fr: [San Juan]
     en: [San Juan]
@@ -2912,7 +2912,7 @@
 
 - id: RE
   name:
-    fr: [Réunion]
+    fr: [La Réunion, Réunion]
     en: [Réunion]
     de: [Réunion]
     es: [Reunión]
@@ -2948,7 +2948,7 @@
     en: [Russia, Russian Federation]
     de: [Russland]
     es: [Rusia]
-    pt: [Federação da Rússia, Rússia]
+    pt: [Rússia, Federação da Rússia]
   capital:
     fr: [Moscou]
     en: [Moscow]
@@ -2980,7 +2980,7 @@
     en: [Saint Barthélemy]
     de: [Saint-Barthélemy]
     es: [San Bartolomé]
-    pt: [Coletividade de São Bartolomeu, São Bartolomeu]
+    pt: [São Bartolomeu, Coletividade de São Bartolomeu]
   capital:
     fr: [Gustavia]
     en: [Gustavia]
@@ -3010,7 +3010,7 @@
   name:
     fr: [Saint-Christophe-et-Niévès, Saint-Christophe-et-Nevis, Saint-Kitts-et-Nevis, Fédération de Saint-Christophe-et-Niévès]
     en: [Saint Kitts and Nevis, Saint Christopher and Nevis]
-    de: [St. Kitts und Nevis, Sankt Christopher und Nevis]
+    de: [St. Kitts und Nevis, Sankt Christopher und Nevis, Sankt Kitts und Nevis]
     es: [San Cristóbal y Nieves]
     pt: [São Cristóvão e Neves, São Cristóvão e Névis, Federação de São Cristóvão e Neves]
   capital:
@@ -3040,11 +3040,11 @@
 
 - id: MF
   name:
-    fr: [Saint Martin - Partie française, Saint Martin - France]
+    fr: [Saint-Martin, Saint-Martin (partie française)]
     en: [Saint Martin]
     de: [Saint-Martin]
     es: [San Martín]
-    pt: [Coletividade de São Martinho, São Martinho]
+    pt: [São Martinho, Coletividade de São Martinho]
   capital:
     fr: [Marigot]
     en: [Marigot]
@@ -3060,7 +3060,7 @@
     en: [Saint Pierre and Miquelon]
     de: [Saint-Pierre und Miquelon]
     es: [San Pedro y Miquelón]
-    pt: [Saint-Pierre e Miquelon, São Pedro e Miquelão, Coletividade de Ultramar de São Pedro e Miquelão]
+    pt: [São Pedro e Miquelão, Saint-Pierre e Miquelon, Coletividade de Ultramar de São Pedro e Miquelão]
   capital:
     fr: [Saint-Pierre]
     en: [Saint-Pierre]
@@ -3073,7 +3073,7 @@
 - id: VC
   name:
     fr: [Saint-Vincent-et-les-Grenadines]
-    en: [Saint Vincent and the Grenadines]
+    en: [Saint Vincent and the Grenadines, Saint Vincent and Grenadines]
     de: [St. Vincent und die Grenadinen, Sankt Vincent und die Grenadinen]
     es: [San Vicente y las Granadinas]
     pt: [São Vicente e Granadinas]
@@ -3108,20 +3108,20 @@
     en: [San Marino]
     de: [San Marino]
     es: [San Marino]
-    pt: [São Marino, República de San Marino, São Marinho, Sereníssima República de San Marino]
+    pt: [São Marinho, São Marino, República de San Marino, Sereníssima República de San Marino]
   capital:
     fr: [Ville de Saint-Marin, Saint-Marin]
     en: [San Marino]
     de: [Stadt San Marino, San Marino]
     es: [Ciudad de San Marino, San Marino]
-    pt: [São Marino, República de San Marino, São Marinho, Sereníssima República de San Marino]
+    pt: [São Marinho, São Marino, San Marino]
   parent: EUROPE
   numericCode: '674'
 
 - id: ST
   name:
     fr: [Sao Tomé-et-Principe]
-    en: [Sao Tome and Principe]
+    en: [São Tomé and Príncipe]
     de: [São Tomé und Príncipe]
     es: [Santo Tomé y Príncipe]
     pt: [São Tomé e Príncipe, República Democrática de São Tomé e Príncipe]
@@ -3172,7 +3172,7 @@
     en: [Serbia]
     de: [Serbien]
     es: [Serbia]
-    pt: [República da Sérvia, Sérvia]
+    pt: [Sérvia, República da Sérvia]
   capital:
     fr: [Belgrade]
     en: [Belgrade]
@@ -3232,11 +3232,11 @@
 
 - id: SX
   name:
-    fr: [Saint Martin - Pays-Bas]
+    fr: [Saint-Martin (partie néerlandaise), Sint Maarten, Saint-Martin - Pays-Bas]
     en: [Sint Maarten]
     de: [Sint Maarten]
-    es: [San Martín]
-    pt: [São Martinho]
+    es: [Sint Maarten, San Martín]
+    pt: [São Martinho, Sint Maarten]
   capital:
     fr: [Philipsburg]
     en: [Philipsburg]
@@ -3252,7 +3252,7 @@
     en: [Slovakia]
     de: [Slowakei]
     es: [Eslovaquia]
-    pt: [República Eslovaca, Eslováquia]
+    pt: [Eslováquia, República Eslovaca]
   capital:
     fr: [Bratislava]
     en: [Bratislava]
@@ -3268,7 +3268,7 @@
     en: [Slovenia]
     de: [Slowenien]
     es: [Eslovenia]
-    pt: [República da Eslovénia, Eslovênia]
+    pt: [Eslovénia, República da Eslovénia, Eslovênia]
   capital:
     fr: [Ljubljana]
     en: [Ljubljana]
@@ -3329,9 +3329,9 @@
 - id: GS
   name:
     fr: [Géorgie du Sud et les îles Sandwich du Sud, Géorgie du Sud, Îles Sandwich du Sud]
-    en: [South Georgia and the South Sandwich Islands]
+    en: [South Georgia and the South Sandwich Islands, South Georgia and South Sandwich Islands]
     de: [Südgeorgien und die Südlichen Sandwichinseln]
-    es: [Islas Georgias del Sur y Sandwich del Sur]
+    es: [Islas Georgias del Sur y Sandwich del Sur, Islas Georgia del Sur y Sandwich del Sur]
     pt: [Ilhas Geórgia do Sul e Sandwich do Sul, Ilhas Geórgias do Sul e Sandwich do Sul, Ilhas Geórgia do Sul e Sanduíche do Sul]
   capital:
     fr: [King Edward Point]
@@ -3364,7 +3364,7 @@
     en: [Spain]
     de: [Spanien]
     es: [España]
-    pt: [Reino de Espanha, Espanha]
+    pt: [Espanha, Reino de Espanha]
   capital:
     fr: [Madrid]
     en: [Madrid]
@@ -3424,11 +3424,11 @@
 
 - id: SJ
   name:
-    fr: [Svalbard and Jan Mayen]
+    fr: [Svalbard et Jan Mayen]
     en: [Svalbard and Jan Mayen]
     de: [Spitzbergen und Jan Mayen]
     es: [Svalbard y Jan Mayen]
-    pt: [Esvalbarde e Jan Mayen]
+    pt: [Svalbard e Jan Mayen, Esvalbarde e Jan Mayen]
   capital:
     fr: [Longyearbyen]
     en: [Longyearbyen]
@@ -3444,7 +3444,7 @@
     en: [Sweden]
     de: [Schweden]
     es: [Suecia]
-    pt: [Reino da Suécia, Suécia]
+    pt: [Suécia, Reino da Suécia]
   capital:
     fr: [Stockholm]
     en: [Stockholm]
@@ -3460,7 +3460,7 @@
     en: [Switzerland]
     de: [Schweiz]
     es: [Suiza]
-    pt: [Confederação Suíça, Suíça]
+    pt: [Suíça, Confederação Suíça]
   capital:
     fr: [Berne]
     en: [Berne]
@@ -3492,7 +3492,7 @@
     en: [Taiwan, Taiwan Province of China]
     de: [Taiwan]
     es: [Taiwán]
-    pt: [República da China, Taiwan]
+    pt: [Taiwan, República da China]
   capital:
     fr: [Taipei]
     en: [Taipei]
@@ -3604,7 +3604,7 @@
     en: [Tonga]
     de: [Tonga]
     es: [Tonga]
-    pt: [Reino de Tonga, Tonga]
+    pt: [Tonga, Reino de Tonga]
   capital:
     fr: [Nukuʻalofa]
     en: [Nuku'alofa]
@@ -3649,7 +3649,7 @@
 - id: TR
   name:
     fr: [Turquie]
-    en: [Turkey, Türkiye]
+    en: [Türkiye, Turkey]
     de: [Türkei]
     es: [Turquía]
     pt: [Turquia, República da Turquia]
@@ -3684,7 +3684,7 @@
     en: [Turks and Caicos Islands]
     de: [Turks- und Caicosinseln]
     es: [Islas Turcas y Caicos]
-    pt: [Turcas e Caicos]
+    pt: [Ilhas Turcas e Caicos, Turcas e Caicos]
   capital:
     fr: [Cockburn Town]
     en: [Cockburn Town]
@@ -3762,9 +3762,9 @@
   name:
     fr: [Royaume-Uni, Royaume-Uni de Grande Bretagne et d'Irlande du Nord]
     en: [United Kingdom, United Kingdom of Great Britain and Northern Ireland]
-    de: [Vereinigtes Königreich, Vereinigtes Königreich von Großbritannien und Irland]
+    de: [Vereinigtes Königreich, Vereinigtes Königreich Großbritannien und Nordirland]
     es: [Reino Unido, Reino Unido de Gran Bretaña e Irlanda del Norte]
-    pt: [Reino Unido da Grã-Bretanha e Irlanda do Norte, Reino Unido]
+    pt: [Reino Unido, Reino Unido da Grã-Bretanha e Irlanda do Norte]
   capital:
     fr: [Londres]
     en: [London]
@@ -3793,10 +3793,10 @@
 - id: UM
   name:
     fr: [Îles mineures éloignées des États-Unis]
-    en: [United States Minor Outlying Islands]
-    de: [United States Minor Outlying Islands]
-    es: [Islas Ultramarinas Menores de los Estados Unidos]
-    pt: [Ilhas Menores Distantes dos Estados Unidos, Ilhas Menores Afastadas dos Estados Unidos]
+    en: [United States Minor Outlying Islands, U.S. Outlying Islands]
+    de: [Amerikanische Überseeinseln, United States Minor Outlying Islands]
+    es: [Islas Ultramarinas Menores de los Estados Unidos, Islas menores alejadas de EE. UU.]
+    pt: [Ilhas Menores Distantes dos Estados Unidos, Ilhas Menores Afastadas dos Estados Unidos, Ilhas Menores Afastadas dos EUA]
   capital:
     fr: [Atoll Johnston (seule ile habitée), Atoll Johnston]
     en: [Johnston Atoll (only inhabited island), Johnston Atoll]
@@ -3907,14 +3907,14 @@
     fr: [Îles Vierges des États-Unis]
     en: [U.S. Virgin Islands, Virgin Islands U.S.]
     de: [Amerikanische Jungferninseln]
-    es: [Islas Vírgenes de los Estados Unidos]
-    pt: [Ilhas Virgens dos Estados Unidos, Ilhas Virgens Americanas]
+    es: [Islas Vírgenes de los Estados Unidos, Islas Vírgenes de EE. UU.]
+    pt: [Ilhas Virgens dos Estados Unidos, Ilhas Virgens Americanas, Ilhas Virgens dos EUA]
   capital:
     fr: [Charlotte-Amélie]
     en: [Charlotte Amalie]
     de: [Charlotte Amalie]
     es: [Charlotte Amalie, Carlota Amalia]
-    pt: [Charlotte Amalie, Carlota Amália)]
+    pt: [Charlotte Amalie, Carlota Amália]
   parent: NORTH_AMERICA
   numericCode: '850'
 
@@ -3924,7 +3924,7 @@
     en: [Wallis and Futuna]
     de: [Wallis und Futuna]
     es: [Wallis y Futuna]
-    pt: [Território das Ilhas Wallis e Futuna, Wallis e Futuna]
+    pt: [Wallis e Futuna, Território das Ilhas Wallis e Futuna]
   capital:
     fr: [Mata Utu]
     en: [Mata Utu]
@@ -3939,8 +3939,8 @@
     fr: [Sahara Occidental]
     en: [Western Sahara]
     de: [Westsahara]
-    es: [República Árabe Saharaui Democrática]
-    pt: [Saara Ocidental, Sara Ocidental]
+    es: [Sáhara Occidental, República Árabe Saharaui Democrática]
+    pt: [Sara Ocidental, Saara Ocidental]
   capital:
     fr: [Laâyoune]
     en: [El-Aaiun, Laâyoune]

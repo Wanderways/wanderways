@@ -7,6 +7,7 @@ Source of truth for the maps and territories of the game.
 - `data/map-groups.yaml`: the groups of maps about the same place, such as France, each with its page on the site; its `kind` (`world`, `continent` or `country`) places it on the maps page
 - `data/tags.yaml`: map filters
 - `data/capital-positions.yaml`: where the capitals are, from Wikidata, with `npm run capitals:locate`. The scripts that draw the outlines turn them into marks, shown on the capitals maps
+- `src/cldr-names.fixture.json`: the names of the countries in the Unicode CLDR, copied from Node with `npm run names:reference`. A test compares ours with them, and gives the reason of each difference
 - `outlines/`: map outlines, generated from `outlines/source/*.svg` with `npm run outlines`
   - the continents are drawn from Natural Earth with `npm run outlines:continents` (`docs/adr/0008-cartes-des-continents.md`)
   - France and Japan are drawn from open data (IGN Admin Express, Natural Earth) with `npm run outlines:draw`
