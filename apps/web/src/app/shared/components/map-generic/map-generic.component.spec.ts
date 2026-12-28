@@ -7,7 +7,8 @@ import { MapGenericComponent } from './map-generic.component';
 const outline = {
   viewBox: { x: 0, y: 0, width: 100, height: 100 },
   contentPath: [{ id: 'FR-42', class: 'land', d: 'M0 0H50V50H0Z' }],
-  contentGroup: []
+  contentGroup: [],
+  capitals: [{ id: 'FR-42', x: 10, y: 20 }, { id: 'OTHER', x: 90, y: 90 }]
 };
 
 describe('MapGenericComponent', () => {
@@ -60,6 +61,17 @@ describe('MapGenericComponent', () => {
     fixture.componentRef.setInput('territories', [territory(['FR-42'])]);
     fixture.detectChanges();
     expect(area.classList).not.toContain('neutral');
+  });
+
+  it('should mark the capitals of its territories, only when asked', () => {
+    load(true);
+    fixture.componentRef.setInput('territories', [{ id: 'FR-42', name: 'Loire', answers: ['Saint-Étienne'], areas: ['FR-42'] }]);
+    fixture.detectChanges();
+    expect(map.querySelectorAll('.capital')).toHaveLength(0);
+
+    fixture.componentRef.setInput('showCapitals', true);
+    fixture.detectChanges();
+    expect(Array.from(map.querySelectorAll('.capital')).map(mark => mark.getAttribute('d'))).toEqual(['M10,20h0']);
   });
 
   describe('on a page that scrolls', () => {

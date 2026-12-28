@@ -81,5 +81,43 @@
             <path class="land" d="M412.0,686.6a1.5,1.5 0 1,0 3,0a1.5,1.5 0 1,0 -3,0"></path>
             <path class="zone" d="M403.5,686.6a10,10 0 1,0 20,0a10,10 0 1,0 -20,0"></path>
         </g>
+        <circle class="capital" data-territory="UA" cx="671.9" cy="476.4"></circle>
+        <circle class="capital" data-territory="BY" cx="618" cy="409.3"></circle>
+        <circle class="capital" data-territory="LT" cx="586.3" cy="396.8"></circle>
+        <circle class="capital" data-territory="RU" cx="731.4" cy="338.7"></circle>
+        <circle class="capital" data-territory="CZ" cx="447.2" cy="507.5"></circle>
+        <circle class="capital" data-territory="DE" cx="433.7" cy="453.7"></circle>
+        <circle class="capital" data-territory="EE" cx="564.8" cy="294"></circle>
+        <circle class="capital" data-territory="LV" cx="565" cy="349.4"></circle>
+        <circle class="capital" data-territory="NO" cx="408.2" cy="289.6"></circle>
+        <circle class="capital" data-territory="SE" cx="490.1" cy="303.1"></circle>
+        <circle class="capital" data-territory="FI" cx="564.6" cy="277.7"></circle>
+        <circle class="capital" data-territory="LU" cx="328.8" cy="510.3"></circle>
+        <circle class="capital" data-territory="FR" cx="272.6" cy="518.8"></circle>
+        <circle class="capital" data-territory="BE" cx="307.5" cy="480"></circle>
+        <circle class="capital" data-territory="MK" cx="561.2" cy="680.8"></circle>
+        <circle class="capital" data-territory="AL" cx="535.6" cy="697.4"></circle>
+        <circle class="capital" data-territory="RS" cx="541" cy="620.3"></circle>
+        <circle class="capital" data-territory="ES" cx="143.2" cy="681.1"></circle>
+        <circle class="capital" data-territory="DK" cx="425.1" cy="383.8"></circle>
+        <circle class="capital" data-territory="RO" cx="630.1" cy="619.3"></circle>
+        <circle class="capital" data-territory="HU" cx="515.7" cy="562.8"></circle>
+        <circle class="capital" data-territory="SK" cx="486.5" cy="549.6"></circle>
+        <circle class="capital" data-territory="PL" cx="536.7" cy="456.9"></circle>
+        <circle class="capital" data-territory="IE" cx="179.7" cy="394.7"></circle>
+        <circle class="capital" data-territory="GB" cx="249.2" cy="454.7"></circle>
+        <circle class="capital" data-territory="GR" cx="608" cy="764.4"></circle>
+        <circle class="capital" data-territory="AT" cx="475.6" cy="548.7"></circle>
+        <circle class="capital" data-territory="IT" cx="413.9" cy="686.9"></circle>
+        <circle class="capital" data-territory="CH" cx="341.7" cy="570.8"></circle>
+        <circle class="capital" data-territory="NL" cx="319.5" cy="447.8"></circle>
+        <circle class="capital" data-territory="HR" cx="470.5" cy="601.4"></circle>
+        <circle class="capital" data-territory="SI" cx="447.9" cy="596.3"></circle>
+        <circle class="capital" data-territory="BG" cx="590.6" cy="662.4"></circle>
+        <circle class="capital" data-territory="ME" cx="525.1" cy="673.6"></circle>
+        <circle class="capital" data-territory="BA" cx="509.9" cy="643.3"></circle>
+        <circle class="capital" data-territory="PT" cx="44.8" cy="691.4"></circle>
+        <circle class="capital" data-territory="MD" cx="662.5" cy="555.5"></circle>
+        <circle class="capital" data-territory="IS" cx="117" cy="105.4"></circle>
     </g>
 </svg>

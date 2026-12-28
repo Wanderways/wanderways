@@ -263,6 +263,24 @@ img {
 
 
 
+.capital,
+.capital-ring {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.capital-ring {
+  stroke: #141e30;
+  stroke-width: 7px;
+}
+
+.capital {
+  stroke: #ffe9a8;
+  stroke-width: 4px;
+}
+
 .blinking {
   animation: blink 0.4s ease-in-out 3;
 }

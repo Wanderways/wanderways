@@ -2,7 +2,9 @@ export interface MapSvg{
     xlmns : string,
     viewBox : ViewBox,
     contentPath : MapSvgPath[],
-    contentGroup : MapSvgGroupe[]
+    contentGroup : MapSvgGroupe[],
+    /** Where the capital of each territory is, when the outline knows it. */
+    capitals?: { id: string, x: number, y: number }[]
 }
 interface MapSvgGroupe {
     id : string,

@@ -9,6 +9,8 @@ const ID_MATCHER = /id="([\w -]*)"/gm;
 const CLASS_MATCHER = /class="([\w -]*)"/gm;
 const D_MATCHER = / d="([\w ,.-]*)"/gm;
 
+const CAPITAL_MATCHER = /<circle class="capital" data-territory="([\w-]+)" cx="([\d.-]+)" cy="([\d.-]+)"/g;
+
 const PATH_MATCHER = /^.*<path.*$/gm;
 const GROUP_MATCHER = /<g.*class.*>\r?\n(.*path.*\r?\n)*.*\/g>/gm
 
@@ -34,6 +36,9 @@ fs.readdir(DIRECTORY_PATH + "/source", (err, files) => {
             let viewBoxValues = [...data.matchAll(VIEWBOX_MATCHER)][0].slice(1,5);
             // Assigns viewbox values
             [result.viewBox.x, result.viewBox.y,result.viewBox.width, result.viewBox.height] = viewBoxValues;
+            // Where the capitals are, on the outlines drawn by our scripts
+            const capitals = [...data.matchAll(CAPITAL_MATCHER)].map(([, id, x, y]) => ({ id, x: +x, y: +y }));
+            if (capitals.length > 0) result.capitals = capitals;
             // gets the groups
             const groupValues = [...data.matchAll(GROUP_MATCHER)]
             // removes the groups to avoid disturbances

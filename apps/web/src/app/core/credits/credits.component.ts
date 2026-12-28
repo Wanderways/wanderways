@@ -7,7 +7,7 @@ import { map, shareReplay } from 'rxjs/operators';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { UPCOMING_PLACES } from 'src/app/shared/utils/upcoming-places';
-import { CODE, COUNTRY_FLAGS, FlagCredit, FONTS, OUTLINES, PICTURES } from './credits';
+import { CAPITALS, CODE, COUNTRY_FLAGS, FlagCredit, FONTS, OUTLINES, PICTURES } from './credits';
 
 @Component({
   selector: 'app-credits',
@@ -19,6 +19,7 @@ import { CODE, COUNTRY_FLAGS, FlagCredit, FONTS, OUTLINES, PICTURES } from './cr
 export class CreditsComponent {
   readonly pictures = PICTURES;
   readonly outlines = OUTLINES;
+  readonly capitals = CAPITALS;
   readonly countryFlags = COUNTRY_FLAGS;
   readonly fonts = FONTS;
   readonly code = CODE;

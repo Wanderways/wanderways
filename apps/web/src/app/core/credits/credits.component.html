@@ -24,6 +24,9 @@
         <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: source }"></ng-container>
       </li>
     }
+    <li>
+      <span i18n="@@credits-capitals">Position of the capitals:</span>&ngsp;<ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: capitals }"></ng-container>
+    </li>
   </ul>
 </section>
 

@@ -23,6 +23,10 @@
           }
         </g>
       }
+      @for (capital of capitals; track $index) {
+        <path class="capital-ring" [attr.d]="capital" />
+        <path class="capital" [attr.d]="capital" />
+      }
     </g>
   </svg>
   @if (pageScrolls) {
