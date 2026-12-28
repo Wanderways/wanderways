@@ -3,7 +3,7 @@ const fs = require("fs");
 
 const DIRECTORY_PATH = require("path").join(__dirname, "../outlines");
 
-const VIEWBOX_MATCHER = /viewBox="([\d.]*) ([\d.]*) ([\d.]*) ([\d.]*)"/gm;
+const VIEWBOX_MATCHER = /viewBox="([\d.-]*) ([\d.-]*) ([\d.]*) ([\d.]*)"/gm;
 
 const ID_MATCHER = /id="([\w -]*)"/gm;
 const CLASS_MATCHER = /class="([\w -]*)"/gm;

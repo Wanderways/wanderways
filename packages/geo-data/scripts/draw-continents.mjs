@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { parse } from 'yaml';
 import { capitalMarks } from './capital-marks.mjs';
+import { globeOf } from './globe.mjs';
 import { CONTINENTS, MAPSHAPER, NATURAL_EARTH, WIDTH } from './continents.mjs';
 
 /** The npm running this script, by its full path: nothing is looked up in the PATH. */
@@ -384,10 +385,11 @@ for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.inc
   // A tiny country already has its circle.
   const marked = shapes.filter(({ id, tiny }) => territories.includes(id) && !tiny && !inset?.ids.includes(id)).map(({ id }) => id);
   const marks = capitalMarks(marked, MAPSHAPER, continent.projection, place);
+  const globe = continent.globe && globeOf(MAPSHAPER, continent.projection, place);
   writeFileSync(fileURLToPath(new URL(`outlines/source/${continent.file}`, PACKAGE)),
-    `<svg viewBox="0 0 ${width} ${height}" id="map-container" xmlns="http://www.w3.org/2000/svg">
+    `<svg viewBox="0 ${globe?.top ?? 0} ${width} ${globe?.height ?? height}" id="map-container" xmlns="http://www.w3.org/2000/svg">
     <g id="scaled-map-container">
-${[...neighbours, ...(inset?.borders ?? []), ...drawn, ...marks].join('\n')}
+${[...(globe?.elements ?? []), ...neighbours, ...(inset?.borders ?? []), ...drawn, ...marks].join('\n')}
     </g>
 </svg>
 `);
