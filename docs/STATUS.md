@@ -165,7 +165,14 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - **À reprendre** : le choix d'Arno parmi les propositions de `ENTRETIEN.md`.
   - Créés avec Arno, hors du lot : #136 (carte monde et clavier sur téléphone, réflexion peu importante), #137 (seuil de 1 024 px sur tout le site), #138 (correctifs simples de sécurité). Les alertes de sécurité de GitHub et le refus des envois contenant une clé secrète sont actifs.
 - **2026-12-28** : **Lot 6**, en ligne (version 0.23.0) : même seuil de 1 024 px partout (#137, version 0.22.1), correctifs de sécurité des outils (#138), lecteur d'écran et clavier (#124), contrôle du site publié et WebKit (#125), photos des tuiles de l'accueil (#147, demandé par Arno).
-  - Le menu est fait de vrais liens dans un `<nav>`. Fermé, il n'est plus atteignable au clavier. `e2e/accessibility.spec.ts` passe axe sur 6 pages, sur ordinateur et sur téléphone ; seul le contraste des textes des tuiles de l'accueil y est toléré, en attendant le choix d'Arno.
+  - Le menu est fait de vrais liens dans un `<nav>`. Fermé, il n'est plus atteignable au clavier. `e2e/accessibility.spec.ts` passe axe sur 6 pages, sur ordinateur et sur téléphone.
   - Après chaque publication, `check-published.mjs` compare des pages entières et des fichiers avec le site construit. Il retire la mesure d'audience que Cloudflare ajoute entre deux commentaires : si Cloudflare change ces commentaires, il échouera à tort.
   - Tuiles de l'accueil : fond sombre, petite photo floue écrite dans la page (`tiny-tile-photos.ts`, une ligne par carte), reflet qui passe après 0,3 s, puis la vraie photo. L'allure du reflet est un choix de l'agent, à regarder par Arno.
   - **À reprendre** : le choix d'Arno parmi les propositions de `ENTRETIEN.md`, lots 5 et 6.
+- **2026-12-28** : **Lot 7**, en ligne (version 0.24.0), propositions de l'agent d'entretien acceptées par Arno : polices de symboles (#154), sélection de la semaine (#151), tuiles lisibles (#152), tiroirs et fin de partie au clavier (#153), Playwright 1.66 (#155).
+  - Sélection : la liste des cartes est coupée en quatre, chaque part donne une carte. Le Monde, qui a quatre cartes, revient souvent deux semaines de suite.
+  - La CI de `main` tourne aussi chaque lundi à 0 h 05 UTC et republie le site. Premier passage le lundi 4 janvier 2027, à vérifier.
+  - Tuiles : `readableLightness()` assombrit la couleur juste assez pour un texte blanc.
+  - SonarCloud ne compte que les tests unitaires dans la couverture : un comportement testé seulement dans Chrome le fait échouer.
+  - Polices : 30 Ko de moins sur la plupart des pages. L'affichage principal gagne 0,15 s environ sur l'Asie, le monde et les crédits, et presque rien sur l'accueil, où 0,3 s étaient espérées.
+  - **À reprendre** : la PR 156 (Playwright), relue et verte, reste à fusionner ; le choix d'Arno sur la durée maximale des jobs de la CI et sur les propositions restantes du lot 5, dans `ENTRETIEN.md`.
