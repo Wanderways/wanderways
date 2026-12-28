@@ -1,3 +1,4 @@
+import { A11yModule } from '@angular/cdk/a11y';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SideMenuComponent } from './side-menu.component';
 import { By } from '@angular/platform-browser';
@@ -14,6 +15,7 @@ describe('SideMenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [A11yModule],
       declarations: [SideMenuComponent]
     })
       .compileComponents();

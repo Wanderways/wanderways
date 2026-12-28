@@ -24,6 +24,60 @@ for (const [drawer, address, open, inside] of [
   });
 }
 
+for (const [drawer, address, open] of [
+  ['the menu of the site', '/fr/cartes', 'Ouvrir le menu'],
+  ['the results', '/fr/cartes/departements-francais', 'Afficher les résultats']
+]) {
+  test(`on a phone, ${drawer} can be used with the keyboard`, async ({ page }) => {
+    await page.goto(address);
+    const button = page.getByRole('button', { name: open });
+    const drawerContent = page.locator('#side-menu-container');
+    const hasFocus = () => drawerContent.evaluate(element => element.contains(document.activeElement));
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(hasFocus).toBe(true);
+    // More than the number of things inside, both ways
+    for (const key of ['Tab', 'Shift+Tab']) {
+      for (let i = 0; i < 15; i++) {
+        await page.keyboard.press(key);
+        expect(await hasFocus(), `${key} ${i + 1}`).toBe(true);
+      }
+    }
+    await page.keyboard.press('Escape');
+    await expect(drawerContent).toBeHidden();
+    await expect(button).toBeFocused();
+  });
+}
+
+test('on a phone, giving up from the results moves the focus to the question, then back or to the end screen', async ({ page }) => {
+  await page.goto('/fr/cartes/departements-francais');
+  await page.getByRole('textbox').pressSequentially('ain');
+  await page.getByRole('button', { name: 'Afficher les résultats' }).click();
+  const giveUp = page.locator('#give-up');
+  await giveUp.click();
+  await expect(page.getByRole('button', { name: 'Continuer' })).toBeFocused();
+  // Escape closes the question, not the drawer behind it.
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(giveUp).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await page.getByRole('dialog').getByRole('button', { name: 'Abandonner' }).click();
+  await expect(page.locator('#play-again')).toBeFocused();
+  await page.locator('#see-map').press('Enter');
+  await expect(page.locator('#play-again-from-map')).toBeFocused();
+});
+
+test('on a computer, the menu of the site does not keep the focus', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/fr/cartes');
+  await page.locator('app-sidenav').getByRole('link').last().focus();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('app-sidenav').getByRole('link').first()).toBeVisible();
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+  expect(await page.locator('#side-menu-container').evaluate(element => element.contains(document.activeElement))).toBe(false);
+});
+
 for (const width of [1023, 1024, 1025]) {
   test(`the menu of the site on a window ${width} px wide`, async ({ page }) => {
     const small = width < 1024;
