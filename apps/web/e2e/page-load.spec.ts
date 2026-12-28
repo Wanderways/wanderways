@@ -65,3 +65,22 @@ test('the fonts of symbols are only loaded for the arrow of the maps page', asyn
   await page.goto('/fr/cartes');
   await expect.poll(() => symbols.length).toBe(1);
 });
+
+test('the glass of the header fades in and out when the page scrolls, instead of flashing', async ({ page }) => {
+  await page.goto('/fr/cartes/asie', { waitUntil: 'networkidle' });
+  const glass = () => page.locator('#header').evaluate(header => {
+    const { opacity, backdropFilter, transitionProperty, transitionDuration } = getComputedStyle(header, '::before');
+    return { opacity, backdropFilter, transitionProperty, transitionDuration };
+  });
+  const look = { backdropFilter: 'blur(20px) brightness(0.6)', transitionProperty: 'opacity', transitionDuration: '0.3s' };
+  // The blur is there from the start: only its opacity changes.
+  expect(await glass()).toEqual({ ...look, opacity: '0' });
+  await page.evaluate(() => scrollTo(0, 1));
+  await expect.poll(glass).toEqual({ ...look, opacity: '1' });
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect.poll(glass).toEqual({ ...look, opacity: '0' });
+  await expect(page.locator('#header')).toHaveCSS('backdrop-filter', 'none');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect((await glass()).transitionDuration).toBe('0s');
+});
