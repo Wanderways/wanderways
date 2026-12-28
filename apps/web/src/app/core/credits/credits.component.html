@@ -1,87 +1,87 @@
-<h1 i18n="@@credits-title">Sources and credits</h1>
-<p i18n="@@credits-intro">Wanderways is free and open source. It is built on the work of others: here is where everything comes from.</p>
+@if (lists$ | async; as lists) {
+  <h1 i18n="@@credits-title">Sources and credits</h1>
+  <p i18n="@@credits-intro">Wanderways is free and open source. It is built on the work of others: here is where everything comes from.</p>
 
-<section>
-  <h2 i18n="@@credits-territories">Lists of territories</h2>
-  <ul>
-    @for (map of listedMaps$ | async; track map) {
+  <section>
+    <h2 i18n="@@credits-territories">Lists of territories</h2>
+    <ul>
+      @for (map of lists.maps; track map) {
+        <li>
+          {{ map.name }} :
+          @for (source of map.sources; track source; let last = $last) {
+            <a [href]="source.url">{{ source.label }}</a>{{ last ? '' : ', ' }}
+          }
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2 i18n="@@credits-outlines">Map outlines</h2>
+    <p i18n="@@credits-outlines-note">Simplified and laid out for the game.</p>
+    <ul>
+      @for (source of outlines; track source) {
+        <li>
+          <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: source }"></ng-container>
+        </li>
+      }
       <li>
-        {{ map.name }} :
-        @for (source of map.sources; track source; let last = $last) {
-          <a [href]="source.url">{{ source.label }}</a>{{ last ? '' : ', ' }}
-        }
+        <span i18n="@@credits-capitals">Position of the capitals:</span>&ngsp;<ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: capitals }"></ng-container>
       </li>
-    }
-  </ul>
-</section>
+    </ul>
+  </section>
 
-<section>
-  <h2 i18n="@@credits-outlines">Map outlines</h2>
-  <p i18n="@@credits-outlines-note">Simplified and laid out for the game.</p>
-  <ul>
-    @for (source of outlines; track source) {
-      <li>
-        <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: source }"></ng-container>
-      </li>
-    }
-    <li>
-      <span i18n="@@credits-capitals">Position of the capitals:</span>&ngsp;<ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: capitals }"></ng-container>
-    </li>
-  </ul>
-</section>
-
-<section>
-  <h2 i18n="@@credits-pictures">Pictures of the maps</h2>
-  <p i18n="@@credits-pictures-note">These photos were cropped and assembled. The pictures made from CC BY-SA photos are shared under the same license.</p>
-  @if (mapNames$ | async; as names) {
+  <section>
+    <h2 i18n="@@credits-pictures">Pictures of the maps</h2>
+    <p i18n="@@credits-pictures-note">These photos were cropped and assembled. The pictures made from CC BY-SA photos are shared under the same license.</p>
     <ul>
       @for (picture of pictures; track picture) {
         <li>
-          {{ names[picture.mapId] }} :
+          {{ lists.mapNames[picture.mapId] }} :
           <ng-container [ngTemplateOutlet]="credit"
             [ngTemplateOutletContext]="{ $implicit: { name: picture.author, url: picture.url, license: picture.license } }"></ng-container>
         </li>
       }
     </ul>
-  }
-</section>
+  </section>
 
-<section>
-  <h2 i18n="@@credits-fonts">Code and fonts</h2>
-  <ul>
-    <li><ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: code }"></ng-container></li>
-    @for (font of fonts; track font) {
-      <li>
-        <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: font }"></ng-container>
-      </li>
-    }
-  </ul>
-</section>
+  <section>
+    <h2 i18n="@@credits-fonts">Code and fonts</h2>
+    <ul>
+      <li><ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: code }"></ng-container></li>
+      @for (font of fonts; track font) {
+        <li>
+          <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: font }"></ng-container>
+        </li>
+      }
+    </ul>
+  </section>
 
-<section>
-  <h2 i18n="@@credits-flags">Flags</h2>
-  <p>
-    <ng-container i18n="@@credits-country-flags">Countries:</ng-container>&ngsp;
-    <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: countryFlags }"></ng-container>
-  </p>
-  <p i18n="@@credits-regional-flags">The flags of French departments and Japanese prefectures come from Wikimedia Commons, unchanged. Many French departments have no official flag: theirs is a proposal.</p>
-  <ul class="flags">
-    @for (flag of flags$ | async; track flag) {
-      <li>
-        <img src="/assets/flags/{{ flag.territories[0] }}.svg" alt="" loading="lazy">
-        <span>
-          <a [href]="flag.url">{{ flag.title }}</a><br>
-          {{ flag.author }},
-          @if (flag.licenseUrl) {
-            <a [href]="flag.licenseUrl">{{ flag.license }}</a>
-          } @else {
-            {{ flag.license }}
-          }
-        </span>
-      </li>
-    }
-  </ul>
-</section>
+  <section>
+    <h2 i18n="@@credits-flags">Flags</h2>
+    <p>
+      <ng-container i18n="@@credits-country-flags">Countries:</ng-container>&ngsp;
+      <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: countryFlags }"></ng-container>
+    </p>
+    <p i18n="@@credits-regional-flags">The flags of French departments and Japanese prefectures come from Wikimedia Commons, unchanged. Many French departments have no official flag: theirs is a proposal.</p>
+    <ul class="flags">
+      @for (flag of lists.flags; track flag) {
+        <li>
+          <img src="/assets/flags/{{ flag.territories[0] }}.svg" alt="" loading="lazy">
+          <span>
+            <a [href]="flag.url">{{ flag.title }}</a><br>
+            {{ flag.author }},
+            @if (flag.licenseUrl) {
+              <a [href]="flag.licenseUrl">{{ flag.license }}</a>
+            } @else {
+              {{ flag.license }}
+            }
+          </span>
+        </li>
+      }
+    </ul>
+  </section>
+}
 
 <ng-template #credit let-source>
   <a [href]="source.url">{{ source.name }}</a>
