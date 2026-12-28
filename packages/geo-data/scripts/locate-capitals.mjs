@@ -17,7 +17,7 @@ const CITIES = {
   'FR-91': 'Q57782245', // Évry, now part of Évry-Courcouronnes
   PW: 'Q515229', // Ngerulmud, the seat of government in the state of Melekeok
   SJ: 'Q25923', // Longyearbyen
-  VA: 'Q237'
+  VA: 'Q237' // Vatican City, "Vatican" in the names of Wikidata
 };
 
 const capitals = property => `

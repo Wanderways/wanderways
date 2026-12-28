@@ -72,6 +72,11 @@ describe('MapGenericComponent', () => {
     fixture.componentRef.setInput('showCapitals', true);
     fixture.detectChanges();
     expect(Array.from(map.querySelectorAll('.capital')).map(mark => mark.getAttribute('d'))).toEqual(['M10,20h0']);
+
+    // A region coloured through its departments: their chief towns are not its own.
+    fixture.componentRef.setInput('territories', [{ id: 'FR-ARA', name: 'Auvergne-Rhône-Alpes', answers: ['Lyon'], areas: ['FR-42'] }]);
+    fixture.detectChanges();
+    expect(map.querySelectorAll('.capital')).toHaveLength(0);
   });
 
   describe('on a page that scrolls', () => {
