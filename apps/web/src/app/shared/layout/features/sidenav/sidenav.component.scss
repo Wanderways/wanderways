@@ -59,7 +59,7 @@ app-side-menu {
   }
 }
 
-@media screen and (max-width: $large-screen) {
+@media screen and (max-width: $below-large-screen) {
   #close-sidenav-button {
     display: none;
   }

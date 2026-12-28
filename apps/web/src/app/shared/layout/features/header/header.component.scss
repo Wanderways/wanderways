@@ -101,7 +101,7 @@
 }
 
 
-@media screen and (max-width : $large-screen) {
+@media screen and (max-width: $below-large-screen) {
   #header {
     #header-content {
       margin: 25px 23px;

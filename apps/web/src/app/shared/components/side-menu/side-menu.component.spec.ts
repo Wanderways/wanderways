@@ -2,18 +2,11 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SideMenuComponent } from './side-menu.component';
 import { By } from '@angular/platform-browser';
 
-const WIDTHS = { mobile: 320, screen: 1440 };
-const initialWidth = window.innerWidth;
-
-/** Gives the window the width of a device, as the component reads it. */
+/** Gives the window the size of a device, as the component asks for it. */
 const viewport = {
-  set: (device: keyof typeof WIDTHS) => setWidth(WIDTHS[device]),
-  reset: () => setWidth(initialWidth)
+  set: (device: 'mobile' | 'screen') => vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: device === 'mobile' } as MediaQueryList),
+  reset: () => vi.restoreAllMocks()
 };
-
-function setWidth(width: number) {
-  Object.defineProperty(window, 'innerWidth', { value: width, configurable: true });
-}
 
 describe('SideMenuComponent', () => {
   let component: SideMenuComponent;
@@ -54,7 +47,7 @@ describe('SideMenuComponent', () => {
       expect(component.isSmallDevice).toBe(true)
     })
 
-    it("should have 'sticky' on desktop (>1024)", () => {
+    it("should have 'sticky' on desktop (>=1024)", () => {
       viewport.set("screen")
       component.ngOnInit();
       fixture.detectChanges();

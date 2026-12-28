@@ -148,7 +148,7 @@ img {
   }
 }
 
-@media screen and (max-width: $large-screen) {
+@media screen and (max-width: $below-large-screen) {
   ul {
     grid-template-columns: repeat(2, 1fr);
   }
