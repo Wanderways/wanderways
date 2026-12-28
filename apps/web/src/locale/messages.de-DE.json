@@ -8,6 +8,7 @@
     "close":"Schließen",
     "hint-wheel":"{$INTERPOLATION} gedrückt halten und scrollen, um zu zoomen",
     "hint-touch":"Karte mit zwei Fingern bewegen",
+    "loading-map":"Karte wird geladen…",
     "close-menu":"Menü schließen",
     "leave-game":"Spiel verlassen",
     "open-results":"Ergebnisse anzeigen",

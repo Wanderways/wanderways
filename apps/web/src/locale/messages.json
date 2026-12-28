@@ -8,6 +8,7 @@
     "close":"Close",
     "hint-wheel":"Hold {$INTERPOLATION} and scroll to zoom the map",
     "hint-touch":"Use two fingers to move the map",
+    "loading-map":"Loading the map…",
     "close-menu":"Close the menu",
     "leave-game":"Leave the game",
     "open-results":"Show the results",
