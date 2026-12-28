@@ -47,7 +47,15 @@ async function load(browser, address) {
   const page = await context.newPage();
   const devtools = await context.newCDPSession(page);
   let [weight, requests, lastFile] = [0, 0, 0];
-  devtools.on('Network.loadingFinished', ({ encodedDataLength }) => { weight += encodedDataLength; requests++; lastFile = Date.now(); });
+  // The images written in the page are announced like files, but nothing is requested for them.
+  const written = new Set();
+  devtools.on('Network.requestWillBeSent', ({ requestId, request }) => { if (request.url.startsWith('data:')) written.add(requestId); });
+  devtools.on('Network.loadingFinished', ({ requestId, encodedDataLength }) => {
+    if (written.has(requestId)) return;
+    weight += encodedDataLength;
+    requests++;
+    lastFile = Date.now();
+  });
   await devtools.send('Network.enable');
   await devtools.send('Network.emulateNetworkConditions', SLOW_NETWORK);
   await devtools.send('Emulation.setCPUThrottlingRate', SLOW_PROCESSOR);
