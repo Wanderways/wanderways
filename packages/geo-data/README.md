@@ -10,7 +10,7 @@ Source of truth for the maps and territories of the game.
 - `src/cldr-names.fixture.json`: the names of the countries in the Unicode CLDR, copied from Node with `npm run names:reference`. A test compares ours with them, and gives the reason of each difference
 - `outlines/`: map outlines, generated from `outlines/source/*.svg` with `npm run outlines`
   - the continents are drawn from Natural Earth with `npm run outlines:continents` (`docs/adr/0008-cartes-des-continents.md`)
-  - after a new drawing, compare them with the UN map with `npm run outlines:compare` (one minute, not in CI because it downloads the map). It fails on any difference that is not listed with its reason in `scripts/compare-with-un.mjs`
+  - after a new drawing, compare them with the UN map with `npm run outlines:compare` (one minute, not in CI because it downloads the map). It fails if an area of the UN is mostly drawn with another country or in grey, or if a border differs by 5 points or more, unless the difference is listed with its reason in `scripts/compare-with-un.mjs`. It does not see an island that only one map shows, a thinner difference, nor the countries that it lists as too small
   - France and Japan are drawn from open data (IGN Admin Express, Natural Earth) with `npm run outlines:draw`
 
 `npm run build` validates everything, then writes to `dist/`, for each language, the catalogue of listed maps, the map groups, and one file per map.

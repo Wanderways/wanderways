@@ -6,6 +6,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { URL } from 'node:url';
+import { parse } from 'yaml';
 import { CONTINENTS, MAPSHAPER, WIDTH } from './continents.mjs';
 
 const NPM = process.env.npm_execpath;
@@ -14,16 +15,41 @@ if (!NPM) throw new Error('Run this script with npm run outlines:compare');
 const UN_MAP = 'https://geoservices.un.org/arcgis/rest/services/ClearMap_WebTopo/MapServer/110/query?where=1%3D1&outFields=iso3cd,maplab&returnGeometry=true&outSR=4326&maxAllowableOffset=0.02&geometryPrecision=4&f=geojson';
 /** Between two points, in units of the map. */
 const STEP = 1;
-/** A difference thinner than this, in points, comes from the simplification of a border. */
+/** Two maps never draw a border at the same place: a difference thinner than this, in points, counts only if it takes most of an area. */
 const THICKNESS = 5;
 
-/** Differences that we want, by outline: what we draw, what the UN draws, and why. */
+/** How far from its place an accepted difference may be, in units of the map. */
+const NEAR = 25;
+
+/** Our code of each area of the UN map. Those not listed, such as Kashmir (xJK), are neutral for the UN. */
+const CODES = Object.fromEntries((
+  'ABW:AW AFG:AF AGO:AO AIA:AI ALA:AX ALB:AL AND:AD ARE:AE ARG:AR ARM:AM ASM:AS ATA:AQ ATF:TF ATG:AG AUS:AU ' +
+  'AUT:AT AZE:AZ BDI:BI BEL:BE BEN:BJ BES:BQ BFA:BF BGD:BD BGR:BG BHR:BH BHS:BS BIH:BA BLM:BL BLR:BY BLZ:BZ ' +
+  'BMU:BM BOL:BO BRA:BR BRB:BB BRN:BN BTN:BT BVT:BV BWA:BW CAF:CF CAN:CA CCK:CC CHE:CH CHL:CL CHN:CN CIV:CI ' +
+  'CMR:CM COD:CD COG:CG COK:CK COL:CO COM:KM CPV:CV CRI:CR CUB:CU CUW:CW CXR:CX CYM:KY CYP:CY CZE:CZ DEU:DE ' +
+  'DJI:DJ DMA:DM DNK:DK DOM:DO DZA:DZ ECU:EC EGY:EG ERI:ER ESH:EH ESP:ES EST:EE ETH:ET FIN:FI FJI:FJ FLK:FK ' +
+  'FRA:FR FRO:FO FSM:FM GAB:GA GBR:GB GEO:GE GGY:GG GHA:GH GIB:GI GIN:GN GLP:GP GMB:GM GNB:GW GNQ:GQ GRC:GR ' +
+  'GRD:GD GRL:GL GTM:GT GUF:GF GUM:GU GUY:GY HKG:HK HMD:HM HND:HN HRV:HR HTI:HT HUN:HU IDN:ID IMN:IM IND:IN ' +
+  'IOT:IO IRL:IE IRN:IR IRQ:IQ ISL:IS ISR:IL ITA:IT JAM:JM JEY:JE JOR:JO JPN:JP KAZ:KZ KEN:KE KGZ:KG KHM:KH ' +
+  'KIR:KI KNA:KN KOR:KR KWT:KW LAO:LA LBN:LB LBR:LR LBY:LY LCA:LC LIE:LI LKA:LK LSO:LS LTU:LT LUX:LU LVA:LV ' +
+  'MAC:MO MAF:MF MAR:MA MCO:MC MDA:MD MDG:MG MDV:MV MEX:MX MHL:MH MKD:MK MLI:ML MLT:MT MMR:MM MNE:ME MNG:MN ' +
+  'MNP:MP MOZ:MZ MRT:MR MSR:MS MTQ:MQ MUS:MU MWI:MW MYS:MY MYT:YT NAM:NA NCL:NC NER:NE NFK:NF NGA:NG NIC:NI ' +
+  'NIU:NU NLD:NL NOR:NO NPL:NP NRU:NR NZL:NZ OMN:OM PAK:PK PAN:PA PCN:PN PER:PE PHL:PH PLW:PW PNG:PG POL:PL ' +
+  'PRI:PR PRK:KP PRT:PT PRY:PY PSE:PS PYF:PF QAT:QA REU:RE ROU:RO RUS:RU RWA:RW SAU:SA SDN:SD SEN:SN SGP:SG ' +
+  'SGS:GS SHN:SH SJM:SJ SLB:SB SLE:SL SLV:SV SMR:SM SOM:SO SPM:PM SRB:RS SSD:SS STP:ST SUR:SR SVK:SK SVN:SI ' +
+  'SWE:SE SWZ:SZ SXM:SX SYC:SC SYR:SY TCA:TC TCD:TD TGO:TG THA:TH TJK:TJ TKL:TK TKM:TM TLS:TL TON:TO TTO:TT ' +
+  'TUN:TN TUR:TR TUV:TV TWN:TW TZA:TZ UGA:UG UKR:UA UMI:UM URY:UY USA:US UZB:UZ VAT:VA VCT:VC VEN:VE VGB:VG ' +
+  'VIR:VI VNM:VN VUT:VU WLF:WF WSM:WS YEM:YE ZAF:ZA ZMB:ZM ZWE:ZW'
+).split(' ').map((pair) => pair.split(':')));
+
+const HALAIB = 'the Halaib Triangle, coloured with Sudan but behind an administrative line: disputed with Egypt';
+const BASES = 'the British bases of Cyprus, too small to be drawn apart';
+/** Differences that we want: what we draw, what the UN draws, around which point of the map, and why. */
 const ACCEPTED = [
-  ...['africa-un.svg', 'world-country-iso.svg'].map((file) => ({
-    file, difference: 'grey here, SDN for the UN', why: 'Halaib Triangle, coloured with Sudan but behind an administrative line: disputed with Egypt'
-  })),
-  { file: 'north-america-un.svg', difference: 'US here, PRI for the UN', why: 'Puerto Rico, drawn with its country' },
-  { file: 'asia-un.svg', difference: 'CN here, TWN for the UN', why: 'Taiwan, that the UN attributes to China (M49) but draws apart' }
+  { file: 'africa-un.svg', difference: 'grey here, SDN for the UN', near: [702, 193], why: HALAIB },
+  { file: 'world-country-iso.svg', difference: 'grey here, SDN for the UN', near: [1125, 350], why: HALAIB },
+  { file: 'asia-un.svg', difference: 'CY here, xUK for the UN', near: [30, 141], why: BASES },
+  { file: 'world-country-iso.svg', difference: 'CY here, xUK for the UN', near: [1108, 273], why: BASES }
 ];
 
 const outline = (file) => JSON.parse(readFileSync(new URL(`../outlines/${file}.json`, import.meta.url), 'utf8'));
@@ -36,15 +62,23 @@ function project(folder, input, { file, projection, around, frame, width = WIDTH
   const [left, , right, top] = frame;
   const scale = width / (right - left);
   return JSON.parse(readFileSync(output, 'utf8')).features.filter(({ geometry }) => geometry).map(({ properties, geometry }) => ({
-    id: properties.iso3cd,
+    id: properties.iso3cd.trim(),
     rings: (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates).flat()
       .map((ring) => ring.map(([x, y]) => [(x - left) * scale, (top - y) * scale]))
   }));
 }
 
-/** The land of an outline: neither its circles, made of arcs, nor the frame of its inset. */
-const landOf = ({ contentPath }) => contentPath.filter((path) => path.class !== 'separator' && path.d && !/a/i.test(path.d))
-  .map(({ id, d }) => ({ id: id || 'grey', rings: d.split('M').slice(1).map((ring) => ring.replace('Z', '').split('L').map((point) => point.split(',').map(Number))) }));
+/** The land of an outline, with that of the tiny countries, but neither their zones nor the frame of an inset. */
+function landOf({ contentPath, contentGroup }) {
+  const tiny = contentGroup.flatMap(({ id, contentPath: paths }) => paths.map((path) => ({ ...path, id })));
+  return [...contentPath, ...tiny].filter((path) => ['land', 'neighbour'].includes(path.class) && path.d).map(({ id, d: drawn }) => {
+    // The dot of a country too small to be seen: the square in its circle
+    const d = drawn.replace(/M([\d.-]+),([\d.-]+)a([\d.]+),[^M]*/g, (_, x, y, radius) =>
+      `M${x},${y}L${+x + +radius},${y - radius}L${+x + 2 * radius},${y}L${+x + +radius},${+y + +radius}Z`);
+    if (/[^MLZ\d.,-]/.test(d)) throw new Error(`Only straight lines can be compared: ${id}`);
+    return { id: id || 'grey', rings: d.split('M').slice(1).map((ring) => ring.replace('Z', '').split('L').map((point) => point.split(',').map(Number))) };
+  });
+}
 
 /** The area under each point of the grid, line by line. */
 function paint(areas, columns, rows) {
@@ -72,47 +106,49 @@ function paint(areas, columns, rows) {
   return grid;
 }
 
-/** The country that the UN draws where we draw each of ours: the one under most of its points. */
-function countriesOf(ours, theirs) {
-  const counts = {};
-  ours.forEach((id, i) => {
-    if (!id || id === 'grey' || !theirs[i]) return;
-    counts[id] ??= {};
-    counts[id][theirs[i]] = (counts[id][theirs[i]] ?? 0) + 1;
-  });
-  return new Map(Object.entries(counts).map(([id, under]) => [id, Object.entries(under).sort(([, a], [, b]) => b - a)[0][0]]));
-}
-
 function compare(continent, un, folder) {
-  const { file, width = WIDTH, frame: [left, bottom, right, top] } = continent;
+  const { file, map, attached, width = WIDTH, frame: [left, bottom, right, top] } = continent;
+  const { territories } = parse(readFileSync(new URL(`../data/maps/${map}.yaml`, import.meta.url), 'utf8'));
+  /** What we should draw there: a country to find, with the areas attached to it, or anything else in grey. */
+  const expected = (area) => {
+    const country = attached[CODES[area]] ?? CODES[area];
+    return territories.includes(country) ? country : 'grey';
+  };
   const columns = Math.ceil(width / STEP);
   const rows = Math.ceil((top - bottom) * width / (right - left) / STEP);
   const ours = paint(landOf(outline(file)), columns, rows);
   const theirs = paint(project(folder, un, continent), columns, rows);
-  const countries = countriesOf(ours, theirs);
-  const drawnHere = new Set(countries.values());
 
-  // On the land of both maps: the coasts are not compared.
-  let land = 0;
+  // On the land of both maps: the coasts are not compared, nor an island that only one of them shows.
+  const areas = {};
+  const differences = {};
   const wrong = ours.map((id, i) => {
-    const other = theirs[i];
-    if (!id || !other) return undefined;
-    land++;
-    const same = id === 'grey' ? !drawnHere.has(other) : countries.get(id) === other;
-    return same ? undefined : `${id} here, ${other} for the UN`;
+    const area = theirs[i];
+    if (!id || !area) return undefined;
+    areas[area] ??= { points: 0, wrong: 0 };
+    areas[area].points++;
+    if (id === expected(area)) return undefined;
+    areas[area].wrong++;
+    const difference = `${id} here, ${area} for the UN`;
+    differences[difference] ??= { file, difference, area, points: 0, thick: 0, at: [i % columns * STEP, Math.floor(i / columns) * STEP] };
+    differences[difference].points++;
+    return difference;
   });
   const reach = (THICKNESS - 1) / 2;
-  const thick = {};
-  let points = 0;
   wrong.forEach((difference, i) => {
     if (!difference) return;
-    points++;
     for (let y = -reach; y <= reach; y++) for (let x = -reach; x <= reach; x++) if (wrong[i + y * columns + x] !== difference) return;
-    thick[difference] ??= { points: 0, at: [i % columns * STEP, Math.floor(i / columns) * STEP] };
-    thick[difference].points++;
+    if (!differences[difference].thick++) differences[difference].at = [i % columns * STEP, Math.floor(i / columns) * STEP];
   });
-  console.log(`${file}: ${(100 - 100 * points / land).toFixed(2)} % of ${land} points agree`);
-  return Object.entries(thick).map(([difference, { points: size, at }]) => ({ file, difference, size, at }));
+
+  const all = Object.values(areas);
+  const land = all.reduce((sum, { points }) => sum + points, 0);
+  const agreed = land - all.reduce((sum, { wrong: count }) => sum + count, 0);
+  console.log(`${file}: ${(100 * agreed / land).toFixed(2)} % of ${land} points agree`);
+  const compared = new Set(Object.keys(areas).map(expected));
+  const missing = territories.filter((id) => !compared.has(id));
+  if (missing.length) console.log(`  not compared, too small or not apart on the UN map: ${missing.join(', ')}`);
+  return Object.values(differences).filter(({ area, thick }) => thick || areas[area].wrong * 2 > areas[area].points);
 }
 
 const only = process.argv.slice(2);
@@ -129,8 +165,9 @@ writeFileSync(un, JSON.stringify(map));
 const differences = chosen.flatMap((continent) => compare(continent, un, folder));
 rmSync(folder, { recursive: true });
 
-for (const { file, difference, size, at } of differences) {
-  const accepted = ACCEPTED.find((one) => one.file === file && one.difference === difference);
-  console.log(`  ${accepted ? 'accepted' : 'UNEXPECTED'}: ${file}, ${difference}, around ${at} (${size})${accepted ? `: ${accepted.why}` : ''}`);
+for (const { file, difference, points, at } of differences) {
+  const accepted = ACCEPTED.find((one) => one.file === file && one.difference === difference
+    && Math.hypot(at[0] - one.near[0], at[1] - one.near[1]) < NEAR);
+  console.log(`  ${accepted ? 'accepted' : 'UNEXPECTED'}: ${file}, ${difference}, around ${at} (${points} points)${accepted ? `: ${accepted.why}` : ''}`);
   if (!accepted) process.exitCode = 1;
 }
