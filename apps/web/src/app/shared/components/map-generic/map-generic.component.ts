@@ -51,6 +51,9 @@ export class MapGenericComponent implements OnChanges, OnDestroy {
     found: new Set(), missed: new Set(), blinking: new Set(), selected: new Set(), neighbour: new Set()
   };
 
+  /** The areas that belong to a territory of the map. */
+  private used = new Set<string>();
+
   mouseStates: MouseStates = {
     isPanned: false,
     isClickDown: false,
@@ -76,6 +79,7 @@ export class MapGenericComponent implements OnChanges, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes.outline && this.outline) this.loadOutline();
+    this.used = this.areasOf(() => true);
     this.areas = {
       found: this.areasOf(({ id }) => this.found.includes(id)),
       missed: this.areasOf(({ id }) => this.missed.includes(id)),
@@ -92,6 +96,11 @@ export class MapGenericComponent implements OnChanges, OnDestroy {
 
   is(state: AreaState, areaId: string): boolean {
     return this.areas[state].has(areaId);
+  }
+
+  /** Whether an area belongs to no territory of the map: it stays in the background and cannot be selected. */
+  isNeutral(areaId: string): boolean {
+    return this.territories.length > 0 && !this.used.has(areaId);
   }
 
   areaClick(areaId: string): void {

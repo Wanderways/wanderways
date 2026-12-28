@@ -51,6 +51,16 @@ describe('validate', () => {
     expect(validate(data())).toEqual([]);
   });
 
+  it('reports areas attached to an unknown territory, not drawn, or shared by two territories', () => {
+    const attached = { A: ['C', 'D'], B: ['C'], Z: ['E'] };
+    const outlines = { outline: ['A', 'B', 'C', 'E'] };
+    expect(validate(data({ maps: [map({ attached })], outlines }))).toEqual([
+      'MAP: attaches areas to Z, which it does not list',
+      'MAP: attaches D, which is not drawn',
+      'MAP: area C belongs to several territories',
+    ]);
+  });
+
   it('reports an address used by two maps', () => {
     const other = map({ id: 'OTHER', slug: { ...everywhere('other'), fr: 'map' } });
     expect(validate(data({ maps: [map(), other] }))).toEqual(['slug map (fr) is used twice']);

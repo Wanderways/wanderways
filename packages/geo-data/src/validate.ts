@@ -50,6 +50,20 @@ function mapProblems(atlas: Atlas, map: MapDefinition): string[] {
   ];
   if (!atlas.data.outlines[map.outline]) return [...problems, `unknown outline ${map.outline}`];
 
+  const drawable = atlas.data.outlines[map.outline] ?? [];
+  problems.push(
+    ...Object.keys(owner.attached ?? {})
+      .filter((id) => !owner.territories.includes(id))
+      .map((id) => `attaches areas to ${id}, which it does not list`),
+    ...Object.values(owner.attached ?? {})
+      .flat()
+      .filter((area) => !drawable.includes(area))
+      .map((area) => `attaches ${area}, which is not drawn`),
+    ...duplicates([...new Set(atlas.territoriesOf(map))].flatMap((territory) => atlas.areasOf(map, territory))).map(
+      (area) => `area ${area} belongs to several territories`,
+    ),
+  );
+
   for (const territory of atlas.territoriesOf(map)) {
     if (map.answer === 'capital' && !territory.capital) {
       problems.push(`${territory.id} has no capital`);

@@ -48,6 +48,20 @@ describe('MapGenericComponent', () => {
 
   afterEach(() => vi.useRealTimers());
 
+  it('should keep the areas of no territory in the background', () => {
+    load(true);
+    const area = map.querySelector('[id="FR-42"]')!;
+    const territory = (areas: string[]) => ({ id: 'FR', name: 'France', answers: ['France'], areas });
+
+    fixture.componentRef.setInput('territories', [territory(['OTHER'])]);
+    fixture.detectChanges();
+    expect(area.classList).toContain('neutral');
+
+    fixture.componentRef.setInput('territories', [territory(['FR-42'])]);
+    fixture.detectChanges();
+    expect(area.classList).not.toContain('neutral');
+  });
+
   describe('on a page that scrolls', () => {
     beforeEach(() => load(true));
 

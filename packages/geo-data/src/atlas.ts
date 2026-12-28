@@ -35,10 +35,14 @@ export class Atlas {
     return (map.answer === 'capital' ? territory.capital : territory.name)?.[language] ?? [];
   }
 
-  /** Areas to colour for a territory: its own, or those of the territories it contains. */
+  /** Areas to colour for a territory: its own, or those of the territories it contains, and those attached to it. */
   areasOf(map: MapDefinition, territory: Territory): string[] {
+    return [...this.ownAreasOf(map, territory), ...(this.listOwner(map)?.attached?.[territory.id] ?? [])];
+  }
+
+  private ownAreasOf(map: MapDefinition, territory: Territory): string[] {
     const drawable = this.data.outlines[map.outline] ?? [];
     if (drawable.includes(territory.id)) return [territory.id];
-    return (this.children.get(territory.id) ?? []).flatMap((child) => this.areasOf(map, child));
+    return (this.children.get(territory.id) ?? []).flatMap((child) => this.ownAreasOf(map, child));
   }
 }
