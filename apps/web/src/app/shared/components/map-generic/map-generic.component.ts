@@ -122,7 +122,9 @@ export class MapGenericComponent implements OnChanges, OnDestroy {
 
   private placeCapitals() {
     const marks = this.showCapitals ? this.loadedMap?.capitals ?? [] : [];
-    this.capitals = marks.filter(({ id }) => this.used.has(id)).map(({ x, y }) => `M${x},${y}h0`);
+    // By territory, not by area: a map of regions is drawn with departments, whose chief towns are not the answers.
+    const ids = new Set(this.territories.map(({ id }) => id));
+    this.capitals = marks.filter(({ id }) => ids.has(id)).map(({ x, y }) => `M${x},${y}h0`);
   }
 
   private loadOutline() {
