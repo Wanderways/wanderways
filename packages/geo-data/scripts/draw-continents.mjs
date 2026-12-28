@@ -1,6 +1,6 @@
 // Draws the outlines of the continent maps from Natural Earth (docs/adr/0008-cartes-des-continents.md).
 // Usage: npm run outlines:continents
-/* global fetch, process */
+/* global fetch */
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
