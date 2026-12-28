@@ -37,6 +37,7 @@ npm run lint        # code (ESLint) et sens des dépendances (dependency-cruiser
 npm run validate    # contrôle des données géographiques
 npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
 npm run e2e         # parties complètes dans Chrome, sur le site construit
+npm run measure     # poids et vitesse du site construit sur un téléphone lent simulé, comparés au dernier lot
 ```
 
 ## Pièges
@@ -50,6 +51,6 @@ npm run e2e         # parties complètes dans Chrome, sur le site construit
 
 - Code, commits, pull requests et README en anglais ; glossaire, ADR et docs de travail en français. Utilise les termes de `GLOSSARY.md`.
 - Une feature se cadre avant de se coder, avec `/grill-with-docs` : c'est `/grill-me`, plus l'écriture du glossaire (`GLOSSARY.md`) et des décisions (`docs/adr/`). Seul Arno peut lancer ces deux commandes.
-- Le travail se fait par lots autonomes (`docs/adr/0009-lots-autonomes.md`) : l'agent fusionne lui-même un ticket cadré avec Arno, une fois les contrôles verts et les juges `judge-spec` et `judge-code` (`.claude/agents/`) d'accord. Il revient vers Arno à la fin du lot, ou pour une vraie question.
+- Le travail se fait par lots autonomes (`docs/adr/0009-lots-autonomes.md`) : l'agent fusionne lui-même un ticket cadré avec Arno, une fois les contrôles verts et les juges `judge-spec` et `judge-code` (`.claude/agents/`) d'accord. Il revient vers Arno à la fin du lot, après le passage de l'agent `maintenance` (carnet : `docs/ENTRETIEN.md`), ou pour une vraie question.
 - Le travail restant est dans les issues GitHub, rangées par milestone. Une pull request ferme son issue avec `Closes #n`.
 - En fin de session, mets à jour `docs/STATUS.md`.

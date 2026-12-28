@@ -1,0 +1,65 @@
+# Carnet d'entretien
+
+Mémoire de l'agent d'entretien (`adr/0009-lots-autonomes.md`). Il le lit avant de commencer, ne revérifie que ce qui a changé depuis, et rend les lignes à y ajouter. La session principale les écrit ici.
+
+Les chiffres du site sont dans `mesures.json`. `npm run measure` les compare au site construit, en une minute environ ; `npm run measure -- --save` les remplace, à la fin d'un lot. Les temps dépendent de l'ordinateur : un écart se confirme en relançant la commande.
+
+Comment les lire :
+
+- **Affichage principal** : le moment où le plus grand élément visible est en place. Le site redessine la page à son démarrage, vers 3,5 s sur le téléphone simulé : aux crédits, le texte est lisible dès 0,6 s, même si ce chiffre dit 3,6 s.
+- **Bruit** : deux mesures de suite diffèrent de moins de 100 ms. La commande ne signale que les écarts de plus de 300 ms et 10 % (200 ms et 20 % pour le premier affichage).
+- **Tests** : leur durée vient de la dernière CI réussie de `main`, et varie d'environ un quart d'une fois à l'autre.
+
+## Passages
+
+| Date | Commit | Regardé |
+|---|---|---|
+| 2026-12-28 | `56fe0fe` | Tout le projet : dette, lenteurs, contrôles qui manquent |
+| 2026-12-28 | `1d59136` | Ce que le lot 4 a changé, sécurité de la CI, dépendances, versions automatiques, durée de la CI |
+
+## Vérifié et sain
+
+À revérifier seulement si les fichiers cités changent.
+
+| Sujet | Constat | Fichiers |
+|---|---|---|
+| Fluidité en jeu | Processeur ralenti 4 fois : une lettre est traitée en 28 ms au plus, l'affichage suit en 92 ms au plus | `core/games/time-trial`, `map-generic` |
+| Traductions | Mêmes textes dans les 5 langues, tous utilisés | `src/locale` |
+| Droits de la CI | Lecture seule par défaut, écriture pour `version` et `release` seulement ; les forks n'ont pas les secrets | `.github/workflows/ci.yml` |
+| Installation | `npm ci --ignore-scripts` partout, `wrangler` à une version exacte | `ci.yml` |
+| Protection de `main` | 6 contrôles obligatoires, administrateurs inclus | réglages GitHub |
+| Versions automatiques | Des fusions rapprochées ne donnent qu'une version, dont les notes regroupent tout | `adr/0007-versions-automatiques.md` |
+| Durée de la CI | Médiane de 3,5 min par pull request, 4,8 min sur `main` avec la publication | `ci.yml` |
+
+## Trouvé
+
+| Constat | Suite |
+|---|---|
+| Photo trop lourde sur téléphone, en haut d'un lieu | Fait (#121) |
+| Tests des tracés lents | Fait (#122) |
+| Code et textes inutilisés, documents faux | Fait (#123) |
+| Lecteur d'écran, animation de l'accueil | #124 |
+| Rien ne contrôle le site après sa publication, ni WebKit | #125 |
+| Alertes de sécurité de GitHub désactivées ; 32 paquets signalés par `npm audit`, tous des outils, aucun sur le site publié | Proposé à Arno |
+| Seuil de 1 024 px : le menu et les pages comptent 1 024 px comme un petit écran, le jeu non | Proposé à Arno |
+| Action SonarQube désignée par une étiquette et non par un commit ; Node 22 au déploiement, 24 ailleurs | Proposé à Arno |
+
+## Écarté ou en attente
+
+Ne pas reproposer sans fait nouveau.
+
+| Idée | Raison |
+|---|---|
+| Garder les fichiers à empreinte en mémoire entre deux visites | En attente. Une 2e visite ne pèse que 9 Ko ; ne jamais le faire pour les JSON de `geo-data`, sans empreinte |
+| Explorer la carte au clavier après une partie | En attente, effort moyen |
+| Alléger le départ d'une partie (polices, tracé en double, JavaScript) | En attente : environ 0,2 s par mesure |
+| Répartir les parties de la CI sur deux machines | Environ une minute gagnée, personne n'attend devant |
+| Ne plus rejouer les tests sur `main` | Utile : une branche peut être fusionnée sans être à jour |
+| Exempter la documentation de la CI | 9 commits sur 84 : peu de gain, contrôles obligatoires plus compliqués |
+| `semantic-release` 26 | Demande Node 26, le projet est en Node 24 |
+| `angular-eslint` 19 avec Angular 22 | Connu |
+| `UPCOMING_PLACES` vide | Voulu : sert à annoncer un lieu |
+
+## Jamais vérifié
+
+Un vrai téléphone, Safari et Firefox, un vrai lecteur d'écran, et ce que l'enregistrement des traces (`trace` dans `playwright.config.ts`) coûte aux parties les plus longues.
