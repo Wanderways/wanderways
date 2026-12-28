@@ -15,7 +15,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 - `npm ci` et le build des 5 langues, avec Node 24 et Angular 22.
 - Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, confirmation avant de quitter la page.
 - Les données (`packages/geo-data`) : 24 cartes et 427 territoires valides, un JSON par carte et par langue.
-- La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome.
+- La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome, quelques-unes dans WebKit (le moteur de Safari), puis contrôle du site publié.
 
 ## Ce qui est cassé
 
@@ -154,7 +154,7 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Océanie : 14 pays et leurs capitales. La carte est coupée dans l'Atlantique, donc rien n'est séparé au 180e méridien. Chaque archipel a une zone en pointillé et un point par atoll (`gap` et `atolls` dans `continents.mjs`).
 - **2026-12-28** : lot 3 en ligne (version 0.19.0). **Lot 4** : bord de la carte du monde (#120), panneau de jeu à 1 024 px (#118), saut de la page des crédits (#119), photo légère sur téléphone (#121), tests des tracés plus rapides (#122), ménage (#123). Restent, pour un lot suivant : lecteur d'écran (#124), contrôle du site publié (#125), cartes ISO (#98).
   - Carte du monde : l'océan est dessiné jusqu'au bord où la carte est coupée (`globe` dans `continents.mjs`). Arno aime aussi une carte qui continue au-delà du bord, en transparence : piste pour la page Monde sur ordinateur.
-  - Jeu : `isBelowLargeScreen()` pose la même question que `$below-large-screen` dans les styles. Ne pas comparer `innerWidth` à 1024 : avec le zoom du navigateur, cette largeur est arrondie.
+  - Sur tout le site depuis #137 : `isBelowLargeScreen()` pose la même question que `$below-large-screen` dans les styles. Ne pas comparer `innerWidth` à 1024 : avec le zoom du navigateur, cette largeur est arrondie.
   - Page des crédits : elle s'affiche d'un coup, une fois ses listes chargées. Si une liste manque, le reste s'affiche quand même.
 - **2026-12-28** : lot 4 en ligne (version 0.20.1). **Lot 5** : mémoire et mesures de l'agent d'entretien (#132), photo floue en attendant la vraie (#133), affichage pendant le chargement (#134).
   - `npm run measure` attend que le site ait démarré, puis deux secondes de calme : avec un processeur ralenti, il peut rester silencieux avant de démarrer, et une mesure arrêtée trop tôt change d'une fois à l'autre.
@@ -164,3 +164,8 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Nouvelles mesures de référence dans `mesures.json`, faites avec le Chrome d'Arno, installé en Flatpak. `npm run measure` et `npm run e2e` ne le trouvent pas seuls : ils cherchent `/opt/google/chrome/chrome`.
   - **À reprendre** : le choix d'Arno parmi les propositions de `ENTRETIEN.md`.
   - Créés avec Arno, hors du lot : #136 (carte monde et clavier sur téléphone, réflexion peu importante), #137 (seuil de 1 024 px sur tout le site), #138 (correctifs simples de sécurité). Les alertes de sécurité de GitHub et le refus des envois contenant une clé secrète sont actifs.
+- **2026-12-28** : **Lot 6**, en ligne (version 0.23.0) : même seuil de 1 024 px partout (#137, version 0.22.1), correctifs de sécurité des outils (#138), lecteur d'écran et clavier (#124), contrôle du site publié et WebKit (#125), photos des tuiles de l'accueil (#147, demandé par Arno).
+  - Le menu est fait de vrais liens dans un `<nav>`. Fermé, il n'est plus atteignable au clavier. `e2e/accessibility.spec.ts` passe axe sur 6 pages, sur ordinateur et sur téléphone ; seul le contraste des textes des tuiles de l'accueil y est toléré, en attendant le choix d'Arno.
+  - Après chaque publication, `check-published.mjs` compare des pages entières et des fichiers avec le site construit. Il retire la mesure d'audience que Cloudflare ajoute entre deux commentaires : si Cloudflare change ces commentaires, il échouera à tort.
+  - Tuiles de l'accueil : fond sombre, petite photo floue écrite dans la page (`tiny-tile-photos.ts`, une ligne par carte), reflet qui passe après 0,3 s, puis la vraie photo. L'allure du reflet est un choix de l'agent, à regarder par Arno.
+  - **À reprendre** : le choix d'Arno parmi les propositions de `ENTRETIEN.md`, lots 5 et 6.

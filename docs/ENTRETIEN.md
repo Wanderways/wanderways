@@ -18,6 +18,7 @@ Comment les lire :
 | 2026-12-28 | `56fe0fe` | Tout le projet : dette, lenteurs, contrôles qui manquent |
 | 2026-12-28 | `1d59136` | Ce que le lot 4 a changé, sécurité de la CI, dépendances, versions automatiques, durée de la CI |
 | 2026-12-28 | `d008758` | Ce que le lot 5 a changé, polices et images chargées, coût des traces |
+| 2026-12-28 | `dd88631` | Ce que le lot 6 a changé, clavier dans les tiroirs, axe pendant et après une partie, sélection de la semaine, largeur de 320 px |
 
 ## Vérifié et sain
 
@@ -26,7 +27,7 @@ Comment les lire :
 | Sujet | Constat | Fichiers |
 |---|---|---|
 | Fluidité en jeu | Processeur ralenti 4 fois : une lettre est traitée en 28 ms au plus, l'affichage suit en 92 ms au plus | `core/games/time-trial`, `map-generic` |
-| Traductions | Mêmes 96 textes dans les 5 langues, tous utilisés (revérifié au lot 5) | `src/locale` |
+| Traductions | Mêmes 99 textes dans les 5 langues, tous utilisés (revérifié au lot 6) | `src/locale` |
 | Données écrites dans la page (#134) | Pages plus légères : 54 Ko de moins pour l'Asie, 97 Ko pour une partie du monde | `page-data.ts` |
 | Caractères affichés | Pages et données des 5 langues : tout tient dans `latin` et `latin-ext`, sauf la flèche « → » de la page Cartes | `geo-data`, `src/locale` |
 | Droits de la CI | Lecture seule par défaut, écriture pour `version` et `release` seulement ; les forks n'ont pas les secrets | `.github/workflows/ci.yml` |
@@ -34,6 +35,10 @@ Comment les lire :
 | Protection de `main` | 6 contrôles obligatoires, administrateurs inclus | réglages GitHub |
 | Versions automatiques | Des fusions rapprochées ne donnent qu'une version, dont les notes regroupent tout | `adr/0007-versions-automatiques.md` |
 | Durée de la CI | Environ 3 min par pull request, 4 à 5 min sur `main` avec la publication | `ci.yml` |
+| Contrôle du site publié (#125) | Passe en 1 s sur une pull request (13 contrôles) | `check-published.mjs`, `ci.yml` |
+| WebKit dans la CI (#125) | 10 parties, environ 1 min de plus par CI : 35 s d'installation, 24 s de tests | `ci.yml`, `playwright.config.ts` |
+| axe pendant une partie | Rien à signaler : territoire trouvé, déjà trouvé, résultats sur téléphone, question d'abandon, carte après la partie | `core/games/time-trial` |
+| Largeur de 320 px | Aucune page ne défile de côté (accueil, Cartes, Asie, crédits, à propos, une partie) | styles des pages |
 
 ## Trouvé
 
@@ -42,10 +47,10 @@ Comment les lire :
 | Photo trop lourde sur téléphone, en haut d'un lieu | Fait (#121) |
 | Tests des tracés lents | Fait (#122) |
 | Code et textes inutilisés, documents faux | Fait (#123) |
-| Lecteur d'écran, animation de l'accueil | #124 |
-| Rien ne contrôle le site après sa publication, ni WebKit | #125 |
+| Lecteur d'écran, animation de l'accueil | Fait (#124) ; le clavier dans les tiroirs reste, voir plus bas |
+| Rien ne contrôle le site après sa publication, ni WebKit | Fait (#125) |
 | Alertes de sécurité de GitHub désactivées ; 32 paquets signalés par `npm audit`, des outils | Alertes activées le 2026-12-28 ; correctifs simples faits (#138), 30 paquets restent, voir plus bas |
-| Seuil de 1 024 px : le menu et les pages comptent 1 024 px comme un petit écran, le jeu non | #137 |
+| Seuil de 1 024 px : le menu et les pages comptent 1 024 px comme un petit écran, le jeu non | Fait (#137) |
 | Action SonarQube désignée par une étiquette et non par un commit ; Node 22 au déploiement, 24 ailleurs | Proposé à Arno |
 | `npm run measure` comptait les images écrites dans la page (`data:`) comme des requêtes | Corrigé à la fin du lot 5 |
 | Trois polices de symboles préchargées pour rien (33 Ko) : `beasties` compte le retour à la ligne comme un symbole. Environ 0,3 s sur l'affichage principal de l'accueil et de l'Asie, 0,1 s sur Cartes | Proposé à Arno |
@@ -53,6 +58,14 @@ Comment les lire :
 | Les traces doublent la durée des parties du monde, à cause de `snapshots` ; `every-map` passe de 16,3 à 11,0 s sans elles | Proposé à Arno |
 | README : 24 cartes annoncées, 20 proposées | Proposé à Arno |
 | Un tracé qui ne se charge pas laisse un cadre vide, sans message | Proposé à Arno |
+| Photos des tuiles de l'accueil : la couleur de la tuile se voyait avant la photo | Fait (#147) |
+| Chaque lundi, jusqu'à la publication suivante, l'accueil affiche les cartes de la semaine passée, puis les remplace au démarrage du site (0,3 s puis 3,3 s sur téléphone simulé) | Proposé à Arno |
+| Sélection de la semaine : 1 ou 2 lieux différents sur 4 cartes, car les cartes d'un lieu se suivent | Proposé à Arno |
+| Tiroirs sur petit écran : le focus n'y entre pas, Échap ne les ferme pas ; focus perdu après « Voir la carte » ; axe ne teste pas l'écran de fin, dont le tableau a une alerte | Proposé à Arno |
+| Playwright 1.55 n'a pas WebKit pour Ubuntu 26.04 : `games` est fixé à Ubuntu 24.04. La 1.66.1 l'a | Proposé à Arno |
+| Textes blancs des tuiles de l'accueil : 11 tuiles sur 20 sous le contraste de 4,5, la pire à 1,46 (« Pays d'Afrique ») | Choix visuel, question posée à Arno |
+| Photo de tuile qui ne se charge pas : icône d'image cassée, aussi sur la page Cartes | Connu depuis le lot 6 |
+| Tablette de 1 024 px tournée en portrait : le menu s'ouvre sur la page | Connu depuis le lot 6 |
 
 ## Écarté ou en attente
 
@@ -73,4 +86,4 @@ Ne pas reproposer sans fait nouveau.
 
 ## Jamais vérifié
 
-Un vrai téléphone, Safari et Firefox, un vrai lecteur d'écran.
+Un vrai téléphone, le vrai Safari (la CI joue 10 parties dans WebKit, son moteur), Firefox, un vrai lecteur d'écran.
