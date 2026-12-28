@@ -10,7 +10,8 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   height: 100dvh;
 
   @media screen and (max-width: $large-screen) {
-    grid-template-rows: auto minmax(0, 1fr);
+    // The card comes after the map in the page: its height is kept, so that the map does not move.
+    grid-template-rows: minmax(91px, auto) minmax(0, 1fr);
     grid-template-areas: "panel" "map";
     gap: 1rem;
     padding: 1rem;
