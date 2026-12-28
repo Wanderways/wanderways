@@ -149,3 +149,29 @@
     de: "In der Einteilung der UNO gehören Trinidad und Tobago und Curaçao mit der Karibik zu Nordamerika. Französisch-Guayana, das zu Frankreich gehört, und die Falklandinseln, um die sich das Vereinigte Königreich und Argentinien streiten, sind grau: Sie sind keine UN-Mitgliedstaaten."
     es: "En la clasificación de la ONU, Trinidad y Tobago y Curazao están en América del Norte, con el Caribe. La Guayana Francesa, que depende de Francia, y las islas Malvinas, que se disputan el Reino Unido y Argentina, están en gris: no son Estados miembros de la ONU."
     pt: "Na classificação da ONU, Trindade e Tobago e Curaçau ficam na América do Norte, com as Caraíbas. A Guiana Francesa, que depende da França, e as Ilhas Malvinas, disputadas pelo Reino Unido e pela Argentina, estão a cinzento: não são Estados-membros da ONU."
+- id: ASIA
+  kind: continent
+  slug:
+    fr: asie
+    en: asia
+    de: asien
+    es: asia
+    pt: asia
+  name:
+    fr: Asie
+    en: Asia
+    de: Asien
+    es: Asia
+    pt: Ásia
+  description:
+    fr: "Les 48 pays d'Asie et leurs capitales, selon l'ONU."
+    en: "The 48 countries of Asia and their capitals, according to the UN."
+    de: "Die 48 Länder Asiens und ihre Hauptstädte, nach der UNO."
+    es: "Los 48 países de Asia y sus capitales, según la ONU."
+    pt: "Os 48 países da Ásia e as suas capitais, segundo a ONU."
+  note:
+    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : Chypre, la Turquie, la Géorgie, l'Arménie et l'Azerbaïdjan sont en Asie, tandis que la Russie est en Europe et l'Égypte en Afrique. Comme sur les cartes de l'ONU, Taïwan est dessinée avec la Chine. En gris, des zones disputées que l'ONU n'attribue à aucun pays, comme le Cachemire ou l'Arunachal Pradesh."
+    en: "In the UN classification, each country has only one continent: Cyprus, Turkey, Georgia, Armenia and Azerbaijan are in Asia, while Russia is in Europe and Egypt in Africa. As on the UN maps, Taiwan is drawn with China. In grey, disputed areas that the UN attributes to no country, such as Kashmir or Arunachal Pradesh."
+    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Zypern, die Türkei, Georgien, Armenien und Aserbaidschan liegen in Asien, Russland dagegen in Europa und Ägypten in Afrika. Wie auf den Karten der UNO ist Taiwan mit China gezeichnet. Grau sind umstrittene Gebiete, die die UNO keinem Land zuordnet, wie Kaschmir oder Arunachal Pradesh."
+    es: "En la clasificación de la ONU, cada país tiene un solo continente: Chipre, Turquía, Georgia, Armenia y Azerbaiyán están en Asia, mientras que Rusia está en Europa y Egipto en África. Como en los mapas de la ONU, Taiwán se dibuja con China. En gris, zonas en disputa que la ONU no atribuye a ningún país, como Cachemira o Arunachal Pradesh."
+    pt: "Na classificação da ONU, cada país tem um só continente: Chipre, a Turquia, a Geórgia, a Arménia e o Azerbaijão ficam na Ásia, enquanto a Rússia fica na Europa e o Egito em África. Como nos mapas da ONU, Taiwan é desenhada com a China. A cinzento, zonas disputadas que a ONU não atribui a nenhum país, como Caxemira ou Arunachal Pradesh."
