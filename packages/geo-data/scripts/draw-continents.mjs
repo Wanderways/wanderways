@@ -8,8 +8,8 @@ import { join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { parse } from 'yaml';
 import { capitalMarks } from './capital-marks.mjs';
+import { CONTINENTS, MAPSHAPER, WIDTH } from './continents.mjs';
 
-const MAPSHAPER = 'mapshaper@0.6.102';
 /** The npm running this script, by its full path: nothing is looked up in the PATH. */
 const NPM = process.env.npm_execpath;
 if (!NPM) throw new Error('Run this script with npm run outlines:continents');
@@ -18,8 +18,6 @@ const PACKAGE = new URL('../', import.meta.url);
 // from Serbia, the north of Cyprus from Cyprus, nor Somaliland from Somalia. It leaves holes where countries disagree.
 const NATURAL_EARTH = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson';
 
-/** Unless an outline has its own. */
-const WIDTH = 1000;
 /** Territories smaller than this, in units of the map, get a dotted circle to be seen and clicked. */
 const TINY = 9;
 const CIRCLE = 10;
@@ -98,78 +96,6 @@ const DISPUTED = {
   'Swains Island': 'AS',
   'Wake Atoll': 'UM'
 };
-
-const CONTINENTS = [
-  {
-    file: 'europe-un.svg',
-    /** The map whose territories are drawn; every other country is a neighbour. */
-    map: 'europe-countries-un',
-    projection: '+proj=laea +lat_0=52 +lon_0=15',
-    /** Kept before projecting: far larger than the frame, so that only the frame cuts the map. */
-    around: [-100, 5, 140, 90],
-    /** Left, bottom, right and top, in metres from the centre of the projection. */
-    frame: [-2300000, -1950000, 2750000, 2350000],
-    /** Areas drawn as a part of their country, because it is on the same map. */
-    attached: { AX: 'FI', FO: 'DK', GG: 'GB', IM: 'GB', JE: 'GB', SJ: 'NO' }
-  },
-  {
-    file: 'africa-un.svg',
-    map: 'africa-countries-un',
-    projection: '+proj=laea +lat_0=2 +lon_0=17',
-    around: [-70, -70, 105, 75],
-    frame: [-4750000, -4350000, 4750000, 4150000],
-    attached: { IO: 'MU' }
-  },
-  {
-    file: 'south-america-un.svg',
-    map: 'south-america-countries-un',
-    projection: '+proj=laea +lat_0=-20 +lon_0=-60',
-    around: [-130, -80, 10, 40],
-    // From the Galápagos, part of Ecuador, to South Georgia
-    frame: [-3750000, -4200000, 2950000, 3850000],
-    attached: {}
-  },
-  {
-    file: 'north-america-un.svg',
-    map: 'north-america-countries-un',
-    projection: '+proj=laea +lat_0=45 +lon_0=-90',
-    around: [-180, -10, -5, 88],
-    // From the first Aleutian Islands to Barbados; Hawaii is left out
-    frame: [-3950000, -4300000, 3520000, 4330000],
-    // Puerto Rico, the Virgin Islands of the United States and Navassa Island
-    attached: { PR: 'US', VI: 'US', UM: 'US' },
-    /** The Lesser Antilles, enlarged in the Pacific Ocean: `at` is the left and top of the inset, in metres. */
-    inset: { frame: [2850000, -3400000, 3435000, -2480000], scale: 2.5, at: [-3900000, -1950000] },
-    lakes: true
-  },
-  {
-    file: 'asia-un.svg',
-    map: 'asia-countries-un',
-    projection: '+proj=laea +lat_0=25 +lon_0=90',
-    around: [-10, -60, 180, 88],
-    // From Turkey to the Indonesian side of New Guinea; Russia goes on to the north
-    frame: [-5200000, -3950000, 5850000, 3850000],
-    // Taiwan as on the UN map of the world
-    attached: { HK: 'CN', MO: 'CN', TW: 'CN' }
-  },
-  {
-    file: 'world-country-iso.svg',
-    map: 'world-countries-iso3166',
-    width: 2000,
-    // Cut in the Bering Strait, just east of American Samoa
-    projection: '+proj=robin +lon_0=12',
-    around: [-180, -90, 180, 90],
-    frame: [-17150000, -8650000, 17150000, 8400000],
-    attached: {},
-    // One country on this list only
-    disputed: { Kosovo: 'XK' },
-    scattered: true,
-    tiny: 5,
-    lakes: true,
-    // Fewer points than on a continent, for a lighter file
-    detail: 0.6
-  }
-];
 
 async function featuresOf(name) {
   const response = await fetch(`${NATURAL_EARTH}/${name}.geojson`);

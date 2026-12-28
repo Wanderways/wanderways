@@ -11,6 +11,7 @@
     "capitals:locate": "node scripts/locate-capitals.mjs",
     "names:reference": "node scripts/reference-names.mjs",
     "outlines": "node scripts/convert-outlines.cjs",
+    "outlines:compare": "node scripts/compare-with-un.mjs",
     "outlines:continents": "node scripts/draw-continents.mjs && npm run outlines",
     "outlines:draw": "node scripts/draw-outlines.mjs && npm run outlines",
     "typecheck": "tsc --noEmit",
