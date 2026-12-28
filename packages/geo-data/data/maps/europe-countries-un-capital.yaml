@@ -1,0 +1,24 @@
+id: EUROPE_COUNTRIES_UN_CAPITAL
+group: EUROPE
+answer: capital
+outline: europe-un
+slug:
+  fr: capitales-d-europe-onu
+  en: capitals-of-europe-un
+  de: hauptstaedte-europas-un
+  es: capitales-de-europa-onu
+  pt: capitais-da-europa-onu
+name:
+  fr: Capitales d'Europe - ONU
+  en: Capitals of Europe - UN
+  de: Hauptstädte Europas - UN
+  es: Capitales de Europa - ONU
+  pt: Capitais da Europa - ONU
+description:
+  fr: Les capitales des 43 États membres de l'ONU situés en Europe et du Vatican, État observateur
+  en: The capitals of the 43 UN member states in Europe and of Vatican City, an observer state
+  de: Die Hauptstädte der 43 UN-Mitgliedstaaten in Europa und der Vatikanstadt, eines Beobachterstaats
+  es: Las capitales de los 43 Estados miembros de la ONU situados en Europa y de la Ciudad del Vaticano, Estado observador
+  pt: As capitais dos 43 Estados-membros da ONU situados na Europa e do Vaticano, Estado observador
+tags: [EUROPE, CITIES]
+territoriesFrom: EUROPE_COUNTRIES_UN

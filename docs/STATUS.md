@@ -14,7 +14,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 - `npm ci` et le build des 5 langues, avec Node 24 et Angular 22.
 - Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, confirmation avant de quitter la page.
-- Les données (`packages/geo-data`) : 12 cartes et 427 territoires valides, un JSON par carte et par langue.
+- Les données (`packages/geo-data`) : 14 cartes et 427 territoires valides, un JSON par carte et par langue.
 - La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome.
 
 ## Ce qui est cassé
@@ -135,3 +135,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - À relire par Arno : le nom de la flèche « Quitter la partie » et « Pas encore disponible », traduits par l'agent.
 - **2026-12-28** : version 0.6.1 en ligne. La ligne translucide sert aussi après la partie et sur la page d'un lieu, et le message « déjà trouvé » s'affiche au-dessus du champ (#94). Sur la page d'un lieu, la molette et un doigt font défiler la page, Ctrl + molette et deux doigts agissent sur la carte (#86). Messages des gestes traduits par l'agent, à relire.
 - **2026-12-28** : version 0.8.0 en ligne, tests des gestes de la carte (#97). Cartes des continents cadrées avec Arno (ADR 0008). Trouvé en préparant : dans `world.yaml`, l'Équateur est rangé en Amérique du Nord et la Moldavie en Asie, à corriger avec le socle.
+- **2026-12-28** : version 0.8.1 en ligne (continents selon M49, #101). Première carte de continent, l'Europe : pays et capitales selon l'ONU (#79), tracé par `npm run outlines:continents`, page avec l'explication du classement et l'avertissement, aussi dans « En savoir plus ». Textes et noms écrits par l'agent dans les 5 langues, à relire. Pour ajouter un continent : une entrée dans `packages/geo-data/scripts/draw-continents.mjs`, deux cartes, un groupe avec sa `note`, les images et les crédits.

@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 for (const [language, maps, sections] of [
-  ['en', 'maps', { 'World and continents': ['World'], Countries: ['France', 'Japan'] }],
-  ['fr', 'cartes', { 'Monde et continents': ['Monde'], Pays: ['France', 'Japon'] }],
-  ['de', 'karten', { 'Welt und Kontinente': ['Welt'], Länder: ['Frankreich', 'Japan'] }],
-  ['es', 'mapas', { 'Mundo y continentes': ['Mundo'], Países: ['Francia', 'Japón'] }],
-  ['pt', 'mapas', { 'Mundo e continentes': ['Mundo'], Países: ['França', 'Japão'] }]
+  ['en', 'maps', { 'World and continents': ['World', 'Europe'], Countries: ['France', 'Japan'] }],
+  ['fr', 'cartes', { 'Monde et continents': ['Monde', 'Europe'], Pays: ['France', 'Japon'] }],
+  ['de', 'karten', { 'Welt und Kontinente': ['Welt', 'Europa'], Länder: ['Frankreich', 'Japan'] }],
+  ['es', 'mapas', { 'Mundo y continentes': ['Mundo', 'Europa'], Países: ['Francia', 'Japón'] }],
+  ['pt', 'mapas', { 'Mundo e continentes': ['Mundo', 'Europa'], Países: ['França', 'Japão'] }]
 ] as const) {
   test(`the maps page shows each place in its section in ${language}`, async ({ page }) => {
     await page.goto(`/${language}/${maps}`);
@@ -30,6 +30,6 @@ test('on a phone, only the sections scroll sideways', async ({ page }) => {
 test('the continents are announced, without a link', async ({ page }) => {
   await page.goto('/fr/cartes');
   const upcoming = page.getByRole('listitem').filter({ hasText: 'Pas encore disponible' });
-  await expect(upcoming.locator('.name')).toHaveText(['Afrique', 'Amériques', 'Asie', 'Europe', 'Océanie']);
+  await expect(upcoming.locator('.name')).toHaveText(['Afrique', 'Amériques', 'Asie', 'Océanie']);
   await expect(upcoming.getByRole('link')).toHaveCount(0);
 });

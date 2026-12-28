@@ -202,6 +202,13 @@ img {
   background-color: var(--map-land);
 }
 
+/* A country around the map, which is not to be found. */
+.neighbour {
+  fill: #80808014;
+  stroke: #ffffff40;
+  stroke-width: var(--land-stroke);
+}
+
 .land,
 .zone {
   stroke: white;

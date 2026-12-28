@@ -9,6 +9,5 @@ export const UPCOMING_PLACES: readonly UpcomingPlace[] = [
   { id: 'AFRICA', name: $localize`:@@place-africa:Africa` },
   { id: 'AMERICAS', name: $localize`:@@place-americas:Americas` },
   { id: 'ASIA', name: $localize`:@@place-asia:Asia` },
-  { id: 'EUROPE', name: $localize`:@@place-europe:Europe` },
   { id: 'OCEANIA', name: $localize`:@@place-oceania:Oceania` }
 ];

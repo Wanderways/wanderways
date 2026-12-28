@@ -35,6 +35,7 @@ function exportGroups(data: GeoData, catalogue: MapSummary[], language: Language
     slugs: group.slug,
     name: group.name[language],
     description: group.description[language],
+    note: group.note?.[language],
     flag: group.flag,
     maps: catalogue
       .filter((map) => map.group === group.id)
