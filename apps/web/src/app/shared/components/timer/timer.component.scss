@@ -39,7 +39,7 @@ circle {
 }
 
 // On a small screen, only the time, in the colour of the ring.
-@media screen and (max-width: $large-screen) {
+@media screen and (max-width: $below-large-screen) {
   :host {
     width: auto;
     height: auto;

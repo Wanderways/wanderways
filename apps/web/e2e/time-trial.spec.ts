@@ -146,3 +146,23 @@ test('on a phone, a territory already found is told right above the field, not o
   expect(box.y).toBeGreaterThan(score.y + score.height);
   await expect(message).toBeHidden();
 });
+
+for (const width of [1023, 1024, 1025]) {
+  test(`the panel of the game keeps its order on a window ${width} px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 768 });
+    await page.goto('/fr/cartes/pays-du-monde-onu');
+    const small = width < 1024;
+    // The list has its place on a computer, and a button on a small screen.
+    await expect(page.locator('.panel > .results')).toHaveCount(small ? 0 : 1);
+    const boxOf = async (selector: string) => {
+      const { y, height } = (await page.locator(selector).boundingBox())!;
+      return { selector, top: y, bottom: y + height };
+    };
+    // From top to bottom: a card above the map, or a column beside it.
+    const order = small ? ['.score', '.title-tile p', 'app-progress-bar', '.map'] : ['.title-tile p', '.score', 'app-progress-bar', '.panel > .results'];
+    const boxes = await Promise.all(order.map(boxOf));
+    const misplaced = boxes.slice(1).filter(({ top }, i) => top < boxes[i]!.bottom - 1).map(({ selector }) => selector);
+    expect(misplaced).toEqual([]);
+    expect(boxes.at(-1)!.bottom).toBeLessThanOrEqual(768);
+  });
+}

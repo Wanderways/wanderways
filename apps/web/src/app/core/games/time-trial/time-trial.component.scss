@@ -9,7 +9,7 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   height: 100vh;
   height: 100dvh;
 
-  @media screen and (max-width: $large-screen) {
+  @media screen and (max-width: $below-large-screen) {
     // The card comes after the map in the page: its height is kept, so that the map does not move.
     grid-template-rows: minmax(91px, auto) minmax(0, 1fr);
     grid-template-areas: "panel" "map";
@@ -45,7 +45,7 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   }
 
   // A small card above the map, to leave it most of the screen.
-  @media screen and (max-width: $large-screen) {
+  @media screen and (max-width: $below-large-screen) {
     --progress-bar-height: 5px;
     position: relative;
     display: grid;
@@ -63,7 +63,7 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
 // The page is written in advance for a computer: on a phone, these must take no room until the site starts.
 .panel > .results,
 .map-tile > app-leave-button {
-  @media screen and (max-width: $large-screen - 1px) {
+  @media screen and (max-width: $below-large-screen) {
     display: none;
   }
 }
@@ -71,7 +71,7 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
 // The items of these two blocks are laid out together in the card.
 .title-tile,
 .progress-tile {
-  @media screen and (max-width: $large-screen) {
+  @media screen and (max-width: $below-large-screen) {
     display: contents !important;
   }
 }
@@ -101,7 +101,7 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
 
   // Only the name of the map, on two lines if needed: some names only differ by their end.
   // The mode of the game is left to screen readers.
-  @media screen and (max-width: $large-screen) {
+  @media screen and (max-width: $below-large-screen) {
     .title {
       display: contents;
     }
@@ -142,20 +142,20 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   app-progress-bar {
     grid-column: 1 / -1;
 
-    @media screen and (max-width: $large-screen) {
+    @media screen and (max-width: $below-large-screen) {
       grid-area: progress;
     }
   }
 
   app-timer {
-    @media screen and (max-width: $large-screen) {
+    @media screen and (max-width: $below-large-screen) {
       grid-area: timer;
     }
   }
 }
 
 .score {
-  @media screen and (max-width: $large-screen) {
+  @media screen and (max-width: $below-large-screen) {
     grid-area: score;
   }
 
@@ -180,7 +180,7 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
     color: #ffffffbf;
   }
 
-  @media screen and (max-width: $large-screen) {
+  @media screen and (max-width: $below-large-screen) {
     #current-found {
       font-size: 2.25rem;
     }
@@ -243,7 +243,7 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   }
 
   // When the card is about as wide as the map, the buttons of the map stay above it.
-  @media screen and (max-width: $large-screen) {
+  @media screen and (max-width: $below-large-screen) {
     .map {
       --map-controls-bottom: 2.75rem;
     }
