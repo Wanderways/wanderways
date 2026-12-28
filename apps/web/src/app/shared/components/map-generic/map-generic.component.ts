@@ -1,9 +1,11 @@
-import { Component, ElementRef, Input, OnChanges, Output, EventEmitter, ViewChild, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, Input, OnChanges, OnDestroy, Output, EventEmitter, ViewChild, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { ExportedTerritory } from '@wanderways/geo-data';
 import { MapSvg } from '../../interfaces/maps_svg.interface';
 import { MapSvgService } from '../../services/map-svg/map-svg.service';
 import { pan, zoom, resetTransform, Coordinates } from './mapTransformUtils/index';
 import { inBrowser } from '../../utils/window-width';
+
+const HINT_MS = 1200;
 
 @Component({
   selector: 'app-map-generic',
@@ -12,11 +14,16 @@ import { inBrowser } from '../../utils/window-width';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class MapGenericComponent implements OnChanges {
+export class MapGenericComponent implements OnChanges, OnDestroy {
 
   @Input() outline = "";
   @Input() territories: readonly ExportedTerritory[] = [];
   @Input() visibleBorder = true;
+  /**
+   * Whether the map is part of a page that scrolls: the wheel and one finger then belong to the page,
+   * and the map asks for Ctrl + wheel or two fingers. In a game, nothing scrolls and the map takes every gesture.
+   */
+  @Input() pageScrolls = false;
 
   /** In game, territories reveal nothing until they are found, or missed at the end. */
   @Input() inGame = false;
@@ -32,6 +39,13 @@ export class MapGenericComponent implements OnChanges {
   @ViewChild('groupRef') groupRef: ElementRef<SVGGElement> | undefined;
 
   loadedMap: MapSvg | undefined = undefined;
+
+  /** The gesture to explain, for a moment, after one that only scrolls the page. */
+  hint?: 'wheel' | 'touch';
+  /** Kept while the hint fades out. */
+  lastHint: 'wheel' | 'touch' = 'wheel';
+  readonly zoomKey = inBrowser() && /Mac/.test(navigator.platform) ? '⌘' : 'Ctrl';
+  private hintTimeout?: number;
 
   private areas: Record<AreaState, Set<string>> = {
     found: new Set(), missed: new Set(), blinking: new Set(), selected: new Set(), neighbour: new Set()
@@ -70,6 +84,10 @@ export class MapGenericComponent implements OnChanges {
       neighbour: this.areasOf(({ id, parent }) =>
         !this.inGame && !!parent && parent === this.selected?.parent && id !== this.selected.id)
     };
+  }
+
+  ngOnDestroy() {
+    clearTimeout(this.hintTimeout);
   }
 
   is(state: AreaState, areaId: string): boolean {
@@ -134,6 +152,7 @@ export class MapGenericComponent implements OnChanges {
   pointerMove(mouseMove: MouseEvent) {
     // If on mobile device
     if (mouseMove instanceof PointerEvent) {
+      if (this.pageScrolls) this.panWithTwoFingers(mouseMove);
       // Find this event in the cache and update its record with this event
       this.mouseStates.pointerDownEvents[this.mouseStates.pointerDownEvents.findIndex(e => mouseMove.pointerId === e.pointerId)] = mouseMove;
     }
@@ -152,7 +171,7 @@ export class MapGenericComponent implements OnChanges {
           + ((firstPointer.y + firstPointer.movementY) - (secondPointer.y + secondPointer.movementY)) ** 2);
         this.zoom((newDist - originDist) / window.devicePixelRatio * 15, { x: (secondPointer.clientX + firstPointer.clientX) / 2, y: (secondPointer.clientY + firstPointer.clientY) / 2 });
       }
-    } else if (this.mouseStates.pointerDownEvents.length === 1) {
+    } else if (this.mouseStates.pointerDownEvents.length === 1 && !this.belongsToPage(mouseMove)) {
       // if first move on panning, then do not move (else you'll get a X - 0 which makes the map take your thumb as origin)
       if (this.mouseStates.lastX !== 0 && this.mouseStates.lastY !== 0) {
 
@@ -193,6 +212,11 @@ export class MapGenericComponent implements OnChanges {
    * @param event
    */
   wheelEvent(event: WheelEvent) {
+    // Pinching a trackpad also sends a wheel event with Ctrl.
+    if (this.pageScrolls && !event.ctrlKey && !event.metaKey) {
+      this.showHint('wheel');
+      return;
+    }
     event.preventDefault();
     const coordinates = {
       x: event.x,
@@ -200,6 +224,42 @@ export class MapGenericComponent implements OnChanges {
     };
     this.zoom(-event.deltaY, coordinates);
   }
+
+  /** Two fingers move the map: the browser must not scroll the page with them. */
+  keepTwoFingers(event: TouchEvent) {
+    if (this.pageScrolls && event.touches.length > 1 && event.cancelable) event.preventDefault();
+  }
+
+  /** The browser takes the finger to scroll the page. */
+  pointerCancel(event: PointerEvent) {
+    if (this.belongsToPage(event) && this.mouseStates.pointerDownEvents.length === 1) this.showHint('touch');
+    this.panningEnd(event);
+  }
+
+  private belongsToPage(event: MouseEvent): boolean {
+    return this.pageScrolls && event instanceof PointerEvent && event.pointerType === 'touch';
+  }
+
+  /** The map follows the middle of the two fingers: each one moves it by half. */
+  private panWithTwoFingers(event: PointerEvent) {
+    const fingers = this.mouseStates.pointerDownEvents;
+    const before = fingers.find(({ pointerId }) => pointerId === event.pointerId);
+    if (fingers.length === 2 && before) this.pan({ x: (event.clientX - before.clientX) / 2, y: (event.clientY - before.clientY) / 2 });
+  }
+
+  private showHint(hint: 'wheel' | 'touch') {
+    clearTimeout(this.hintTimeout);
+    this.hint = this.lastHint = hint;
+    this.hintTimeout = window.setTimeout(() => this.hint = undefined, HINT_MS);
+  }
+
+  /** A click without a pointer comes from the keyboard: one step. */
+  keyboardZoom(event: MouseEvent, zoomIn: boolean) {
+    if (event.detail > 0) return;
+    const { x, y, width, height } = this.mapRef!.nativeElement.getBoundingClientRect();
+    this.zoom((zoomIn ? 1 : -1) * 300, { x: x + width / 2, y: y + height / 2 });
+  }
+
   /**
    * Scalling in or out
    */

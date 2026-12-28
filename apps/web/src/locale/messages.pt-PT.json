@@ -10,6 +10,8 @@
     "cancel":"Cancelem",
     "open-menu":"Abrir o menu",
     "close":"Fechar",
+    "hint-wheel":"Mantenha {$INTERPOLATION} premido e use a roda para ampliar",
+    "hint-touch":"Use dois dedos para mover o mapa",
     "close-menu":"Fechar o menu",
     "leave-game":"Sair do jogo",
     "open-results":"Mostrar os resultados",

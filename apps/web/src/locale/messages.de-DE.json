@@ -10,6 +10,8 @@
     "cancel":"Kündigen",
     "open-menu":"Menü öffnen",
     "close":"Schließen",
+    "hint-wheel":"{$INTERPOLATION} gedrückt halten und scrollen, um zu zoomen",
+    "hint-touch":"Karte mit zwei Fingern bewegen",
     "close-menu":"Menü schließen",
     "leave-game":"Spiel verlassen",
     "open-results":"Ergebnisse anzeigen",

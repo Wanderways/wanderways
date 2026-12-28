@@ -1,7 +1,8 @@
 @if (loadedMap) {
   <svg #mapRef id="map-container" [class.visible-border]="visibleBorder" [attr.xlmns]="loadedMap.xlmns"
     attr.viewBox="{{ loadedMap.viewBox.x }} {{ loadedMap.viewBox.y }} {{loadedMap.viewBox.width}} {{ loadedMap.viewBox.height }}"
-    [class.panning]="mouseStates.isPanned" (wheel)="wheelEvent($event)" (pointerdown)="panningBegin($event)"
+    [class.panning]="mouseStates.isPanned" [class.page-scrolls]="pageScrolls" (wheel)="wheelEvent($event)" (pointerdown)="panningBegin($event)"
+    (touchstart)="keepTwoFingers($event)" (touchmove)="keepTwoFingers($event)" (pointercancel)="pointerCancel($event)"
     (pointerup)="panningEnd($event)" (pointerleave)="pointerMove($event)" (pointermove)="pointerMove($event)">
     <g #groupRef id="scaled-map-container">
       @for (path of loadedMap.contentPath; track path) {
@@ -24,14 +25,23 @@
       }
     </g>
   </svg>
+  @if (pageScrolls) {
+    <div class="gesture-hint" [class.shown]="hint" aria-hidden="true">
+      @if (lastHint === 'wheel') {
+        <p i18n="@@hint-wheel">Hold {{ zoomKey }} and scroll to zoom the map</p>
+      } @else {
+        <p i18n="@@hint-touch">Use two fingers to move the map</p>
+      }
+    </div>
+  }
   <div id="map-control-container">
     <div class="map-control-box">
-      <button id="zoom-in" class="map-control-button" (pointerdown)="scaleClick(true)" (pointerup)="zoomStop()"
+      <button id="zoom-in" class="map-control-button" (click)="keyboardZoom($event, true)" (pointerdown)="scaleClick(true)" (pointerup)="zoomStop()"
         (pointerleave)="zoomStop()">
         <img id="zoom-in-icon" class="map-control-button-icon" src="/assets/icons/plus.svg" alt="zoom in button">
       </button>
       <hr>
-      <button id="zoom-out" class="map-control-button" (pointerdown)="scaleClick(false)" (pointerup)="zoomStop()"
+      <button id="zoom-out" class="map-control-button" (click)="keyboardZoom($event, false)" (pointerdown)="scaleClick(false)" (pointerup)="zoomStop()"
         (pointerleave)="zoomStop()">
         <img id="zoom-out-icon" class="map-control-button-icon" src="/assets/icons/minus.svg" alt="zoom out button">
       </button>
