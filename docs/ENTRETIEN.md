@@ -6,7 +6,7 @@ Les chiffres du site sont dans `mesures.json`. `npm run measure` les compare au 
 
 Comment les lire :
 
-- **Affichage principal** : le moment où le plus grand élément visible est en place. Le site redessine la page à son démarrage, vers 3,5 s sur le téléphone simulé : aux crédits, le texte est lisible dès 0,6 s, même si ce chiffre dit 3,6 s.
+- **Affichage principal** : le moment où le plus grand élément visible est en place. Le site redessine la page à son démarrage : aux crédits, le premier affichage est à 0,35 s, même si ce chiffre dit 2,7 s. Sur une partie du monde, il dit 3,0 s depuis #134 parce que le score est redessiné un peu plus grand ; il est visible dès 1,3 s.
 - **Premier affichage** : le premier grand élément visible, souvent un titre.
 - **Bruit** : sur un ordinateur au repos, deux mesures de suite diffèrent de moins de 100 ms. S'il travaille, les temps peuvent doubler sans que le site ait changé : la commande prévient et refuse `--save`. Elle charge elle-même l'ordinateur : attendre une minute avant de la relancer. Le poids reste juste à 1 % près ; il peut manquer quelques requêtes.
 - **Tests** : leur durée vient de la dernière CI réussie de `main`. Une même partie peut varier de 12 à 21 s : ne regarder que les écarts signalés, et les confirmer sur plusieurs CI.
@@ -17,6 +17,7 @@ Comment les lire :
 |---|---|---|
 | 2026-12-28 | `56fe0fe` | Tout le projet : dette, lenteurs, contrôles qui manquent |
 | 2026-12-28 | `1d59136` | Ce que le lot 4 a changé, sécurité de la CI, dépendances, versions automatiques, durée de la CI |
+| 2026-12-28 | Fusion de #134 | Ce que le lot 5 a changé, polices et images chargées, coût des traces |
 
 ## Vérifié et sain
 
@@ -25,7 +26,9 @@ Comment les lire :
 | Sujet | Constat | Fichiers |
 |---|---|---|
 | Fluidité en jeu | Processeur ralenti 4 fois : une lettre est traitée en 28 ms au plus, l'affichage suit en 92 ms au plus | `core/games/time-trial`, `map-generic` |
-| Traductions | Mêmes textes dans les 5 langues, tous utilisés | `src/locale` |
+| Traductions | Mêmes 96 textes dans les 5 langues, tous utilisés (revérifié au lot 5) | `src/locale` |
+| Données écrites dans la page (#134) | Pages plus légères : 54 Ko de moins pour l'Asie, 97 Ko pour une partie du monde | `page-data.ts` |
+| Caractères affichés | Pages et données des 5 langues : tout tient dans `latin` et `latin-ext`, sauf la flèche « → » de la page Cartes | `geo-data`, `src/locale` |
 | Droits de la CI | Lecture seule par défaut, écriture pour `version` et `release` seulement ; les forks n'ont pas les secrets | `.github/workflows/ci.yml` |
 | Installation | `npm ci --ignore-scripts` partout, `wrangler` à une version exacte | `ci.yml` |
 | Protection de `main` | 6 contrôles obligatoires, administrateurs inclus | réglages GitHub |
@@ -44,6 +47,12 @@ Comment les lire :
 | Alertes de sécurité de GitHub désactivées ; 32 paquets signalés par `npm audit`, des outils | Alertes activées le 2026-12-28 ; correctifs : #138 |
 | Seuil de 1 024 px : le menu et les pages comptent 1 024 px comme un petit écran, le jeu non | #137 |
 | Action SonarQube désignée par une étiquette et non par un commit ; Node 22 au déploiement, 24 ailleurs | Proposé à Arno |
+| `npm run measure` comptait les images écrites dans la page (`data:`) comme des requêtes | Corrigé à la fin du lot 5 |
+| Trois polices de symboles préchargées pour rien (33 Ko) : `beasties` compte le retour à la ligne comme un symbole. Environ 0,3 s sur l'affichage principal de l'accueil et de l'Asie, 0,1 s sur Cartes | Proposé à Arno |
+| `world.png` : 118 Ko, 72 en WebP sans perte | Proposé à Arno |
+| Les traces doublent la durée des parties du monde, à cause de `snapshots` ; `every-map` passe de 16,3 à 11,0 s sans elles | Proposé à Arno |
+| README : 24 cartes annoncées, 20 proposées | Proposé à Arno |
+| Un tracé qui ne se charge pas laisse un cadre vide, sans message | Proposé à Arno |
 
 ## Écarté ou en attente
 
@@ -53,7 +62,7 @@ Ne pas reproposer sans fait nouveau.
 |---|---|
 | Garder les fichiers à empreinte en mémoire entre deux visites | En attente. Une 2e visite ne pèse que 9 Ko ; ne jamais le faire pour les JSON de `geo-data`, sans empreinte |
 | Explorer la carte au clavier après une partie | En attente, effort moyen |
-| Alléger le départ d'une partie (polices, tracé en double, JavaScript) | En attente : environ 0,2 s par mesure |
+| Alléger le départ d'une partie (tracé en double, JavaScript) | En attente : environ 0,2 s par mesure. Les polices ont leur propre proposition |
 | Répartir les parties de la CI sur deux machines | Environ une minute gagnée, personne n'attend devant |
 | Ne plus rejouer les tests sur `main` | Utile : une branche peut être fusionnée sans être à jour |
 | Exempter la documentation de la CI | 9 commits sur 84 : peu de gain, contrôles obligatoires plus compliqués |
@@ -63,4 +72,4 @@ Ne pas reproposer sans fait nouveau.
 
 ## Jamais vérifié
 
-Un vrai téléphone, Safari et Firefox, un vrai lecteur d'écran, et ce que l'enregistrement des traces (`trace` dans `playwright.config.ts`) coûte aux parties les plus longues.
+Un vrai téléphone, Safari et Firefox, un vrai lecteur d'écran.
