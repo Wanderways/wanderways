@@ -156,3 +156,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Carte du monde : l'océan est dessiné jusqu'au bord où la carte est coupée (`globe` dans `continents.mjs`). Arno aime aussi une carte qui continue au-delà du bord, en transparence : piste pour la page Monde sur ordinateur.
   - Jeu : `isBelowLargeScreen()` pose la même question que `$below-large-screen` dans les styles. Ne pas comparer `innerWidth` à 1024 : avec le zoom du navigateur, cette largeur est arrondie.
   - Page des crédits : elle s'affiche d'un coup, une fois ses listes chargées. Si une liste manque, le reste s'affiche quand même.
+- 2026-12-28 : **Lot 5**, en cours : mémoire et mesures de l'agent d'entretien (#132), photo floue en attendant la vraie (#133), affichage pendant le chargement (#134).
+  - `npm run measure` attend deux secondes de calme avant de relever ses chiffres : avec un processeur ralenti, le site peut rester silencieux avant de démarrer, et une mesure arrêtée trop tôt change d'une fois à l'autre.

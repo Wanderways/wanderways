@@ -1,0 +1,49 @@
+{
+  "commit": "69f9f6d",
+  "date": "2026-12-28",
+  "pages": {
+    "/fr/": {
+      "weight": 547,
+      "requests": 31,
+      "first": 556,
+      "display": 3048,
+      "shift": 0.005
+    },
+    "/fr/cartes": {
+      "weight": 838,
+      "requests": 31,
+      "first": 524,
+      "display": 5416,
+      "shift": 0
+    },
+    "/fr/cartes/asie": {
+      "weight": 615,
+      "requests": 27,
+      "first": 464,
+      "display": 3788,
+      "shift": 0.006
+    },
+    "/fr/cartes/pays-du-monde-onu": {
+      "weight": 610,
+      "requests": 27,
+      "first": 1428,
+      "display": 1428,
+      "shift": 0
+    },
+    "/fr/credits": {
+      "weight": 433,
+      "requests": 24,
+      "first": 608,
+      "display": 3600,
+      "shift": 0
+    }
+  },
+  "tests": {
+    "e2e/every-map.spec.ts:11:7 › capitales-du-monde-iso-3166 can be won": 33.1,
+    "e2e/every-map.spec.ts:11:7 › pays-du-monde-iso-3166 can be won": 28.8,
+    "e2e/every-map.spec.ts:11:7 › capitales-du-monde-onu can be won": 25.2,
+    "e2e/every-map.spec.ts:11:7 › pays-du-monde-onu can be won": 18.8,
+    "e2e/time-trial.spec.ts:13:5 › from the home page to victory": 15.5,
+    "e2e/every-map.spec.ts:11:7 › chefs-lieux-departements-francais can be won": 11.4
+  }
+}
