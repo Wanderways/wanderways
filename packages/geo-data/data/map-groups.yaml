@@ -96,3 +96,29 @@
     de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Russland liegt in Europa, Zypern, die Türkei, Georgien, Armenien und Aserbaidschan dagegen in Asien. Zur Vereinfachung sind einige Inseln mit besonderem Status, wie Man oder die Färöer, mit dem Land gezeichnet, von dem sie abhängen."
     es: "En la clasificación de la ONU, cada país tiene un solo continente: Rusia está en Europa, mientras que Chipre, Turquía, Georgia, Armenia y Azerbaiyán están en Asia. Para simplificar, algunas islas con un estatuto particular, como Man o las Feroe, se dibujan con el país del que dependen."
     pt: "Na classificação da ONU, cada país tem um só continente: a Rússia fica na Europa, enquanto Chipre, a Turquia, a Geórgia, a Arménia e o Azerbaijão ficam na Ásia. Para simplificar, algumas ilhas com um estatuto particular, como Man ou as Féroe, são desenhadas com o país de que dependem."
+- id: AFRICA
+  kind: continent
+  slug:
+    fr: afrique
+    en: africa
+    de: afrika
+    es: africa
+    pt: africa
+  name:
+    fr: Afrique
+    en: Africa
+    de: Afrika
+    es: África
+    pt: África
+  description:
+    fr: "Les 54 pays d'Afrique et leurs capitales, selon l'ONU."
+    en: "The 54 countries of Africa and their capitals, according to the UN."
+    de: "Die 54 Länder Afrikas und ihre Hauptstädte, nach der UNO."
+    es: "Los 54 países de África y sus capitales, según la ONU."
+    pt: "Os 54 países de África e as suas capitais, segundo a ONU."
+  note:
+    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : l'Égypte est en Afrique, même si le Sinaï est en Asie. En gris, les territoires qui dépendent d'un pays d'un autre continent, comme La Réunion, le Sahara occidental, que l'ONU n'attribue à aucun pays, et quelques zones frontalières disputées, comme Abyei ou le triangle de Halaib."
+    en: "In the UN classification, each country has only one continent: Egypt is in Africa, even though Sinai is in Asia. In grey, the territories that depend on a country of another continent, such as Réunion, Western Sahara, which the UN attributes to no country, and a few disputed border areas, such as Abyei or the Halaib Triangle."
+    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Ägypten liegt in Afrika, obwohl der Sinai in Asien liegt. Grau sind Gebiete, die von einem Land eines anderen Kontinents abhängen, wie Réunion, die Westsahara, die die UNO keinem Land zuordnet, und einige umstrittene Grenzgebiete, wie Abyei oder das Halaib-Dreieck."
+    es: "En la clasificación de la ONU, cada país tiene un solo continente: Egipto está en África, aunque el Sinaí está en Asia. En gris, los territorios que dependen de un país de otro continente, como Reunión, el Sáhara Occidental, que la ONU no atribuye a ningún país, y algunas zonas fronterizas en disputa, como Abyei o el triángulo de Halaib."
+    pt: "Na classificação da ONU, cada país tem um só continente: o Egito fica em África, embora o Sinai fique na Ásia. A cinzento, os territórios que dependem de um país de outro continente, como a Reunião, o Sara Ocidental, que a ONU não atribui a nenhum país, e algumas zonas fronteiriças disputadas, como Abyei ou o triângulo de Halaib."

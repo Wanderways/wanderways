@@ -5,42 +5,49 @@ import { join } from 'node:path';
 
 const DATA = join(__dirname, '../dist/wanderways/assets/geo-data/fr/maps');
 
-test('the page of Europe explains its list, and every country can be selected', async ({ page }) => {
-  await page.goto('/fr/cartes');
-  await page.getByRole('link', { name: 'Europe' }).click();
-  await expect(page).toHaveURL('/fr/cartes/europe');
-  await expect(page.getByText('la Russie est en Europe')).toBeVisible();
-  await expect(page.getByText("n'expriment aucune opinion de Wanderways")).toBeVisible();
+const CONTINENTS = [
+  { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', tiny: 'VA', tinyName: 'Vatican', neighbours: 19, absent: ['TR', 'CY'] },
+  { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", tiny: 'SC', tinyName: 'Seychelles', neighbours: 37, absent: ['EH', 'ES'] }
+];
 
-  const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, 'pays-d-europe-onu.json'), 'utf8'));
-  expect(territories).toHaveLength(44);
-  const map = page.locator('#map-container');
-  // The map is placed once it is displayed.
-  await expect(map.locator('#scaled-map-container')).toHaveAttribute('transform', /./);
-  // Looks for a point of the country that nothing covers, as a player would.
-  const hidden = await map.evaluate((svg, ids) => {
-    svg.scrollIntoView({ block: 'center' });
-    return ids.filter(id => {
-      const area = svg.querySelector(`#${id}`)!;
-      const { left, top, width, height } = area.getBoundingClientRect();
-      const steps = Array.from({ length: 40 }, (_, i) => (i + 0.5) / 40);
-      return !steps.some(x => steps.some(y => {
-        const target = document.elementFromPoint(left + x * width, top + y * height);
-        return !!target && area.contains(target);
-      }));
-    });
-  }, territories.map(({ id }) => id));
-  expect(hidden).toEqual([]);
+for (const { name, path, slug, count, note, tiny, tinyName, neighbours, absent } of CONTINENTS) {
+  test(`the page of the continent "${name}" explains its list, and every country can be selected`, async ({ page }) => {
+    await page.goto('/fr/cartes');
+    await page.getByRole('link', { name, exact: true }).click();
+    await expect(page).toHaveURL(`/fr/cartes/${path}`);
+    await expect(page.getByText(note)).toBeVisible();
+    await expect(page.getByText("n'expriment aucune opinion de Wanderways")).toBeVisible();
 
-  await page.locator('#VA .zone').click();
-  await expect(page.locator('app-territory-line')).toContainText('Vatican');
-});
+    const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, `${slug}.json`), 'utf8'));
+    expect(territories).toHaveLength(count);
+    const map = page.locator('#map-container');
+    // The map is placed once it is displayed.
+    await expect(map.locator('#scaled-map-container')).toHaveAttribute('transform', /./);
+    // Looks for a point of the country that nothing covers, as a player would.
+    const hidden = await map.evaluate((svg, ids) => {
+      svg.scrollIntoView({ block: 'center' });
+      return ids.filter(id => {
+        const area = svg.querySelector(`#${id}`)!;
+        const { left, top, width, height } = area.getBoundingClientRect();
+        const steps = Array.from({ length: 40 }, (_, i) => (i + 0.5) / 40);
+        return !steps.some(x => steps.some(y => {
+          const target = document.elementFromPoint(left + x * width, top + y * height);
+          return !!target && area.contains(target);
+        }));
+      });
+    }, territories.map(({ id }) => id));
+    expect(hidden).toEqual([]);
 
-test('the neighbours of Europe cannot be selected', async ({ page }) => {
-  await page.goto('/fr/cartes/europe');
-  await expect(page.locator('#map-container .neighbour')).toHaveCount(19);
-  await expect(page.locator('#map-container #TR, #map-container #CY')).toHaveCount(0);
-});
+    await page.locator(`#${tiny} .zone`).click();
+    await expect(page.locator('app-territory-line')).toContainText(tinyName);
+  });
+
+  test(`the neighbours of the continent "${name}" cannot be selected`, async ({ page }) => {
+    await page.goto(`/fr/cartes/${path}`);
+    await expect(page.locator('#map-container .neighbour')).toHaveCount(neighbours);
+    await expect(page.locator(absent.map(id => `#map-container #${id}`).join())).toHaveCount(0);
+  });
+}
 
 const WORLD_MAPS = [['Pays du monde - ISO-3166', 'pays-du-monde-iso-3166'], ['Pays du monde - ONU', 'pays-du-monde-onu']] as const;
 
@@ -103,11 +110,14 @@ test('the capitals are marked on their maps, from the start of a game, at the sa
   await expect(page.locator('#map-container .capital')).toHaveCount(0);
 
   await page.goto('/fr/cartes/capitales-d-europe-onu');
-  // 44 countries, of which 6 are tiny and already have a circle.
+  // 44 countries, of which 6 are tiny and already have a circle. The Netherlands have two marks.
   const marks = page.locator('#map-container .capital');
-  await expect(marks).toHaveCount(38);
+  await expect(marks).toHaveCount(39);
   await expect(marks.first()).toHaveCSS('vector-effect', 'non-scaling-stroke');
 
+  // 54 countries, of which 5 are archipelagos with a circle, and 5 have two marks.
+  await page.goto('/fr/cartes/capitales-d-afrique-onu');
+  await expect(marks).toHaveCount(54);
   await page.goto('/fr/cartes/chefs-lieux-departements-francais');
   await expect(marks).toHaveCount(101);
   await page.goto('/fr/cartes/capitales-prefectures-japon');
@@ -122,5 +132,5 @@ test('the capitals are marked on their maps, from the start of a game, at the sa
   await expect(page.locator('#map-container #FR')).toBeVisible();
   await expect(marks).toHaveCount(0);
   await page.getByRole('button', { name: "Capitales d'Europe - ONU" }).click();
-  await expect(marks).toHaveCount(38);
+  await expect(marks).toHaveCount(39);
 });

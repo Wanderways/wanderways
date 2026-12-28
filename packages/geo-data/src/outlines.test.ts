@@ -11,8 +11,8 @@ interface Outline {
 
 const data = loadGeoData();
 const atlas = new Atlas(data);
-/** A capital by the sea can fall just outside its coast, which is simplified. */
-const TOLERANCE = 1;
+/** A capital by the sea can fall just outside its simplified coast, which loses the peninsulas of Dakar and Conakry: less than the radius of a mark. */
+const TOLERANCE = 2;
 
 const ringsOf = (path: string): Point[][] =>
   path.split('M').slice(1).map((ring) => ring.replace('Z', '').split('L').map((point) => point.split(',').map(Number) as Point));

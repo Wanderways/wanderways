@@ -1,0 +1,24 @@
+id: AFRICA_COUNTRIES_UN_CAPITAL
+group: AFRICA
+answer: capital
+outline: africa-un
+slug:
+  fr: capitales-d-afrique-onu
+  en: capitals-of-africa-un
+  de: hauptstaedte-afrikas-un
+  es: capitales-de-africa-onu
+  pt: capitais-de-africa-onu
+name:
+  fr: Capitales d'Afrique - ONU
+  en: Capitals of Africa - UN
+  de: Hauptstädte Afrikas - UN
+  es: Capitales de África - ONU
+  pt: Capitais de África - ONU
+description:
+  fr: Les capitales des 54 États membres de l'ONU situés en Afrique
+  en: The capitals of the 54 UN member states in Africa
+  de: Die Hauptstädte der 54 UN-Mitgliedstaaten in Afrika
+  es: Las capitales de los 54 Estados miembros de la ONU situados en África
+  pt: As capitais dos 54 Estados-membros da ONU situados em África
+tags: [AFRICA, CITIES]
+territoriesFrom: AFRICA_COUNTRIES_UN
