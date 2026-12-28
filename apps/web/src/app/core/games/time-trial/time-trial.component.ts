@@ -34,6 +34,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.field?.focus();
   }
 
+  @ViewChild('playAgainButton') private playAgainButton?: ElementRef<HTMLButtonElement>;
+
   map?: ExportedMap;
   private group?: ExportedMapGroup;
   selected?: ExportedTerritory;
@@ -142,7 +144,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   onGiveUp() {
     this.confirmGiveUp().subscribe(confirmed => {
       if (confirmed) this.timeTrial.giveUp();
-      else this.field?.focus();
+      // On a phone, the question goes back to the drawer it came from.
+      else if (!this.displaySideMenu) this.field?.focus();
     });
   }
 
@@ -184,7 +187,9 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
       backdropClass: 'end-screen-backdrop'
     }).afterClosed().subscribe(choice => {
       if (choice === 'play-again') this.playAgain();
-      if (choice === 'back-to-maps') this.backToMaps();
+      else if (choice === 'back-to-maps') this.backToMaps();
+      // The field that had the focus is gone.
+      else this.playAgainButton?.nativeElement.focus();
     });
   }
 

@@ -36,6 +36,23 @@ test('on a phone, the open menu can be used with a screen reader', async ({ page
   expect(await problemsOf(page)).toEqual([]);
 });
 
+for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], ['a phone', { width: 390, height: 844 }]] as const) {
+  test(`on ${device}, giving up a game can be done with a screen reader`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/fr/cartes/departements-francais');
+    await page.getByRole('textbox').pressSequentially('ain');
+    if (device === 'a phone') await page.getByRole('button', { name: 'Afficher les résultats' }).click();
+    await page.locator('#give-up').click();
+    const dialog = page.getByRole('dialog');
+    for (const step of ['Êtes-vous sûr', 'Vous avez abandonné']) {
+      await expect(dialog).toContainText(step);
+      await expect(dialog.locator('..')).toHaveCSS('opacity', '1');
+      expect(await problemsOf(page), step).toEqual([]);
+      if (step === 'Êtes-vous sûr') await dialog.getByRole('button', { name: 'Abandonner' }).click();
+    }
+  });
+}
+
 test('on a computer, the menu is a list of links that says which page is open', async ({ page }) => {
   await page.goto('/fr/');
   const menu = page.getByRole('navigation');

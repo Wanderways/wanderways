@@ -19,7 +19,7 @@
         }
       </div>
       @if (isOver) {
-        <button type="button" id="play-again-from-map" class="button-primary" (click)="playAgain()"
+        <button #playAgainButton type="button" id="play-again-from-map" class="button-primary" (click)="playAgain()"
           i18n="@@play-again">Play again</button>
       } @else {
         <input #field type="text" autocomplete="off" autocapitalize="off" spellcheck="false"

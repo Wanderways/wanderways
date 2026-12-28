@@ -47,6 +47,8 @@
     width: var(--sidenav-width);
     flex: 0 0 auto;
     max-height: 100vh;
+    // Takes the focus when the drawer opens, without being a control.
+    outline: none;
   }
 
   &.sticky {
@@ -132,6 +134,8 @@
 
     #side-menu-container.slide-sidemenu-show {
       visibility: visible;
+      // Visible at once, to take the focus.
+      transition: transform 250ms ease-out;
       transform: none;
     }
   }
@@ -153,7 +157,8 @@
   @media (prefers-reduced-motion: reduce) {
 
     #side-menu-backdrop,
-    &.fixed #side-menu-container {
+    &.fixed #side-menu-container,
+    &.fixed #side-menu-container.slide-sidemenu-show {
       transition: none;
     }
   }
