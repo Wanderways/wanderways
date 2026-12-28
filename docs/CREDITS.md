@@ -13,6 +13,7 @@ Recherche du 2026-12-23 pour la page de crédits ([#16](https://github.com/Wande
 | Tracé des départements | IGN, Admin Express COG 2018, via [france-geojson](https://github.com/gregoiredavid/france-geojson) | Licence Ouverte : source à citer |
 | Tracés du monde, de l'Europe, de l'Afrique, de l'Amérique du Sud, de l'Asie et de l'Amérique du Nord | [Natural Earth](https://www.naturalearthdata.com/), avec les zones disputées selon l'ONU (`docs/adr/0008-cartes-des-continents.md`) | Domaine public |
 | Position des capitales | [Wikidata](https://www.wikidata.org/) | CC0 |
+| Noms des pays, pour comparaison dans les tests | [Unicode CLDR](https://cldr.unicode.org/) | [Unicode License v3](https://www.unicode.org/license.txt) |
 | Tracé des préfectures | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
 | Drapeaux des départements et préfectures | Wikimedia Commons, liste dans `apps/web/src/assets/flags/credits.json` | Domaine public, CC0 ou CC BY-SA : auteurs à citer |
 | Drapeaux des pays et de l'ONU | [flag-icons](https://github.com/lipis/flag-icons) | MIT |

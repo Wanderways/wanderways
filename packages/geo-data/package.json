@@ -9,6 +9,7 @@
     "build": "tsx src/cli.ts build",
     "validate": "tsx src/cli.ts validate",
     "capitals:locate": "node scripts/locate-capitals.mjs",
+    "names:reference": "node scripts/reference-names.mjs",
     "outlines": "node scripts/convert-outlines.cjs",
     "outlines:continents": "node scripts/draw-continents.mjs && npm run outlines",
     "outlines:draw": "node scripts/draw-outlines.mjs && npm run outlines",
