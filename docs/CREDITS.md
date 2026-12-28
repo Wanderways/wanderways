@@ -10,9 +10,8 @@ Recherche du 2026-12-23 pour la page de crédits ([#16](https://github.com/Wande
 | Vignette des départements | Antony Bec, Bruno Abatti, Dan Wilding, Ilnur Kalimullin, Unsplash | Licence Unsplash |
 | Vignette des préfectures du Japon | David Edelstein, Unsplash | Licence Unsplash |
 | Vignette des pays ISO | Aniket Deole, J Balla Photography, Niko Photos, Or Hakim, Unsplash | Licence Unsplash |
-| Tracé du monde | [SimpleMaps](https://simplemaps.com/resources/svg-world) : le début du tracé est identique pour 83 des 160 identifiants communs | [Usage libre](https://simplemaps.com/resources/svg-license), à confirmer sur la page de la licence |
 | Tracé des départements | IGN, Admin Express COG 2018, via [france-geojson](https://github.com/gregoiredavid/france-geojson) | Licence Ouverte : source à citer |
-| Tracés de l'Europe, de l'Afrique et de l'Amérique du Sud | [Natural Earth](https://www.naturalearthdata.com/), avec les zones disputées selon l'ONU (`docs/adr/0008-cartes-des-continents.md`) | Domaine public |
+| Tracés du monde, de l'Europe, de l'Afrique et de l'Amérique du Sud | [Natural Earth](https://www.naturalearthdata.com/), avec les zones disputées selon l'ONU (`docs/adr/0008-cartes-des-continents.md`) | Domaine public |
 | Position des capitales | [Wikidata](https://www.wikidata.org/) | CC0 |
 | Tracé des préfectures | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
 | Drapeaux des départements et préfectures | Wikimedia Commons, liste dans `apps/web/src/assets/flags/credits.json` | Domaine public, CC0 ou CC BY-SA : auteurs à citer |
@@ -29,6 +28,8 @@ Les noms des photos viennent des fichiers sources (`apps/web/src/assets/thumbnai
 - Les vignettes des capitales sont des montages de photos de Wikimedia Commons, partagés en CC BY-SA 4.0. Les photos d'origine sont dans `apps/web/src/assets/thumbnails/source`.
 - Les polices sont servies par le site lui-même (Roboto par le paquet `@fontsource/roboto`), pour ne pas donner l'adresse IP des visiteurs à Google.
 - Les icônes du site (`apps/web/src/assets/icons`) sont dessinées par Arno.
-- Les pages d'Unsplash et de SimpleMaps refusent les robots : leurs liens et la licence de SimpleMaps sont à vérifier à la main.
+- Les pages d'Unsplash refusent les robots : leurs liens sont à vérifier à la main.
 
 Les anciens tracés de la France et du Japon, d'origine inconnue, ont été redessinés avec `npm run outlines:draw -w @wanderways/geo-data` (accord d'Arno, 2026-12-23).
+
+Le tracé du monde de 2023, venu de SimpleMaps, a été remplacé par le nôtre le 2026-12-28.
