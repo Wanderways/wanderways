@@ -12,7 +12,8 @@ export function weeklySelection<T>(maps: readonly T[], size: number, now: number
   const startOf = (part: number) => Math.floor(part * maps.length / parts);
   return Array.from({ length: parts }, (_, part) => {
     const candidates = maps.slice(startOf(part), startOf(part + 1));
-    // Every other map, then the ones in between: two weeks in a row do not show the countries, then the capitals of the same places.
+    // Every other map, then the ones in between: two weeks in a row do not show the countries,
+    // then the capitals of the same places. A place with more than two maps, such as the world, can still come back at once.
     const inOrder = [0, 1].flatMap(first => candidates.filter((_map, index) => index % 2 === first));
     return inOrder[week % inOrder.length];
   });
