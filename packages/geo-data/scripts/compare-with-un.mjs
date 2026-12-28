@@ -78,7 +78,9 @@ function project(folder, input, { file, projection, around, frame, width = WIDTH
     '-clip', `bbox=${frame}`, '-o', output, 'format=geojson', 'gj2008'], { stdio: ['ignore', 'ignore', 'inherit'] });
   const [left, , right, top] = frame;
   const scale = width / (right - left);
-  return JSON.parse(readFileSync(output, 'utf8')).features.filter(({ geometry }) => geometry).map(({ properties, geometry }) => ({
+  // Without any area in the frame, such as the waters around Oceania, there are no features.
+  const { features = [] } = JSON.parse(readFileSync(output, 'utf8'));
+  return features.filter(({ geometry }) => geometry).map(({ properties, geometry }) => ({
     id: properties.iso3cd.trim(),
     rings: (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates).flat()
       .map((ring) => ring.map(([x, y]) => [(x - left) * scale, (top - y) * scale]))
@@ -154,6 +156,7 @@ function compare(continent, un, waters, folder) {
 
   const all = Object.values(areas);
   const land = all.reduce((sum, { points }) => sum + points, 0);
+  if (!land) throw new Error(`Nothing to compare: ${file}`);
   const agreed = land - all.reduce((sum, { wrong: count }) => sum + count, 0);
   console.log(`${file}: ${(100 * agreed / land).toFixed(2)} % of ${land} points agree`);
   const compared = new Set(Object.keys(areas).map(expected));
