@@ -125,7 +125,8 @@ async function measureTests() {
   try {
     const gh = async (...args) => (await promisify(execFile)('gh', args, { maxBuffer: 1e9 })).stdout;
     const [{ databaseId }] = JSON.parse(await gh('run', 'list', '--branch', 'main', '--workflow', 'ci.yml', '--status', 'success', '--limit', '1', '--json', 'databaseId'));
-    const log = stripVTControlCharacters(await gh('run', 'view', `${databaseId}`, '--log'));
+    // Recent versions of gh write the escape character of the colors as `^[`.
+    const log = stripVTControlCharacters((await gh('run', 'view', `${databaseId}`, '--log')).replaceAll('^[', '\u001B'));
     const tests = [...log.matchAll(/✓\s+(?:\d+ )?(?:wanderways \(chromium\)\s+)?(\S+\.(?:spec|test)\.ts.*?) \(?([\d.]+)(ms|s|m)\)?\s*$/gm)].map(([, name, duration, unit]) => ({
       isFile: / \(\d+ tests?.*\)$/.test(name),
       // Without the line, which moves, nor the number of tests
