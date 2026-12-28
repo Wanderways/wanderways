@@ -52,3 +52,16 @@ test('the header lies over the photo of a group again after a game', async ({ pa
   await page.goBack();
   await expect(header).toHaveCSS('position', 'fixed');
 });
+
+test('the fonts of symbols are only loaded for the arrow of the maps page', async ({ page }) => {
+  const symbols: string[] = [];
+  page.on('request', request => {
+    if (request.url().includes('symbols')) symbols.push(request.url());
+  });
+  for (const address of ['/fr/', '/fr/cartes/asie']) {
+    await page.goto(address, { waitUntil: 'networkidle' });
+    expect(symbols, address).toEqual([]);
+  }
+  await page.goto('/fr/cartes');
+  await expect.poll(() => symbols.length).toBe(1);
+});
