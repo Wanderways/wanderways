@@ -5,6 +5,10 @@ import { join } from 'node:path';
 import { URL } from 'node:url';
 import { parse } from 'yaml';
 
+/** The npm running the script, by its full path: nothing is looked up in the PATH. */
+const NPM = process.env.npm_execpath;
+if (!NPM) throw new Error('Run this script with npm run');
+
 const POSITIONS = parse(readFileSync(new URL('../data/capital-positions.yaml', import.meta.url), 'utf8'));
 
 /** The marks of the capitals of these territories, projected then placed on the map, ready for the outline. */
@@ -16,8 +20,7 @@ export function capitalMarks(ids, mapshaper, projection, place) {
   const features = located.flatMap(id => POSITIONS[id].map(coordinates =>
     ({ type: 'Feature', properties: { id }, geometry: { type: 'Point', coordinates } })));
   writeFileSync(input, JSON.stringify({ type: 'FeatureCollection', features }));
-  // The npm running the script, by its full path: nothing is looked up in the PATH.
-  execFileSync(process.execPath, [process.env.npm_execpath, 'exec', '--yes', '--', mapshaper, input, '-proj', projection,
+  execFileSync(process.execPath, [NPM, 'exec', '--yes', '--', mapshaper, input, '-proj', projection,
     '-o', output, 'format=geojson'], { stdio: ['ignore', 'ignore', 'inherit'] });
   const projected = JSON.parse(readFileSync(output, 'utf8')).features;
   rmSync(folder, { recursive: true });

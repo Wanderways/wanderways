@@ -112,4 +112,15 @@ test('the capitals are marked on their maps, from the start of a game, at the sa
   await expect(marks).toHaveCount(101);
   await page.goto('/fr/cartes/capitales-prefectures-japon');
   await expect(marks).toHaveCount(47);
+
+  // Drawn with the departments, whose chief towns are not the answers.
+  await page.goto('/fr/cartes/capitales-regions-francaises');
+  await expect(page.locator('#map-container [id="FR-23"]')).toBeVisible();
+  await expect(marks).toHaveCount(0);
+
+  await page.goto('/fr/cartes/europe');
+  await expect(page.locator('#map-container #FR')).toBeVisible();
+  await expect(marks).toHaveCount(0);
+  await page.getByRole('button', { name: "Capitales d'Europe - ONU" }).click();
+  await expect(marks).toHaveCount(38);
 });
