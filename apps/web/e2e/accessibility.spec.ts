@@ -1,10 +1,22 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, Page, test } from '@playwright/test';
 
 const PAGES = ['/fr/', '/fr/cartes', '/fr/cartes/asie', '/fr/cartes/departements-francais', '/fr/credits', '/fr/a-propos'];
 
-/** The white texts of the bright tiles of the home page: their colors are a choice of design, to discuss. */
-const isKnown = (problem: string) => /^color-contrast .*(article|a\[href)/.test(problem);
+/** What axe finds on the page as it is displayed. */
+async function problemsOf(page: Page): Promise<string[]> {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  const problems: string[] = [];
+  for (const { id, impact, nodes } of violations) {
+    for (const { target } of nodes) {
+      const selector = target.join(' ');
+      // The white texts of the bright tiles of the home page: their colors are a choice of design, to discuss.
+      if (id === 'color-contrast' && await page.locator('.map-cards').locator(selector).count() > 0) continue;
+      problems.push(`${id} (${impact}): ${selector}`);
+    }
+  }
+  return problems;
+}
 
 for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], ['a phone', { width: 390, height: 844 }]] as const) {
   for (const address of PAGES) {
@@ -12,12 +24,18 @@ for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], 
       await page.setViewportSize(viewport);
       await page.goto(address);
       await page.waitForLoadState('networkidle');
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      const problems = violations.flatMap(({ id, impact, nodes }) => nodes.map(({ target }) => `${id} (${impact}): ${target.join(' ')}`));
-      expect(problems.filter(problem => !isKnown(problem))).toEqual([]);
+      expect(await problemsOf(page)).toEqual([]);
     });
   }
 }
+
+test('on a phone, the open menu can be used with a screen reader', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/fr/cartes');
+  await page.getByRole('button', { name: 'Ouvrir le menu' }).click();
+  await expect(page.locator('#side-menu-backdrop')).toHaveCSS('opacity', '1');
+  expect(await problemsOf(page)).toEqual([]);
+});
 
 test('on a computer, the menu is a list of links that says which page is open', async ({ page }) => {
   await page.goto('/fr/');
@@ -30,6 +48,19 @@ test('on a computer, the menu is a list of links that says which page is open', 
   await expect(menu.getByRole('link', { name: 'Cartes' })).toHaveAttribute('aria-current', 'page');
   await expect(menu.getByRole('link', { name: 'Accueil' })).not.toHaveAttribute('aria-current');
   await expect(menu.getByRole('link', { name: 'Annonces' })).toHaveCount(0);
+});
+
+test('on a computer, the closed menu cannot be reached with the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/fr/cartes');
+  await page.getByRole('button', { name: 'Fermer le menu' }).click();
+  await expect(page.locator('#side-menu-container')).toBeHidden();
+  await page.getByRole('button', { name: 'Ouvrir le menu' }).focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator('#side-menu-container :focus')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Ouvrir le menu' }).click();
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Accueil' })).toBeVisible();
 });
 
 for (const [language, address, names] of [
