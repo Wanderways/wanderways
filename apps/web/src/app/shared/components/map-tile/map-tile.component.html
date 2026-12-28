@@ -1,5 +1,7 @@
-<img-loader src="/assets/thumbnails/{{map?.id}}/S.webp" srcset="/assets/thumbnails/{{map?.id}}/M.webp 2x">
-</img-loader>
+<!-- From back to front: a dark shade, the tiny blurred photo, a light that passes, then the real photo. -->
+<div class="photo" [style.background-image]="tinyPhoto">
+  <img src="/assets/thumbnails/{{map?.id}}/S.webp" srcset="/assets/thumbnails/{{map?.id}}/M.webp 2x" width="330" height="80" alt="" loading="lazy">
+</div>
 <h1>
   <img [src]="flagUrl" alt="">
   <span>{{map?.name}}</span>

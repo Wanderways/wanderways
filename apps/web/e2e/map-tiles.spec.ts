@@ -22,10 +22,38 @@ for (const [language, home] of [
         expect((await name.boundingBox())!.height, await name.innerText()).toBeLessThanOrEqual(45);
 
         await tile.scrollIntoViewIfNeeded();
-        const picture = tile.locator('img-loader img');
+        const picture = tile.locator('.photo img');
         await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
       }
     }
     expect(names.size).toBe(20);
   });
 }
+
+test('the tiles of the home page show their photos before the site starts, and never their colour in place of them', async ({ page }) => {
+  // The site never starts: the page is only what was generated in advance.
+  await page.route(/\.js$/, () => undefined);
+  const { promise: asked, resolve: send } = Promise.withResolvers<void>();
+  await page.route(/\/[SM]\.webp$/, async route => {
+    await asked;
+    await route.continue();
+  });
+  await page.goto('/fr/', { waitUntil: 'commit' });
+  const photos = page.locator('.map-cards .photo');
+  await expect(photos).toHaveCount(4);
+  const sizes = () => page.locator('.map-cards article').evaluateAll(tiles => tiles.map(tile => tile.getBoundingClientRect().height));
+  const before = await sizes();
+  for (const photo of await photos.all()) {
+    await expect(photo).toHaveCSS('background-image', /^url\("data:image\/webp/);
+    // Without transparency, even before the tiny photo is drawn
+    await expect(photo).toHaveCSS('background-color', 'rgb(36, 59, 85)');
+    const [box, tile] = [(await photo.boundingBox())!, (await photo.locator('xpath=..').boundingBox())!];
+    expect(box).toEqual({ x: tile.x, y: tile.y, width: tile.width, height: 80 });
+  }
+
+  send();
+  const real = photos.first().locator('img');
+  await expect.poll(() => real.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  await expect(real).toHaveCSS('opacity', '1');
+  expect(await sizes()).toEqual(before);
+});
