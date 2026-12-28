@@ -101,3 +101,11 @@ tags:
       de: Südamerika
       es: América del Sur
       pt: América do Sul
+  - id: OCEANIA
+    group: CONTINENTS
+    name:
+      fr: Océanie
+      en: Oceania
+      de: Ozeanien
+      es: Oceanía
+      pt: Oceânia
