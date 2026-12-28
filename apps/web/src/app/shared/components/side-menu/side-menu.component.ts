@@ -43,7 +43,7 @@ export class SideMenuComponent implements OnChanges, OnInit {
 
   ngOnInit(): void {
     if (this.behavior === 'reactive') {// Depends on size
-      this.onWindowResize();
+      this.followWindow();
     } else {// Depends on initialisation
       this.class = this.behavior;
       this.class += ' ' + this.direction;
@@ -63,6 +63,7 @@ export class SideMenuComponent implements OnChanges, OnInit {
   /** Once the page is drawn again: neither the drawer, before, nor the button that opens it, after, can take the focus while hidden. */
   private moveFocus() {
     const drawer = this.container?.nativeElement;
+    if (this.displaySideMenu && drawer?.contains(document.activeElement)) return;
     if (this.displaySideMenu) {
       this.opener = document.activeElement;
       setTimeout(() => this.displaySideMenu && drawer?.focus({ preventScroll: true }));
@@ -84,6 +85,14 @@ export class SideMenuComponent implements OnChanges, OnInit {
 
   @HostListener('window:resize')
   protected onWindowResize() {
+    // Only this behavior depends on the size of the window.
+    if (this.behavior !== 'reactive') return;
+    const wasOverPage = this.isOverPage;
+    this.followWindow();
+    if (!wasOverPage && this.isOverPage && this.displaySideMenu) this.moveFocus();
+  }
+
+  private followWindow() {
     this.isSmallDevice = isBelowLargeScreen();
     this.class = this.isSmallDevice ? 'fixed' : 'sticky';
     this.class += ' ' + this.direction;

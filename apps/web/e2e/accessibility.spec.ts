@@ -46,7 +46,7 @@ for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], 
     const dialog = page.getByRole('dialog');
     for (const step of ['Êtes-vous sûr', 'Vous avez abandonné']) {
       await expect(dialog).toContainText(step);
-      await expect(dialog.locator('..')).toHaveCSS('opacity', '1');
+      await expect(dialog.locator('> *').first()).toHaveCSS('opacity', '1');
       expect(await problemsOf(page), step).toEqual([]);
       if (step === 'Êtes-vous sûr') await dialog.getByRole('button', { name: 'Abandonner' }).click();
     }
