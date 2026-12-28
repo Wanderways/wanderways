@@ -49,3 +49,25 @@ describe('marks of the capitals', () => {
     expect(atlas.territoriesOf(map).filter(({ id }) => paths.has(id) && !marked.has(id)).map(({ id }) => id)).toEqual([]);
   });
 });
+
+describe('disputed areas', () => {
+  // A point of each area and its owner on the UN map, or none when it is neutral (docs/adr/0008-cartes-des-continents.md).
+  it.each<[string, string, Point, string | undefined]>([
+    ['Western Sahara', 'africa-un', [173.3, 163.1], undefined],
+    ['Abyei', 'africa-un', [631.6, 347.1], undefined],
+    ['the Halaib Triangle', 'africa-un', [700.2, 195.3], undefined],
+    ['Bir Tawil', 'africa-un', [684.0, 202.1], undefined],
+    ['the Ilemi Triangle', 'africa-un', [711.4, 401.9], 'SS'],
+    ['Somaliland', 'africa-un', [820.4, 340.1], 'SO'],
+    ['the Essequibo region', 'south-america-un', [568.2, 154.9], 'GY'],
+    ['the upper Courantyne', 'south-america-un', [605.3, 202.2], 'GY'],
+    ['the upper Lawa', 'south-america-un', [658.6, 203.2], undefined],
+    ['the Corner of Artigas', 'south-america-un', [617.6, 757.7], 'BR'],
+    ['the Southern Patagonian Ice Field', 'south-america-un', [412.1, 1066.8], 'AR'],
+    ['the Falkland Islands', 'south-america-un', [570.4, 1095.7], undefined],
+  ])('draws %s of %s as the UN does', (_, name, point, owner) => {
+    const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
+    const owners = outline.contentPath.filter(({ id, d }) => id && d && distanceOutside(point, ringsOf(d)) === 0).map(({ id }) => id);
+    expect(owners).toEqual(owner ? [owner] : []);
+  });
+});

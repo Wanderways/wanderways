@@ -43,11 +43,12 @@ const DISPUTED = {
   'Bir Tawil': null, // Between Egypt and Sudan, claimed by neither
   'Halayib Triangle': null, // Egypt and Sudan
   'Ilemi Triangle': 'SS',
-  'Ilemi Triange': 'SS', // Misspelt in Natural Earth: its other side
+  'Ilemi Triange': 'KE', // Misspelt in Natural Earth: its other side, across the UN border
   'West of Essequibo River': 'GY',
   'Courantyne Headwaters': 'GY',
-  'Lawa Headwaters': 'SR',
-  'Southern Patagonian Ice Field': null // Argentina and Chile: a border not agreed yet, that Natural Earth does not draw
+  'Lawa Headwaters': 'GF',
+  'Corner of Artigas': 'BR',
+  'Southern Patagonian Ice Field': 'AR' // The UN border leaves a narrow strip of it to Chile, too thin for this map
 };
 
 const CONTINENTS = [
