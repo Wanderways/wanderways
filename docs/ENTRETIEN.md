@@ -7,8 +7,9 @@ Les chiffres du site sont dans `mesures.json`. `npm run measure` les compare au 
 Comment les lire :
 
 - **Affichage principal** : le moment où le plus grand élément visible est en place. Le site redessine la page à son démarrage, vers 3,5 s sur le téléphone simulé : aux crédits, le texte est lisible dès 0,6 s, même si ce chiffre dit 3,6 s.
-- **Bruit** : deux mesures de suite diffèrent de moins de 100 ms. La commande ne signale que les écarts de plus de 300 ms et 10 % (200 ms et 20 % pour le premier affichage).
-- **Tests** : leur durée vient de la dernière CI réussie de `main`, et varie d'environ un quart d'une fois à l'autre.
+- **Premier affichage** : le premier grand élément visible, souvent un titre.
+- **Bruit** : sur un ordinateur au repos, deux mesures de suite diffèrent de moins de 100 ms. S'il travaille, les temps peuvent doubler sans que le site ait changé : la commande prévient et refuse `--save`. Le poids, les requêtes et les sauts restent justes.
+- **Tests** : leur durée vient de la dernière CI réussie de `main`. Une même partie peut varier de 12 à 21 s : ne regarder que les écarts signalés, et les confirmer sur plusieurs CI.
 
 ## Passages
 
@@ -29,7 +30,7 @@ Comment les lire :
 | Installation | `npm ci --ignore-scripts` partout, `wrangler` à une version exacte | `ci.yml` |
 | Protection de `main` | 6 contrôles obligatoires, administrateurs inclus | réglages GitHub |
 | Versions automatiques | Des fusions rapprochées ne donnent qu'une version, dont les notes regroupent tout | `adr/0007-versions-automatiques.md` |
-| Durée de la CI | Médiane de 3,5 min par pull request, 4,8 min sur `main` avec la publication | `ci.yml` |
+| Durée de la CI | Environ 3 min par pull request, 4 à 5 min sur `main` avec la publication | `ci.yml` |
 
 ## Trouvé
 

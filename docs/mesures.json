@@ -39,11 +39,13 @@
     }
   },
   "tests": {
-    "e2e/every-map.spec.ts:11:7 › capitales-du-monde-iso-3166 can be won": 33.1,
-    "e2e/every-map.spec.ts:11:7 › pays-du-monde-iso-3166 can be won": 28.8,
-    "e2e/every-map.spec.ts:11:7 › capitales-du-monde-onu can be won": 25.2,
-    "e2e/every-map.spec.ts:11:7 › pays-du-monde-onu can be won": 18.8,
-    "e2e/time-trial.spec.ts:13:5 › from the home page to victory": 15.5,
-    "e2e/every-map.spec.ts:11:7 › chefs-lieux-departements-francais can be won": 11.4
+    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 33.1,
+    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 28.8,
+    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 25.2,
+    "e2e/every-map.spec.ts › pays-du-monde-onu can be won": 18.8,
+    "e2e/time-trial.spec.ts › from the home page to victory": 15.5,
+    "src/outlines.test.ts": 2.5,
+    "src/geo-data.test.ts": 1.8,
+    "src/names.test.ts": 0.1
   }
 }
