@@ -4,25 +4,28 @@
   }
   @if (map) {
     <app-map-generic class="map" [visibleBorder]="true" [outline]="map.outline"
-      [territories]="map.territories" [inGame]="true" [showDetails]="isOver" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
+      [territories]="map.territories" [inGame]="true" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
       [selected]="selected" (selectedChange)="select($event)"></app-map-generic>
   }
-  @if (map && !isOver) {
+  @if (map) {
     <div class="answer">
-      <div class="details" role="status">
-        @if (details) {
-          <!-- The field keeps the focus, whatever is clicked in the card. -->
-          <app-found-territory [territory]="details" (mousedown)="$event.preventDefault()"
-            (mouseenter)="keepDetails()" (mouseleave)="hideDetailsLater()" (closed)="hideDetails()"></app-found-territory>
+      <div class="over-map" role="status">
+        @if (alreadyFound) {
+          <p class="already-found" i18n="@@time-trial-area-already-found">You've already found '{{ alreadyFound }}'</p>
+        } @else if (details) {
+          <!-- The field keeps the focus, whatever is clicked in the line. -->
+          <app-territory-line [territory]="details" (mousedown)="$event.preventDefault()"
+            (mouseenter)="keepDetails()" (mouseleave)="hideDetailsLater()" (closed)="hideDetails()"></app-territory-line>
         }
       </div>
-      <input #field type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-        i18n-aria-label="@@answer" aria-label="Your answer" (input)="onInput(field)" />
+      @if (isOver) {
+        <button type="button" id="play-again-from-map" class="button-primary" (click)="playAgain()"
+          i18n="@@play-again">Play again</button>
+      } @else {
+        <input #field type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+          i18n-aria-label="@@answer" aria-label="Your answer" (input)="onInput(field)" />
+      }
     </div>
-  }
-  @if (isOver) {
-    <button type="button" id="play-again-from-map" class="button-primary" (click)="playAgain()"
-      i18n="@@play-again">Play again</button>
   }
 </section>
 

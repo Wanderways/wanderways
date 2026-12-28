@@ -2,7 +2,6 @@ import { Component, ElementRef, Input, OnChanges, Output, EventEmitter, ViewChil
 import { ExportedTerritory } from '@wanderways/geo-data';
 import { MapSvg } from '../../interfaces/maps_svg.interface';
 import { MapSvgService } from '../../services/map-svg/map-svg.service';
-import { flagUrl } from '../../utils/flag-url';
 import { pan, zoom, resetTransform, Coordinates } from './mapTransformUtils/index';
 import { inBrowser } from '../../utils/window-width';
 
@@ -18,8 +17,6 @@ export class MapGenericComponent implements OnChanges {
   @Input() outline = "";
   @Input() territories: readonly ExportedTerritory[] = [];
   @Input() visibleBorder = true;
-  /** Describes the selected territory in a corner of the map. */
-  @Input() showDetails = true;
 
   /** In game, territories reveal nothing until they are found, or missed at the end. */
   @Input() inGame = false;
@@ -35,17 +32,10 @@ export class MapGenericComponent implements OnChanges {
   @ViewChild('groupRef') groupRef: ElementRef<SVGGElement> | undefined;
 
   loadedMap: MapSvg | undefined = undefined;
-  flagMissing = false;
 
   private areas: Record<AreaState, Set<string>> = {
     found: new Set(), missed: new Set(), blinking: new Set(), selected: new Set(), neighbour: new Set()
   };
-
-  /**
-   * sets the consultation windows position on right or left of the map
-   */
-  consultationSide: "left" | "right" = "left";
-
 
   mouseStates: MouseStates = {
     isPanned: false,
@@ -72,7 +62,6 @@ export class MapGenericComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes.outline && this.outline) this.loadOutline();
-    if (changes.selected) this.flagMissing = false;
     this.areas = {
       found: this.areasOf(({ id }) => this.found.includes(id)),
       missed: this.areasOf(({ id }) => this.missed.includes(id)),
@@ -85,10 +74,6 @@ export class MapGenericComponent implements OnChanges {
 
   is(state: AreaState, areaId: string): boolean {
     return this.areas[state].has(areaId);
-  }
-
-  get selectedFlagUrl(): string {
-    return this.selected ? flagUrl(this.selected.id) : "";
   }
 
   areaClick(areaId: string): void {
@@ -271,10 +256,6 @@ export class MapGenericComponent implements OnChanges {
    */
   setLandWidth(scale: number) {
     document.documentElement.style.setProperty('--land-stroke', (0.4 / scale) + "px");
-  }
-
-  mouseEnterConsultation() {
-    this.consultationSide = this.consultationSide === "left" ? "right" : "left";
   }
 }
 

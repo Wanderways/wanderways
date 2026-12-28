@@ -194,16 +194,13 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   gap: 1rem;
   min-height: 0;
 
-  // The arrow is in the corner of the map: the description of a territory goes below it.
   @media screen and (min-width: $large-screen) {
-    --consultation-top: 4.25rem;
     position: relative;
     padding: 1.75rem 0 2rem;
   }
 
   // In a window that is not wide, the map fills its corners: the arrow goes above it.
   @media screen and (min-width: $large-screen) and (max-aspect-ratio: 7/5) {
-    --consultation-top: 0;
     padding-top: 4.25rem;
   }
 
@@ -217,15 +214,23 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
     position: relative;
     width: 100%;
     max-width: 30rem;
+    text-align: center;
   }
 
   // Over the map, so that nothing moves when it appears.
-  .details {
+  .over-map {
     position: absolute;
     right: 0;
     bottom: calc(100% + 8px);
     left: 0;
     z-index: 1;
+  }
+
+  .already-found {
+    padding: 0.7rem 1rem;
+    border: 1px solid #ffffff24;
+    border-radius: 6px;
+    background-color: #2a4563;
   }
 
   // When the card is about as wide as the map, the buttons of the map stay above it.
@@ -271,22 +276,6 @@ $title-gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-p
   app-data-list {
     flex: 1;
     min-height: 0;
-  }
-}
-
-.button-outline {
-  margin-top: 1.25rem;
-  padding: 0.6rem 1rem;
-  border: 1.5px solid #ffffff73;
-  border-radius: 10px;
-  font-size: 1.125rem;
-  font-weight: 500;
-
-  &:hover:not(:disabled) {
-    background-color: #ffffff14;
-  }
-
-  &:disabled {
-    opacity: 0.5;
+    margin-bottom: 1.25rem;
   }
 }

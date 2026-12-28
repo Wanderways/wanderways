@@ -7,6 +7,7 @@ import { RouterModule } from '@angular/router';
 import { ProgressBarComponent } from './progress-bar/progress-bar.component';
 import { TimerComponent } from './timer/timer.component';
 import { MapGenericComponent } from './map-generic/map-generic.component';
+import { TerritoryLineComponent } from './territory-line/territory-line.component';
 import { DataListComponent } from './data-list/data-list.component';
 
 const components = [
@@ -16,7 +17,8 @@ const components = [
   ProgressBarComponent,
   TimerComponent,
   MapGenericComponent,
-  DataListComponent
+  DataListComponent,
+  TerritoryLineComponent
 ]
 
 @NgModule({

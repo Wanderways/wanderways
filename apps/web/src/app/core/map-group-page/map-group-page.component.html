@@ -36,8 +36,15 @@
     </section>
 
     @if (loadedMap$ | async; as loaded) {
-      <app-map-generic [outline]="loaded.outline" [territories]="loaded.territories"
-        [(selected)]="selected"></app-map-generic>
+      <div class="map">
+        <app-map-generic [outline]="loaded.outline" [territories]="loaded.territories"
+          [(selected)]="selected"></app-map-generic>
+        <div class="over-map" role="status">
+          @if (selected) {
+            <app-territory-line [territory]="selected" (closed)="selected = undefined"></app-territory-line>
+          }
+        </div>
+      </div>
     }
   }
 }

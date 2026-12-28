@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { ExportedTerritory } from '@wanderways/geo-data';
 
-import { FoundTerritoryComponent } from './found-territory.component';
+import { TerritoryLineComponent } from './territory-line.component';
 
-describe('FoundTerritoryComponent', () => {
+describe('TerritoryLineComponent', () => {
   const show = (territory: Partial<ExportedTerritory>) => {
-    TestBed.configureTestingModule({ declarations: [FoundTerritoryComponent] });
-    const fixture = TestBed.createComponent(FoundTerritoryComponent);
+    TestBed.configureTestingModule({ declarations: [TerritoryLineComponent] });
+    const fixture = TestBed.createComponent(TerritoryLineComponent);
     fixture.componentRef.setInput('territory', { id: 'FR-48', name: 'Lozère', areas: [], ...territory });
     fixture.detectChanges();
     return fixture;

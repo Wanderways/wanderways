@@ -137,6 +137,22 @@ html {
   background-color: white;
 }
 
+.button-outline {
+  padding: 0.6rem 1rem;
+  border: 1.5px solid #ffffff73;
+  border-radius: 10px;
+  font-size: 1.125rem;
+  font-weight: 500;
+
+  &:hover:not(:disabled) {
+    background-color: #ffffff14;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
 /* Disable image drag*/
 img {
   -webkit-user-drag: none;

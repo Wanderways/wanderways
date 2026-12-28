@@ -25,3 +25,18 @@ for (const [language, address, name] of [
     await expect(page.locator('.banner')).toHaveCSS('background-image', /thumbnails/);
   });
 }
+
+for (const [device, viewport] of [['computer', { width: 1512, height: 982 }], ['phone', { width: 360, height: 640 }]] as const) {
+  test(`exploring a map on a ${device}, the line of a territory stays until it is closed, away from the zoom buttons`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/fr/cartes/france');
+    await page.locator('[id="FR-23"]').click();
+    const line = page.locator('app-territory-line');
+    await expect(line).toContainText('Creuse');
+    const [box, buttons] = [(await line.boundingBox())!, (await page.locator('#map-control-container').boundingBox())!];
+    expect(buttons.y + buttons.height <= box.y || buttons.x >= box.x + box.width).toBe(true);
+
+    await line.getByRole('button', { name: 'Fermer' }).click();
+    await expect(line).toBeHidden();
+  });
+}

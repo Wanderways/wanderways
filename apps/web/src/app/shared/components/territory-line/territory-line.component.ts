@@ -3,15 +3,15 @@ import { ExportedTerritory } from '@wanderways/geo-data';
 
 import { flagUrl } from 'src/app/shared/utils/flag-url';
 
-/** One line about a territory, above the answer field: its flag, the answer, and what goes with it. */
+/** One line about a territory, over the bottom of a map: its flag, the answer, and what goes with it. */
 @Component({
-  selector: 'app-found-territory',
-  templateUrl: './found-territory.component.html',
-  styleUrls: ['./found-territory.component.scss'],
+  selector: 'app-territory-line',
+  templateUrl: './territory-line.component.html',
+  styleUrls: ['./territory-line.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class FoundTerritoryComponent {
+export class TerritoryLineComponent {
   @Input({ required: true }) set territory(territory: ExportedTerritory) {
     this.flag = flagUrl(territory.id);
     this.answer = territory.answers[0];

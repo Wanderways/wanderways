@@ -8,7 +8,6 @@ import { catchError, map, switchMap, takeUntil, tap } from 'rxjs/operators';
 
 import { MAPS_PATH, mapLink } from 'src/app/shared/addresses/addresses';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
-import { SnackbarService } from 'src/app/shared/services/snackbar.service';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { EndScreenChoice, EndScreenComponent, FinishedGame } from './end-screen/end-screen.component';
 import { isOver, TimeTrialService } from './time-trial.service';
@@ -16,6 +15,7 @@ import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { windowWidth } from 'src/app/shared/utils/window-width';
 
 const BLINK_MS = 1200;
+const ALREADY_FOUND_MS = 1500;
 /** Long enough to read two names, without hiding the map for long. */
 const DETAILS_MS = 5000;
 
@@ -39,6 +39,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   selected?: ExportedTerritory;
   /** The territory described above the field, for a few seconds. */
   details?: ExportedTerritory;
+  /** The territory the player has just entered again, if any. */
+  alreadyFound?: string;
   blinking: readonly string[] = [];
   /** Filled once the game is over. */
   missed: readonly string[] = [];
@@ -49,11 +51,11 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   private readonly subscriptions = new Subscription();
   private blinkTimeout?: number;
   private detailsTimeout?: number;
+  private alreadyFoundTimeout?: number;
 
   constructor(
     readonly timeTrial: TimeTrialService,
     private mapCatalogService: MapCatalogService,
-    private snackbarService: SnackbarService,
     private dialog: MatDialog,
     private route: ActivatedRoute,
     private router: Router,
@@ -76,6 +78,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.subscriptions.unsubscribe();
     clearTimeout(this.blinkTimeout);
     clearTimeout(this.detailsTimeout);
+    clearTimeout(this.alreadyFoundTimeout);
   }
 
   @HostListener('window:resize')
@@ -105,11 +108,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
       this.select(territory);
     } else {
       this.blink(reaction.territoryIds);
-      this.snackbarService.addMessage({
-        message: $localize`:@@time-trial-area-already-found:You've already found '${territory?.answers[0]}'`,
-        acceptButton: "",
-        options: { duration: 1500, verticalPosition: 'top' }
-      });
+      this.tellAlreadyFound(territory?.answers[0]);
     }
   }
 
@@ -117,6 +116,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   select(territory: ExportedTerritory | undefined) {
     this.selected = territory;
     this.details = territory;
+    this.alreadyFound = undefined;
     this.hideDetailsLater();
   }
 
@@ -124,10 +124,13 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   hideDetails() {
     clearTimeout(this.detailsTimeout);
     this.details = undefined;
+    this.alreadyFound = undefined;
   }
 
+  /** Once the game is over, the player explores: the line stays. */
   hideDetailsLater() {
     clearTimeout(this.detailsTimeout);
+    if (this.isOver) return;
     this.detailsTimeout = window.setTimeout(() => this.details = undefined, DETAILS_MS);
   }
 
@@ -196,6 +199,12 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.hideDetails();
     this.missed = [];
     this.timeTrial.start(loaded.territories);
+  }
+
+  private tellAlreadyFound(answer: string | undefined) {
+    clearTimeout(this.alreadyFoundTimeout);
+    this.alreadyFound = answer;
+    this.alreadyFoundTimeout = window.setTimeout(() => this.alreadyFound = undefined, ALREADY_FOUND_MS);
   }
 
   private blink(territoryIds: readonly string[]) {
