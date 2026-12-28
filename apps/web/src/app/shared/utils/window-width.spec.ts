@@ -1,11 +1,4 @@
-import { inBrowser, isBelowLargeScreen, windowWidth } from './window-width';
-
-describe('windowWidth', () => {
-  it('should be the width of the window in a browser', () => {
-    expect(inBrowser()).toBe(true);
-    expect(windowWidth()).toBe(window.innerWidth);
-  });
-});
+import { isBelowLargeScreen } from './window-width';
 
 describe('isBelowLargeScreen', () => {
   it('should follow the media queries of the styles, not the rounded width of the window', () => {

@@ -171,7 +171,7 @@ app-map-generic {
   background-color: rgba(36, 59, 85, 0.6);
 }
 
-@media screen and (max-width: $large-screen) {
+@media screen and (max-width: $below-large-screen) {
   // The buttons of the map stay above the line.
   .map {
     --map-controls-bottom: 3.375rem;

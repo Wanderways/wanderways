@@ -159,7 +159,7 @@
   }
 }
 
-@media screen and (max-width : $large-screen) {
+@media screen and (max-width: $below-large-screen) {
   #side-menu-container {
     padding-top: 15px !important;
   }
