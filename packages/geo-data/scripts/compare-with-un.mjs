@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { URL } from 'node:url';
 import { parse } from 'yaml';
-import { CONTINENTS, MAPSHAPER, WIDTH } from './continents.mjs';
+import { CONTINENTS, MAPSHAPER, NATURAL_EARTH, WIDTH } from './continents.mjs';
 
 const NPM = process.env.npm_execpath;
 if (!NPM) throw new Error('Run this script with npm run outlines:compare');
@@ -19,7 +19,7 @@ const STEP = 1;
 const THICKNESS = 5;
 
 /** How far from its place an accepted difference may be, in units of the map. */
-const NEAR = 25;
+const NEAR = 10;
 
 /** Our code of each area of the UN map. Those not listed, such as Kashmir (xJK), are neutral for the UN. */
 const CODES = Object.fromEntries((
@@ -44,15 +44,32 @@ const CODES = Object.fromEntries((
 
 const HALAIB = 'the Halaib Triangle, coloured with Sudan but behind an administrative line: disputed with Egypt';
 const BASES = 'the British bases of Cyprus, too small to be drawn apart';
-/** Differences that we want: what we draw, what the UN draws, around which point of the map, and why. */
+const LAGOON = 'the Garabogazköl, a lagoon of the Caspian Sea';
+/** Differences that we want: what we draw, what the UN draws, around which point of the map, on how many points at most, and why. */
 const ACCEPTED = [
-  { file: 'africa-un.svg', difference: 'grey here, SDN for the UN', near: [702, 193], why: HALAIB },
-  { file: 'world-country-iso.svg', difference: 'grey here, SDN for the UN', near: [1125, 350], why: HALAIB },
-  { file: 'asia-un.svg', difference: 'CY here, xUK for the UN', near: [30, 141], why: BASES },
-  { file: 'world-country-iso.svg', difference: 'CY here, xUK for the UN', near: [1108, 273], why: BASES }
+  { file: 'africa-un.svg', difference: 'grey here, SDN for the UN', near: [702, 196], points: 240, why: HALAIB },
+  { file: 'world-country-iso.svg', difference: 'grey here, SDN for the UN', near: [1126, 350], points: 70, why: HALAIB },
+  { file: 'asia-un.svg', difference: 'CY here, xUK for the UN', near: [30, 141], points: 3, why: BASES },
+  { file: 'world-country-iso.svg', difference: 'CY here, xUK for the UN', near: [1108, 273], points: 3, why: BASES },
+  { file: 'asia-un.svg', difference: 'nothing here, TKM for the UN', near: [201, 141], points: 170, why: LAGOON },
+  { file: 'world-country-iso.svg', difference: 'nothing here, TKM for the UN', near: [1209, 232], points: 70, why: LAGOON }
 ];
 
 const outline = (file) => JSON.parse(readFileSync(new URL(`../outlines/${file}.json`, import.meta.url), 'utf8'));
+
+/** Waters that the UN map counts as land: the large lakes, as we draw them, the Caspian Sea and the ice shelves of Antarctica. */
+async function watersOf() {
+  const files = ['ne_110m_lakes', 'ne_50m_geography_marine_polys', 'ne_50m_antarctic_ice_shelves_polys'];
+  const [lakes, seas, ice] = await Promise.all(files.map(async (name) => (await download(`${NATURAL_EARTH}/${name}.geojson`)).features));
+  return [...lakes, ...seas.filter(({ properties }) => properties.name === 'Caspian Sea'), ...ice]
+    .map(({ geometry }) => ({ type: 'Feature', properties: { iso3cd: 'water' }, geometry }));
+}
+
+async function download(address) {
+  const response = await fetch(address);
+  if (!response.ok) throw new Error(`${response.status} ${address}`);
+  return response.json();
+}
 
 /** Projects the UN map like our outline, in the units of its drawing. `densify` bends its long straight borders, such as the 49th parallel. */
 function project(folder, input, { file, projection, around, frame, width = WIDTH }) {
@@ -106,7 +123,7 @@ function paint(areas, columns, rows) {
   return grid;
 }
 
-function compare(continent, un, folder) {
+function compare(continent, un, waters, folder) {
   const { file, map, attached, width = WIDTH, frame: [left, bottom, right, top] } = continent;
   const { territories } = parse(readFileSync(new URL(`../data/maps/${map}.yaml`, import.meta.url), 'utf8'));
   /** What we should draw there: a country to find, with the areas attached to it, or anything else in grey. */
@@ -118,28 +135,22 @@ function compare(continent, un, folder) {
   const rows = Math.ceil((top - bottom) * width / (right - left) / STEP);
   const ours = paint(landOf(outline(file)), columns, rows);
   const theirs = paint(project(folder, un, continent), columns, rows);
+  const water = paint(project(folder, waters, continent), columns, rows);
 
-  // On the land of both maps: the coasts are not compared, nor an island that only one of them shows.
+  // Where the UN has land. The coasts are not compared: a missing strip or islet is thinner than THICKNESS.
   const areas = {};
-  const differences = {};
-  const wrong = ours.map((id, i) => {
-    const area = theirs[i];
-    if (!id || !area) return undefined;
-    areas[area] ??= { points: 0, wrong: 0 };
-    areas[area].points++;
-    if (id === expected(area)) return undefined;
-    areas[area].wrong++;
-    const difference = `${id} here, ${area} for the UN`;
-    differences[difference] ??= { file, difference, area, points: 0, thick: 0, at: [i % columns * STEP, Math.floor(i / columns) * STEP] };
-    differences[difference].points++;
-    return difference;
+  const wrong = Array.from(theirs, (area, i) => {
+    const id = ours[i];
+    if (!area || (!id && water[i])) return undefined;
+    if (id) {
+      areas[area] ??= { points: 0, wrong: 0 };
+      areas[area].points++;
+      if (id === expected(area)) return undefined;
+      areas[area].wrong++;
+    }
+    return `${id ?? 'nothing'} here, ${area} for the UN`;
   });
-  const reach = (THICKNESS - 1) / 2;
-  wrong.forEach((difference, i) => {
-    if (!difference) return;
-    for (let y = -reach; y <= reach; y++) for (let x = -reach; x <= reach; x++) if (wrong[i + y * columns + x] !== difference) return;
-    if (!differences[difference].thick++) differences[difference].at = [i % columns * STEP, Math.floor(i / columns) * STEP];
-  });
+  const isMostlyWrong = (area) => areas[area]?.wrong * 2 > areas[area]?.points;
 
   const all = Object.values(areas);
   const land = all.reduce((sum, { points }) => sum + points, 0);
@@ -148,25 +159,59 @@ function compare(continent, un, folder) {
   const compared = new Set(Object.keys(areas).map(expected));
   const missing = territories.filter((id) => !compared.has(id));
   if (missing.length) console.log(`  not compared, too small or not apart on the UN map: ${missing.join(', ')}`);
-  return Object.values(differences).filter(({ area, thick }) => thick || areas[area].wrong * 2 > areas[area].points);
+  return patchesOf(wrong, columns)
+    .filter(({ thick, first }) => thick || (ours[first] && isMostlyWrong(theirs[first])))
+    .map((patch) => ({ file, ...patch }));
+}
+
+/** Gathers the neighbouring points with the same difference: each patch is judged on its own. */
+function patchesOf(wrong, columns) {
+  const reach = (THICKNESS - 1) / 2;
+  const isThick = (i) => {
+    for (let y = -reach; y <= reach; y++) for (let x = -reach; x <= reach; x++) if (wrong[i + y * columns + x] !== wrong[i]) return false;
+    return true;
+  };
+  const seen = new Uint8Array(wrong.length);
+  const patches = [];
+  wrong.forEach((difference, first) => {
+    if (!difference || seen[first]) return;
+    const points = [first];
+    seen[first] = 1;
+    let thick = 0;
+    for (const i of points) {
+      if (isThick(i)) thick++;
+      for (const next of [i - 1, i + 1, i - columns, i + columns]) {
+        if (wrong[next] !== difference || seen[next]) continue;
+        seen[next] = 1;
+        points.push(next);
+      }
+    }
+    const middle = (value) => Math.round(points.reduce((sum, i) => sum + value(i), 0) / points.length * STEP);
+    patches.push({ difference, first, thick, points: points.length, at: [middle((i) => i % columns), middle((i) => Math.floor(i / columns))] });
+  });
+  return patches;
 }
 
 const only = process.argv.slice(2);
 const chosen = CONTINENTS.filter(({ file }) => !only.length || only.includes(file));
 if (!chosen.length) throw new Error(`Unknown outline: ${only}`);
-const response = await fetch(UN_MAP);
-if (!response.ok) throw new Error(`${response.status} UN map`);
-const map = await response.json();
+const [map, water] = await Promise.all([download(UN_MAP), watersOf()]);
 if (!map.features?.length) throw new Error('The UN map is empty');
 
 const folder = mkdtempSync(join(tmpdir(), 'un-map-'));
-const un = join(folder, 'un.json');
-writeFileSync(un, JSON.stringify(map));
-const differences = chosen.flatMap((continent) => compare(continent, un, folder));
-rmSync(folder, { recursive: true });
+let differences;
+try {
+  const un = join(folder, 'un.json');
+  writeFileSync(un, JSON.stringify(map));
+  const waters = join(folder, 'waters.json');
+  writeFileSync(waters, JSON.stringify({ type: 'FeatureCollection', features: water }));
+  differences = chosen.flatMap((continent) => compare(continent, un, waters, folder));
+} finally {
+  rmSync(folder, { recursive: true });
+}
 
 for (const { file, difference, points, at } of differences) {
-  const accepted = ACCEPTED.find((one) => one.file === file && one.difference === difference
+  const accepted = ACCEPTED.find((one) => one.file === file && one.difference === difference && points <= one.points
     && Math.hypot(at[0] - one.near[0], at[1] - one.near[1]) < NEAR);
   console.log(`  ${accepted ? 'accepted' : 'UNEXPECTED'}: ${file}, ${difference}, around ${at} (${points} points)${accepted ? `: ${accepted.why}` : ''}`);
   if (!accepted) process.exitCode = 1;

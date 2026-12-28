@@ -1,5 +1,7 @@
 /** How the world and each continent are framed, to draw them and to compare them with the UN map. */
 export const MAPSHAPER = 'mapshaper@0.6.102';
+/** Public domain */
+export const NATURAL_EARTH = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson';
 /** Unless an outline has its own. */
 export const WIDTH = 1000;
 
