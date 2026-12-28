@@ -34,7 +34,8 @@ const SMALLEST_ISLET = 0.01;
 /**
  * Disputed areas that the `iso` variant leaves out or gives to one side, and whom to draw them with.
  * Unless said otherwise, from the UN map (BNDA and BNDL layers): https://geoservices.un.org/arcgis/rest/services/ClearMap_WebTopo/MapServer
- * A function chooses the owner of each polygon of an area. An area given to anything but a country is neutral. The UN map keeps most of them apart; it colours the Halaib
+ * A function chooses the owner of each polygon of an area.
+ * An area given to anything but a country is neutral. The UN map keeps most of them apart; it colours the Halaib
  * Triangle and Bir Tawil with one country, but behind an administrative line instead of an international border.
  */
 const DISPUTED = {
@@ -232,7 +233,7 @@ function groupsOf(islands, gap = 12) {
   }
   return groups.map(group => {
     const points = group.flat();
-    const largest = group.reduce((main, island) => areaOf(island) > areaOf(main) ? island : main);
+    const largest = group.reduce((main, island) => areaOf(island) > areaOf(main) ? island : main, group[0]);
     const [left, top, right, bottom] = boxOf(points);
     const centre = [(left + right) / 2, (top + bottom) / 2];
     const farthest = Math.max(...points.map(([x, y]) => Math.hypot(x - centre[0], y - centre[1])));
@@ -260,7 +261,7 @@ function closest(first, second) {
     ...toSides(first, second).map(({ corner, point, distance }) => ({ a: corner, b: point, distance })),
     ...toSides(second, first).map(({ corner, point, distance }) => ({ a: point, b: corner, distance }))
   ];
-  return pairs.reduce((nearest, pair) => pair.distance < nearest.distance ? pair : nearest);
+  return pairs.reduce((nearest, pair) => pair.distance < nearest.distance ? pair : nearest, pairs[0]);
 }
 
 const contains = (ring, [x, y]) => ring.reduce((inside, [x1, y1], i) => {
