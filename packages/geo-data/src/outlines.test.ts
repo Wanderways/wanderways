@@ -89,7 +89,7 @@ describe('circles of the tiny countries of a continent', () => {
   };
   const steps = Array.from({ length: 30 }, (_, i) => (i + 0.5) / 30);
 
-  it.each(['europe-un', 'africa-un', 'south-america-un', 'asia-un'])('leave most of every other country of %s free', (name) => {
+  it.each(['europe-un', 'africa-un', 'south-america-un', 'north-america-un', 'asia-un'])('leave most of every other country of %s free', (name) => {
     const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
     const zones = outline.contentGroup.flatMap(({ contentPath }) => contentPath)
       .filter((path) => path.class === 'zone').map(({ d }) => zoneOf(d));

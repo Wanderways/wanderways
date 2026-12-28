@@ -11,7 +11,7 @@ Recherche du 2026-12-23 pour la page de crédits ([#16](https://github.com/Wande
 | Vignette des préfectures du Japon | David Edelstein, Unsplash | Licence Unsplash |
 | Vignette des pays ISO | Aniket Deole, J Balla Photography, Niko Photos, Or Hakim, Unsplash | Licence Unsplash |
 | Tracé des départements | IGN, Admin Express COG 2018, via [france-geojson](https://github.com/gregoiredavid/france-geojson) | Licence Ouverte : source à citer |
-| Tracés du monde, de l'Europe, de l'Afrique, de l'Amérique du Sud et de l'Asie | [Natural Earth](https://www.naturalearthdata.com/), avec les zones disputées selon l'ONU (`docs/adr/0008-cartes-des-continents.md`) | Domaine public |
+| Tracés du monde, de l'Europe, de l'Afrique, de l'Amérique du Sud, de l'Asie et de l'Amérique du Nord | [Natural Earth](https://www.naturalearthdata.com/), avec les zones disputées selon l'ONU (`docs/adr/0008-cartes-des-continents.md`) | Domaine public |
 | Position des capitales | [Wikidata](https://www.wikidata.org/) | CC0 |
 | Tracé des préfectures | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
 | Drapeaux des départements et préfectures | Wikimedia Commons, liste dans `apps/web/src/assets/flags/credits.json` | Domaine public, CC0 ou CC BY-SA : auteurs à citer |

@@ -1,0 +1,29 @@
+id: NORTH_AMERICA_COUNTRIES_UN
+group: NORTH_AMERICA
+answer: name
+outline: north-america-un
+slug:
+  fr: pays-d-amerique-du-nord-onu
+  en: countries-of-north-america-un
+  de: laender-nordamerikas-un
+  es: paises-de-america-del-norte-onu
+  pt: paises-da-america-do-norte-onu
+name:
+  fr: Pays d'Amérique du Nord - ONU
+  en: Countries of North America - UN
+  de: Länder Nordamerikas - UN
+  es: Países de América del Norte - ONU
+  pt: Países da América do Norte - ONU
+description:
+  fr: Les 23 États membres de l'ONU situés en Amérique du Nord, en Amérique centrale et dans les Caraïbes
+  en: The 23 UN member states in North America, Central America and the Caribbean
+  de: Die 23 UN-Mitgliedstaaten in Nordamerika, Mittelamerika und der Karibik
+  es: Los 23 Estados miembros de la ONU situados en América del Norte, América Central y el Caribe
+  pt: Os 23 Estados-membros da ONU situados na América do Norte, na América Central e nas Caraíbas
+tags: [NORTH_AMERICA]
+sources:
+  - label: United Nations, Member States
+    url: https://www.un.org/en/about-us/member-states
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+territories: [AG, BS, BB, BZ, CA, CR, CU, DM, DO, GD, GT, HT, HN, JM, MX, NI, PA, KN, LC, VC, SV, TT, US]

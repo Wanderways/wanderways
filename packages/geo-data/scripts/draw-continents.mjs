@@ -130,6 +130,19 @@ const CONTINENTS = [
     attached: {}
   },
   {
+    file: 'north-america-un.svg',
+    map: 'north-america-countries-un',
+    projection: '+proj=laea +lat_0=45 +lon_0=-90',
+    around: [-180, -10, -5, 88],
+    // From the first Aleutian Islands to Barbados; Hawaii is left out
+    frame: [-3950000, -4300000, 3520000, 4330000],
+    // Puerto Rico and the Virgin Islands of the United States
+    attached: { PR: 'US', VI: 'US' },
+    /** The Lesser Antilles, enlarged in the Pacific Ocean: `at` is the left and top of the inset, in metres. */
+    inset: { frame: [2850000, -3400000, 3435000, -2480000], scale: 2.5, at: [-3900000, -1950000] },
+    lakes: true
+  },
+  {
     file: 'asia-un.svg',
     map: 'asia-countries-un',
     projection: '+proj=laea +lat_0=25 +lon_0=90',
@@ -365,6 +378,36 @@ function scatteredElement({ id, islands, groups }, everyGroup) {
         </g>`;
 }
 
+const separator = (left, top, width, height) =>
+  `        <path class="separator" d="${pathOf([[left, top], [left + width, top], [left + width, top + height], [left, top + height]])}"></path>`;
+
+/**
+ * An enlarged copy of a part of the map, in an empty place. Its countries are drawn twice in the same area, so that both
+ * take the same colour, and each has a zone in the copy.
+ */
+function insetOf({ inset, ...continent }, areas, shapes, territories, place, scale) {
+  const [left, bottom, right, top] = inset.frame;
+  const enlarged = scale * inset.scale;
+  const [width, height] = [(right - left) * enlarged, (top - bottom) * enlarged];
+  const [x0, y0] = place(inset.at);
+  const placeInside = ([x, y]) => [x0 + (x - left) * enlarged, y0 + (top - y) * enlarged];
+  const copies = draw(...areas, undefined, { ...continent, frame: inset.frame, width }, height)
+    .map(({ properties: { id }, geometry }) => ({ id, ...shapeOf(geometry, placeInside) }));
+  // One zone per country, cut halfway to the others; a piece of the continent has none.
+  copies.filter(({ size }) => size < height / 4).forEach(copy => { [copy.group] = groupsOf(copy.islands, height); });
+  const groups = copies.flatMap(({ group }) => group ?? []);
+  const countries = copies.filter(({ id, group }) => group && territories.includes(id));
+  return {
+    ids: countries.map(({ id }) => id),
+    neighbours: copies.filter(copy => !countries.includes(copy)).map(({ path }) => `        <path class="neighbour" d="${path}"></path>`),
+    elements: countries.map(({ id, path, group }) => `        <g class="tiny" id="${id}">
+            <path class="land" d="${shapes.find(shape => shape.id === id).path}${path}"></path>
+            <path class="zone" d="${pathOf(shared(group.zone, group, groups.filter(other => other !== group)))}"></path>
+        </g>`),
+    borders: [separator(x0, y0, width, height), separator(...place([left, top]), (right - left) * scale, (top - bottom) * scale)]
+  };
+}
+
 const only = process.argv.slice(2);
 for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.includes(file))) {
   const { territories } = parse(readFileSync(new URL(`data/maps/${continent.map}.yaml`, PACKAGE), 'utf8'));
@@ -376,7 +419,8 @@ for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.inc
   const featuresOfAreas = areas => areas.map(({ id, geometry }) =>
     ({ type: 'Feature', properties: { id: continent.attached[id] ?? id }, geometry }));
   const settled = disputedOf({ ...DISPUTED, ...continent.disputed });
-  const shapes = draw(featuresOfAreas(countries), featuresOfAreas(settled), continent.lakes && lakes, continent, height).map(({ properties: { id }, geometry }) =>
+  const areas = [featuresOfAreas(countries), featuresOfAreas(settled)];
+  const shapes = draw(...areas, continent.lakes && lakes, continent, height).map(({ properties: { id }, geometry }) =>
     ({ id, ...shapeOf(geometry, place, continent.tiny) }));
 
   const missing = territories.filter(id => !shapes.some(shape => shape.id === id));
@@ -388,18 +432,20 @@ for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.inc
   const small = shapes.filter(({ id, tiny, size }) => territories.includes(id) && !tiny && size < 3 * CIRCLE)
     .map(({ islands }) => ({ hull: hullOf(islands.flat()) }));
   const everyGroup = [...scattered.flatMap(({ groups }) => groups), ...small];
-  const neighbours = shapes.filter(({ id }) => !territories.includes(id))
-    .map(({ path }) => `        <path class="neighbour" d="${path}"></path>`);
+  const inset = continent.inset && insetOf(continent, areas, shapes, territories, place, scale);
+  const neighbours = [...shapes.filter(({ id }) => !territories.includes(id))
+    .map(({ path }) => `        <path class="neighbour" d="${path}"></path>`), ...(inset?.neighbours ?? [])];
   // Circles come last, to stay above the country around them.
-  const drawn = shapes.filter(({ id }) => territories.includes(id)).sort((a, b) => b.size - a.size)
+  const alone = shapes.filter(({ id }) => territories.includes(id) && !inset?.ids.includes(id)).sort((a, b) => b.size - a.size)
     .map(shape => continent.scattered && shape.tiny ? scatteredElement(shape, everyGroup) : elementOf(shape.id, shape, small));
+  const drawn = [...alone, ...(inset?.elements ?? [])];
   // A tiny country already has its circle.
-  const marked = shapes.filter(({ id, tiny }) => territories.includes(id) && !tiny).map(({ id }) => id);
+  const marked = shapes.filter(({ id, tiny }) => territories.includes(id) && !tiny && !inset?.ids.includes(id)).map(({ id }) => id);
   const marks = capitalMarks(marked, MAPSHAPER, continent.projection, place);
   writeFileSync(fileURLToPath(new URL(`outlines/source/${continent.file}`, PACKAGE)),
     `<svg viewBox="0 0 ${width} ${height}" id="map-container" xmlns="http://www.w3.org/2000/svg">
     <g id="scaled-map-container">
-${[...neighbours, ...drawn, ...marks].join('\n')}
+${[...neighbours, ...(inset?.borders ?? []), ...drawn, ...marks].join('\n')}
     </g>
 </svg>
 `);

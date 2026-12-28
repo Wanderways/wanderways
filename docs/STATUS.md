@@ -6,7 +6,7 @@
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Prochaine piste : les cartes des continents (#75 à #80), cadrées dans `adr/0008-cartes-des-continents.md`. D'abord le socle (#75), puis un continent par pull request : Europe, Afrique, Amérique du Sud, Asie, Amérique du Nord, Océanie. L'Europe, l'Afrique, l'Amérique du Sud, l'Asie et la carte ONU du monde (#84) sont faites. Quand un continent est prêt, l'ajouter à `map-groups.yaml` avec `kind: continent` et le retirer de `apps/web/src/app/shared/utils/upcoming-places.ts`.
+Prochaine piste : les cartes des continents (#75 à #80), cadrées dans `adr/0008-cartes-des-continents.md`. D'abord le socle (#75), puis un continent par pull request : Europe, Afrique, Amérique du Sud, Asie, Amérique du Nord, Océanie. L'Europe, l'Afrique, l'Amérique du Sud, l'Asie, l'Amérique du Nord et la carte ONU du monde (#84) sont faites. Quand un continent est prêt, l'ajouter à `map-groups.yaml` avec `kind: continent` et le retirer de `apps/web/src/app/shared/utils/upcoming-places.ts`.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -14,7 +14,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 - `npm ci` et le build des 5 langues, avec Node 24 et Angular 22.
 - Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, confirmation avant de quitter la page.
-- Les données (`packages/geo-data`) : 20 cartes et 427 territoires valides, un JSON par carte et par langue.
+- Les données (`packages/geo-data`) : 22 cartes et 427 territoires valides, un JSON par carte et par langue.
 - La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome.
 
 ## Ce qui est cassé
@@ -31,7 +31,7 @@ Rien de connu.
 
 ## Ce qui n'a jamais été fait (périmètre V1)
 
-- Cartes : 7 tracés SVG existent (départements, préfectures du Japon, monde, Europe, Afrique, Amérique du Sud, Asie). Ils couvrent les 20 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
+- Cartes : 8 tracés SVG existent (départements, préfectures du Japon, monde, Europe, Afrique, Amérique du Sud, Asie, Amérique du Nord). Ils couvrent les 22 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
 - Quizz, recherche de carte, vraie sélection de la semaine, FAQ, panneau d'administration.
 
 ## Branches
@@ -146,3 +146,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Tracé du monde refait depuis Natural Earth par `npm run outlines:continents` (projection de Robinson, coupée au détroit de Béring), à la place de celui de SimpleMaps. Les capitales y sont marquées, chaque archipel a son contour, et les zones disputées suivent l'ONU : Cachemire, Aksai Chin, Arunachal Pradesh et trois îles du sud des Kouriles (Kounachir, Chikotan, Habomai) sont neutres.
   - La Transnistrie était un trou sur la carte d'Europe : elle est dessinée avec la Moldavie.
   - Asie (#78) : 48 pays, dont la Palestine, et leurs capitales. Taïwan, Hong Kong et Macao sont dessinés avec la Chine, comme sur la carte ONU du monde. Noms corrigés dans les 5 langues : Astana a remplacé Nour-Soultan, « Thaïlande » était mal écrit. Les points de Jérusalem (Israël) et de Jérusalem-Est (Palestine) se superposent, car les deux lieux sont à moins d'un kilomètre.
+  - Amérique du Nord (#77) : 23 pays et leurs capitales, avec l'Amérique centrale et les Caraïbes. Un encart agrandit les Petites Antilles (`inset` dans `draw-continents.mjs`) : les 8 pays y sont dessinés une seconde fois, dans la même zone, et se colorent aux deux endroits. Porto Rico et les îles Vierges américaines suivent les États-Unis, Hawaï n'est pas dessiné. Il reste l'Océanie (#80).
