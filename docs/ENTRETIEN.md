@@ -19,6 +19,7 @@ Comment les lire :
 | 2026-12-28 | `1d59136` | Ce que le lot 4 a changé, sécurité de la CI, dépendances, versions automatiques, durée de la CI |
 | 2026-12-28 | `d008758` | Ce que le lot 5 a changé, polices et images chargées, coût des traces |
 | 2026-12-28 | `dd88631` | Ce que le lot 6 a changé, clavier dans les tiroirs, axe pendant et après une partie, sélection de la semaine, largeur de 320 px |
+| 2026-12-28 | `64e72f2` | Ce que le lot 7 a changé (#151, #152, #154), passage du lundi, durée de la CI. Pas encore #153 ni #155 |
 
 ## Vérifié et sain
 
@@ -34,7 +35,8 @@ Comment les lire :
 | Installation | `npm ci --ignore-scripts` partout, `wrangler` à une version exacte | `ci.yml` |
 | Protection de `main` | 6 contrôles obligatoires, administrateurs inclus | réglages GitHub |
 | Versions automatiques | Des fusions rapprochées ne donnent qu'une version, dont les notes regroupent tout | `adr/0007-versions-automatiques.md` |
-| Durée de la CI | Environ 3 min par pull request, 4 à 5 min sur `main` avec la publication | `ci.yml` |
+| Durée de la CI | 5 à 6 min par pull request au lot 7 (3 mesures ; environ 3 min avant WebKit). `games` fait presque tout : 145 à 204 s dans Chrome, 65 à 105 s pour WebKit | `ci.yml` |
+| Photos des tuiles selon la semaine | 82 à 95 Ko pour les quatre photos (`M.webp`) : l'écart reste sous le seuil de poids de `npm run measure` | `weekly-selection.ts`, `assets/thumbnails` |
 | Contrôle du site publié (#125) | Passe en 1 s sur une pull request (13 contrôles) | `check-published.mjs`, `ci.yml` |
 | WebKit dans la CI (#125) | 10 parties, environ 1 min de plus par CI : 35 s d'installation, 24 s de tests | `ci.yml`, `playwright.config.ts` |
 | axe pendant une partie | Rien à signaler : territoire trouvé, déjà trouvé, résultats sur téléphone, question d'abandon, carte après la partie | `core/games/time-trial` |
@@ -53,19 +55,22 @@ Comment les lire :
 | Seuil de 1 024 px : le menu et les pages comptent 1 024 px comme un petit écran, le jeu non | Fait (#137) |
 | Action SonarQube désignée par une étiquette et non par un commit ; Node 22 au déploiement, 24 ailleurs | Proposé à Arno |
 | `npm run measure` comptait les images écrites dans la page (`data:`) comme des requêtes | Corrigé à la fin du lot 5 |
-| Trois polices de symboles préchargées pour rien (33 Ko) : `beasties` compte le retour à la ligne comme un symbole. Environ 0,3 s sur l'affichage principal de l'accueil et de l'Asie, 0,1 s sur Cartes | Proposé à Arno |
+| Trois polices de symboles préchargées pour rien (33 Ko) : `beasties` compte le retour à la ligne comme un symbole. Environ 0,3 s sur l'affichage principal de l'accueil et de l'Asie, 0,1 s sur Cartes | Fait (#154) |
 | `world.png` : 118 Ko, 72 en WebP sans perte | Proposé à Arno |
 | Les traces doublent la durée des parties du monde, à cause de `snapshots` ; `every-map` passe de 16,3 à 11,0 s sans elles | Proposé à Arno |
 | README : 24 cartes annoncées, 20 proposées | Proposé à Arno |
 | Un tracé qui ne se charge pas laisse un cadre vide, sans message | Proposé à Arno |
 | Photos des tuiles de l'accueil : la couleur de la tuile se voyait avant la photo | Fait (#147) |
-| Chaque lundi, jusqu'à la publication suivante, l'accueil affiche les cartes de la semaine passée, puis les remplace au démarrage du site (0,3 s puis 3,3 s sur téléphone simulé) | Proposé à Arno |
-| Sélection de la semaine : 1 ou 2 lieux différents sur 4 cartes, car les cartes d'un lieu se suivent | Proposé à Arno |
-| Tiroirs sur petit écran : le focus n'y entre pas, Échap ne les ferme pas ; focus perdu après « Voir la carte » ; axe ne teste pas l'écran de fin, dont le tableau a une alerte | Proposé à Arno |
-| Playwright 1.55 n'a pas WebKit pour Ubuntu 26.04 : `games` est fixé à Ubuntu 24.04. La 1.66.1 l'a | Proposé à Arno |
-| Textes blancs des tuiles de l'accueil : 11 tuiles sur 20 sous le contraste de 4,5, la pire à 1,46 (« Pays d'Afrique ») | Choix visuel, question posée à Arno |
+| Chaque lundi, jusqu'à la publication suivante, l'accueil affiche les cartes de la semaine passée, puis les remplace au démarrage du site (0,3 s puis 3,3 s sur téléphone simulé) | Fait (#151) : la CI republie le site chaque lundi |
+| Sélection de la semaine : 1 ou 2 lieux différents sur 4 cartes, car les cartes d'un lieu se suivent | Fait (#151) |
+| Tiroirs sur petit écran : le focus n'y entre pas, Échap ne les ferme pas ; focus perdu après « Voir la carte » ; axe ne teste pas l'écran de fin, dont le tableau a une alerte | Fait (#153) |
+| Playwright 1.55 n'a pas WebKit pour Ubuntu 26.04 : `games` est fixé à Ubuntu 24.04. La 1.66.1 l'a | Fait (#155), PR 156 à fusionner |
+| Textes blancs des tuiles de l'accueil : 13 tuiles sur 20 sous le contraste de 4,5, la pire à 1,46 (« Pays d'Afrique ») | Fait (#152) |
 | Photo de tuile qui ne se charge pas : icône d'image cassée, aussi sur la page Cartes | Connu depuis le lot 6 |
 | Tablette de 1 024 px tournée en portrait : le menu s'ouvre sur la page | Connu depuis le lot 6 |
+| Quatre lieux différents par semaine : garanti avec 20 cartes (chaque quart de la liste commence à un nouveau lieu). Avec 22 ou 26, certaines semaines n'en auraient que trois. Au-delà de 20, allonger aussi les cinq semaines écrites en dur dans `accessibility.spec.ts` et `map-tiles.spec.ts` | À revoir au prochain ajout de cartes, dans `weekly-selection.ts` |
+| Menu du site : si le focus y est déjà quand la fenêtre rétrécit, il est perdu à la fermeture ; Échap ferme le menu entier même si la liste des langues est ouverte | Connu depuis le lot 7 |
+| Aucune durée maximale dans la CI : le 2026-12-28, l'installation de WebKit a dépassé 20 min sur `main` (serveur de paquets Ubuntu très lent) et a retenu la publication du lot 7 | Proposé à Arno |
 
 ## Écarté ou en attente
 

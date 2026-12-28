@@ -1,51 +1,51 @@
 {
-  "commit": "dd88631",
+  "commit": "d70a593",
   "date": "2026-12-28",
   "pages": {
     "/fr/": {
-      "weight": 553,
-      "requests": 26,
-      "first": 316,
-      "display": 2800,
+      "weight": 545,
+      "requests": 24,
+      "first": 328,
+      "display": 2764,
       "shift": 0
     },
     "/fr/cartes": {
-      "weight": 846,
-      "requests": 30,
-      "first": 328,
-      "display": 4772,
+      "weight": 826,
+      "requests": 28,
+      "first": 336,
+      "display": 4672,
       "shift": 0
     },
     "/fr/cartes/asie": {
-      "weight": 565,
-      "requests": 25,
-      "first": 336,
-      "display": 3268,
+      "weight": 534,
+      "requests": 22,
+      "first": 332,
+      "display": 3108,
       "shift": 0.006
     },
     "/fr/cartes/pays-du-monde-onu": {
-      "weight": 516,
-      "requests": 24,
-      "first": 1324,
-      "display": 3048,
+      "weight": 486,
+      "requests": 21,
+      "first": 1148,
+      "display": 2896,
       "shift": 0
     },
     "/fr/credits": {
-      "weight": 438,
-      "requests": 22,
-      "first": 344,
-      "display": 2744,
+      "weight": 407,
+      "requests": 19,
+      "first": 356,
+      "display": 2592,
       "shift": 0
     }
   },
   "tests": {
-    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 33.4,
-    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 29.1,
-    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 26,
-    "e2e/every-map.spec.ts › pays-du-monde-onu can be won": 18,
-    "e2e/time-trial.spec.ts › from the home page to victory": 16.5,
-    "src/outlines.test.ts": 3.3,
-    "src/geo-data.test.ts": 2.4,
-    "src/app/core/games/time-trial/time-trial.component.spec.ts": 1
+    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 32.6,
+    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 27.4,
+    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 23.5,
+    "e2e/time-trial.spec.ts › from the home page to victory": 17.8,
+    "e2e/every-map.spec.ts › pays-du-monde-onu can be won": 17.4,
+    "src/outlines.test.ts": 3.2,
+    "src/geo-data.test.ts": 2.3,
+    "src/app/core/games/time-trial/time-trial.component.spec.ts": 1.4
   }
 }
