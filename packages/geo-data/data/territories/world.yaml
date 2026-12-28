@@ -153,7 +153,7 @@
     fr: [Saint John's, St. John's]
     en: [Saint John's, St. John's]
     de: [Saint John's]
-    es: ['Saint John''s', Saint John]
+    es: [Saint John]
     pt: ['Saint John''s', São João]
   parent: NORTH_AMERICA
   numericCode: '028'
@@ -265,7 +265,7 @@
     fr: [Nassau]
     en: [Nassau]
     de: [Nassau]
-    es: [Nasáu]
+    es: [Nasáu, Nassau]
     pt: [Nassau]
   parent: NORTH_AMERICA
   numericCode: '044'
@@ -1417,7 +1417,7 @@
     fr: [Saint-Georges, 'Saint George''s']
     en: [St. George's, Saint George's]
     de: ['St. George''s', 'Sankt George''s']
-    es: ['Saint George''s', Saint George, San Jorge]
+    es: [Saint George, San Jorge]
     pt: ['Saint George''s', São Jorge]
   parent: NORTH_AMERICA
   numericCode: '308'
@@ -1462,9 +1462,9 @@
     es: [Guatemala]
     pt: [Guatemala, República da Guatemala]
   capital:
-    fr: [Guatemala, Guatemala Ciudad, Guatemala City]
-    en: [Guatemala City, Guatemala]
-    de: [Guatemala-Stadt, Guatemala]
+    fr: [Guatemala]
+    en: [Guatemala City]
+    de: [Guatemala-Stadt]
     es: [Ciudad de Guatemala, Guatemala]
     pt: [Cidade da Guatemala, Guatemala]
   parent: NORTH_AMERICA
@@ -2311,8 +2311,8 @@
     pt: [México, Estados Unidos Mexicanos]
   capital:
     fr: [Mexico, Ville de Mexico]
-    en: [Mexico City, Mexico]
-    de: [Mexiko-Stadt, Mexiko]
+    en: [Mexico City]
+    de: [Mexiko-Stadt]
     es: [Ciudad de México, México]
     pt: [Cidade do México, México]
   parent: NORTH_AMERICA
@@ -2758,9 +2758,9 @@
     es: [Panamá]
     pt: [Panamá, República do Panamá]
   capital:
-    fr: [Panama, Panama City]
-    en: [Panama City, Panama]
-    de: [Panama-Stadt, Panama]
+    fr: [Panama]
+    en: [Panama City]
+    de: [Panama-Stadt]
     es: [Ciudad de Panamá, Panamá]
     pt: [Cidade do Panamá, Panamá]
   parent: NORTH_AMERICA
@@ -3026,7 +3026,7 @@
   name:
     fr: [Sainte-Lucie]
     en: [Saint Lucia]
-    de: [St. Lucia]
+    de: [St. Lucia, Sankt Lucia]
     es: [Santa Lucía]
     pt: [Santa Lúcia]
   capital:
@@ -3074,7 +3074,7 @@
   name:
     fr: [Saint-Vincent-et-les-Grenadines]
     en: [Saint Vincent and the Grenadines]
-    de: [St. Vincent und die Grenadinen]
+    de: [St. Vincent und die Grenadinen, Sankt Vincent und die Grenadinen]
     es: [San Vicente y las Granadinas]
     pt: [São Vicente e Granadinas]
   capital:

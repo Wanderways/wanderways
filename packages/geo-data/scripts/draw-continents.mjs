@@ -136,8 +136,8 @@ const CONTINENTS = [
     around: [-180, -10, -5, 88],
     // From the first Aleutian Islands to Barbados; Hawaii is left out
     frame: [-3950000, -4300000, 3520000, 4330000],
-    // Puerto Rico and the Virgin Islands of the United States
-    attached: { PR: 'US', VI: 'US' },
+    // Puerto Rico, the Virgin Islands of the United States and Navassa Island
+    attached: { PR: 'US', VI: 'US', UM: 'US' },
     /** The Lesser Antilles, enlarged in the Pacific Ocean: `at` is the left and top of the inset, in metres. */
     inset: { frame: [2850000, -3400000, 3435000, -2480000], scale: 2.5, at: [-3900000, -1950000] },
     lakes: true
@@ -395,6 +395,8 @@ function insetOf({ inset, ...continent }, areas, shapes, territories, place, sca
     .map(({ properties: { id }, geometry }) => ({ id, ...shapeOf(geometry, placeInside) }));
   // One zone per country, cut halfway to the others; a piece of the continent has none.
   copies.filter(({ size }) => size < height / 4).forEach(copy => { [copy.group] = groupsOf(copy.islands, height); });
+  const cut = copies.filter(({ id, group }) => !group && territories.includes(id));
+  if (cut.length) throw new Error(`The inset is too small for ${cut.map(({ id }) => id).join(', ')}`);
   const groups = copies.flatMap(({ group }) => group ?? []);
   const countries = copies.filter(({ id, group }) => group && territories.includes(id));
   return {

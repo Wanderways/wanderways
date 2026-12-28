@@ -11,7 +11,7 @@ One WEBP per group, named by its id, shown on the maps page: 720x388px, or 1456x
 - `NORTH_AMERICA`: King of Hearts, Monument Valley (CC BY-SA 4.0)
 - `WORLD`: Tom Page, flags of the United Nations (CC BY-SA 2.0), cropped from the full-size photo on Wikimedia Commons
 
-The other continents are not available yet (`src/app/shared/utils/upcoming-places.ts`). Their photos come from Wikimedia Commons, under CC BY-SA 4.0:
+Oceania is not available yet (`src/app/shared/utils/upcoming-places.ts`). Its photo comes from Wikimedia Commons, under CC BY-SA 4.0:
 
 - `OCEANIA`: Hush Neo, Whitehaven Beach
 
