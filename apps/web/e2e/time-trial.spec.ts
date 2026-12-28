@@ -164,5 +164,10 @@ for (const width of [1023, 1024, 1025]) {
     const misplaced = boxes.slice(1).filter(({ top }, i) => top < boxes[i]!.bottom - 1).map(({ selector }) => selector);
     expect(misplaced).toEqual([]);
     expect(boxes.at(-1)!.bottom).toBeLessThanOrEqual(768);
+    // Above the map on a computer, the arrow is in line with it.
+    if (!small) {
+      const [arrow, map] = await Promise.all(['app-leave-button', '.map'].map(selector => page.locator(selector).boundingBox()));
+      expect(arrow!.x).toBeCloseTo(map!.x, 0);
+    }
   });
 }
