@@ -21,6 +21,7 @@ for (const [language, home] of [
         expect(await name.evaluate(element => element.scrollWidth <= element.clientWidth), await name.innerText()).toBe(true);
         expect((await name.boundingBox())!.height, await name.innerText()).toBeLessThanOrEqual(45);
 
+        await expect(tile.locator('.photo'), await name.innerText()).toHaveCSS('background-image', /^url\("data:image\/webp/);
         await tile.scrollIntoViewIfNeeded();
         const picture = tile.locator('.photo img');
         await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);

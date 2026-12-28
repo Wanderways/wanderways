@@ -64,6 +64,8 @@ for (const [device, viewport, address, selector, real] of [
 ] as const) {
   test(`on ${address}, on a ${device}, a tiny photo shows while the real one is loading`, async ({ page }) => {
     await page.setViewportSize(viewport);
+    // The tiles of the home page change every week, and some photos have few colours: always the same week.
+    await page.clock.setFixedTime(new Date('2026-12-28T12:00:00Z'));
     // The real photo never comes.
     await page.route(real, () => undefined);
     await page.goto(address, { waitUntil: 'commit' });
