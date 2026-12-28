@@ -1882,7 +1882,7 @@
     en: [South Tarawa, Tarawa]
     de: [South Tarawa, Süd-Tarawa, Tarawa]
     es: [Tarawa Sur]
-    pt: [Taraua do Sul, Tarawa do Sul]
+    pt: [Taraua do Sul, Tarawa do Sul, Tarawa]
   parent: OCEANIA
   numericCode: '296'
 
@@ -3609,7 +3609,7 @@
     fr: ['Nuku''alofa']
     en: [Nuku'alofa]
     de: ['Nuku''alofa']
-    es: [Nukualofa]
+    es: [Nukualofa, 'Nuku''alofa']
     pt: [Nucualofa, 'Nuku''alofa']
   parent: OCEANIA
   numericCode: '776'
