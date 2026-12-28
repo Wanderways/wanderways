@@ -37,7 +37,9 @@
     <ul>
       @for (picture of pictures; track picture) {
         <li>
-          {{ lists.mapNames[picture.mapId] }} :
+          @if (lists.mapNames[picture.mapId]; as name) {
+            {{ name }} :
+          }
           <ng-container [ngTemplateOutlet]="credit"
             [ngTemplateOutletContext]="{ $implicit: { name: picture.author, url: picture.url, license: picture.license } }"></ng-container>
         </li>

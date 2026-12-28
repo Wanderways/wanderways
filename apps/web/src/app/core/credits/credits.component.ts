@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MapSummary } from '@wanderways/geo-data';
-import { combineLatest, Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { combineLatest, Observable, of } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
 
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
@@ -30,10 +30,13 @@ export class CreditsComponent {
   readonly fonts = FONTS;
   readonly code = CODE;
 
-  /** All at once: each list would push the rest of the page down when it comes. */
+  /**
+   * All at once: each list would push the rest of the page down when it comes.
+   * If a file cannot be loaded, the other credits are still shown.
+   */
   readonly lists$: Observable<CreditLists> = combineLatest([
-    this.mapCatalogService.getMaps$(),
-    this.http.get<FlagCredit[]>('/assets/flags/credits.json')
+    this.mapCatalogService.getMaps$().pipe(catchError(() => of<MapSummary[]>([]))),
+    this.http.get<FlagCredit[]>('/assets/flags/credits.json').pipe(catchError(() => of<FlagCredit[]>([])))
   ]).pipe(map(([maps, flags]) => ({
     // Maps that play on the same territories share their sources: only the first one is listed.
     maps: maps.filter(({ answer }) => answer === 'name'),
