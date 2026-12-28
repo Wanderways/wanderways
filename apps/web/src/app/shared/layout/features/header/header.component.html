@@ -6,8 +6,8 @@
         <img id="open-sidenav-button" src="/assets/icons/menu.svg" alt="" class="svg-current-color header-button" />
       </button>
     </div>
-    <div matRipple class="logo-and-title" [routerLink]="['/']" [style.visibility]="(sidenavService.isDisplayed$ | async) ? 'hidden' : ''">
-      <img id="logo-with-brand" src="/assets/brand/logo_with_brand.svg" alt="menu button icon" />
-    </div>
+    <a matRipple class="logo-and-title" [routerLink]="['/']" [style.visibility]="(sidenavService.isDisplayed$ | async) ? 'hidden' : ''">
+      <img id="logo-with-brand" src="/assets/brand/logo_with_brand.svg" alt="Wanderways" />
+    </a>
   </div>
 </header>
