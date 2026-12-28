@@ -1,6 +1,6 @@
 // Draws the outlines of the continent maps from Natural Earth (docs/adr/0008-cartes-des-continents.md).
 // Usage: npm run outlines:continents
-/* global fetch */
+/* global fetch, process */
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -9,6 +9,9 @@ import { fileURLToPath, URL } from 'node:url';
 import { parse } from 'yaml';
 
 const MAPSHAPER = 'mapshaper@0.6.102';
+/** The npm running this script, by its full path: nothing is looked up in the PATH. */
+const NPM = process.env.npm_execpath;
+if (!NPM) throw new Error('Run this script with npm run outlines:continents');
 const PACKAGE = new URL('../', import.meta.url);
 // Natural Earth, public domain. The `iso` variant follows the ISO list of countries: it does not separate Kosovo
 // from Serbia nor the north of Cyprus from Cyprus, and gives Crimea to nobody.
@@ -54,7 +57,7 @@ function draw(features, { projection, around, frame }, height) {
   const folder = mkdtempSync(join(tmpdir(), 'continents-'));
   const [input, output] = [join(folder, 'input.json'), join(folder, 'output.json')];
   writeFileSync(input, JSON.stringify({ type: 'FeatureCollection', features }));
-  execFileSync('npx', ['--yes', MAPSHAPER, input, 'snap', '-dissolve', 'id', '-clip', `bbox=${around}`, '-proj', projection,
+  execFileSync(process.execPath, [NPM, 'exec', '--yes', '--', MAPSHAPER, input, 'snap', '-dissolve', 'id', '-clip', `bbox=${around}`, '-proj', projection,
     '-clip', `bbox=${frame}`, '-simplify', `resolution=${WIDTH}x${height}`, 'keep-shapes',
     '-o', output, 'format=geojson', 'gj2008'], { stdio: ['ignore', 'ignore', 'inherit'] });
   const result = JSON.parse(readFileSync(output, 'utf8')).features;
