@@ -3,7 +3,7 @@
   "translations": {
     "name":"Nom",
     "results":"Résultats",
-    "selected-map":"Carte selectionnée",
+    "selected-map":"Carte sélectionnée",
     "open-menu":"Ouvrir le menu",
     "close":"Fermer",
     "hint-wheel":"Maintenez {$INTERPOLATION} et utilisez la molette pour zoomer",

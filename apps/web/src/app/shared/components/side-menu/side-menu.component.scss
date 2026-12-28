@@ -51,6 +51,12 @@
 
   &.sticky {
     position: sticky;
+
+    // Out of the screen, and out of reach of the keyboard once it has slid.
+    .slide-sidemenu-hide {
+      visibility: hidden;
+      transition: visibility 0.2s;
+    }
   }
 
   &.left {
