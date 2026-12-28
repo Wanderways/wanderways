@@ -8,15 +8,14 @@ import { join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { parse } from 'yaml';
 import { capitalMarks } from './capital-marks.mjs';
-import { CONTINENTS, MAPSHAPER, WIDTH } from './continents.mjs';
+import { CONTINENTS, MAPSHAPER, NATURAL_EARTH, WIDTH } from './continents.mjs';
 
 /** The npm running this script, by its full path: nothing is looked up in the PATH. */
 const NPM = process.env.npm_execpath;
 if (!NPM) throw new Error('Run this script with npm run outlines:continents');
 const PACKAGE = new URL('../', import.meta.url);
-// Natural Earth, public domain. The `iso` variant follows the ISO list of countries: it does not separate Kosovo
+// The `iso` variant of Natural Earth follows the ISO list of countries: it does not separate Kosovo
 // from Serbia, the north of Cyprus from Cyprus, nor Somaliland from Somalia. It leaves holes where countries disagree.
-const NATURAL_EARTH = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson';
 
 /** Territories smaller than this, in units of the map, get a dotted circle to be seen and clicked. */
 const TINY = 9;
