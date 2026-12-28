@@ -59,7 +59,7 @@ button {
   }
 }
 
-@media screen and (max-width: $large-screen) {
+@media screen and (max-width: $below-large-screen) {
   :host {
     gap: 0.625rem;
     height: 2.625rem;
