@@ -50,3 +50,23 @@ for (const width of [320, 390, 599]) {
     }
   });
 }
+
+test('on a phone, with letters twice as large, no place is cut', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/fr/cartes');
+  await page.addStyleTag({ content: 'html { font-size: 32px; }' });
+  const edges = await page.locator('app-maps-page li').evaluateAll(places => places.map(place => place.getBoundingClientRect().right));
+  expect(edges).toHaveLength(9);
+  expect(Math.max(...edges)).toBeLessThan(320);
+});
+
+test('on a phone, the photos have their shape before they are loaded', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.route(/map-groups\/[A-Z_]+\.webp$/, () => undefined);
+  await page.goto('/fr/cartes', { waitUntil: 'commit' });
+  const photos = page.locator('app-maps-page .picture');
+  await expect(photos).toHaveCount(9);
+  // 9:4 for the world, 3:2 for the others, give or take a pixel
+  const distances = () => photos.evaluateAll(all => all.map((photo, i) => Math.abs(photo.clientHeight - photo.clientWidth / (i === 0 ? 9 / 4 : 3 / 2))));
+  await expect.poll(async () => Math.max(...await distances())).toBeLessThanOrEqual(1);
+});
