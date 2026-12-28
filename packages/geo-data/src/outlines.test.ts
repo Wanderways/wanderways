@@ -6,7 +6,7 @@ import { loadGeoData } from './load.js';
 type Point = [number, number];
 interface Outline {
   contentGroup: { id: string; contentPath: { class: string; d: string }[] }[];
-  contentPath: { id: string; d: string }[];
+  contentPath: { id: string; class: string; d: string }[];
   capitals?: { id: string; x: number; y: number }[];
 }
 
@@ -76,6 +76,35 @@ describe('zones of the tiny territories of the world', () => {
       return outline.contentGroup.some((other, rank) => rank > index && within(main, ringsOfClass(other, 'zone')));
     });
     expect(covered.map(({ id }) => id)).toEqual([]);
+  });
+});
+
+describe('inset of the Lesser Antilles', () => {
+  const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/north-america-un.svg.json', import.meta.url), 'utf8'));
+  const frames = outline.contentPath.filter((path) => path.class === 'separator').map(({ d }) => ringsOf(d));
+  const ringsOfClass = (group: Outline['contentGroup'][number], name: string) =>
+    group.contentPath.filter((path) => path.class === name).flatMap(({ d }) => ringsOf(d));
+  const inside = (ring: Point[], zones: Point[][]) => ring.every((point) => distanceOutside(point, zones) === 0);
+  const [inset = [], place = []] = frames;
+
+  it('shows 8 countries, enlarged and where they are', () => {
+    expect(frames).toHaveLength(2);
+    expect(outline.contentGroup.map(({ id }) => id).sort()).toEqual(['AG', 'BB', 'DM', 'GD', 'KN', 'LC', 'TT', 'VC']);
+    for (const group of outline.contentGroup) {
+      const land = ringsOfClass(group, 'land');
+      expect(land.some((ring) => inside(ring, inset)), group.id).toBe(true);
+      expect(land.some((ring) => inside(ring, place)), group.id).toBe(true);
+    }
+  });
+
+  it('gives each country a zone around its own islands only', () => {
+    for (const group of outline.contentGroup) {
+      const enlarged = ringsOfClass(group, 'land').filter((ring) => inside(ring, inset));
+      const owners = outline.contentGroup.filter((other) => enlarged.some((ring) => ring.some((point) =>
+        distanceOutside(point, ringsOfClass(other, 'zone')) === 0)));
+      expect(owners.map(({ id }) => id)).toEqual([group.id]);
+      expect(enlarged.every((ring) => inside(ring, ringsOfClass(group, 'zone'))), group.id).toBe(true);
+    }
   });
 });
 
