@@ -6,7 +6,7 @@
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Prochaine étape proposée : le zoom involontaire à la molette (#86). Ensuite, les cartes des continents (#75 à #80, la donnée d'abord). Les continents sont déjà annoncés sur la page Cartes : quand l'un est prêt, l'ajouter à `map-groups.yaml` avec `kind: continent` et le retirer de `apps/web/src/app/shared/utils/upcoming-places.ts`.
+Prochaine piste : les cartes des continents (#75 à #80, la donnée d'abord). Les continents sont déjà annoncés sur la page Cartes : quand l'un est prêt, l'ajouter à `map-groups.yaml` avec `kind: continent` et le retirer de `apps/web/src/app/shared/utils/upcoming-places.ts`.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -132,5 +132,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-24** : version 0.4.0 en ligne (page Cartes). Fiche du territoire trouvé au-dessus du champ de réponse, qui disparaît seule après 5 s (#87).
 - **2026-12-24** : #87 fusionnée. Version 0.5.0 en ligne. Partie sans bandeau ni menu (#89) : proposition A sur ordinateur, B sur mobile, avec le temps en chiffres.
 - **2026-12-24** : version 0.6.0 en ligne : partie immersive (#90), fond du message « déjà trouvé » (#91), menus latéraux sur une page assombrie en fondu (#92). Puis un seul cercle autour du bouton des résultats sur mobile (#93). Fusionner plusieurs pull requests d'affilée ne donne qu'une version : semantic-release ne publie rien si `main` a déjà avancé.
-  - Questions posées à Arno, sans réponse : sur mobile, mettre le message « déjà trouvé » juste au-dessus du champ, car il cache le score 1,5 s ? Après la partie et sur la page d'un lieu, garder la fiche dans le coin de la carte ou reprendre la ligne translucide du jeu ?
   - À relire par Arno : le nom de la flèche « Quitter la partie » et « Pas encore disponible », traduits par l'agent.
+- **2026-12-28** : version 0.6.1 en ligne. La ligne translucide sert aussi après la partie et sur la page d'un lieu, et le message « déjà trouvé » s'affiche au-dessus du champ (#94). Sur la page d'un lieu, la molette et un doigt font défiler la page, Ctrl + molette et deux doigts agissent sur la carte (#86). Messages des gestes traduits par l'agent, à relire.
