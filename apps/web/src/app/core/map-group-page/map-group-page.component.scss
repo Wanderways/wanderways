@@ -17,8 +17,14 @@
 .banner {
   position: absolute;
   inset: 0;
+  background-image: var(--large-photo);
   background-position: center 30%;
   background-size: cover;
+
+  // Half as wide and three times lighter, for a phone: only the photo in use is downloaded.
+  @media screen and (max-width: $small-screen) {
+    background-image: var(--light-photo);
+  }
 
   // Darkens the photo so that the name stays readable.
   &::after {
