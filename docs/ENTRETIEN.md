@@ -8,7 +8,7 @@ Comment les lire :
 
 - **Affichage principal** : le moment où le plus grand élément visible est en place. Le site redessine la page à son démarrage, vers 3,5 s sur le téléphone simulé : aux crédits, le texte est lisible dès 0,6 s, même si ce chiffre dit 3,6 s.
 - **Premier affichage** : le premier grand élément visible, souvent un titre.
-- **Bruit** : sur un ordinateur au repos, deux mesures de suite diffèrent de moins de 100 ms. S'il travaille, les temps peuvent doubler sans que le site ait changé : la commande prévient et refuse `--save`. Le poids, les requêtes et les sauts restent justes.
+- **Bruit** : sur un ordinateur au repos, deux mesures de suite diffèrent de moins de 100 ms. S'il travaille, les temps peuvent doubler sans que le site ait changé : la commande prévient et refuse `--save`. Le poids reste juste à 1 % près ; il peut manquer quelques requêtes.
 - **Tests** : leur durée vient de la dernière CI réussie de `main`. Une même partie peut varier de 12 à 21 s : ne regarder que les écarts signalés, et les confirmer sur plusieurs CI.
 
 ## Passages

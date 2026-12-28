@@ -19,7 +19,7 @@ const TOGETHER = 2;
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 const SLOW_NETWORK = { offline: false, latency: 150, downloadThroughput: 1_600_000 / 8, uploadThroughput: 750_000 / 8 };
 const SLOW_PROCESSOR = { rate: 4 };
-/** A page is ready after this time without a file received nor a larger element shown, in ms. On a slow processor, the site can stay silent for a while before it starts. */
+/** Once the site has started, a page is ready after this time without a file received nor a larger element shown, in ms. */
 const QUIET = 2000;
 const LONGEST_LOAD = 30_000;
 /** What each figure is, and the change worth a look: above both the share and the amount. */
@@ -52,8 +52,12 @@ async function load(browser, address) {
   await devtools.send('Network.emulateNetworkConditions', SLOW_NETWORK);
   await devtools.send('Emulation.setCPUThrottlingRate', SLOW_PROCESSOR);
   await page.addInitScript(() => {
-    const seen = { first: 0, display: 0, shift: 0, last: 0 };
+    const seen = { first: 0, display: 0, shift: 0, last: 0, started: false };
     Object.assign(globalThis, { seen });
+    // The site replaces the page generated in advance when it starts.
+    new globalThis.MutationObserver(changes => {
+      seen.started ||= changes.some(({ target, removedNodes }) => target.nodeName === 'APP-ROOT' && removedNodes.length > 0);
+    }).observe(globalThis.document, { childList: true, subtree: true });
     const observe = (type, read) => new globalThis.PerformanceObserver(list => { for (const entry of list.getEntries()) read(entry); }).observe({ type, buffered: true });
     observe('largest-contentful-paint', ({ startTime }) => { seen.first ||= startTime; seen.display = startTime; seen.last = Date.now(); });
     observe('layout-shift', ({ value }) => { seen.shift += value; });
@@ -65,7 +69,7 @@ async function load(browser, address) {
     await page.waitForTimeout(250);
     seen = await page.evaluate(() => globalThis.seen);
     if (Date.now() - start > LONGEST_LOAD) throw new Error(`${address} never becomes quiet`);
-  } while (Date.now() - Math.max(lastFile, seen.last) < QUIET);
+  } while (!seen.started || Date.now() - Math.max(lastFile, seen.last) < QUIET);
   const { first, display, shift } = seen;
   await context.close();
   return { weight: weight / 1000, requests, first, display, shift };
@@ -140,7 +144,7 @@ if (statSync(BUILT).mtimeMs < git('log', '-1', '--format=%ct', '--', 'apps/web/s
   console.log('The built site is older than the last change of the code: run npm run build first for exact figures.');
 }
 const busy = loadavg()[0] > BUSY;
-if (busy) console.log(`The computer is busy (load ${loadavg()[0].toFixed(1)}): only the weight, the requests and the layout shift can be trusted.`);
+if (busy) console.log(`The computer is busy (load ${loadavg()[0].toFixed(1)}): the times cannot be trusted, and a few requests may be missing.`);
 const former = existsSync(RECORDS) ? JSON.parse(readFileSync(RECORDS, 'utf8')) : { pages: {} };
 const [pages, tests = former.tests] = await Promise.all([measurePages(), measureTests()]);
 
