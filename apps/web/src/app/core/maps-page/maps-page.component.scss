@@ -170,6 +170,8 @@ img {
   }
 
   ul {
+    // Equal columns, even when a long name in large letters would push its own.
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem 0.75rem;
     margin-top: 1.25rem;
   }
@@ -186,6 +188,7 @@ img {
   .name {
     font-size: 1rem;
     line-height: 1.3;
+    overflow-wrap: anywhere;
   }
 
   // The arrow only shows under a pointer: here, it could take a line of its own, unseen.
