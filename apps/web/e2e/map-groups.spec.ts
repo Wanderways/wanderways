@@ -55,11 +55,13 @@ for (const [device, viewport, photo] of [
   });
 }
 
-for (const [address, selector, real] of [
-  ['/fr/cartes/asie', '.banner', /\/X?L\.webp$/],
-  ['/fr/cartes', 'app-maps-page img[src$="/ASIA.webp"]', /map-groups\/[A-Z_]+\.webp$/]
+for (const [device, viewport, address, selector, real] of [
+  ['computer', { width: 1280, height: 800 }, '/fr/cartes/asie', '.banner', /\/X?L\.webp$/],
+  ['phone', { width: 390, height: 844 }, '/fr/cartes/asie', '.banner', /\/X?L\.webp$/],
+  ['computer', { width: 1280, height: 800 }, '/fr/cartes', 'app-maps-page img[src$="/ASIA.webp"]', /map-groups\/[A-Z_]+\.webp$/]
 ] as const) {
-  test(`on ${address}, a tiny photo shows while the real one is loading`, async ({ page }) => {
+  test(`on ${address}, on a ${device}, a tiny photo shows while the real one is loading`, async ({ page }) => {
+    await page.setViewportSize(viewport);
     // The real photo never comes.
     await page.route(real, () => undefined);
     await page.goto(address, { waitUntil: 'commit' });

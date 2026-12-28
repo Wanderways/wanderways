@@ -57,7 +57,8 @@ export class MapsPageComponent {
   }
 
   /** Shown until the real photo covers it. */
-  tinyPhotoOf({ id }: { id: string }): string {
-    return `url(${TINY_PHOTOS[id]})`;
+  tinyPhotoOf({ id }: { id: string }): string | null {
+    const photo = TINY_PHOTOS[id];
+    return photo ? `url(${photo})` : null;
   }
 }
