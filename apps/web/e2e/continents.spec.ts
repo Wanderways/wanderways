@@ -6,11 +6,12 @@ import { join } from 'node:path';
 const DATA = join(__dirname, '../dist/wanderways/assets/geo-data/fr/maps');
 
 const CONTINENTS = [
-  { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', tiny: 'VA', tinyName: 'Vatican', neighbours: 19, absent: ['TR', 'CY'] },
-  { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", tiny: 'SC', tinyName: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] }
+  { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', target: '#VA .zone', selected: 'Vatican', neighbours: 19, absent: ['TR', 'CY'] },
+  { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", target: '#SC .zone', selected: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] },
+  { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 22, absent: ['GF', 'FK', 'PA'] }
 ];
 
-for (const { name, path, slug, count, note, tiny, tinyName, neighbours, absent } of CONTINENTS) {
+for (const { name, path, slug, count, note, target, selected, neighbours, absent } of CONTINENTS) {
   test(`the page of the continent "${name}" explains its list, and every country can be selected`, async ({ page }) => {
     await page.goto('/fr/cartes');
     await page.getByRole('link', { name, exact: true }).click();
@@ -38,8 +39,8 @@ for (const { name, path, slug, count, note, tiny, tinyName, neighbours, absent }
     }, territories.map(({ id }) => id));
     expect(hidden).toEqual([]);
 
-    await page.locator(`#${tiny} .zone`).click();
-    await expect(page.locator('app-territory-line')).toContainText(tinyName);
+    await page.locator(target).click();
+    await expect(page.locator('app-territory-line')).toContainText(selected);
   });
 
   test(`the neighbours of the continent "${name}" cannot be selected`, async ({ page }) => {
@@ -118,6 +119,9 @@ test('the capitals are marked on their maps, from the start of a game, at the sa
   // 54 countries, of which 5 are archipelagos with a circle, and 5 have two marks.
   await page.goto('/fr/cartes/capitales-d-afrique-onu');
   await expect(marks).toHaveCount(54);
+  // 12 countries, and two marks in Bolivia.
+  await page.goto('/fr/cartes/capitales-d-amerique-du-sud-onu');
+  await expect(marks).toHaveCount(13);
   await page.goto('/fr/cartes/chefs-lieux-departements-francais');
   await expect(marks).toHaveCount(101);
   await page.goto('/fr/cartes/capitales-prefectures-japon');

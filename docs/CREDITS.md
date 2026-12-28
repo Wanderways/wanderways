@@ -12,7 +12,7 @@ Recherche du 2026-12-23 pour la page de crédits ([#16](https://github.com/Wande
 | Vignette des pays ISO | Aniket Deole, J Balla Photography, Niko Photos, Or Hakim, Unsplash | Licence Unsplash |
 | Tracé du monde | [SimpleMaps](https://simplemaps.com/resources/svg-world) : le début du tracé est identique pour 83 des 160 identifiants communs | [Usage libre](https://simplemaps.com/resources/svg-license), à confirmer sur la page de la licence |
 | Tracé des départements | IGN, Admin Express COG 2018, via [france-geojson](https://github.com/gregoiredavid/france-geojson) | Licence Ouverte : source à citer |
-| Tracés de l'Europe et de l'Afrique | [Natural Earth](https://www.naturalearthdata.com/), avec les zones disputées selon l'ONU (`docs/adr/0008-cartes-des-continents.md`) | Domaine public |
+| Tracés de l'Europe, de l'Afrique et de l'Amérique du Sud | [Natural Earth](https://www.naturalearthdata.com/), avec les zones disputées selon l'ONU (`docs/adr/0008-cartes-des-continents.md`) | Domaine public |
 | Position des capitales | [Wikidata](https://www.wikidata.org/) | CC0 |
 | Tracé des préfectures | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
 | Drapeaux des départements et préfectures | Wikimedia Commons, liste dans `apps/web/src/assets/flags/credits.json` | Domaine public, CC0 ou CC BY-SA : auteurs à citer |

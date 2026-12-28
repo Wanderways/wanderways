@@ -6,11 +6,12 @@ One WEBP per group, named by its id, shown on the maps page: 720x388px, or 1456x
 - `JAPAN`: David Edelstein, Mount Fuji
 - `EUROPE`: Berthold Werner, Cliffs of Moher (CC BY-SA 4.0)
 - `AFRICA`: Timothy A. Gonsalves, Serengeti (CC BY-SA 4.0)
+- `SOUTH_AMERICA`: Pedro Szekely, Cuernos del Paine (CC BY-SA 2.0)
 - `WORLD`: Tom Page, flags of the United Nations (CC BY-SA 2.0), cropped from the full-size photo on Wikimedia Commons
 
 The other continents are not available yet (`src/app/shared/utils/upcoming-places.ts`). Their photos come from Wikimedia Commons, under CC BY-SA 4.0:
 
-- `AMERICAS`: King of Hearts, Monument Valley
+- `NORTH_AMERICA`: King of Hearts, Monument Valley
 - `ASIA`: NKSTTSSHNVN, rice terraces in Vietnam
 - `OCEANIA`: Hush Neo, Whitehaven Beach
 

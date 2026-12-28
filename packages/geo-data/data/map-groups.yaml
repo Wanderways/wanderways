@@ -122,3 +122,30 @@
     de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Ägypten liegt in Afrika, obwohl der Sinai in Asien liegt. Grau sind Gebiete, die von einem Land eines anderen Kontinents abhängen, wie Réunion; die Westsahara, die die UNO keinem Land zuordnet; und einige umstrittene Grenzgebiete, wie Abyei oder das Halaib-Dreieck."
     es: "En la clasificación de la ONU, cada país tiene un solo continente: Egipto está en África, aunque el Sinaí está en Asia. En gris, los territorios que dependen de un país de otro continente, como Reunión; el Sáhara Occidental, que la ONU no atribuye a ningún país; y algunas zonas fronterizas en disputa, como Abyei o el triángulo de Halaib."
     pt: "Na classificação da ONU, cada país tem um só continente: o Egito fica em África, embora o Sinai fique na Ásia. A cinzento, os territórios que dependem de um país de outro continente, como a Reunião; o Sara Ocidental, que a ONU não atribui a nenhum país; e algumas zonas fronteiriças disputadas, como Abyei ou o triângulo de Halaib."
+
+- id: SOUTH_AMERICA
+  kind: continent
+  slug:
+    fr: amerique-du-sud
+    en: south-america
+    de: suedamerika
+    es: america-del-sur
+    pt: america-do-sul
+  name:
+    fr: Amérique du Sud
+    en: South America
+    de: Südamerika
+    es: América del Sur
+    pt: América do Sul
+  description:
+    fr: "Les 12 pays d'Amérique du Sud et leurs capitales, selon l'ONU."
+    en: "The 12 countries of South America and their capitals, according to the UN."
+    de: "Die 12 Länder Südamerikas und ihre Hauptstädte, nach der UNO."
+    es: "Los 12 países de América del Sur y sus capitales, según la ONU."
+    pt: "Os 12 países da América do Sul e as suas capitais, segundo a ONU."
+  note:
+    fr: "Dans le classement de l'ONU, Trinité-et-Tobago et Curaçao sont en Amérique du Nord, avec les Caraïbes. La Guyane, qui dépend de la France, et les îles Malouines, que le Royaume-Uni et l'Argentine se disputent, sont en gris : ce ne sont pas des pays membres de l'ONU."
+    en: "In the UN classification, Trinidad and Tobago and Curaçao are in North America, with the Caribbean. French Guiana, which depends on France, and the Falkland Islands, disputed between the United Kingdom and Argentina, are in grey: they are not UN member states."
+    de: "In der Einteilung der UNO gehören Trinidad und Tobago und Curaçao mit der Karibik zu Nordamerika. Französisch-Guayana, das zu Frankreich gehört, und die Falklandinseln, um die sich das Vereinigte Königreich und Argentinien streiten, sind grau: Sie sind keine UN-Mitgliedstaaten."
+    es: "En la clasificación de la ONU, Trinidad y Tobago y Curazao están en América del Norte, con el Caribe. La Guayana Francesa, que depende de Francia, y las Islas Malvinas, que se disputan el Reino Unido y Argentina, están en gris: no son Estados miembros de la ONU."
+    pt: "Na classificação da ONU, Trindade e Tobago e Curaçau ficam na América do Norte, com as Caraíbas. A Guiana Francesa, que depende da França, e as Ilhas Malvinas, disputadas pelo Reino Unido e pela Argentina, estão a cinzento: não são Estados-membros da ONU."
