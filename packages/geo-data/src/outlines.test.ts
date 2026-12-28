@@ -25,19 +25,31 @@ const toleranceOf = (outline: string, id: string) => (outline === 'world-country
 const ringsOf = (path: string): Point[][] =>
   path.split('M').slice(1).map((ring) => ring.replace('Z', '').split('L').map((point) => point.split(',').map(Number) as Point));
 
-function distanceOutside([x, y]: Point, rings: Point[][]): number {
+/** Much faster than a distance, for the tests that try many points. */
+function isInside([x, y]: Point, rings: Point[][]): boolean {
   let inside = false;
+  for (const ring of rings) {
+    let [x1, y1] = ring.at(-1)!;
+    for (const [x2, y2] of ring) {
+      if (y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1) inside = !inside;
+      [x1, y1] = [x2, y2];
+    }
+  }
+  return inside;
+}
+
+function distanceOutside([x, y]: Point, rings: Point[][]): number {
+  if (isInside([x, y], rings)) return 0;
   let nearest = Infinity;
   for (const ring of rings) {
     ring.forEach(([x1, y1], index) => {
       const [x2, y2] = ring[(index + 1) % ring.length] as Point;
-      if (y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1) inside = !inside;
       const length = (x2 - x1) ** 2 + (y2 - y1) ** 2;
       const along = length === 0 ? 0 : Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / length));
       nearest = Math.min(nearest, Math.hypot(x1 + along * (x2 - x1) - x, y1 + along * (y2 - y1) - y));
     });
   }
-  return inside ? 0 : nearest;
+  return nearest;
 }
 
 describe('marks of the capitals', () => {
@@ -61,7 +73,7 @@ describe('zones of the tiny territories of the world', () => {
     group.contentPath.filter((path) => path.class === name).flatMap(({ d }) => ringsOf(d));
   const centreOf = (ring: Point[]): Point =>
     [ring.reduce((sum, [x]) => sum + x, 0) / ring.length, ring.reduce((sum, [, y]) => sum + y, 0) / ring.length];
-  const within = (point: Point, rings: Point[][]) => rings.some((ring) => distanceOutside(point, [ring]) === 0);
+  const within = (point: Point, rings: Point[][]) => rings.some((ring) => isInside(point, [ring]));
 
   it('surround every island of their territory', () => {
     const outside = outline.contentGroup.filter((group) => {
@@ -85,7 +97,7 @@ describe('inset of the Lesser Antilles', () => {
   const frames = outline.contentPath.filter((path) => path.class === 'separator').map(({ d }) => ringsOf(d));
   const ringsOfClass = (group: Outline['contentGroup'][number], name: string) =>
     group.contentPath.filter((path) => path.class === name).flatMap(({ d }) => ringsOf(d));
-  const inside = (ring: Point[], zones: Point[][]) => ring.every((point) => distanceOutside(point, zones) === 0);
+  const inside = (ring: Point[], zones: Point[][]) => ring.every((point) => isInside(point, zones));
   const [inset = [], place = []] = frames;
 
   it('shows 8 countries, enlarged and where they are', () => {
@@ -129,8 +141,8 @@ describe('circles of the tiny countries of a continent', () => {
       const [left, top] = [Math.min(...xs), Math.min(...ys)];
       const points = steps.flatMap((x) => steps.map((y): Point =>
         [left + x * (Math.max(...xs) - left), top + y * (Math.max(...ys) - top)]))
-        .filter((point) => distanceOutside(point, rings) === 0);
-      const covered = points.filter((point) => zones.some((zone) => distanceOutside(point, [zone]) === 0));
+        .filter((point) => isInside(point, rings));
+      const covered = points.filter((point) => zones.some((zone) => isInside(point, [zone])));
       return covered.length > points.length / 4;
     });
     expect(hidden.map(({ id }) => id)).toEqual([]);
@@ -141,7 +153,7 @@ describe('circles of the tiny countries of a continent', () => {
     const zones = outline.contentGroup.flatMap(({ contentPath }) => contentPath)
       .filter((path) => path.class === 'zone').flatMap(({ d }) => ringsOf(d));
     const covered = outline.contentPath.filter(({ id }) => id).filter(({ d }) =>
-      ringsOf(d).flat().some((point) => zones.some((zone) => distanceOutside(point, [zone]) === 0)));
+      ringsOf(d).flat().some((point) => zones.some((zone) => isInside(point, [zone]))));
     expect(zones.length).toBeGreaterThan(11);
     expect(covered.map(({ id }) => id)).toEqual([]);
   });
@@ -176,7 +188,7 @@ describe('edge of the world map', () => {
 
   it('surrounds every country', () => {
     const paths = [...outline.contentPath, ...outline.contentGroup.flatMap(({ id, contentPath }) => contentPath.map((path) => ({ ...path, id })))];
-    const outside = paths.filter((path) => path.class === 'land' && ringsOf(path.d).some(([corner]) => distanceOutside(corner!, [edge!]) > 1));
+    const outside = paths.filter((path) => path.class === 'land' && ringsOf(path.d).flat().some((point) => distanceOutside(point, [edge!]) > 1));
     expect(outside.map(({ id }) => id)).toEqual([]);
   });
 });
@@ -227,10 +239,10 @@ describe('disputed areas', () => {
     ['Bougainville', 'oceania-un', [444.4, 276.7], 'PG'],
   ])('draws %s of %s as the UN does', (_, name, point, owner) => {
     const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
-    const owners = outline.contentPath.filter(({ id, d }) => id && d && distanceOutside(point, ringsOf(d)) === 0).map(({ id }) => id);
+    const owners = outline.contentPath.filter(({ id, d }) => id && d && isInside(point, ringsOf(d))).map(({ id }) => id);
     expect(owners).toEqual(owner ? [owner] : []);
     // A neutral area is drawn in grey, without an identifier: it is not a hole.
-    const drawn = outline.contentPath.filter(({ class: name, d }) => !['ocean', 'grid'].includes(name) && d && distanceOutside(point, ringsOf(d)) === 0);
+    const drawn = outline.contentPath.filter(({ class: name, d }) => !['ocean', 'grid'].includes(name) && d && isInside(point, ringsOf(d)));
     expect(drawn).toHaveLength(1);
   });
 });
