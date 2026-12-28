@@ -4,6 +4,7 @@ out-tsc/
 coverage/
 test-results/
 playwright-report/
+.vitest/
 .angular/
 .sass-cache/
 .env
