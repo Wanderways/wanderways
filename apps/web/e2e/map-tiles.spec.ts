@@ -31,6 +31,21 @@ for (const [language, home] of [
   });
 }
 
+test('the maps of the week come from four places, and change places every week', async ({ page, request }) => {
+  const maps: { id: string; group: string }[] = await (await request.get('/assets/geo-data/fr/maps.json')).json();
+  let lastWeek: string[] = [];
+  for (let week = 0; week < 6; week++) {
+    await page.clock.setFixedTime(Date.parse('2026-12-28T12:00:00Z') + week * WEEK_MS);
+    // The page is written with the maps of the week it was built in: the site replaces them when it starts.
+    await page.goto('/fr/', { waitUntil: 'networkidle' });
+    const photos = await page.locator('.map-cards .photo img').evaluateAll(images => images.map(image => image.getAttribute('src')!));
+    const places = photos.map(photo => maps.find(({ id }) => photo.includes(`/${id}/`))!.group).toSorted();
+    expect(new Set(places).size, places.join()).toBe(4);
+    expect(places).not.toEqual(lastWeek);
+    lastWeek = places;
+  }
+});
+
 test('the tiles of the home page show their photos before the site starts, and never their colour in place of them', async ({ page }) => {
   // The site never starts: the page is only what was generated in advance.
   await page.route(/\.js$/, () => undefined);
