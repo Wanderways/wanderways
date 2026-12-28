@@ -7,7 +7,7 @@ for (const [language, home] of [
 ]) {
   test(`map tiles and menu in ${language}`, async ({ page }) => {
     const names = new Set<string>();
-    // The home page shows four maps, and others the weeks after: five weeks show the eighteen maps.
+    // The home page shows four maps, and others the weeks after: five weeks show the twenty maps.
     for (const now of [Date.now(), Date.now() + WEEK_MS, Date.now() + 2 * WEEK_MS, Date.now() + 3 * WEEK_MS, Date.now() + 4 * WEEK_MS]) {
       await page.clock.setFixedTime(now);
       await page.goto(`/${language}/`);
@@ -26,6 +26,6 @@ for (const [language, home] of [
         await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
       }
     }
-    expect(names.size).toBe(18);
+    expect(names.size).toBe(20);
   });
 }

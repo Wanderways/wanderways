@@ -1184,7 +1184,7 @@
 
 - id: FJ
   name:
-    fr: [Fidji]
+    fr: [Fidji, Îles Fidji]
     en: [Fiji]
     de: [Fidschi]
     es: [Fiyi]
@@ -1879,10 +1879,10 @@
     pt: [Quiribáti, República de Kiribati, Kiribati]
   capital:
     fr: [Tarawa-Sud]
-    en: [South Tarawa]
-    de: [South Tarawa]
+    en: [South Tarawa, Tarawa]
+    de: [South Tarawa, Süd-Tarawa, Tarawa]
     es: [Tarawa Sur]
-    pt: [Taraua do Sul]
+    pt: [Taraua do Sul, Tarawa do Sul]
   parent: OCEANIA
   numericCode: '296'
 
@@ -2320,17 +2320,17 @@
 
 - id: FM
   name:
-    fr: [Micronésie]
+    fr: [Micronésie, États fédérés de Micronésie]
     en: [Micronesia, Federated States of Micronesia]
-    de: [Mikronesien]
-    es: [Micronesia]
+    de: [Mikronesien, Föderierte Staaten von Mikronesien]
+    es: [Micronesia, Estados Federados de Micronesia]
     pt: [Micronésia, Estados Federados da Micronésia]
   capital:
     fr: [Palikir]
     en: [Palikir]
     de: [Palikir]
     es: [Palikir]
-    pt: [Paliquir]
+    pt: [Paliquir, Palikir]
   parent: OCEANIA
   numericCode: '583'
 
@@ -2547,7 +2547,7 @@
     fr: [Nouvelle-Zélande]
     en: [New Zealand]
     de: [Neuseeland]
-    es: [Nueva Zelanda]
+    es: [Nueva Zelanda, Nueva Zelandia]
     pt: [Nova Zelândia]
   capital:
     fr: [Wellington]
@@ -2726,11 +2726,11 @@
     es: [Palaos]
     pt: [Palau, República de Palau]
   capital:
-    fr: [Melekeok]
-    en: [Melekeok]
-    de: [Melekeok]
-    es: [Melekeok]
-    pt: [Melequeoque]
+    fr: [Melekeok, Ngerulmud]
+    en: [Melekeok, Ngerulmud]
+    de: [Melekeok, Ngerulmud]
+    es: [Melekeok, Ngerulmud]
+    pt: [Melequeoque, Melekeok, Ngerulmud]
   parent: OCEANIA
   numericCode: '585'
 
@@ -2777,8 +2777,8 @@
     fr: [Port Moresby]
     en: [Port Moresby]
     de: [Port Moresby]
-    es: [Puerto Moresby]
-    pt: [Porto Moresby]
+    es: [Puerto Moresby, Port Moresby]
+    pt: [Porto Moresby, Port Moresby]
   parent: OCEANIA
   numericCode: '598'
 
@@ -3606,11 +3606,11 @@
     es: [Tonga]
     pt: [Tonga, Reino de Tonga]
   capital:
-    fr: [Nukuʻalofa]
+    fr: ['Nuku''alofa']
     en: [Nuku'alofa]
-    de: [Nukuʻalofa]
+    de: ['Nuku''alofa']
     es: [Nukualofa]
-    pt: [Nucualofa]
+    pt: [Nucualofa, 'Nuku''alofa']
   parent: OCEANIA
   numericCode: '776'
 
@@ -3850,7 +3850,7 @@
     en: [Port Vila]
     de: [Port Vila]
     es: [Port Vila]
-    pt: [Porto Vila]
+    pt: [Porto Vila, Port Vila]
   parent: OCEANIA
   numericCode: '548'
 

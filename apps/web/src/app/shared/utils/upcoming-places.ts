@@ -5,6 +5,4 @@ export interface UpcomingPlace {
 }
 
 /** The places whose maps are planned but not playable yet. Remove one as soon as `geo-data` has its map group. */
-export const UPCOMING_PLACES: readonly UpcomingPlace[] = [
-  { id: 'OCEANIA', name: $localize`:@@place-oceania:Oceania` }
-];
+export const UPCOMING_PLACES: readonly UpcomingPlace[] = [];

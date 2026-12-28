@@ -201,3 +201,29 @@
     de: "In der Einteilung der UNO umfasst Nordamerika auch Mittelamerika und die Karibik, bis nach Panama und Trinidad und Tobago. Puerto Rico und die Amerikanischen Jungferninseln sind mit den Vereinigten Staaten gezeichnet. Hawaii, weit draußen im Pazifik, ist nicht auf der Karte. Grau sind Gebiete, die von einem Land eines anderen Kontinents abhängen, wie Grönland oder Martinique. Der Kasten vergrößert die Kleinen Antillen."
     es: "En la clasificación de la ONU, América del Norte incluye América Central y el Caribe, hasta Panamá y Trinidad y Tobago. Puerto Rico y las Islas Vírgenes de los Estados Unidos se dibujan con los Estados Unidos. Hawái, lejos en el Pacífico, no aparece en el mapa. En gris, los territorios que dependen de un país de otro continente, como Groenlandia o Martinica. El recuadro amplía las Antillas Menores."
     pt: "Na classificação da ONU, a América do Norte inclui a América Central e as Caraíbas, até ao Panamá e a Trindade e Tobago. Porto Rico e as Ilhas Virgens Americanas são desenhados com os Estados Unidos. O Havai, longe no Pacífico, não está no mapa. A cinzento, os territórios que dependem de um país de outro continente, como a Gronelândia ou a Martinica. O quadro amplia as Pequenas Antilhas."
+- id: OCEANIA
+  kind: continent
+  slug:
+    fr: oceanie
+    en: oceania
+    de: ozeanien
+    es: oceania
+    pt: oceania
+  name:
+    fr: Océanie
+    en: Oceania
+    de: Ozeanien
+    es: Oceanía
+    pt: Oceânia
+  description:
+    fr: "Les 14 pays d'Océanie et leurs capitales, selon l'ONU."
+    en: "The 14 countries of Oceania and their capitals, according to the UN."
+    de: "Die 14 Länder Ozeaniens und ihre Hauptstädte, nach der UNO."
+    es: "Los 14 países de Oceanía y sus capitales, según la ONU."
+    pt: "Os 14 países da Oceânia e as suas capitais, segundo a ONU."
+  note:
+    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : l'Indonésie est en Asie, même si elle partage la Nouvelle-Guinée avec la Papouasie-Nouvelle-Guinée. Un contour en pointillé entoure les îles d'un même pays, souvent trop petites pour être vues ; celles de Kiribati sont si éloignées qu'il en faut plusieurs. En gris, les territoires qui n'ont pas de siège à l'ONU, comme la Nouvelle-Calédonie ou Guam."
+    en: "In the UN classification, each country has only one continent: Indonesia is in Asia, even though it shares New Guinea with Papua New Guinea. A dotted line surrounds the islands of a country, often too small to be seen; those of Kiribati are so far apart that they need several. In grey, the territories that have no seat at the UN, such as New Caledonia or Guam."
+    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Indonesien liegt in Asien, auch wenn es sich Neuguinea mit Papua-Neuguinea teilt. Eine gepunktete Linie umgibt die Inseln eines Landes, die oft zu klein sind, um sichtbar zu sein; die von Kiribati liegen so weit auseinander, dass mehrere nötig sind. Grau sind Gebiete ohne Sitz in der UNO, wie Neukaledonien oder Guam."
+    es: "En la clasificación de la ONU, cada país tiene un solo continente: Indonesia está en Asia, aunque comparte Nueva Guinea con Papúa Nueva Guinea. Una línea de puntos rodea las islas de un mismo país, a menudo demasiado pequeñas para verse; las de Kiribati están tan lejos unas de otras que necesitan varias. En gris, los territorios sin escaño en la ONU, como Nueva Caledonia o Guam."
+    pt: "Na classificação da ONU, cada país tem um só continente: a Indonésia fica na Ásia, embora partilhe a Nova Guiné com a Papua-Nova Guiné. Uma linha pontilhada rodeia as ilhas de um mesmo país, muitas vezes demasiado pequenas para serem vistas; as de Quiribáti estão tão afastadas que precisam de várias. A cinzento, os territórios sem assento na ONU, como a Nova Caledónia ou Guam."
