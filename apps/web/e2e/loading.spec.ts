@@ -291,6 +291,9 @@ test('the name of a territory does not move when its flag comes, whatever its sh
   send();
   await expect.poll(() => page.locator('app-territory-line .flag').evaluate((flag: HTMLImageElement) => flag.naturalWidth)).toBe(72);
   expect(await name.boundingBox()).toEqual(before);
+  // Its exact shape: no gap around it, and its corners are rounded.
+  const { width, height } = (await page.locator('app-territory-line .flag').boundingBox())!;
+  expect(width).toBeCloseTo(height);
 });
 
 test('a region has no flag: none is asked for, and no space is kept for it', async ({ page }) => {

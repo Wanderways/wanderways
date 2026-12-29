@@ -1,5 +1,5 @@
 @if (flag) {
-  <img class="flag" [class.country]="isCountry" [src]="flag" alt="" (error)="flag = undefined">
+  <img class="flag" [style.aspect-ratio]="flagRatio" [src]="flag" alt="" (error)="flag = undefined">
 }
 <p>
   <strong>{{ answer }}</strong>
