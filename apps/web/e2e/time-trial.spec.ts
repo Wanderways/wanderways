@@ -45,6 +45,37 @@ test('giving up, exploring the map, then playing again', { tag: '@webkit' }, asy
   await expect(page.getByText('Aurillac')).toBeHidden();
 });
 
+for (const [width, height] of [[360, 640], [390, 844], [844, 390], [700, 760], [700, 810], [1366, 650], [1440, 900]]) {
+  test(`the results of a game scroll to the last one, in a single area, at ${width} x ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(DEPARTMENTS);
+    await enter(page, 'ain');
+    if (width < 1024) await page.getByRole('button', { name: 'Afficher les résultats' }).click();
+    await page.locator('#give-up').click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Abandonner' }).click();
+
+    const table = endScreen(page).locator('table');
+    await expect(table).toBeVisible();
+    const scrollingAreas = await table.evaluate(element => {
+      let count = 0;
+      for (let area: Element | null = element; area; area = area.parentElement) {
+        if (/auto|scroll/.test(getComputedStyle(area).overflowY) && area.scrollHeight > area.clientHeight) count++;
+      }
+      return count;
+    });
+    expect(scrollingAreas).toBe(1);
+
+    const last = table.locator('tbody tr').last();
+    await expect(last).not.toBeInViewport();
+    await table.locator('tbody tr').first().hover();
+    await page.mouse.wheel(0, 10_000);
+    await expect(last).toBeInViewport({ ratio: 1 });
+    // The names of the columns are never left between two rows.
+    const [header, area] = await Promise.all([table.locator('th').first().boundingBox(), table.locator('xpath=..').boundingBox()]);
+    expect(header!.y - area!.y).toBeLessThanOrEqual(1);
+  });
+}
+
 for (const [device, viewport] of [['computer', { width: 1512, height: 982 }], ['phone', { width: 360, height: 640 }]] as const) {
   test(`a game on a ${device} hides the header and the menu, and is left with the arrow`, async ({ page }) => {
     await page.setViewportSize(viewport);

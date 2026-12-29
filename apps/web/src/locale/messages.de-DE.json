@@ -27,6 +27,10 @@
     "given-up-message":"Sie haben aufgegeben.",
     "found-territories":"Gefundene Gebiete",
     "time-used":"Benötigte Zeit",
+    "new-record":"Neuer Rekord!",
+    "former-best-result":"Bisher:",
+    "first-result":"Erstes Ergebnis auf dieser Karte: Versuche, es zu übertreffen!",
+    "best-result":"Dein bestes Ergebnis:",
     "back-to-maps":"Zurück zu den Karten",
     "see-map":"Karte ansehen",
     "play-again":"Noch einmal spielen",
@@ -53,7 +57,10 @@
     "about-rules-answers":"Eine Antwort zählt, sobald sie vollständig ist, ohne die Eingabetaste zu drücken. Großschreibung, Akzente und Bindestriche spielen keine Rolle.",
     "about-rules-end":"Am Ende zeigt die Karte die Orte, die dir gefehlt haben. Du kannst sie erkunden und es dann erneut versuchen.",
     "about-privacy":"Deine Daten",
-    "about-privacy-nothing":"Es gibt kein Konto und keine Cookies, und deine Spiele werden nicht gespeichert.",
+    "about-privacy-nothing":"Es gibt kein Konto und keine Cookies.",
+    "about-privacy-best-results":"Dein bestes Ergebnis auf jeder Karte wird nur in diesem Browser gespeichert und nie gesendet.",
+    "erase-best-results":"Meine besten Ergebnisse löschen",
+    "best-results-erased":"Deine besten Ergebnisse sind gelöscht.",
     "about-privacy-audience":"Die Zahl der Besuche wird mit Cloudflare Web Analytics gemessen: aufgerufene Seiten, vorherige Website, Land, Browser, Gerätetyp und Ladegeschwindigkeit. Das dient nicht dazu, dich zu identifizieren.",
     "about-privacy-host":"Die Website wird von Cloudflare gehostet. Wie jeder Hoster erhält Cloudflare deine IP-Adresse, um dir die Seiten zu senden.",
     "about-contribute":"Mitmachen",
@@ -142,6 +149,8 @@
     "changelog-api":"Eine API in Rust mit einer PostgreSQL-Datenbank wurde begonnen und bei der Wiederaufnahme des Projekts aufgegeben.",
     "changelog-phone-first-display":"Auf dem Handy hat die Seite von Anfang an ihre volle Breite: Das Menü engt sie nicht mehr ein, während die Website lädt.",
     "changelog-weekly-columns":"Auf dem Handy wird die Auswahl der Woche in zwei Spalten angezeigt, ohne seitliches Scrollen.",
-    "changelog-light-world":"Die Weltkarte hinter der Startseite ist nur noch 30 statt 118 KB groß: Sie besteht aus einem einzigen Grau, für das 16 Transparenzstufen reichen. Eine 1,2 KB kleine Version, die direkt in der Seite steht, wird angezeigt, bis die richtige geladen ist."
+    "changelog-light-world":"Die Weltkarte hinter der Startseite ist nur noch 30 statt 118 KB groß: Sie besteht aus einem einzigen Grau, für das 16 Transparenzstufen reichen. Eine 1,2 KB kleine Version, die direkt in der Seite steht, wird angezeigt, bis die richtige geladen ist.",
+    "changelog-best-result":"Das Spiel merkt sich dein bestes Ergebnis auf jeder Karte: Am Ende erfährst du, ob du es übertroffen hast, und die Seite des Ortes erinnert dich daran. Es bleibt in deinem Browser, und du kannst es auf der Seite „Mehr erfahren“ löschen.",
+    "changelog-end-screen-scroll":"Auf dem Handy oder in einem niedrigen Fenster scrollt der Endbildschirm als Ganzes: Die Ergebnisliste scrollt nicht mehr in einem Feld, das selbst scrollt."
   }
 }

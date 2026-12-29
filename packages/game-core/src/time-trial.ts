@@ -70,7 +70,8 @@ export function giveUp(current: TimeTrial, now: number): TimeTrial {
 
 export function elapsedMs(game: TimeTrial, now: number): number {
   if (game.startedAt === undefined) return 0;
-  return Math.min((game.endedAt ?? now) - game.startedAt, game.durationMs);
+  // Never negative: the clock of the device may be set back during the game.
+  return Math.max(0, Math.min((game.endedAt ?? now) - game.startedAt, game.durationMs));
 }
 
 export function remainingMs(game: TimeTrial, now: number): number {

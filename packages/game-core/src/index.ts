@@ -1,4 +1,5 @@
 export type { TerritoryToFind } from './answer-book';
+export { isBetter, resultOf, type Result } from './result';
 export { spellingsOf } from './spelling';
 export {
   elapsedMs,

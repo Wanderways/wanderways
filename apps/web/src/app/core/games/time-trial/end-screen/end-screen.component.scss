@@ -2,15 +2,18 @@
 
 $gradient: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-primary) 100%);
 
+// Without room for a few rows of the table, the whole panel scrolls: never one inside the other.
+$little-room: "screen and (max-width: #{$small-screen}), screen and (max-height: 800px)";
+
 :host {
   display: flex;
   justify-content: center;
-  // The panel keeps a margin with the window, inside and outside.
+  // With room, the panel never scrolls: its height, without its padding.
   max-height: calc(100dvh - 9rem);
   color: white;
 
-  @media screen and (max-width: $small-screen) {
-    max-height: calc(100dvh - 7rem);
+  @media #{$little-room} {
+    max-height: none;
   }
 }
 
@@ -90,6 +93,20 @@ dl {
     :host(.won) & {
       color: #6fd893;
     }
+  }
+}
+
+#end-screen-best {
+  margin-top: -1rem;
+  text-align: center;
+
+  strong {
+    font-weight: 700;
+    color: var(--candy-secondary);
+  }
+
+  .figures {
+    white-space: nowrap;
   }
 }
 
@@ -173,6 +190,12 @@ dl {
   border: 1px solid #4a6588;
   border-radius: 6px;
   background-color: #1b2b41;
+
+  @media #{$little-room} {
+    flex-shrink: 0;
+    max-height: none;
+    overflow: hidden;
+  }
 }
 
 table {
@@ -189,6 +212,10 @@ table {
     font-weight: 400;
     color: #ffffff99;
     background-color: #1b2b41;
+
+    @media #{$little-room} {
+      position: static;
+    }
   }
 
   td {

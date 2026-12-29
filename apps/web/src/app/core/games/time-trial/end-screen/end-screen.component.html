@@ -31,6 +31,18 @@
     </div>
   </dl>
 
+  @if (isBest || formerBest) {
+    <p id="end-screen-best">
+      @if (isBest && formerBest) {
+        <strong i18n="@@new-record">New record!</strong>&ngsp;<span i18n="@@former-best-result">Before:</span>&ngsp;<span class="figures">{{ formerBest }}</span>
+      } @else if (isBest) {
+        <ng-container i18n="@@first-result">First result on this map: now try to beat it!</ng-container>
+      } @else {
+        <span i18n="@@best-result">Your best result:</span>&ngsp;<span class="figures">{{ formerBest }}</span>
+      }
+    </p>
+  }
+
   <div class="actions">
     <button type="button" id="play-again" class="filled" cdkFocusInitial [mat-dialog-close]="'play-again'">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" /></svg>

@@ -24,6 +24,9 @@
         <img src="/assets/icons/pin.svg" alt="">
         <span i18n="@@game-time-trial">Time trial</span>
       </a>
+      @if (bestResult$ | async; as bestResult) {
+        <p class="best-result"><span i18n="@@best-result">Your best result:</span>&ngsp;<strong>{{ bestResult }}</strong></p>
+      }
     </section>
 
     <section class="page-flow explore">

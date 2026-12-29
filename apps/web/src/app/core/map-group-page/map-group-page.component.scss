@@ -118,6 +118,20 @@ h2 {
   }
 }
 
+.best-result {
+  display: inline-block;
+  margin: 0.5rem 0 0.5rem 1.25rem;
+
+  strong {
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: $small-screen) {
+    display: block;
+    margin: 1rem 0 0;
+  }
+}
+
 .explore {
   padding-bottom: 1rem;
 

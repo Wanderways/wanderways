@@ -15,6 +15,15 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.28.0',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-best-result:The game keeps your best result on each map: the end screen tells you when you beat it, and the page of the place reminds you of it. It stays in your browser, and you can erase it from the “Learn more” page.`,
+      $localize`:@@changelog-end-screen-scroll:On a phone or in a low window, the end screen scrolls as a whole: the list of results no longer scrolls inside a panel that scrolls too.`
+    ],
+    technical: []
+  },
+  {
     version: '0.27.1',
     date: '2026-12-29',
     changes: [],

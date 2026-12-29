@@ -27,6 +27,10 @@
     "given-up-message":"You gave up.",
     "found-territories":"Territories found",
     "time-used":"Time used",
+    "new-record":"New record!",
+    "former-best-result":"Before:",
+    "first-result":"First result on this map: now try to beat it!",
+    "best-result":"Your best result:",
     "back-to-maps":"Back to the maps",
     "see-map":"See the map",
     "play-again":"Play again",
@@ -53,7 +57,10 @@
     "about-rules-answers":"An answer counts as soon as it is complete, without pressing Enter. Capitals, accents and hyphens do not matter.",
     "about-rules-end":"At the end, the map shows the places you missed. You can explore it, then try again.",
     "about-privacy":"Your privacy",
-    "about-privacy-nothing":"There is no account and no cookie, and your games are not recorded.",
+    "about-privacy-nothing":"There is no account and no cookie.",
+    "about-privacy-best-results":"Your best result on each map is kept in this browser, and only there: it is never sent.",
+    "erase-best-results":"Erase my best results",
+    "best-results-erased":"Your best results are erased.",
     "about-privacy-audience":"The number of visits is measured with Cloudflare Web Analytics: pages viewed, previous site, country, browser and device type, and loading speed. It is not used to identify you.",
     "about-privacy-host":"The site is hosted by Cloudflare which, like any host, receives your IP address in order to send you the pages.",
     "about-contribute":"Take part",
@@ -142,6 +149,8 @@
     "changelog-api":"An API in Rust with a PostgreSQL database was started, then abandoned when the project came back.",
     "changelog-phone-first-display":"On a phone, the page has its whole width from the start: the menu no longer squeezes it while the site loads.",
     "changelog-weekly-columns":"On a phone, the weekly selection is shown in two columns, without scrolling sideways.",
-    "changelog-light-world":"The world map behind the home page went from 118 to 30 KB: it is a single grey, so 16 levels of transparency are enough. A 1.2 KB version, written in the page, is shown until the real one is there."
+    "changelog-light-world":"The world map behind the home page went from 118 to 30 KB: it is a single grey, so 16 levels of transparency are enough. A 1.2 KB version, written in the page, is shown until the real one is there.",
+    "changelog-best-result":"The game keeps your best result on each map: the end screen tells you when you beat it, and the page of the place reminds you of it. It stays in your browser, and you can erase it from the “Learn more” page.",
+    "changelog-end-screen-scroll":"On a phone or in a low window, the end screen scrolls as a whole: the list of results no longer scrolls inside a panel that scrolls too."
   }
 }

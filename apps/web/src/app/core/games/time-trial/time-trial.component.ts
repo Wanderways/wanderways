@@ -1,12 +1,13 @@
 import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TimeTrial } from '@wanderways/game-core';
+import { resultOf, TimeTrial } from '@wanderways/game-core';
 import { ExportedMap, ExportedMapGroup, ExportedTerritory } from '@wanderways/geo-data';
 import { Observable, of, Subscription } from 'rxjs';
 import { catchError, map, switchMap, takeUntil, tap } from 'rxjs/operators';
 
 import { MAPS_PATH, mapLink } from 'src/app/shared/addresses/addresses';
+import { BestResultsService } from 'src/app/shared/services/best-results/best-results.service';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { EndScreenChoice, EndScreenComponent, FinishedGame } from './end-screen/end-screen.component';
@@ -61,7 +62,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private route: ActivatedRoute,
     private router: Router,
-    private pageMeta: PageMetaService) { }
+    private pageMeta: PageMetaService,
+    private bestResults: BestResultsService) { }
 
   ngOnInit(): void {
     this.subscriptions.add(this.timeTrial.ended$.subscribe(game => this.showEndScreen(game)));
@@ -184,8 +186,10 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.missed = territories.map(({ id }) => id).filter(id => !game.found.includes(id));
     this.displaySideMenu = false;
     this.hideDetails();
+    const result = resultOf(game, Date.now());
+    const formerBest = this.map && this.bestResults.keep(this.map.id, result);
     this.dialog.open<EndScreenComponent, FinishedGame, EndScreenChoice>(EndScreenComponent, {
-      data: { game, territories },
+      data: { game, territories, result, formerBest },
       ariaLabelledBy: 'end-screen-title',
       panelClass: 'end-screen-panel',
       backdropClass: 'end-screen-backdrop'
