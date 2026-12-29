@@ -162,7 +162,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   /** Ready to type again, unless the results are open over the game: the focus stays in their drawer. */
-  private returnToGame() {
+  returnToGame() {
     if (!(this.mobileDisplay && this.displaySideMenu)) this.field?.focus();
   }
 

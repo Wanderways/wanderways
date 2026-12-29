@@ -9,6 +9,8 @@
     "hint-wheel":"Mantén pulsado {$INTERPOLATION} y usa la rueda para hacer zoom",
     "hint-touch":"Usa dos dedos para mover el mapa",
     "loading-map":"Cargando el mapa…",
+    "map-not-loaded":"No se ha podido cargar el mapa.",
+    "try-again":"Reintentar",
     "zoom-in":"Acercar",
     "zoom-out":"Alejar",
     "whole-map":"Mostrar todo el mapa",
@@ -151,6 +153,7 @@
     "changelog-weekly-columns":"En el móvil, la selección de la semana se muestra en dos columnas, sin desplazamiento lateral.",
     "changelog-light-world":"El mapa del mundo que hay detrás de la página de inicio pasa de 118 a 30 KB: tiene un solo gris, y le bastan 16 niveles de transparencia. Una versión de 1,2 KB, escrita en la página, se muestra hasta que llega la imagen real.",
     "changelog-best-result":"El juego guarda tu mejor resultado en cada mapa: la pantalla final te dice cuándo lo superas, y la página del lugar te lo recuerda. Se queda en tu navegador, y puedes borrarlo desde la página «Más información».",
-    "changelog-end-screen-scroll":"En el móvil o en una ventana baja, la pantalla final se desplaza entera: la lista de resultados ya no se desplaza dentro de un panel que también se desplaza."
+    "changelog-end-screen-scroll":"En el móvil o en una ventana baja, la pantalla final se desplaza entera: la lista de resultados ya no se desplaza dentro de un panel que también se desplaza.",
+    "changelog-map-not-loaded":"Cuando no se puede cargar un mapa, la página lo indica y propone reintentarlo, en lugar de un marco vacío."
   }
 }

@@ -9,6 +9,8 @@
     "hint-wheel":"{$INTERPOLATION} gedrückt halten und scrollen, um zu zoomen",
     "hint-touch":"Karte mit zwei Fingern bewegen",
     "loading-map":"Karte wird geladen…",
+    "map-not-loaded":"Die Karte konnte nicht geladen werden.",
+    "try-again":"Erneut versuchen",
     "zoom-in":"Vergrößern",
     "zoom-out":"Verkleinern",
     "whole-map":"Ganze Karte anzeigen",
@@ -151,6 +153,7 @@
     "changelog-weekly-columns":"Auf dem Handy wird die Auswahl der Woche in zwei Spalten angezeigt, ohne seitliches Scrollen.",
     "changelog-light-world":"Die Weltkarte hinter der Startseite ist nur noch 30 statt 118 KB groß: Sie besteht aus einem einzigen Grau, für das 16 Transparenzstufen reichen. Eine 1,2 KB kleine Version, die direkt in der Seite steht, wird angezeigt, bis die richtige geladen ist.",
     "changelog-best-result":"Das Spiel merkt sich dein bestes Ergebnis auf jeder Karte: Am Ende erfährst du, ob du es übertroffen hast, und die Seite des Ortes erinnert dich daran. Es bleibt in deinem Browser, und du kannst es auf der Seite „Mehr erfahren“ löschen.",
-    "changelog-end-screen-scroll":"Auf dem Handy oder in einem niedrigen Fenster scrollt der Endbildschirm als Ganzes: Die Ergebnisliste scrollt nicht mehr in einem Feld, das selbst scrollt."
+    "changelog-end-screen-scroll":"Auf dem Handy oder in einem niedrigen Fenster scrollt der Endbildschirm als Ganzes: Die Ergebnisliste scrollt nicht mehr in einem Feld, das selbst scrollt.",
+    "changelog-map-not-loaded":"Wenn eine Karte nicht geladen werden kann, weist die Seite darauf hin und bietet einen neuen Versuch an, statt einen leeren Rahmen zu zeigen."
   }
 }

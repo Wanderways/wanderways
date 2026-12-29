@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NEVER, Observable, of, Subject } from 'rxjs';
+import { NEVER, Observable, of, Subject, throwError } from 'rxjs';
 
 import { MapSvgService } from '../../services/map-svg/map-svg.service';
 import { MapGenericComponent } from './map-generic.component';
@@ -78,6 +78,49 @@ describe('MapGenericComponent', () => {
     fixture.detectChanges();
     expect(message()).toBe('');
     expect(fixture.nativeElement.querySelector('#map-container')).not.toBeNull();
+  });
+
+  it('should tell when the outline cannot be loaded, and try again without moving the focus', () => {
+    let answer = new Subject<typeof outline>();
+    load(true, () => answer = new Subject());
+    const page: HTMLElement = fixture.nativeElement;
+    document.body.append(page);
+    const message = () => page.querySelector('.loading')!.textContent!.trim();
+    const button = () => page.querySelector<HTMLButtonElement>('#load-map-again');
+    const loadedAgain = vi.fn();
+    fixture.componentInstance.loadedAgain.subscribe(loadedAgain);
+    const fail = () => {
+      answer.error(new Error('offline'));
+      fixture.detectChanges();
+    };
+    fail();
+    expect(message()).toBe('The map could not be loaded.');
+
+    button()!.focus();
+    button()!.click();
+    fixture.detectChanges();
+    // Emptied, then filled again: a screen reader reads it again.
+    expect(message()).toBe('');
+    fail();
+    expect(message()).toBe('The map could not be loaded.');
+    expect(document.activeElement).toBe(button());
+    expect(loadedAgain).not.toHaveBeenCalled();
+
+    button()!.click();
+    answer.next(outline);
+    fixture.detectChanges();
+    expect(loadedAgain).toHaveBeenCalledOnce();
+    expect(message()).toBe('');
+    expect(button()).toBeNull();
+    expect(page.querySelector('#map-container')).not.toBeNull();
+  });
+
+  it('should not leave the former map in place of one that cannot be loaded', () => {
+    const answers = [of(outline), throwError(() => new Error('offline'))];
+    load(true, () => answers.shift()!);
+    fixture.componentRef.setInput('outline', 'other');
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('#map-container')).toBeNull();
   });
 
   it('should forget the outline it waits for once it is gone', () => {

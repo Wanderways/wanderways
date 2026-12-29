@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.29.0',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-map-not-loaded:When a map cannot be loaded, the page says so and offers to try again, instead of an empty frame.`
+    ],
+    technical: []
+  },
+  {
     version: '0.28.0',
     date: '2026-12-29',
     changes: [
