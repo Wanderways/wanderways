@@ -1,0 +1,35 @@
+id: OCEANIA_COUNTRIES_ISO3166
+group: OCEANIA
+answer: name
+outline: oceania-iso
+slug:
+  fr: pays-d-oceanie-iso-3166
+  en: countries-of-oceania-iso-3166
+  de: laender-ozeaniens-iso-3166
+  es: paises-de-oceania-iso-3166
+  pt: paises-da-oceania-iso-3166
+name:
+  fr: Pays d'Océanie - ISO 3166
+  en: Countries of Oceania - ISO 3166
+  de: Länder Ozeaniens - ISO 3166
+  es: Países de Oceanía - ISO 3166
+  pt: Países da Oceânia - ISO 3166
+list:
+  fr: ISO 3166
+  en: ISO 3166
+  de: ISO 3166
+  es: ISO 3166
+  pt: ISO 3166
+description:
+  fr: Les 29 pays et territoires d'Océanie selon la norme ISO 3166
+  en: The 29 countries and territories of Oceania according to the ISO 3166 standard
+  de: Die 29 Länder und Gebiete Ozeaniens nach der Norm ISO 3166
+  es: Los 29 países y territorios de Oceanía según la norma ISO 3166
+  pt: Os 29 países e territórios da Oceânia segundo a norma ISO 3166
+tags: [OCEANIA]
+sources:
+  - label: ISO 3166 Country Codes
+    url: https://www.iso.org/iso-3166-country-codes.html
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+territories: [AS, AU, CC, CK, CX, FJ, FM, GU, HM, KI, MH, MP, NC, NF, NR, NU, NZ, PF, PG, PN, PW, SB, TK, TO, TV, UM, VU, WF, WS]

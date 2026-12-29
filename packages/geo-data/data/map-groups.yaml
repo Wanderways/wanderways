@@ -1,6 +1,7 @@
 # Map groups: the maps about the same place, presented together on one page.
 # `flag` is the id of the territory whose flag represents the group; without one, a globe is shown.
 # `note` explains the surprising choices of its list, if any.
+# `lists` gives the order of its lists of territories, if it has several: the first one is shown first.
 # `kind` places the group on the maps page: the world and its continents, or the countries.
 - id: FRANCE
   kind: country
@@ -46,6 +47,7 @@
     pt: As 47 prefeituras do Japão e as suas capitais.
 - id: WORLD
   kind: world
+  lists: [WORLD_COUNTRIES_UN, WORLD_COUNTRIES_ISO3166]
   slug:
     fr: monde
     en: world
@@ -72,6 +74,7 @@
     pt: "O mapa está cortado no oceano Pacífico: a Oceânia fica dos dois lados. As duas listas diferem: a ISO conta à parte territórios que os mapas da ONU desenham aqui com o país de que dependem, como a Gronelândia com a Dinamarca. É uma simplificação, porque a ONU reconhece a alguns um estatuto distinto. A cinzento, os que não atribui a nenhum país ou cuja soberania é disputada, como o Sara Ocidental ou as Ilhas Falkland (Malvinas). Algumas zonas fronteiriças disputadas, como Caxemira, também estão a cinzento nos dois mapas."
 - id: EUROPE
   kind: continent
+  lists: [EUROPE_COUNTRIES_UN, EUROPE_COUNTRIES_ISO3166, EUROPEAN_UNION, SCHENGEN_AREA]
   slug:
     fr: europe
     en: europe
@@ -85,19 +88,20 @@
     es: Europa
     pt: Europa
   description:
-    fr: "L'Union européenne, l'espace Schengen et les 44 pays d'Europe selon l'ONU, avec leurs capitales."
-    en: "The European Union, the Schengen Area and the 44 countries of Europe according to the UN, with their capitals."
-    de: "Die Europäische Union, der Schengen-Raum und die 44 Länder Europas nach der UNO, mit ihren Hauptstädten."
-    es: "La Unión Europea, el espacio Schengen y los 44 países de Europa según la ONU, con sus capitales."
-    pt: "A União Europeia, o espaço Schengen e os 44 países da Europa segundo a ONU, com as suas capitais."
+    fr: "L'Union européenne, l'espace Schengen, les 44 pays d'Europe selon l'ONU et ses 52 pays et territoires avec la norme ISO 3166, et leurs capitales."
+    en: "The European Union, the Schengen Area, the 44 countries of Europe according to the UN and its 52 countries and territories with the ISO 3166 standard, and their capitals."
+    de: "Die Europäische Union, der Schengen-Raum, die 44 Länder Europas nach der UNO und seine 52 Länder und Gebiete mit der Norm ISO 3166, und ihre Hauptstädte."
+    es: "La Unión Europea, el espacio Schengen, los 44 países de Europa según la ONU y sus 52 países y territorios con la norma ISO 3166, y sus capitales."
+    pt: "A União Europeia, o espaço Schengen, os 44 países da Europa segundo a ONU e os seus 52 países e territórios com a norma ISO 3166, e as suas capitais."
   note:
-    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : la Russie est en Europe, tandis que Chypre, la Turquie, la Géorgie, l'Arménie et l'Azerbaïdjan sont en Asie. Chypre est pourtant membre de l'Union européenne : elle figure donc sur la carte de l'Union. Pour simplifier, quelques îles au statut particulier, comme Man ou les Féroé, sont dessinées avec le pays dont elles dépendent."
-    en: "In the UN classification, each country has only one continent: Russia is in Europe, while Cyprus, Türkiye, Georgia, Armenia and Azerbaijan are in Asia. Yet Cyprus is a member of the European Union, so it is on the map of the Union. To keep it simple, a few islands with a special status, such as Man or the Faroes, are drawn with the country they depend on."
-    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Russland liegt in Europa, Zypern, die Türkei, Georgien, Armenien und Aserbaidschan dagegen in Asien. Zypern ist aber Mitglied der Europäischen Union und deshalb auf deren Karte. Zur Vereinfachung sind einige Inseln mit besonderem Status, wie Man oder die Färöer, mit dem Land gezeichnet, von dem sie abhängen."
-    es: "En la clasificación de la ONU, cada país tiene un solo continente: Rusia está en Europa, mientras que Chipre, Turquía, Georgia, Armenia y Azerbaiyán están en Asia. Sin embargo, Chipre es miembro de la Unión Europea y por eso está en el mapa de la Unión. Para simplificar, algunas islas con un estatuto particular, como Man o las Feroe, se dibujan con el país del que dependen."
-    pt: "Na classificação da ONU, cada país tem um só continente: a Rússia fica na Europa, enquanto Chipre, a Turquia, a Geórgia, a Arménia e o Azerbaijão ficam na Ásia. No entanto, Chipre é membro da União Europeia e por isso está no mapa da União. Para simplificar, algumas ilhas com um estatuto particular, como Man ou as Féroe, são desenhadas com o país de que dependem."
+    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : la Russie est en Europe, tandis que Chypre, la Turquie, la Géorgie, l'Arménie et l'Azerbaïdjan sont en Asie. Chypre est pourtant membre de l'Union européenne : elle figure donc sur la carte de l'Union. Quelques îles au statut particulier, comme Man ou les Féroé, comptent à part sur la carte ISO 3166 ; sur les autres, pour simplifier, elles sont dessinées avec le pays dont elles dépendent. Le Kosovo n'est séparé de la Serbie que sur la carte ISO 3166, et le Svalbard y est dans un encart."
+    en: "In the UN classification, each country has only one continent: Russia is in Europe, while Cyprus, Türkiye, Georgia, Armenia and Azerbaijan are in Asia. Yet Cyprus is a member of the European Union, so it is on the map of the Union. A few islands with a special status, such as Man or the Faroes, count separately on the ISO 3166 map; on the others, to keep it simple, they are drawn with the country they depend on. Kosovo is separate from Serbia on the ISO 3166 map only, where Svalbard is in an inset."
+    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Russland liegt in Europa, Zypern, die Türkei, Georgien, Armenien und Aserbaidschan dagegen in Asien. Zypern ist aber Mitglied der Europäischen Union und deshalb auf deren Karte. Einige Inseln mit besonderem Status, wie Man oder die Färöer, zählen auf der Karte ISO 3166 einzeln; auf den anderen sind sie zur Vereinfachung mit dem Land gezeichnet, von dem sie abhängen. Der Kosovo ist nur auf der Karte ISO 3166 von Serbien getrennt, und Spitzbergen steht dort in einem Kasten."
+    es: "En la clasificación de la ONU, cada país tiene un solo continente: Rusia está en Europa, mientras que Chipre, Turquía, Georgia, Armenia y Azerbaiyán están en Asia. Sin embargo, Chipre es miembro de la Unión Europea y por eso está en el mapa de la Unión. Algunas islas con un estatuto particular, como Man o las Feroe, cuentan por separado en el mapa ISO 3166; en los demás, para simplificar, se dibujan con el país del que dependen. Kosovo solo está separado de Serbia en el mapa ISO 3166, donde Svalbard aparece en un recuadro."
+    pt: "Na classificação da ONU, cada país tem um só continente: a Rússia fica na Europa, enquanto Chipre, a Turquia, a Geórgia, a Arménia e o Azerbaijão ficam na Ásia. No entanto, Chipre é membro da União Europeia e por isso está no mapa da União. Algumas ilhas com um estatuto particular, como Man ou as Féroe, contam à parte no mapa ISO 3166; nos outros, para simplificar, são desenhadas com o país de que dependem. O Kosovo só está separado da Sérvia no mapa ISO 3166, onde Svalbard aparece num quadro."
 - id: AFRICA
   kind: continent
+  lists: [AFRICA_COUNTRIES_UN, AFRICA_COUNTRIES_ISO3166]
   slug:
     fr: afrique
     en: africa
@@ -111,20 +115,21 @@
     es: África
     pt: África
   description:
-    fr: "Les 54 pays d'Afrique et leurs capitales, selon l'ONU."
-    en: "The 54 countries of Africa and their capitals, according to the UN."
-    de: "Die 54 Länder Afrikas und ihre Hauptstädte, nach der UNO."
-    es: "Los 54 países de África y sus capitales, según la ONU."
-    pt: "Os 54 países de África e as suas capitais, segundo a ONU."
+    fr: "Les pays d'Afrique et leurs capitales : 54 pays selon l'ONU, 60 pays et territoires selon la norme ISO 3166."
+    en: "The countries of Africa and their capitals: 54 countries according to the UN, 60 countries and territories according to the ISO 3166 standard."
+    de: "Die Länder Afrikas und ihre Hauptstädte: 54 Länder nach der UNO, 60 Länder und Gebiete nach der Norm ISO 3166."
+    es: "Los países de África y sus capitales: 54 países según la ONU, 60 países y territorios según la norma ISO 3166."
+    pt: "Os países de África e as suas capitais: 54 países segundo a ONU, 60 países e territórios segundo a norma ISO 3166."
   note:
-    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : l'Égypte est en Afrique, même si le Sinaï est en Asie. En gris, les territoires qui dépendent d'un pays d'un autre continent, comme La Réunion ; le Sahara occidental, que l'ONU n'attribue à aucun pays ; et quelques zones frontalières disputées, comme Abyei ou le triangle de Halaib."
-    en: "In the UN classification, each country has only one continent: Egypt is in Africa, even though Sinai is in Asia. In grey, the territories that depend on a country of another continent, such as Réunion; Western Sahara, which the UN attributes to no country; and a few disputed border areas, such as Abyei or the Halaib Triangle."
-    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Ägypten liegt in Afrika, obwohl der Sinai in Asien liegt. Grau sind Gebiete, die von einem Land eines anderen Kontinents abhängen, wie Réunion; die Westsahara, die die UNO keinem Land zuordnet; und einige umstrittene Grenzgebiete, wie Abyei oder das Halaib-Dreieck."
-    es: "En la clasificación de la ONU, cada país tiene un solo continente: Egipto está en África, aunque el Sinaí está en Asia. En gris, los territorios que dependen de un país de otro continente, como Reunión; el Sáhara Occidental, que la ONU no atribuye a ningún país; y algunas zonas fronterizas en disputa, como Abyei o el triángulo de Halaib."
-    pt: "Na classificação da ONU, cada país tem um só continente: o Egito fica em África, embora o Sinai fique na Ásia. A cinzento, os territórios que dependem de um país de outro continente, como a Reunião; o Sara Ocidental, que a ONU não atribui a nenhum país; e algumas zonas fronteiriças disputadas, como Abyei ou o triângulo de Halaib."
+    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : l'Égypte est en Afrique, même si le Sinaï est en Asie. Les territoires qui dépendent d'un pays d'un autre continent, comme La Réunion, et le Sahara occidental, que l'ONU n'attribue à aucun pays, sont en gris sur la carte de l'ONU et comptent à part sur la carte ISO 3166. Quelques zones frontalières disputées, comme Abyei ou le triangle de Halaib, sont en gris sur les deux. Deux encarts montrent des îles lointaines : Diego Garcia, dans l'océan Indien, et les Kerguelen."
+    en: "In the UN classification, each country has only one continent: Egypt is in Africa, even though Sinai is in Asia. The territories that depend on a country of another continent, such as Réunion, and Western Sahara, which the UN attributes to no country, are in grey on the UN map and count separately on the ISO 3166 map. A few disputed border areas, such as Abyei or the Halaib Triangle, are in grey on both. Two insets show remote islands: Diego Garcia, in the Indian Ocean, and Kerguelen."
+    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Ägypten liegt in Afrika, obwohl der Sinai in Asien liegt. Gebiete, die von einem Land eines anderen Kontinents abhängen, wie Réunion, und die Westsahara, die die UNO keinem Land zuordnet, sind auf der UN-Karte grau und zählen auf der Karte ISO 3166 einzeln. Einige umstrittene Grenzgebiete, wie Abyei oder das Halaib-Dreieck, sind auf beiden grau. Zwei Kästen zeigen ferne Inseln: Diego Garcia im Indischen Ozean und die Kerguelen."
+    es: "En la clasificación de la ONU, cada país tiene un solo continente: Egipto está en África, aunque el Sinaí está en Asia. Los territorios que dependen de un país de otro continente, como Reunión, y el Sáhara Occidental, que la ONU no atribuye a ningún país, están en gris en el mapa de la ONU y cuentan por separado en el mapa ISO 3166. Algunas zonas fronterizas en disputa, como Abyei o el triángulo de Halaib, están en gris en los dos. Dos recuadros muestran islas lejanas: Diego García, en el océano Índico, y las Kerguelen."
+    pt: "Na classificação da ONU, cada país tem um só continente: o Egito fica em África, embora o Sinai fique na Ásia. Os territórios que dependem de um país de outro continente, como a Reunião, e o Sara Ocidental, que a ONU não atribui a nenhum país, estão a cinzento no mapa da ONU e contam à parte no mapa ISO 3166. Algumas zonas fronteiriças disputadas, como Abyei ou o triângulo de Halaib, estão a cinzento nos dois. Dois quadros mostram ilhas distantes: Diego Garcia, no oceano Índico, e as Kerguelen."
 
 - id: SOUTH_AMERICA
   kind: continent
+  lists: [SOUTH_AMERICA_COUNTRIES_UN, SOUTH_AMERICA_COUNTRIES_ISO3166]
   slug:
     fr: amerique-du-sud
     en: south-america
@@ -138,19 +143,20 @@
     es: América del Sur
     pt: América do Sul
   description:
-    fr: "Les 12 pays d'Amérique du Sud et leurs capitales, selon l'ONU."
-    en: "The 12 countries of South America and their capitals, according to the UN."
-    de: "Die 12 Länder Südamerikas und ihre Hauptstädte, nach der UNO."
-    es: "Los 12 países de América del Sur y sus capitales, según la ONU."
-    pt: "Os 12 países da América do Sul e as suas capitais, segundo a ONU."
+    fr: "Les pays d'Amérique du Sud et leurs capitales : 12 pays selon l'ONU, 16 pays et territoires selon la norme ISO 3166."
+    en: "The countries of South America and their capitals: 12 countries according to the UN, 16 countries and territories according to the ISO 3166 standard."
+    de: "Die Länder Südamerikas und ihre Hauptstädte: 12 Länder nach der UNO, 16 Länder und Gebiete nach der Norm ISO 3166."
+    es: "Los países de América del Sur y sus capitales: 12 países según la ONU, 16 países y territorios según la norma ISO 3166."
+    pt: "Os países da América do Sul e as suas capitais: 12 países segundo a ONU, 16 países e territórios segundo a norma ISO 3166."
   note:
-    fr: "Dans le classement de l'ONU, Trinité-et-Tobago et Curaçao sont en Amérique du Nord, avec les Caraïbes. La Guyane, qui dépend de la France, et les îles Malouines, que le Royaume-Uni et l'Argentine se disputent, sont en gris : ce ne sont pas des pays membres de l'ONU."
-    en: "In the UN classification, Trinidad and Tobago and Curaçao are in North America, with the Caribbean. French Guiana, which depends on France, and the Falkland Islands, disputed between the United Kingdom and Argentina, are in grey: they are not UN member states."
-    de: "In der Einteilung der UNO gehören Trinidad und Tobago und Curaçao mit der Karibik zu Nordamerika. Französisch-Guayana, das zu Frankreich gehört, und die Falklandinseln, um die sich das Vereinigte Königreich und Argentinien streiten, sind grau: Sie sind keine UN-Mitgliedstaaten."
-    es: "En la clasificación de la ONU, Trinidad y Tobago y Curazao están en América del Norte, con el Caribe. La Guayana Francesa, que depende de Francia, y las islas Malvinas, que se disputan el Reino Unido y Argentina, están en gris: no son Estados miembros de la ONU."
-    pt: "Na classificação da ONU, Trindade e Tobago e Curaçau ficam na América do Norte, com as Caraíbas. A Guiana Francesa, que depende da França, e as Ilhas Malvinas, disputadas pelo Reino Unido e pela Argentina, estão a cinzento: não são Estados-membros da ONU."
+    fr: "Dans le classement de l'ONU, Trinité-et-Tobago et Curaçao sont en Amérique du Nord, avec les Caraïbes. La Guyane, qui dépend de la France, et les îles Malouines, que le Royaume-Uni et l'Argentine se disputent, sont en gris sur la carte de l'ONU : ce ne sont pas des pays membres. Elles comptent à part sur la carte ISO 3166, comme l'île Bouvet, inhabitée et si lointaine qu'elle est dans un encart."
+    en: "In the UN classification, Trinidad and Tobago and Curaçao are in North America, with the Caribbean. French Guiana, which depends on France, and the Falkland Islands, disputed between the United Kingdom and Argentina, are in grey on the UN map: they are not member states. They count separately on the ISO 3166 map, like Bouvet Island, uninhabited and so remote that it is in an inset."
+    de: "In der Einteilung der UNO gehören Trinidad und Tobago und Curaçao mit der Karibik zu Nordamerika. Französisch-Guayana, das zu Frankreich gehört, und die Falklandinseln, um die sich das Vereinigte Königreich und Argentinien streiten, sind auf der UN-Karte grau: Sie sind keine Mitgliedstaaten. Auf der Karte ISO 3166 zählen sie einzeln, wie die Bouvetinsel, die unbewohnt ist und so weit entfernt, dass sie in einem Kasten steht."
+    es: "En la clasificación de la ONU, Trinidad y Tobago y Curazao están en América del Norte, con el Caribe. La Guayana Francesa, que depende de Francia, y las islas Malvinas, que se disputan el Reino Unido y Argentina, están en gris en el mapa de la ONU: no son Estados miembros. Cuentan por separado en el mapa ISO 3166, como la isla Bouvet, deshabitada y tan lejana que aparece en un recuadro."
+    pt: "Na classificação da ONU, Trindade e Tobago e Curaçau ficam na América do Norte, com as Caraíbas. A Guiana Francesa, que depende da França, e as Ilhas Malvinas, disputadas pelo Reino Unido e pela Argentina, estão a cinzento no mapa da ONU: não são Estados-membros. Contam à parte no mapa ISO 3166, como a Ilha Bouvet, desabitada e tão distante que aparece num quadro."
 - id: ASIA
   kind: continent
+  lists: [ASIA_COUNTRIES_UN, ASIA_COUNTRIES_ISO3166]
   slug:
     fr: asie
     en: asia
@@ -164,19 +170,20 @@
     es: Asia
     pt: Ásia
   description:
-    fr: "Les 48 pays d'Asie et leurs capitales, selon l'ONU."
-    en: "The 48 countries of Asia and their capitals, according to the UN."
-    de: "Die 48 Länder Asiens und ihre Hauptstädte, nach der UNO."
-    es: "Los 48 países de Asia y sus capitales, según la ONU."
-    pt: "Os 48 países da Ásia e as suas capitais, segundo a ONU."
+    fr: "Les pays d'Asie et leurs capitales : 48 pays selon l'ONU, 51 pays et territoires selon la norme ISO 3166."
+    en: "The countries of Asia and their capitals: 48 countries according to the UN, 51 countries and territories according to the ISO 3166 standard."
+    de: "Die Länder Asiens und ihre Hauptstädte: 48 Länder nach der UNO, 51 Länder und Gebiete nach der Norm ISO 3166."
+    es: "Los países de Asia y sus capitales: 48 países según la ONU, 51 países y territorios según la norma ISO 3166."
+    pt: "Os países da Ásia e as suas capitais: 48 países segundo a ONU, 51 países e territórios segundo a norma ISO 3166."
   note:
-    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : Chypre, la Turquie, la Géorgie, l'Arménie et l'Azerbaïdjan sont en Asie, tandis que la Russie est en Europe et l'Égypte en Afrique. Comme sur les cartes de l'ONU, Taïwan est dessinée avec la Chine. En gris, des zones disputées que l'ONU n'attribue à aucun pays, comme le Cachemire ou l'Arunachal Pradesh."
-    en: "In the UN classification, each country has only one continent: Cyprus, Türkiye, Georgia, Armenia and Azerbaijan are in Asia, while Russia is in Europe and Egypt in Africa. As on the UN maps, Taiwan is drawn with China. In grey, disputed areas that the UN attributes to no country, such as Kashmir or Arunachal Pradesh."
-    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Zypern, die Türkei, Georgien, Armenien und Aserbaidschan liegen in Asien, Russland dagegen in Europa und Ägypten in Afrika. Wie auf den Karten der UNO ist Taiwan mit China gezeichnet. Grau sind umstrittene Gebiete, die die UNO keinem Land zuordnet, wie Kaschmir oder Arunachal Pradesh."
-    es: "En la clasificación de la ONU, cada país tiene un solo continente: Chipre, Turquía, Georgia, Armenia y Azerbaiyán están en Asia, mientras que Rusia está en Europa y Egipto en África. Como en los mapas de la ONU, Taiwán se dibuja con China. En gris, zonas en disputa que la ONU no atribuye a ningún país, como Cachemira o Arunachal Pradesh."
-    pt: "Na classificação da ONU, cada país tem um só continente: Chipre, a Turquia, a Geórgia, a Arménia e o Azerbaijão ficam na Ásia, enquanto a Rússia fica na Europa e o Egito em África. Como nos mapas da ONU, Taiwan é desenhada com a China. A cinzento, zonas disputadas que a ONU não atribui a nenhum país, como Caxemira ou Arunachal Pradesh."
+    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : Chypre, la Turquie, la Géorgie, l'Arménie et l'Azerbaïdjan sont en Asie, tandis que la Russie est en Europe et l'Égypte en Afrique. Comme sur les cartes de l'ONU, Taïwan, Hong Kong et Macao sont dessinés avec la Chine sur la carte de l'ONU ; ils comptent à part sur la carte ISO 3166. En gris sur les deux, des zones disputées que l'ONU n'attribue à aucun pays, comme le Cachemire ou l'Arunachal Pradesh."
+    en: "In the UN classification, each country has only one continent: Cyprus, Türkiye, Georgia, Armenia and Azerbaijan are in Asia, while Russia is in Europe and Egypt in Africa. As on the maps of the UN itself, Taiwan, Hong Kong and Macao are drawn with China on the UN map; they count separately on the ISO 3166 map. In grey on both, disputed areas that the UN attributes to no country, such as Kashmir or Arunachal Pradesh."
+    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Zypern, die Türkei, Georgien, Armenien und Aserbaidschan liegen in Asien, Russland dagegen in Europa und Ägypten in Afrika. Wie auf den Karten der UNO selbst sind Taiwan, Hongkong und Macau auf der UN-Karte mit China gezeichnet; auf der Karte ISO 3166 zählen sie einzeln. Auf beiden grau sind umstrittene Gebiete, die die UNO keinem Land zuordnet, wie Kaschmir oder Arunachal Pradesh."
+    es: "En la clasificación de la ONU, cada país tiene un solo continente: Chipre, Turquía, Georgia, Armenia y Azerbaiyán están en Asia, mientras que Rusia está en Europa y Egipto en África. Como en los mapas de la propia ONU, Taiwán, Hong Kong y Macao se dibujan con China en el mapa de la ONU; cuentan por separado en el mapa ISO 3166. En gris en los dos, zonas en disputa que la ONU no atribuye a ningún país, como Cachemira o Arunachal Pradesh."
+    pt: "Na classificação da ONU, cada país tem um só continente: Chipre, a Turquia, a Geórgia, a Arménia e o Azerbaijão ficam na Ásia, enquanto a Rússia fica na Europa e o Egito em África. Como nos mapas da própria ONU, Taiwan, Hong Kong e Macau são desenhados com a China no mapa da ONU; contam à parte no mapa ISO 3166. A cinzento nos dois, zonas disputadas que a ONU não atribui a nenhum país, como Caxemira ou Arunachal Pradesh."
 - id: NORTH_AMERICA
   kind: continent
+  lists: [NORTH_AMERICA_COUNTRIES_UN, NORTH_AMERICA_COUNTRIES_ISO3166]
   slug:
     fr: amerique-du-nord
     en: north-america
@@ -190,19 +197,20 @@
     es: América del Norte
     pt: América do Norte
   description:
-    fr: "Les 23 pays d'Amérique du Nord, d'Amérique centrale et des Caraïbes, et leurs capitales, selon l'ONU."
-    en: "The 23 countries of North America, Central America and the Caribbean, and their capitals, according to the UN."
-    de: "Die 23 Länder Nordamerikas, Mittelamerikas und der Karibik und ihre Hauptstädte, nach der UNO."
-    es: "Los 23 países de América del Norte, América Central y el Caribe, y sus capitales, según la ONU."
-    pt: "Os 23 países da América do Norte, da América Central e das Caraíbas, e as suas capitais, segundo a ONU."
+    fr: "Les pays d'Amérique du Nord, d'Amérique centrale et des Caraïbes et leurs capitales : 23 pays selon l'ONU, 41 pays et territoires selon la norme ISO 3166."
+    en: "The countries of North America, Central America and the Caribbean and their capitals: 23 countries according to the UN, 41 countries and territories according to the ISO 3166 standard."
+    de: "Die Länder Nordamerikas, Mittelamerikas und der Karibik und ihre Hauptstädte: 23 Länder nach der UNO, 41 Länder und Gebiete nach der Norm ISO 3166."
+    es: "Los países de América del Norte, América Central y el Caribe y sus capitales: 23 países según la ONU, 41 países y territorios según la norma ISO 3166."
+    pt: "Os países da América do Norte, da América Central e das Caraíbas e as suas capitais: 23 países segundo a ONU, 41 países e territórios segundo a norma ISO 3166."
   note:
-    fr: "Dans le classement de l'ONU, l'Amérique du Nord comprend l'Amérique centrale et les Caraïbes, jusqu'au Panama et à Trinité-et-Tobago. Porto Rico et les îles Vierges américaines sont dessinés avec les États-Unis. Hawaï, loin dans le Pacifique, n'est pas sur la carte. En gris, les territoires qui dépendent d'un pays d'un autre continent, comme le Groenland ou la Martinique. L'encart agrandit les Petites Antilles."
-    en: "In the UN classification, North America includes Central America and the Caribbean, down to Panama and Trinidad and Tobago. Puerto Rico and the United States Virgin Islands are drawn with the United States. Hawaii, far away in the Pacific, is not on the map. In grey, the territories that depend on a country of another continent, such as Greenland or Martinique. The inset enlarges the Lesser Antilles."
-    de: "In der Einteilung der UNO umfasst Nordamerika auch Mittelamerika und die Karibik, bis nach Panama und Trinidad und Tobago. Puerto Rico und die Amerikanischen Jungferninseln sind mit den Vereinigten Staaten gezeichnet. Hawaii, weit draußen im Pazifik, ist nicht auf der Karte. Grau sind Gebiete, die von einem Land eines anderen Kontinents abhängen, wie Grönland oder Martinique. Der Kasten vergrößert die Kleinen Antillen."
-    es: "En la clasificación de la ONU, América del Norte incluye América Central y el Caribe, hasta Panamá y Trinidad y Tobago. Puerto Rico y las Islas Vírgenes de los Estados Unidos se dibujan con los Estados Unidos. Hawái, lejos en el Pacífico, no aparece en el mapa. En gris, los territorios que dependen de un país de otro continente, como Groenlandia o Martinica. El recuadro amplía las Antillas Menores."
-    pt: "Na classificação da ONU, a América do Norte inclui a América Central e as Caraíbas, até ao Panamá e a Trindade e Tobago. Porto Rico e as Ilhas Virgens Americanas são desenhados com os Estados Unidos. O Havai, longe no Pacífico, não está no mapa. A cinzento, os territórios que dependem de um país de outro continente, como a Gronelândia ou a Martinica. O quadro amplia as Pequenas Antilhas."
+    fr: "Dans le classement de l'ONU, l'Amérique du Nord comprend l'Amérique centrale et les Caraïbes, jusqu'au Panama et à Trinité-et-Tobago. Sur la carte de l'ONU, Porto Rico et les îles Vierges américaines sont dessinés avec les États-Unis, et les territoires qui dépendent d'un pays d'un autre continent, comme le Groenland ou la Martinique, sont en gris. Tous comptent à part sur la carte ISO 3166. Hawaï, loin dans le Pacifique, n'est pas sur la carte. Un encart agrandit les Petites Antilles ; sur la carte ISO 3166, un second agrandit encore les îles autour de Saint-Martin."
+    en: "In the UN classification, North America includes Central America and the Caribbean, down to Panama and Trinidad and Tobago. On the UN map, Puerto Rico and the United States Virgin Islands are drawn with the United States, and the territories that depend on a country of another continent, such as Greenland or Martinique, are in grey. All of them count separately on the ISO 3166 map. Hawaii, far away in the Pacific, is not on the map. An inset enlarges the Lesser Antilles; on the ISO 3166 map, a second one enlarges the islands around Saint Martin even more."
+    de: "In der Einteilung der UNO umfasst Nordamerika auch Mittelamerika und die Karibik, bis nach Panama und Trinidad und Tobago. Auf der UN-Karte sind Puerto Rico und die Amerikanischen Jungferninseln mit den Vereinigten Staaten gezeichnet, und Gebiete, die von einem Land eines anderen Kontinents abhängen, wie Grönland oder Martinique, sind grau. Auf der Karte ISO 3166 zählen alle einzeln. Hawaii, weit draußen im Pazifik, ist nicht auf der Karte. Ein Kasten vergrößert die Kleinen Antillen; auf der Karte ISO 3166 vergrößert ein zweiter die Inseln um St. Martin noch stärker."
+    es: "En la clasificación de la ONU, América del Norte incluye América Central y el Caribe, hasta Panamá y Trinidad y Tobago. En el mapa de la ONU, Puerto Rico y las Islas Vírgenes de los Estados Unidos se dibujan con los Estados Unidos, y los territorios que dependen de un país de otro continente, como Groenlandia o Martinica, están en gris. Todos cuentan por separado en el mapa ISO 3166. Hawái, lejos en el Pacífico, no aparece en el mapa. Un recuadro amplía las Antillas Menores; en el mapa ISO 3166, otro amplía aún más las islas cercanas a San Martín."
+    pt: "Na classificação da ONU, a América do Norte inclui a América Central e as Caraíbas, até ao Panamá e a Trindade e Tobago. No mapa da ONU, Porto Rico e as Ilhas Virgens Americanas são desenhados com os Estados Unidos, e os territórios que dependem de um país de outro continente, como a Gronelândia ou a Martinica, estão a cinzento. Todos contam à parte no mapa ISO 3166. O Havai, longe no Pacífico, não está no mapa. Um quadro amplia as Pequenas Antilhas; no mapa ISO 3166, um segundo amplia ainda mais as ilhas à volta de São Martinho."
 - id: OCEANIA
   kind: continent
+  lists: [OCEANIA_COUNTRIES_UN, OCEANIA_COUNTRIES_ISO3166]
   slug:
     fr: oceanie
     en: oceania
@@ -216,14 +224,14 @@
     es: Oceanía
     pt: Oceânia
   description:
-    fr: "Les 14 pays d'Océanie et leurs capitales, selon l'ONU."
-    en: "The 14 countries of Oceania and their capitals, according to the UN."
-    de: "Die 14 Länder Ozeaniens und ihre Hauptstädte, nach der UNO."
-    es: "Los 14 países de Oceanía y sus capitales, según la ONU."
-    pt: "Os 14 países da Oceânia e as suas capitais, segundo a ONU."
+    fr: "Les pays d'Océanie et leurs capitales : 14 pays selon l'ONU, 29 pays et territoires selon la norme ISO 3166."
+    en: "The countries of Oceania and their capitals: 14 countries according to the UN, 29 countries and territories according to the ISO 3166 standard."
+    de: "Die Länder Ozeaniens und ihre Hauptstädte: 14 Länder nach der UNO, 29 Länder und Gebiete nach der Norm ISO 3166."
+    es: "Los países de Oceanía y sus capitales: 14 países según la ONU, 29 países y territorios según la norma ISO 3166."
+    pt: "Os países da Oceânia e as suas capitais: 14 países segundo a ONU, 29 países e territórios segundo a norma ISO 3166."
   note:
-    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : l'Indonésie est en Asie, même si elle partage la Nouvelle-Guinée avec la Papouasie-Nouvelle-Guinée. Un contour en pointillé entoure les îles d'un même pays, souvent trop petites pour être vues ; certains pays, comme Kiribati, en ont plusieurs. En gris, les territoires qui dépendent d'un pays d'un autre continent, comme la Nouvelle-Calédonie ou Guam."
-    en: "In the UN classification, each country has only one continent: Indonesia is in Asia, even though it shares New Guinea with Papua New Guinea. A dotted line surrounds the islands of a country, often too small to be seen; some countries, such as Kiribati, have several. In grey, the territories that depend on a country of another continent, such as New Caledonia or Guam."
-    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Indonesien liegt in Asien, auch wenn es sich Neuguinea mit Papua-Neuguinea teilt. Eine gepunktete Linie umgibt die Inseln eines Landes, die oft zu klein sind, um sichtbar zu sein; manche Länder, wie Kiribati, haben mehrere. Grau sind Gebiete, die von einem Land eines anderen Kontinents abhängen, wie Neukaledonien oder Guam."
-    es: "En la clasificación de la ONU, cada país tiene un solo continente: Indonesia está en Asia, aunque comparte Nueva Guinea con Papúa Nueva Guinea. Una línea de puntos rodea las islas de un mismo país, a menudo demasiado pequeñas para verse; algunos países, como Kiribati, tienen varias. En gris, los territorios que dependen de un país de otro continente, como Nueva Caledonia o Guam."
-    pt: "Na classificação da ONU, cada país tem um só continente: a Indonésia fica na Ásia, embora partilhe a Nova Guiné com a Papua-Nova Guiné. Uma linha pontilhada rodeia as ilhas de um mesmo país, muitas vezes demasiado pequenas para serem vistas; alguns países, como Quiribáti, têm várias. A cinzento, os territórios que dependem de um país de outro continente, como a Nova Caledónia ou Guam."
+    fr: "Dans le classement de l'ONU, chaque pays n'a qu'un continent : l'Indonésie est en Asie, même si elle partage la Nouvelle-Guinée avec la Papouasie-Nouvelle-Guinée. Un contour en pointillé entoure les îles d'un même pays, souvent trop petites pour être vues ; certains pays, comme Kiribati, en ont plusieurs. Les territoires qui dépendent d'un pays d'un autre continent, comme la Nouvelle-Calédonie ou Guam, sont en gris sur la carte de l'ONU et comptent à part sur la carte ISO 3166. Celle-ci va jusqu'aux îles Cocos, dans l'océan Indien, et montre dans un encart l'île Heard, inhabitée."
+    en: "In the UN classification, each country has only one continent: Indonesia is in Asia, even though it shares New Guinea with Papua New Guinea. A dotted line surrounds the islands of a country, often too small to be seen; some countries, such as Kiribati, have several. The territories that depend on a country of another continent, such as New Caledonia or Guam, are in grey on the UN map and count separately on the ISO 3166 map. The latter goes as far as the Cocos Islands, in the Indian Ocean, and shows uninhabited Heard Island in an inset."
+    de: "In der Einteilung der UNO gehört jedes Land zu nur einem Kontinent: Indonesien liegt in Asien, auch wenn es sich Neuguinea mit Papua-Neuguinea teilt. Eine gepunktete Linie umgibt die Inseln eines Landes, die oft zu klein sind, um sichtbar zu sein; manche Länder, wie Kiribati, haben mehrere. Gebiete, die von einem Land eines anderen Kontinents abhängen, wie Neukaledonien oder Guam, sind auf der UN-Karte grau und zählen auf der Karte ISO 3166 einzeln. Diese reicht bis zu den Kokosinseln im Indischen Ozean und zeigt die unbewohnte Insel Heard in einem Kasten."
+    es: "En la clasificación de la ONU, cada país tiene un solo continente: Indonesia está en Asia, aunque comparte Nueva Guinea con Papúa Nueva Guinea. Una línea de puntos rodea las islas de un mismo país, a menudo demasiado pequeñas para verse; algunos países, como Kiribati, tienen varias. Los territorios que dependen de un país de otro continente, como Nueva Caledonia o Guam, están en gris en el mapa de la ONU y cuentan por separado en el mapa ISO 3166. Este llega hasta las islas Cocos, en el océano Índico, y muestra en un recuadro la isla Heard, deshabitada."
+    pt: "Na classificação da ONU, cada país tem um só continente: a Indonésia fica na Ásia, embora partilhe a Nova Guiné com a Papua-Nova Guiné. Uma linha pontilhada rodeia as ilhas de um mesmo país, muitas vezes demasiado pequenas para serem vistas; alguns países, como Quiribáti, têm várias. Os territórios que dependem de um país de outro continente, como a Nova Caledónia ou Guam, estão a cinzento no mapa da ONU e contam à parte no mapa ISO 3166. Este vai até às Ilhas Cocos, no oceano Índico, e mostra num quadro a Ilha Heard, desabitada."

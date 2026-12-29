@@ -66,6 +66,8 @@ export const mapGroupSchema = z
     slug: perLanguage(slug),
     name: translation,
     description: translation,
+    /** The maps that own its lists of territories, in the order shown to the player: needed when it has several. */
+    lists: z.array(text).optional(),
     /** Explains the surprising choices of its list of territories. */
     note: translation.optional(),
     /** The territory whose flag represents the group. */

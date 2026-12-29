@@ -220,5 +220,10 @@ app-map-generic {
     & + & {
       margin-top: 0;
     }
+
+    // Two lines for the four lists of Europe
+    button {
+      padding: 0.5rem 0.75rem;
+    }
   }
 }

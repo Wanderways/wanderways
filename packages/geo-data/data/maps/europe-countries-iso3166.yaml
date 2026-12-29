@@ -1,0 +1,36 @@
+id: EUROPE_COUNTRIES_ISO3166
+group: EUROPE
+answer: name
+outline: europe-iso
+slug:
+  fr: pays-d-europe-iso-3166
+  en: countries-of-europe-iso-3166
+  de: laender-europas-iso-3166
+  es: paises-de-europa-iso-3166
+  pt: paises-da-europa-iso-3166
+name:
+  fr: Pays d'Europe - ISO 3166
+  en: Countries of Europe - ISO 3166
+  de: Länder Europas - ISO 3166
+  es: Países de Europa - ISO 3166
+  pt: Países da Europa - ISO 3166
+list:
+  fr: ISO 3166
+  en: ISO 3166
+  de: ISO 3166
+  es: ISO 3166
+  pt: ISO 3166
+description:
+  fr: Les 51 pays et territoires d'Europe de la norme ISO 3166, et le Kosovo, qui n'y a pas de code officiel
+  en: The 51 countries and territories of Europe in the ISO 3166 standard, and Kosovo, which has no official code there
+  de: Die 51 Länder und Gebiete Europas in der Norm ISO 3166 und der Kosovo, der dort keinen offiziellen Code hat
+  es: Los 51 países y territorios de Europa de la norma ISO 3166, y Kosovo, que no tiene código oficial en ella
+  pt: Os 51 países e territórios da Europa da norma ISO 3166, e o Kosovo, que não tem código oficial nela
+tags: [EUROPE]
+sources:
+  - label: ISO 3166 Country Codes
+    url: https://www.iso.org/iso-3166-country-codes.html
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+# XK: a code that ISO leaves to its users, not classified by M49 (docs/adr/0008-cartes-des-continents.md)
+territories: [AD, AL, AT, AX, BA, BE, BG, BY, CH, CZ, DE, DK, EE, ES, FI, FO, FR, GB, GG, GI, GR, HR, HU, IE, IM, IS, IT, JE, LI, LT, LU, LV, MC, MD, ME, MK, MT, NL, 'NO', PL, PT, RO, RS, RU, SE, SI, SJ, SK, SM, UA, VA, XK]

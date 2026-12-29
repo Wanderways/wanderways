@@ -121,6 +121,40 @@ describe('inset of the Lesser Antilles', () => {
   });
 });
 
+describe('insets of the ISO maps', () => {
+  const outlineOf = (name: string): Outline => JSON.parse(readFileSync(new URL(`../outlines/${name}-iso.svg.json`, import.meta.url), 'utf8'));
+  const ringsOfClass = (group: Outline['contentGroup'][number], name: string) =>
+    group.contentPath.filter((path) => path.class === name).flatMap(({ d }) => ringsOf(d));
+
+  it.each([['europe', 'SJ'], ['africa', 'IO'], ['africa', 'TF'], ['south-america', 'BV'], ['oceania', 'HM']])('of %s shows %s, too far for the frame, whole', (name, id) => {
+    const { contentGroup, viewBox } = outlineOf(name);
+    const group = contentGroup.find((one) => one.id === id)!;
+    const inset = ringsOfClass(group, 'zone').at(-1)!;
+    const [xs, ys] = [inset.map(([x]) => x), inset.map(([, y]) => y)];
+    expect(inset).toHaveLength(4);
+    expect([Math.min(...xs) >= 0, Math.max(...xs) <= +viewBox.width, Math.min(...ys) >= 0, Math.max(...ys) <= +viewBox.height]).toEqual([true, true, true, true]);
+    const land = ringsOf(group.contentPath.filter((path) => path.class === 'land').at(-1)!.d);
+    expect(land.flat().filter((point) => distanceOutside(point, [inset]) > 0.1)).toEqual([]);
+    // It hides nothing else.
+    const others = contentGroup.filter((other) => other !== group).flatMap((other) => ringsOfClass(other, 'zone')).flat();
+    const lands = outlineOf(name).contentPath.filter((path) => path.d && path.class !== 'separator').flatMap(({ d }) => ringsOf(d)).flat();
+    expect([...others, ...lands].filter((point) => isInside(point, [inset]))).toEqual([]);
+  });
+
+  it('of the islands around Saint Martin keeps their zones apart, and Bonaire has its own', () => {
+    const { contentGroup } = outlineOf('north-america');
+    const ids = ['AI', 'BL', 'BQ', 'MF', 'SX'];
+    const zones = ids.map((id) => ringsOfClass(contentGroup.find((group) => group.id === id)!, 'zone'));
+    expect(zones.map(({ length }) => length)).toEqual([1, 1, 2, 1, 1]);
+    const overlapping = zones.flatMap((own, i) => zones.filter((other, j) => i !== j && own.flat().some((point) =>
+      other.some((zone) => isInside(point, [zone]) && zone.every(([x, y], k) => {
+        const [x2, y2] = zone[(k + 1) % zone.length]!;
+        return Math.abs((x2 - x) * (y - point[1]) - (x - point[0]) * (y2 - y)) / (Math.hypot(x2 - x, y2 - y) || 1) > 0.3;
+      })))));
+    expect(overlapping).toEqual([]);
+  });
+});
+
 describe('circles of the tiny countries of a continent', () => {
   /** Points around a zone, whether it is a whole circle or cut next to a small country. */
   const zoneOf = (d: string): Point[] => {
@@ -131,7 +165,7 @@ describe('circles of the tiny countries of a continent', () => {
   };
   const steps = Array.from({ length: 30 }, (_, i) => (i + 0.5) / 30);
 
-  it.each(['europe-un', 'africa-un', 'south-america-un', 'north-america-un', 'asia-un', 'oceania-un'])('leave most of every other country of %s free', (name) => {
+  it.each(['europe', 'africa', 'south-america', 'north-america', 'asia', 'oceania'].flatMap((name) => [`${name}-un`, `${name}-iso`]))('leave most of every other country of %s free', (name) => {
     const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
     const zones = outline.contentGroup.flatMap(({ contentPath }) => contentPath)
       .filter((path) => path.class === 'zone').map(({ d }) => zoneOf(d));
@@ -213,6 +247,13 @@ describe('disputed areas', () => {
     ['Crimea', 'europe-un', [751.9, 574.1], 'UA'],
     ['Transnistria', 'europe-un', [672.6, 555.2], 'MD'],
     ['Kosovo', 'europe-un', [551.6, 669.4], 'RS'],
+    ['Kosovo', 'europe-iso', [551.6, 669.4], 'XK'],
+    ['Crimea', 'europe-iso', [751.9, 574.1], 'UA'],
+    ['Western Sahara', 'africa-iso', [173.3, 163.1], 'EH'],
+    ['the Halaib Triangle', 'africa-iso', [700.2, 195.3], undefined],
+    ['Taiwan', 'asia-iso', [751.2, 328.1], 'TW'],
+    ['Kashmir', 'asia-iso', [354.7, 243.7], undefined],
+    ['the Falkland Islands', 'south-america-iso', [570.4, 1095.7], 'FK'],
     ['northern Cyprus', 'europe-un', [796, 789.5], 'CY'],
     ['Kashmir', 'asia-un', [354.7, 243.7], undefined],
     ['the Aksai Chin', 'asia-un', [384.7, 242.6], undefined],

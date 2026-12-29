@@ -43,6 +43,7 @@ const CODES = Object.fromEntries((
 
 const HALAIB = 'the Halaib Triangle, coloured with Sudan but behind an administrative line: disputed with Egypt';
 const BASES = 'the British bases of Cyprus, too small to be drawn apart';
+const KOSOVO = 'Kosovo, apart on the ISO maps only (docs/adr/0008-cartes-des-continents.md)';
 const LAGOON = 'the Garabogazköl, a lagoon of the Caspian Sea';
 /** Differences that we want: what we draw, what the UN draws, around which point of the map, on how many points at most, and why. */
 const ACCEPTED = [
@@ -52,7 +53,11 @@ const ACCEPTED = [
   { file: 'europe-un.svg', difference: 'CY here, xUK for the UN', near: [794, 795], points: 3, why: BASES },
   { file: 'world-country-iso.svg', difference: 'CY here, xUK for the UN', near: [1108, 273], points: 3, why: BASES },
   { file: 'asia-un.svg', difference: 'nothing here, TKM for the UN', near: [201, 141], points: 170, why: LAGOON },
-  { file: 'world-country-iso.svg', difference: 'nothing here, TKM for the UN', near: [1209, 232], points: 70, why: LAGOON }
+  { file: 'world-country-iso.svg', difference: 'nothing here, TKM for the UN', near: [1209, 232], points: 70, why: LAGOON },
+  { file: 'africa-iso.svg', difference: 'grey here, SDN for the UN', near: [702, 196], points: 240, why: HALAIB },
+  { file: 'asia-iso.svg', difference: 'CY here, xUK for the UN', near: [30, 141], points: 3, why: BASES },
+  { file: 'asia-iso.svg', difference: 'nothing here, TKM for the UN', near: [201, 141], points: 170, why: LAGOON },
+  { file: 'europe-iso.svg', difference: 'XK here, SRB for the UN', near: [551, 668], points: 440, why: KOSOVO }
 ];
 
 const outline = (file) => JSON.parse(readFileSync(new URL(`../outlines/${file}.json`, import.meta.url), 'utf8'));

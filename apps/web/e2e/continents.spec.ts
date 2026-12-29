@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import type { ExportedMap } from '@wanderways/geo-data';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,10 +9,36 @@ const CONTINENTS = [
   { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', target: '#VA .zone', selected: 'Vatican', neighbours: 18, absent: ['TR'] },
   { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", target: '#SC .zone', selected: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] },
   { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 21, absent: ['GF', 'FK', 'PA'] },
-  { name: 'Asie', path: 'asie', slug: 'pays-d-asie-onu', count: 48, note: 'Taïwan est dessinée avec la Chine', target: '#SG .zone', selected: 'Singapour', neighbours: 37, absent: ['RU', 'EG', 'TW'] },
+  { name: 'Asie', path: 'asie', slug: 'pays-d-asie-onu', count: 48, note: 'Taïwan, Hong Kong et Macao sont dessinés avec la Chine', target: '#SG .zone', selected: 'Singapour', neighbours: 37, absent: ['RU', 'EG', 'TW'] },
   { name: 'Amérique du Nord', path: 'amerique-du-nord', slug: 'pays-d-amerique-du-nord-onu', count: 23, note: "jusqu'au Panama", target: '#LC .zone', selected: 'Sainte-Lucie', neighbours: 33, absent: ['GL', 'PR', 'MQ', 'CO'] },
   { name: 'Océanie', path: 'oceanie', slug: 'pays-d-oceanie-onu', count: 14, note: "l'Indonésie est en Asie", target: '#NR .zone', selected: 'Nauru', neighbours: 15, absent: ['ID', 'NC', 'GU', 'PF', 'CK'] }
 ];
+
+/** The territories of this list that a player could not touch: something covers every point of them. */
+async function hiddenOn(page: Page, slug: string, count: number): Promise<string[]> {
+  const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, `${slug}.json`), 'utf8'));
+  expect(territories).toHaveLength(count);
+  const map = page.locator('#map-container');
+  // The map is placed once it is displayed.
+  await expect(map.locator('#scaled-map-container')).toHaveAttribute('transform', /./);
+  await expect(map.locator(`#${territories[0].id}`)).not.toHaveClass(/neutral/);
+  return map.evaluate((svg, ids) => {
+    svg.scrollIntoView({ block: 'center' });
+    return ids.filter(id => {
+      const area = svg.querySelector(`#${id}`)!;
+      // A country of an inset is drawn at two places: its zones tell where to touch it.
+      const zones = Array.from(area.querySelectorAll('.zone'));
+      const steps = Array.from({ length: 40 }, (_, i) => (i + 0.5) / 40);
+      return !(zones.length ? zones : [area]).some(place => {
+        const { left, top, width, height } = place.getBoundingClientRect();
+        return steps.some(x => steps.some(y => {
+          const target = document.elementFromPoint(left + x * width, top + y * height);
+          return !!target && area.contains(target);
+        }));
+      });
+    });
+  }, territories.map(({ id }) => id));
+}
 
 for (const { name, path, slug, count, note, target, selected, neighbours, absent } of CONTINENTS) {
   test(`the page of the continent "${name}" explains its list, and every country can be selected`, async ({ page }) => {
@@ -22,26 +48,7 @@ for (const { name, path, slug, count, note, target, selected, neighbours, absent
     await expect(page.getByText(note)).toBeVisible();
     await expect(page.getByText("n'expriment aucune opinion de Wanderways")).toBeVisible();
 
-    const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, `${slug}.json`), 'utf8'));
-    expect(territories).toHaveLength(count);
-    const map = page.locator('#map-container');
-    // The map is placed once it is displayed.
-    await expect(map.locator('#scaled-map-container')).toHaveAttribute('transform', /./);
-    // Looks for a point of the country that nothing covers, as a player would.
-    const hidden = await map.evaluate((svg, ids) => {
-      svg.scrollIntoView({ block: 'center' });
-      return ids.filter(id => {
-        const area = svg.querySelector(`#${id}`)!;
-        // A country of an inset is drawn at two places: its zone is in the inset.
-        const { left, top, width, height } = (area.querySelector('.zone') ?? area).getBoundingClientRect();
-        const steps = Array.from({ length: 40 }, (_, i) => (i + 0.5) / 40);
-        return !steps.some(x => steps.some(y => {
-          const target = document.elementFromPoint(left + x * width, top + y * height);
-          return !!target && area.contains(target);
-        }));
-      });
-    }, territories.map(({ id }) => id));
-    expect(hidden).toEqual([]);
+    expect(await hiddenOn(page, slug, count)).toEqual([]);
 
     await page.locator(target).click();
     await expect(page.locator('app-territory-line')).toContainText(selected);
@@ -51,6 +58,30 @@ for (const { name, path, slug, count, note, target, selected, neighbours, absent
     await page.goto(`/fr/cartes/${path}`);
     await expect(page.locator('#map-container .neighbour')).toHaveCount(neighbours);
     await expect(page.locator(absent.map(id => `#map-container #${id}`).join())).toHaveCount(0);
+  });
+}
+
+const ISO_LISTS = [
+  { path: 'europe', slug: 'pays-d-europe-iso-3166', count: 52, target: '#SJ .zone >> nth=-1', selected: 'Svalbard' },
+  { path: 'afrique', slug: 'pays-d-afrique-iso-3166', count: 60, target: '#IO .zone', selected: "Territoire britannique de l'océan Indien" },
+  { path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-iso-3166', count: 16, target: '#BV .zone', selected: 'Île Bouvet' },
+  { path: 'asie', slug: 'pays-d-asie-iso-3166', count: 51, target: '#HK .zone', selected: 'Hong Kong' },
+  { path: 'amerique-du-nord', slug: 'pays-d-amerique-du-nord-iso-3166', count: 41, target: '#BL .zone', selected: 'Saint-Barthélemy' },
+  { path: 'oceanie', slug: 'pays-d-oceanie-iso-3166', count: 29, target: '#HM .zone', selected: 'Îles Heard-et-MacDonald' }
+];
+
+for (const { path, slug, count, target, selected } of ISO_LISTS) {
+  test(`every territory of the ISO list can be selected on /${path}, after the UN one`, async ({ page }) => {
+    await page.goto(`/fr/cartes/${path}`);
+    const lists = page.getByRole('group', { name: 'Liste des pays' }).getByRole('button');
+    await expect(lists.first()).toHaveText('ONU');
+    await expect(lists.first()).toHaveAttribute('aria-pressed', 'true');
+    await expect(lists.nth(1)).toHaveText('ISO 3166');
+    await lists.nth(1).click();
+    await expect(page.locator(target)).toBeVisible();
+    expect(await hiddenOn(page, slug, count)).toEqual([]);
+    await page.locator(target).click();
+    await expect(page.locator('app-territory-line')).toContainText(selected);
   });
 }
 

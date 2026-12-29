@@ -63,7 +63,7 @@ describe('validate', () => {
 
   it('reports an address used by two maps', () => {
     const other = map({ id: 'OTHER', slug: { ...everywhere('other'), fr: 'map' }, list: everywhere('Other') });
-    expect(validate(data({ maps: [map({ list: everywhere('List') }), other] }))).toEqual(['slug map (fr) is used twice']);
+    expect(validate(data({ maps: [map({ list: everywhere('List') }), other], mapGroups: [group({ lists: ['MAP', 'OTHER'] })] }))).toEqual(['slug map (fr) is used twice']);
   });
 
   it('reports a group and a map sharing an address', () => {
@@ -92,19 +92,32 @@ describe('validate', () => {
     ]);
   });
 
-  it('asks for the name of each list in a group that has several', () => {
-    const maps = [map(), map({ id: 'CAPITALS', slug: everywhere('capitals'), answer: 'capital', territories: undefined, territoriesFrom: 'MAP' })];
-    delete (maps[1] as { territories?: unknown }).territories;
-    expect(validate(data({ maps }))).toEqual([]);
+  it('asks for the name and the place of each list in a group that has several', () => {
+    const capitals = { ...map({ id: 'CAPITALS', slug: everywhere('capitals'), answer: 'capital' }), territoriesFrom: 'MAP' } as MapDefinition;
+    delete (capitals as { territories?: unknown }).territories;
+    expect(validate(data({ maps: [map(), capitals] }))).toEqual([]);
     const other = map({ id: 'OTHER', slug: everywhere('other') });
-    expect(validate(data({ maps: [...maps, other] }))).toEqual([
+    const mapGroups = [group({ lists: ['OTHER', 'MAP'] })];
+    expect(validate(data({ maps: [map(), capitals, other], mapGroups }))).toEqual([
       'group GROUP has several lists: MAP needs a name for its own',
       'group GROUP has several lists: OTHER needs a name for its own',
     ]);
     expect(validate(data({ maps: [map({ list: everywhere('List') }), { ...other, listed: false }] }))).toEqual([]);
-    const named = (list: object) => validate(data({ maps: [map({ list: everywhere('List') }), map({ id: 'OTHER', slug: everywhere('other'), list })] }));
+    const named = (list: object) => validate(data({ maps: [map({ list: everywhere('List') }), map({ ...other, list } as Partial<MapDefinition>)], mapGroups }));
     expect(named(everywhere('Other'))).toEqual([]);
     expect(named({ ...everywhere('Other'), de: 'List' })).toEqual(['group GROUP has two lists named List (de)']);
+  });
+
+  it('reports a place given to a missing list, twice to the same one, or to none', () => {
+    const maps = [map({ list: everywhere('List') }), map({ id: 'OTHER', slug: everywhere('other'), list: everywhere('Other') })];
+    const ordered = (lists?: string[]) => validate(data({ maps, mapGroups: [group({ lists })] }));
+    expect(ordered(['MAP', 'MAP', 'GONE'])).toEqual([
+      'group GROUP orders GONE, which is not one of its lists',
+      'group GROUP orders MAP twice',
+      'group GROUP has several lists: it must give the place of OTHER among them',
+    ]);
+    expect(ordered()).toHaveLength(2);
+    expect(validate(data({ mapGroups: [group({ lists: ['OTHER'] })] }))).toEqual(['group GROUP orders OTHER, which is not one of its lists']);
   });
 
   it('reports unknown territories, parents, tags and outlines', () => {

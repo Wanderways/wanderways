@@ -1,0 +1,36 @@
+id: ASIA_COUNTRIES_ISO3166
+group: ASIA
+answer: name
+outline: asia-iso
+slug:
+  fr: pays-d-asie-iso-3166
+  en: countries-of-asia-iso-3166
+  de: laender-asiens-iso-3166
+  es: paises-de-asia-iso-3166
+  pt: paises-da-asia-iso-3166
+name:
+  fr: Pays d'Asie - ISO 3166
+  en: Countries of Asia - ISO 3166
+  de: Länder Asiens - ISO 3166
+  es: Países de Asia - ISO 3166
+  pt: Países da Ásia - ISO 3166
+list:
+  fr: ISO 3166
+  en: ISO 3166
+  de: ISO 3166
+  es: ISO 3166
+  pt: ISO 3166
+description:
+  fr: Les 51 pays et territoires d'Asie selon la norme ISO 3166
+  en: The 51 countries and territories of Asia according to the ISO 3166 standard
+  de: Die 51 Länder und Gebiete Asiens nach der Norm ISO 3166
+  es: Los 51 países y territorios de Asia según la norma ISO 3166
+  pt: Os 51 países e territórios da Ásia segundo a norma ISO 3166
+tags: [ASIA]
+sources:
+  - label: ISO 3166 Country Codes
+    url: https://www.iso.org/iso-3166-country-codes.html
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+# TW: on the ISO list, but not classified by M49 (docs/adr/0008-cartes-des-continents.md)
+territories: [AE, AF, AM, AZ, BD, BH, BN, BT, CN, CY, GE, HK, ID, IL, IN, IQ, IR, JO, JP, KG, KH, KP, KR, KW, KZ, LA, LB, LK, MM, MN, MO, MV, MY, NP, OM, PH, PK, PS, QA, SA, SG, SY, TH, TJ, TL, TM, TR, TW, UZ, VN, YE]

@@ -162,6 +162,7 @@
     "changelog-european-union":"Quatre nouvelles cartes sur la page Europe : les 27 pays de l'Union européenne, les 29 de l'espace Schengen, et leurs capitales.",
     "changelog-territories-not-loaded":"Quand le réseau coupe avant l'arrivée des territoires d'une carte, la page et la partie le disent et proposent de réessayer. Avant, la carte ne réagissait pas, ou la partie renvoyait aux cartes.",
     "changelog-choose-list":"Sur les pages Europe et Monde, la carte se choisit en deux temps : la liste, comme l'ONU ou l'Union européenne, puis pays ou capitales. Sur un petit téléphone, « Contre-la-montre » ne sort plus de l'écran.",
-    "changelog-map-near-choices":"Sur la page d'un lieu, la carte est maintenant juste sous les choix : on la voit changer en choisissant. Les explications passent en dessous."
+    "changelog-map-near-choices":"Sur la page d'un lieu, la carte est maintenant juste sous les choix : on la voit changer en choisissant. Les explications passent en dessous.",
+    "changelog-iso-continents":"Chaque continent a deux cartes de plus, pays et capitales, avec la liste ISO 3166 : elle compte aussi des territoires comme le Groenland, La Réunion ou Hong Kong. Des encarts montrent les îles trop lointaines ou trop petites. La liste de l'ONU passe en premier partout, y compris sur la page du Monde."
   }
 }

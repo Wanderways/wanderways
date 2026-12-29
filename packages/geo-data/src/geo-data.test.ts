@@ -23,10 +23,16 @@ describe('published data', () => {
   it('contains the expected number of territories', () => {
     const counts = data.maps.map(({ id }) => [id, exported('fr', id).territoryCount]);
     expect(Object.fromEntries(counts)).toEqual({
+      AFRICA_COUNTRIES_ISO3166: 60,
+      AFRICA_COUNTRIES_ISO3166_CAPITAL: 60,
       AFRICA_COUNTRIES_UN: 54,
       AFRICA_COUNTRIES_UN_CAPITAL: 54,
+      ASIA_COUNTRIES_ISO3166: 51,
+      ASIA_COUNTRIES_ISO3166_CAPITAL: 51,
       ASIA_COUNTRIES_UN: 48,
       ASIA_COUNTRIES_UN_CAPITAL: 48,
+      EUROPE_COUNTRIES_ISO3166: 52,
+      EUROPE_COUNTRIES_ISO3166_CAPITAL: 52,
       EUROPE_COUNTRIES_UN: 44,
       EUROPE_COUNTRIES_UN_CAPITAL: 44,
       EUROPEAN_UNION: 27,
@@ -39,12 +45,18 @@ describe('published data', () => {
       JAPAN_PREFECTURES_CAPITAL: 47,
       JAPAN_REGIONS: 9,
       JAPAN_REGIONS_CAPITAL: 9,
+      NORTH_AMERICA_COUNTRIES_ISO3166: 41,
+      NORTH_AMERICA_COUNTRIES_ISO3166_CAPITAL: 41,
       NORTH_AMERICA_COUNTRIES_UN: 23,
       NORTH_AMERICA_COUNTRIES_UN_CAPITAL: 23,
+      OCEANIA_COUNTRIES_ISO3166: 29,
+      OCEANIA_COUNTRIES_ISO3166_CAPITAL: 29,
       OCEANIA_COUNTRIES_UN: 14,
       OCEANIA_COUNTRIES_UN_CAPITAL: 14,
       SCHENGEN_AREA: 29,
       SCHENGEN_AREA_CAPITAL: 29,
+      SOUTH_AMERICA_COUNTRIES_ISO3166: 16,
+      SOUTH_AMERICA_COUNTRIES_ISO3166_CAPITAL: 16,
       SOUTH_AMERICA_COUNTRIES_UN: 12,
       SOUTH_AMERICA_COUNTRIES_UN_CAPITAL: 12,
       WORLD_COUNTRIES_ISO3166: 250,
@@ -80,6 +92,15 @@ describe('published data', () => {
     expect(countries.map(({ id }) => id).sort()).toEqual(world.map(({ id }) => id).sort());
   });
 
+  it.each(['EUROPE', 'AFRICA', 'SOUTH_AMERICA', 'ASIA', 'NORTH_AMERICA', 'OCEANIA'])('lists all the ISO territories of %s, each apart', (continent) => {
+    const world = exported('fr', 'WORLD_COUNTRIES_ISO3166').territories.filter(({ parent }) => parent === continent);
+    const { territories, outline } = exported('fr', `${continent}_COUNTRIES_ISO3166`);
+    expect(territories.map(({ id }) => id).sort()).toEqual(world.map(({ id }) => id).sort());
+    // Nothing else is drawn as a territory: every area can be found.
+    expect([...(data.outlines[outline] ?? [])].sort()).toEqual(territories.map(({ id }) => id).sort());
+    expect(territories.every(({ id, areas }) => areas.join() === id)).toBe(true);
+  });
+
   it('follows the official lists of the European Union and of the Schengen area, which differ', () => {
     const ids = (map: string) => exported('fr', map).territories.map(({ id }) => id);
     const [union, schengen, europe] = [ids('EUROPEAN_UNION'), ids('SCHENGEN_AREA'), ids('EUROPE_COUNTRIES_UN')];
@@ -91,7 +112,7 @@ describe('published data', () => {
 
   it('lists every map but those of regions', () => {
     const listed = (files['fr/maps.json'] as MapSummary[]).map(({ id }) => id);
-    expect(listed).toHaveLength(24);
+    expect(listed).toHaveLength(36);
     expect(listed.filter((id) => id.includes('REGIONS'))).toEqual([]);
   });
 
@@ -99,10 +120,16 @@ describe('published data', () => {
     const addresses = (language: Language) => (files[`${language}/maps.json`] as MapSummary[]).map(({ slug }) => slug);
     expect(addresses('fr')).toMatchInlineSnapshot(`
       [
+        "capitales-d-afrique-iso-3166",
+        "pays-d-afrique-iso-3166",
         "capitales-d-afrique-onu",
         "pays-d-afrique-onu",
+        "capitales-d-asie-iso-3166",
+        "pays-d-asie-iso-3166",
         "capitales-d-asie-onu",
         "pays-d-asie-onu",
+        "capitales-d-europe-iso-3166",
+        "pays-d-europe-iso-3166",
         "capitales-d-europe-onu",
         "pays-d-europe-onu",
         "union-europeenne-capitales",
@@ -113,10 +140,16 @@ describe('published data', () => {
         "departements-francais",
         "capitales-prefectures-japon",
         "prefectures-japon",
+        "capitales-d-amerique-du-nord-iso-3166",
+        "pays-d-amerique-du-nord-iso-3166",
         "capitales-d-amerique-du-nord-onu",
         "pays-d-amerique-du-nord-onu",
+        "capitales-d-oceanie-iso-3166",
+        "pays-d-oceanie-iso-3166",
         "capitales-d-oceanie-onu",
         "pays-d-oceanie-onu",
+        "capitales-d-amerique-du-sud-iso-3166",
+        "pays-d-amerique-du-sud-iso-3166",
         "capitales-d-amerique-du-sud-onu",
         "pays-d-amerique-du-sud-onu",
         "capitales-du-monde-iso-3166",
@@ -127,10 +160,16 @@ describe('published data', () => {
     `);
     expect(addresses('en')).toMatchInlineSnapshot(`
       [
+        "capitals-of-africa-iso-3166",
+        "countries-of-africa-iso-3166",
         "capitals-of-africa-un",
         "countries-of-africa-un",
+        "capitals-of-asia-iso-3166",
+        "countries-of-asia-iso-3166",
         "capitals-of-asia-un",
         "countries-of-asia-un",
+        "capitals-of-europe-iso-3166",
+        "countries-of-europe-iso-3166",
         "capitals-of-europe-un",
         "countries-of-europe-un",
         "european-union-capitals",
@@ -141,10 +180,16 @@ describe('published data', () => {
         "french-departments",
         "japan-prefecture-capitals",
         "japan-prefectures",
+        "capitals-of-north-america-iso-3166",
+        "countries-of-north-america-iso-3166",
         "capitals-of-north-america-un",
         "countries-of-north-america-un",
+        "capitals-of-oceania-iso-3166",
+        "countries-of-oceania-iso-3166",
         "capitals-of-oceania-un",
         "countries-of-oceania-un",
+        "capitals-of-south-america-iso-3166",
+        "countries-of-south-america-iso-3166",
         "capitals-of-south-america-un",
         "countries-of-south-america-un",
         "world-capitals-iso-3166",
@@ -155,10 +200,16 @@ describe('published data', () => {
     `);
     expect(addresses('de')).toMatchInlineSnapshot(`
       [
+        "hauptstaedte-afrikas-iso-3166",
+        "laender-afrikas-iso-3166",
         "hauptstaedte-afrikas-un",
         "laender-afrikas-un",
+        "hauptstaedte-asiens-iso-3166",
+        "laender-asiens-iso-3166",
         "hauptstaedte-asiens-un",
         "laender-asiens-un",
+        "hauptstaedte-europas-iso-3166",
+        "laender-europas-iso-3166",
         "hauptstaedte-europas-un",
         "laender-europas-un",
         "europaeische-union-hauptstaedte",
@@ -169,10 +220,16 @@ describe('published data', () => {
         "franzoesische-departements",
         "hauptstaedte-japanische-praefekturen",
         "japanische-praefekturen",
+        "hauptstaedte-nordamerikas-iso-3166",
+        "laender-nordamerikas-iso-3166",
         "hauptstaedte-nordamerikas-un",
         "laender-nordamerikas-un",
+        "hauptstaedte-ozeaniens-iso-3166",
+        "laender-ozeaniens-iso-3166",
         "hauptstaedte-ozeaniens-un",
         "laender-ozeaniens-un",
+        "hauptstaedte-suedamerikas-iso-3166",
+        "laender-suedamerikas-iso-3166",
         "hauptstaedte-suedamerikas-un",
         "laender-suedamerikas-un",
         "hauptstaedte-der-welt-iso-3166",
@@ -183,10 +240,16 @@ describe('published data', () => {
     `);
     expect(addresses('es')).toMatchInlineSnapshot(`
       [
+        "capitales-de-africa-iso-3166",
+        "paises-de-africa-iso-3166",
         "capitales-de-africa-onu",
         "paises-de-africa-onu",
+        "capitales-de-asia-iso-3166",
+        "paises-de-asia-iso-3166",
         "capitales-de-asia-onu",
         "paises-de-asia-onu",
+        "capitales-de-europa-iso-3166",
+        "paises-de-europa-iso-3166",
         "capitales-de-europa-onu",
         "paises-de-europa-onu",
         "union-europea-capitales",
@@ -197,10 +260,16 @@ describe('published data', () => {
         "departamentos-franceses",
         "capitales-prefecturas-japon",
         "prefecturas-japon",
+        "capitales-de-america-del-norte-iso-3166",
+        "paises-de-america-del-norte-iso-3166",
         "capitales-de-america-del-norte-onu",
         "paises-de-america-del-norte-onu",
+        "capitales-de-oceania-iso-3166",
+        "paises-de-oceania-iso-3166",
         "capitales-de-oceania-onu",
         "paises-de-oceania-onu",
+        "capitales-de-america-del-sur-iso-3166",
+        "paises-de-america-del-sur-iso-3166",
         "capitales-de-america-del-sur-onu",
         "paises-de-america-del-sur-onu",
         "capitales-del-mundo-iso-3166",
@@ -211,10 +280,16 @@ describe('published data', () => {
     `);
     expect(addresses('pt')).toMatchInlineSnapshot(`
       [
+        "capitais-de-africa-iso-3166",
+        "paises-de-africa-iso-3166",
         "capitais-de-africa-onu",
         "paises-de-africa-onu",
+        "capitais-da-asia-iso-3166",
+        "paises-da-asia-iso-3166",
         "capitais-da-asia-onu",
         "paises-da-asia-onu",
+        "capitais-da-europa-iso-3166",
+        "paises-da-europa-iso-3166",
         "capitais-da-europa-onu",
         "paises-da-europa-onu",
         "uniao-europeia-capitais",
@@ -225,10 +300,16 @@ describe('published data', () => {
         "departamentos-franceses",
         "capitais-prefeituras-japao",
         "prefeituras-japao",
+        "capitais-da-america-do-norte-iso-3166",
+        "paises-da-america-do-norte-iso-3166",
         "capitais-da-america-do-norte-onu",
         "paises-da-america-do-norte-onu",
+        "capitais-da-oceania-iso-3166",
+        "paises-da-oceania-iso-3166",
         "capitais-da-oceania-onu",
         "paises-da-oceania-onu",
+        "capitais-da-america-do-sul-iso-3166",
+        "paises-da-america-do-sul-iso-3166",
         "capitais-da-america-do-sul-onu",
         "paises-da-america-do-sul-onu",
         "capitais-do-mundo-iso-3166",
@@ -239,22 +320,33 @@ describe('published data', () => {
     `);
   });
 
-  it('presents the listed maps of each group, those asking for names first', () => {
+  it('presents the listed maps of each group, those asking for names first, and the UN before the other lists', () => {
     const groups = files['fr/map-groups.json'] as ExportedMapGroup[];
     expect(groups.map(({ slug, maps }) => [slug, maps.map(({ id }) => id)])).toEqual([
       ['france', ['FRANCE_DEPARTMENTS', 'FRANCE_DEPARTMENTS_CAPITAL']],
       ['japon', ['JAPAN_PREFECTURES', 'JAPAN_PREFECTURES_CAPITAL']],
       ['monde', [
-        'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_UN', 'WORLD_COUNTRIES_ISO3166_CAPITAL', 'WORLD_COUNTRIES_UN_CAPITAL',
+        'WORLD_COUNTRIES_UN', 'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_UN_CAPITAL', 'WORLD_COUNTRIES_ISO3166_CAPITAL',
       ]],
       ['europe', [
-        'EUROPE_COUNTRIES_UN', 'EUROPEAN_UNION', 'SCHENGEN_AREA', 'EUROPE_COUNTRIES_UN_CAPITAL', 'EUROPEAN_UNION_CAPITAL', 'SCHENGEN_AREA_CAPITAL',
+        'EUROPE_COUNTRIES_UN', 'EUROPE_COUNTRIES_ISO3166', 'EUROPEAN_UNION', 'SCHENGEN_AREA',
+        'EUROPE_COUNTRIES_UN_CAPITAL', 'EUROPE_COUNTRIES_ISO3166_CAPITAL', 'EUROPEAN_UNION_CAPITAL', 'SCHENGEN_AREA_CAPITAL',
       ]],
-      ['afrique', ['AFRICA_COUNTRIES_UN', 'AFRICA_COUNTRIES_UN_CAPITAL']],
-      ['amerique-du-sud', ['SOUTH_AMERICA_COUNTRIES_UN', 'SOUTH_AMERICA_COUNTRIES_UN_CAPITAL']],
-      ['asie', ['ASIA_COUNTRIES_UN', 'ASIA_COUNTRIES_UN_CAPITAL']],
-      ['amerique-du-nord', ['NORTH_AMERICA_COUNTRIES_UN', 'NORTH_AMERICA_COUNTRIES_UN_CAPITAL']],
-      ['oceanie', ['OCEANIA_COUNTRIES_UN', 'OCEANIA_COUNTRIES_UN_CAPITAL']],
+      ['afrique', [
+        'AFRICA_COUNTRIES_UN', 'AFRICA_COUNTRIES_ISO3166', 'AFRICA_COUNTRIES_UN_CAPITAL', 'AFRICA_COUNTRIES_ISO3166_CAPITAL',
+      ]],
+      ['amerique-du-sud', [
+        'SOUTH_AMERICA_COUNTRIES_UN', 'SOUTH_AMERICA_COUNTRIES_ISO3166', 'SOUTH_AMERICA_COUNTRIES_UN_CAPITAL', 'SOUTH_AMERICA_COUNTRIES_ISO3166_CAPITAL',
+      ]],
+      ['asie', [
+        'ASIA_COUNTRIES_UN', 'ASIA_COUNTRIES_ISO3166', 'ASIA_COUNTRIES_UN_CAPITAL', 'ASIA_COUNTRIES_ISO3166_CAPITAL',
+      ]],
+      ['amerique-du-nord', [
+        'NORTH_AMERICA_COUNTRIES_UN', 'NORTH_AMERICA_COUNTRIES_ISO3166', 'NORTH_AMERICA_COUNTRIES_UN_CAPITAL', 'NORTH_AMERICA_COUNTRIES_ISO3166_CAPITAL',
+      ]],
+      ['oceanie', [
+        'OCEANIA_COUNTRIES_UN', 'OCEANIA_COUNTRIES_ISO3166', 'OCEANIA_COUNTRIES_UN_CAPITAL', 'OCEANIA_COUNTRIES_ISO3166_CAPITAL',
+      ]],
     ]);
   });
 

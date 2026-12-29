@@ -15,7 +15,10 @@ export function territoriesOf({ map, others = [] }) {
   return [...territories, ...others];
 }
 
-export const CONTINENTS = [
+/** In the Pacific Ocean */
+const LESSER_ANTILLES = { frame: [2850000, -3400000, 3435000, -2480000], scale: 2.5, at: [-3900000, -1950000] };
+
+const OUTLINES = [
   {
     file: 'europe-un.svg',
     /** The map whose territories are drawn; every other country is a neighbour. */
@@ -56,8 +59,8 @@ export const CONTINENTS = [
     frame: [-3950000, -4300000, 3520000, 4330000],
     // Puerto Rico, the Virgin Islands of the United States and Navassa Island
     attached: { PR: 'US', VI: 'US', UM: 'US' },
-    /** The Lesser Antilles, enlarged in the Pacific Ocean: `at` is the left and top of the inset, in metres. */
-    inset: { frame: [2850000, -3400000, 3435000, -2480000], scale: 2.5, at: [-3900000, -1950000] },
+    /** Enlarged parts of the map: `at` is the left and top of the inset, in metres. */
+    insets: [LESSER_ANTILLES],
     lakes: true
   },
   {
@@ -107,4 +110,53 @@ export const CONTINENTS = [
     // Fewer points than on a continent, for a lighter file
     detail: 0.6
   }
+];
+
+/** The same continent for the ISO list, where every area is a territory of its own, with what changes in its frame. */
+function iso(continent, changes = {}) {
+  const outline = OUTLINES.find(({ file }) => file === `${continent}-un.svg`);
+  return { ...outline, file: `${continent}-iso.svg`, map: `${continent}-countries-iso3166`, others: [], attached: {}, ...changes };
+}
+
+/** `distant` territories are drawn in an inset: at its `size` on the map, a unit is this many `metres`. */
+export const CONTINENTS = [
+  ...OUTLINES,
+  iso('europe', {
+    disputed: { Kosovo: 'XK' },
+    scattered: true,
+    // At the scale of the map, south of its place: Jan Mayen is in the frame
+    distant: [{ id: 'SJ', centre: [21.5, 78.8], size: [110, 95], metres: 5050, at: [300, 45] }]
+  }),
+  iso('africa', {
+    // The islands around Madagascar, Ascension and Tristan da Cunha each get a zone.
+    scattered: true,
+    // Down to Tristan da Cunha
+    frame: [-4750000, -4550000, 4750000, 4150000],
+    distant: [
+      // Diego Garcia, the largest of the Chagos and the only one with inhabitants, then Kerguelen
+      { id: 'IO', centre: [72.42, -7.34], size: [70, 70], metres: 450, at: [920, 745] },
+      { id: 'TF', centre: [69.5, -49.3], size: [70, 70], metres: 3000, at: [920, 830] }
+    ]
+  }),
+  iso('south-america', {
+    // Down to the South Sandwich Islands
+    frame: [-3750000, -4620000, 2950000, 3850000],
+    distant: [{ id: 'BV', centre: [3.41, -54.42], size: [60, 60], metres: 300, at: [930, 1120] }]
+  }),
+  iso('north-america', {
+    // Up to the north of Greenland
+    frame: [-3950000, -4300000, 3520000, 4700000],
+    scattered: true,
+    insets: [LESSER_ANTILLES, {
+      // In the Atlantic Ocean: too small and too close to each other for the first inset
+      only: ['AI', 'BL', 'BQ', 'MF', 'SX'], frame: [2853000, -2599000, 2921000, -2496000], scale: 11, at: [2480000, -1220000]
+    }]
+  }),
+  iso('asia', { scattered: true }),
+  iso('oceania', {
+    // From the Cocos Islands to the Pitcairn Islands, at the same scale as the UN map
+    frame: [-6600000, -5250000, 6700000, 2450000],
+    width: 1343,
+    distant: [{ id: 'HM', centre: [73.5, -53.1], size: [60, 60], metres: 1200, at: [20, 660] }]
+  })
 ];

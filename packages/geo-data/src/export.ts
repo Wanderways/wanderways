@@ -29,6 +29,12 @@ function exportMap(atlas: Atlas, map: MapDefinition, language: Language): Export
   };
 }
 
+/** Names first, then capitals; among them, the lists in the order chosen for the group. */
+function inOrder(maps: MapSummary[], lists: string[] = []): MapSummary[] {
+  const place = ({ list }: MapSummary) => lists.indexOf(list?.id ?? '');
+  return [...maps].sort((a, b) => Number(a.answer === 'capital') - Number(b.answer === 'capital') || place(a) - place(b));
+}
+
 function exportGroups(data: GeoData, catalogue: MapSummary[], language: Language): ExportedMapGroup[] {
   return data.mapGroups.map((group) => ({
     id: group.id,
@@ -39,9 +45,7 @@ function exportGroups(data: GeoData, catalogue: MapSummary[], language: Language
     description: group.description[language],
     note: group.note?.[language],
     flag: group.flag,
-    maps: catalogue
-      .filter((map) => map.group === group.id)
-      .sort((a, b) => Number(a.answer === 'capital') - Number(b.answer === 'capital')),
+    maps: inOrder(catalogue.filter((map) => map.group === group.id), group.lists),
   }));
 }
 

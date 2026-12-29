@@ -30,6 +30,8 @@ const UNSPLASH: License = { name: 'Unsplash', url: 'https://unsplash.com/license
 const CC_BY_SA_2: License = { name: 'CC BY-SA 2.0', url: 'https://creativecommons.org/licenses/by-sa/2.0/' };
 const CC_BY_SA_3: License = { name: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/' };
 const CC_BY_SA_4: License = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' };
+const CC_BY_2: License = { name: 'CC BY 2.0', url: 'https://creativecommons.org/licenses/by/2.0/' };
+const CC_BY_3: License = { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' };
 const CC_BY_4: License = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
 const CC0: License = { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' };
 const MIT: License = { name: 'MIT', url: 'https://opensource.org/license/mit' };
@@ -80,6 +82,18 @@ export const PICTURES: readonly PictureCredit[] = [
   commons('EUROPEAN_UNION_CAPITAL', 'Diego Delso', 'Edificios_en_la_Grand-Place,_Bruselas,_B%C3%A9lgica,_2021-12-15,_DD_184-186_HDR.jpg', CC_BY_SA_4),
   commons('SCHENGEN_AREA', 'Flocci Nivis', '20180915_Europabr%C3%BCcke_Kehl_Stra%C3%9Fburg.jpg', CC_BY_4),
   commons('SCHENGEN_AREA_CAPITAL', 'Norbert Nagel', 'View_of_Lisbon_and_Tejo_-_01.jpg', CC_BY_SA_4),
+  commons('AFRICA_COUNTRIES_ISO3166', 'Alexandre Péribé', 'Piton_de_La_Fournaise_-_Paysage_de_l%27%C3%AEle_de_La_R%C3%A9union.jpg', CC_BY_SA_4),
+  commons('AFRICA_COUNTRIES_ISO3166_CAPITAL', 'Luke McKernan', 'Jamestown_from_the_wharf_(27245035128).jpg', CC_BY_SA_2),
+  commons('ASIA_COUNTRIES_ISO3166', 'Diliff', 'Hong_Kong_Skyline_Restitch_-_Dec_2007.jpg', CC_BY_3),
+  commons('ASIA_COUNTRIES_ISO3166_CAPITAL', 'Heeheemalu', '%2720210726_Taipei_City_Skyline.jpg', CC_BY_SA_4),
+  commons('EUROPE_COUNTRIES_ISO3166', 'Ekrem Canli', 'M%C3%BAlafossur2.jpg', CC_BY_SA_4),
+  commons('EUROPE_COUNTRIES_ISO3166_CAPITAL', 'Ekrem Canli', 'Tinganes1_2022.jpg', CC_BY_SA_4),
+  commons('NORTH_AMERICA_COUNTRIES_ISO3166', 'Buiobuione', 'Artic_Scenic_view_of_Greenland_icebergs_in_Baffin_Bay_in_Disko_Bay_-_buiobuione_-_photo_01.jpg', CC_BY_SA_4),
+  commons('NORTH_AMERICA_COUNTRIES_ISO3166_CAPITAL', 'Martin Falbisoner', 'Facades_of_Handelskade,_Willemstad,_Cura%C3%A7ao_-_February_2020.jpg', CC_BY_SA_4),
+  commons('SOUTH_AMERICA_COUNTRIES_ISO3166', 'Liam Quinn', 'St._Andrews_Bay,_South_Georgia_(5848832367).jpg', CC_BY_SA_2),
+  commons('SOUTH_AMERICA_COUNTRIES_ISO3166_CAPITAL', 'John5199', 'Government_House_in_Stanley,_Falkland_Islands.jpg', CC_BY_2),
+  commons('OCEANIA_COUNTRIES_ISO3166', 'Michelle Maria', 'Bora-Bora_French_Polynesia_-_panoramio_(17).jpg', CC_BY_3),
+  commons('OCEANIA_COUNTRIES_ISO3166_CAPITAL', 'P. Hughes', 'Pago_Pago_-_View_of_harbor.jpg', CC_BY_SA_4),
   commons('OCEANIA_COUNTRIES_UN_CAPITAL', 'Thennicke', 'Parliament_House_at_dusk,_Canberra_ACT.jpg', CC_BY_SA_4),
   commons('OCEANIA_COUNTRIES_UN', 'Hush Neo', 'Whitehaven_Beach_-_Northern_End.jpg', CC_BY_SA_4),
   commons('SOUTH_AMERICA_COUNTRIES_UN', 'Pedro Szekely', 'Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg', CC_BY_SA_2),

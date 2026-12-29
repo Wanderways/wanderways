@@ -1,0 +1,24 @@
+id: ASIA_COUNTRIES_ISO3166_CAPITAL
+group: ASIA
+answer: capital
+outline: asia-iso
+slug:
+  fr: capitales-d-asie-iso-3166
+  en: capitals-of-asia-iso-3166
+  de: hauptstaedte-asiens-iso-3166
+  es: capitales-de-asia-iso-3166
+  pt: capitais-da-asia-iso-3166
+name:
+  fr: Capitales d'Asie - ISO 3166
+  en: Capitals of Asia - ISO 3166
+  de: Hauptstädte Asiens - ISO 3166
+  es: Capitales de Asia - ISO 3166
+  pt: Capitais da Ásia - ISO 3166
+description:
+  fr: Les capitales ou chefs-lieux des 51 pays et territoires d'Asie de la carte ISO 3166
+  en: The capitals or main towns of the 51 countries and territories of Asia on the ISO 3166 map
+  de: Die Hauptstädte oder Hauptorte der 51 Länder und Gebiete Asiens auf der Karte ISO 3166
+  es: Las capitales o ciudades principales de los 51 países y territorios de Asia del mapa ISO 3166
+  pt: As capitais ou localidades principais dos 51 países e territórios da Ásia do mapa ISO 3166
+tags: [ASIA, CITIES]
+territoriesFrom: ASIA_COUNTRIES_ISO3166

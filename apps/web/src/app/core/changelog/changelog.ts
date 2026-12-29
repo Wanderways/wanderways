@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.34.0',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-iso-continents:Each continent has two more maps, countries and capitals, with the ISO 3166 list: it also has territories such as Greenland, Réunion or Hong Kong. Insets show the islands that are too far or too small. The UN list now comes first everywhere, including on the page of the World.`
+    ],
+    technical: []
+  },
+  {
     version: '0.33.0',
     date: '2026-12-29',
     changes: [

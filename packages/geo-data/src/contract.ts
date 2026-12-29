@@ -51,6 +51,6 @@ export interface ExportedMapGroup {
   note?: string;
   /** The territory whose flag represents the group. */
   flag?: string;
-  /** Its listed maps, those asking for names first. */
+  /** Its listed maps, those asking for names first, each list in its place. */
   maps: MapSummary[];
 }

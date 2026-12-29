@@ -98,7 +98,7 @@ test('a place with several lists offers the list, then countries or capitals', a
   const answers = page.getByRole('group', { name: 'À trouver' });
   const chosen = () => page.locator('.maps [aria-pressed="true"]').allInnerTexts();
   const game = page.getByRole('link', { name: 'Contre-la-montre' });
-  expect(await lists.getByRole('button').allInnerTexts()).toEqual(['ONU', 'Union européenne', 'Espace Schengen']);
+  expect(await lists.getByRole('button').allInnerTexts()).toEqual(['ONU', 'ISO 3166', 'Union européenne', 'Espace Schengen']);
   expect(await answers.getByRole('button').allInnerTexts()).toEqual(['Pays', 'Capitales']);
   expect(await chosen()).toEqual(['ONU', 'Pays']);
 

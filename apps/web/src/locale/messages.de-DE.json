@@ -162,6 +162,7 @@
     "changelog-european-union":"Vier neue Karten auf der Seite Europa: die 27 Länder der Europäischen Union, die 29 des Schengen-Raums und ihre Hauptstädte.",
     "changelog-territories-not-loaded":"Wenn das Netz ausfällt, bevor die Gebiete einer Karte da sind, weisen die Seite und das Spiel darauf hin und bieten einen neuen Versuch an. Vorher reagierte die Karte nicht, oder das Spiel führte Sie zu den Karten zurück.",
     "changelog-choose-list":"Auf den Seiten Europa und Welt wählen Sie die Karte in zwei Schritten: die Liste, etwa UNO oder Europäische Union, dann Länder oder Hauptstädte. Auf einem kleinen Handy rutscht „Zeitfahren“ nicht mehr aus dem Bild.",
-    "changelog-map-near-choices":"Auf der Seite eines Ortes liegt die Karte jetzt direkt unter der Auswahl: Man sieht beim Auswählen, wie sie sich ändert. Die Erklärungen stehen darunter."
+    "changelog-map-near-choices":"Auf der Seite eines Ortes liegt die Karte jetzt direkt unter der Auswahl: Man sieht beim Auswählen, wie sie sich ändert. Die Erklärungen stehen darunter.",
+    "changelog-iso-continents":"Jeder Kontinent hat zwei weitere Karten, Länder und Hauptstädte, mit der Liste ISO 3166: Sie enthält auch Gebiete wie Grönland, Réunion oder Hongkong. Kästen zeigen die Inseln, die zu weit entfernt oder zu klein sind. Die Liste der UNO steht jetzt überall an erster Stelle, auch auf der Seite der Welt."
   }
 }

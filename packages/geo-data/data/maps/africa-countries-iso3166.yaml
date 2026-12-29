@@ -1,0 +1,35 @@
+id: AFRICA_COUNTRIES_ISO3166
+group: AFRICA
+answer: name
+outline: africa-iso
+slug:
+  fr: pays-d-afrique-iso-3166
+  en: countries-of-africa-iso-3166
+  de: laender-afrikas-iso-3166
+  es: paises-de-africa-iso-3166
+  pt: paises-de-africa-iso-3166
+name:
+  fr: Pays d'Afrique - ISO 3166
+  en: Countries of Africa - ISO 3166
+  de: Länder Afrikas - ISO 3166
+  es: Países de África - ISO 3166
+  pt: Países de África - ISO 3166
+list:
+  fr: ISO 3166
+  en: ISO 3166
+  de: ISO 3166
+  es: ISO 3166
+  pt: ISO 3166
+description:
+  fr: Les 60 pays et territoires d'Afrique selon la norme ISO 3166
+  en: The 60 countries and territories of Africa according to the ISO 3166 standard
+  de: Die 60 Länder und Gebiete Afrikas nach der Norm ISO 3166
+  es: Los 60 países y territorios de África según la norma ISO 3166
+  pt: Os 60 países e territórios de África segundo a norma ISO 3166
+tags: [AFRICA]
+sources:
+  - label: ISO 3166 Country Codes
+    url: https://www.iso.org/iso-3166-country-codes.html
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+territories: [AO, BF, BI, BJ, BW, CD, CF, CG, CI, CM, CV, DJ, DZ, EG, EH, ER, ET, GA, GH, GM, GN, GQ, GW, IO, KE, KM, LR, LS, LY, MA, MG, ML, MR, MU, MW, MZ, NA, NE, NG, RE, RW, SC, SD, SH, SL, SN, SO, SS, ST, SZ, TD, TF, TG, TN, TZ, UG, YT, ZA, ZM, ZW]
