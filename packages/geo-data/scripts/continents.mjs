@@ -31,6 +31,23 @@ export const CONTINENTS = [
     attached: { AX: 'FI', FO: 'DK', GG: 'GB', IM: 'GB', JE: 'GB', SJ: 'NO' }
   },
   {
+    // The same frame, but nothing is attached: each territory of the ISO list is apart
+    file: 'europe-iso.svg',
+    map: 'europe-countries-iso3166',
+    projection: '+proj=laea +lat_0=52 +lon_0=15',
+    around: [-100, 5, 140, 90],
+    frame: [-2300000, -1950000, 2750000, 2350000],
+    attached: {},
+    // One country on this list only
+    disputed: { Kosovo: 'XK' },
+    // The circles of Guernsey and Jersey would cover each other
+    scattered: true,
+    // The Faroe Islands are just above the usual limit, and too thin for a finger
+    tiny: 10,
+    /** Out of the frame, drawn at the same scale in an empty place: `at` is the left and top of its box, in metres. */
+    remote: { id: 'SJ', frame: [-190000, 2660000, 420000, 3330000], at: [-760000, 2310000] }
+  },
+  {
     file: 'africa-un.svg',
     map: 'africa-countries-un',
     projection: '+proj=laea +lat_0=2 +lon_0=17',

@@ -164,6 +164,7 @@
     "changelog-choose-list":"Sur les pages Europe et Monde, la carte se choisit en deux temps : la liste, comme l'ONU ou l'Union européenne, puis pays ou capitales. Sur un petit téléphone, « Contre-la-montre » ne sort plus de l'écran.",
     "changelog-map-near-choices":"Sur la page d'un lieu, la carte est maintenant juste sous les choix : on la voit changer en choisissant. Les explications passent en dessous.",
     "changelog-light-flags":"Les drapeaux s'affichent tout de suite et ne décalent plus le texte en arrivant. Pendant une partie, ceux de la carte sont chargés à l'avance, sauf si votre navigateur économise les données.",
-    "changelog-light-flags-technical":"Chaque drapeau a une version légère, de moins de 6 Ko, pour les petits affichages : celui de l'Espagne passe de 15 à 0,8 Ko, celui du Tarn-et-Garonne de 70 à 2,9 Ko. Le SVG ne sert plus que là où le drapeau est grand."
+    "changelog-light-flags-technical":"Chaque drapeau a une version légère, de moins de 6 Ko, pour les petits affichages : celui de l'Espagne passe de 15 à 0,8 Ko, celui du Tarn-et-Garonne de 70 à 2,9 Ko. Le SVG ne sert plus que là où le drapeau est grand.",
+    "changelog-europe-iso":"Deux nouvelles cartes sur la page Europe : les 52 pays et territoires de la liste ISO 3166 et leurs capitales, avec Jersey, les îles Féroé ou le Svalbard, que la liste de l'ONU ne compte pas à part."
   }
 }

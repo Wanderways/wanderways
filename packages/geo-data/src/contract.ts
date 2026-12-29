@@ -16,6 +16,8 @@ export interface MapSummary {
   sources: { label: string; url: string }[];
   /** Its list of territories, shared with the map of the capitals. Always named in a group that has several. */
   list?: { id: string; name: string };
+  /** The map whose photos it shows: it has no tile on the home page. */
+  photosFrom?: string;
 }
 
 export interface ExportedTerritory {

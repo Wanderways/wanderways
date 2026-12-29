@@ -48,6 +48,8 @@ function mapProblems(atlas: Atlas, map: MapDefinition): string[] {
     ...map.tags.filter((tag) => !tagIds.includes(tag)).map((tag) => `unknown tag ${tag}`),
     ...ambiguousAnswers(atlas, map),
   ];
+  const lender = atlas.data.maps.find(({ id }) => id === map.photosFrom);
+  if (map.photosFrom && (!lender || lender.photosFrom)) problems.push(`has no photos: ${map.photosFrom} has none of its own`);
   if (!atlas.data.outlines[map.outline]) return [...problems, `unknown outline ${map.outline}`];
 
   const drawable = atlas.data.outlines[map.outline] ?? [];

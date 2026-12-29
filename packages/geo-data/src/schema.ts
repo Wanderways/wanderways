@@ -39,6 +39,8 @@ const mapBase = {
   sharedAnswers: z.array(text).default([]),
   /** Maps that are not listed can only be opened by their address. */
   listed: z.boolean().default(true),
+  /** The map whose photos it shows. Such a map has no tile on the home page, and its list comes last on the page of its group. */
+  photosFrom: text.optional(),
 };
 
 /** A map either lists its territories or reuses those of another map. */

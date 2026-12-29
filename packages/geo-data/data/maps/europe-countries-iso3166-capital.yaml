@@ -1,0 +1,25 @@
+id: EUROPE_COUNTRIES_ISO3166_CAPITAL
+group: EUROPE
+answer: capital
+outline: europe-iso
+photosFrom: EUROPE_COUNTRIES_UN_CAPITAL
+slug:
+  fr: capitales-d-europe-iso-3166
+  en: capitals-of-europe-iso-3166
+  de: hauptstaedte-europas-iso-3166
+  es: capitales-de-europa-iso-3166
+  pt: capitais-da-europa-iso-3166
+name:
+  fr: Capitales d'Europe - ISO 3166
+  en: Capitals of Europe - ISO 3166
+  de: Hauptstädte Europas - ISO 3166
+  es: Capitales de Europa - ISO 3166
+  pt: Capitais da Europa - ISO 3166
+description:
+  fr: Les capitales des 51 pays et territoires d'Europe de la norme ISO 3166, et celle du Kosovo
+  en: The capitals of the 51 countries and territories of Europe in the ISO 3166 standard, and that of Kosovo
+  de: Die Hauptstädte der 51 Länder und Gebiete Europas in der Norm ISO 3166 und die des Kosovo
+  es: Las capitales de los 51 países y territorios de Europa de la norma ISO 3166, y la de Kosovo
+  pt: As capitais dos 51 países e territórios da Europa da norma ISO 3166, e a do Kosovo
+tags: [EUROPE, CITIES]
+territoriesFrom: EUROPE_COUNTRIES_ISO3166
