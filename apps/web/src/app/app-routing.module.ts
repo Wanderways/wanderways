@@ -5,6 +5,7 @@ import { catchError, map } from 'rxjs/operators';
 import { MapGroupPageComponent } from './core/map-group-page/map-group-page.component';
 import { HomeComponent } from './core/home/home.component';
 import { AboutComponent } from './core/about/about.component';
+import { ChangelogComponent } from './core/changelog/changelog.component';
 import { CreditsComponent } from './core/credits/credits.component';
 import { MapsPageComponent } from './core/maps-page/maps-page.component';
 import { TimeTrialComponent } from './core/games/time-trial/time-trial.component';
@@ -24,7 +25,7 @@ const routes: Routes = [
   { path: `${MAPS_PATH}/:slug`, component: TimeTrialComponent, canDeactivate: [canLeaveGame], data: { immersive: true } },
   { path: CREDITS_PATH, component: CreditsComponent },
   { path: ABOUT_PATH, component: AboutComponent },
-  { path: CHANGELOG_PATH, loadComponent: () => import('./core/changelog/changelog.component').then(({ ChangelogComponent }) => ChangelogComponent) }
+  { path: CHANGELOG_PATH, component: ChangelogComponent }
 ];
 
 // The first page is known before the site is drawn: a game never shows the header, even for a moment.
