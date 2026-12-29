@@ -8,7 +8,7 @@ import { AboutComponent } from './core/about/about.component';
 import { CreditsComponent } from './core/credits/credits.component';
 import { MapsPageComponent } from './core/maps-page/maps-page.component';
 import { TimeTrialComponent } from './core/games/time-trial/time-trial.component';
-import { ABOUT_PATH, CREDITS_PATH, MAPS_PATH } from './shared/addresses/addresses';
+import { ABOUT_PATH, CHANGELOG_PATH, CREDITS_PATH, MAPS_PATH } from './shared/addresses/addresses';
 import { MapCatalogService } from './shared/services/map-catalog/map-catalog.service';
 
 const canLeaveGame: CanDeactivateFn<TimeTrialComponent> = game => game.canLeave();
@@ -23,7 +23,8 @@ const routes: Routes = [
   { path: `${MAPS_PATH}/:slug`, component: MapGroupPageComponent, canMatch: [isMapGroup], data: { headerOverPage: true } },
   { path: `${MAPS_PATH}/:slug`, component: TimeTrialComponent, canDeactivate: [canLeaveGame], data: { immersive: true } },
   { path: CREDITS_PATH, component: CreditsComponent },
-  { path: ABOUT_PATH, component: AboutComponent }
+  { path: ABOUT_PATH, component: AboutComponent },
+  { path: CHANGELOG_PATH, loadComponent: () => import('./core/changelog/changelog.component').then(({ ChangelogComponent }) => ChangelogComponent) }
 ];
 
 // The first page is known before the site is drawn: a game never shows the header, even for a moment.

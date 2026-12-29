@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { SidenavService } from '../../data-access/sidenav.service';
 import { NavLink } from '../../utils/NavLink.interface';
-import { ABOUT_PATH, CREDITS_PATH, MAPS_PATH } from 'src/app/shared/addresses/addresses';
+import { ABOUT_PATH, CHANGELOG_PATH, CREDITS_PATH, MAPS_PATH } from 'src/app/shared/addresses/addresses';
 import { releaseNotesUrl, siteVersion } from 'src/app/shared/utils/site-version';
 
 @Component({
@@ -88,8 +88,8 @@ const footerLinks: NavLink[] = [
     disabled: false
   },
   {
-    link: "/announces",
-    label: $localize`:@@sidenav-announces:Announces`,
-    disabled: true
+    link: `/${CHANGELOG_PATH}`,
+    label: $localize`:@@changelog-title:Changelog`,
+    disabled: false
   }
 ]

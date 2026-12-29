@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, Page, test } from '@playwright/test';
 
-const PAGES = ['/fr/', '/fr/cartes', '/fr/cartes/asie', '/fr/cartes/departements-francais', '/fr/credits', '/fr/a-propos'];
+const PAGES = ['/fr/', '/fr/cartes', '/fr/cartes/asie', '/fr/cartes/departements-francais', '/fr/credits', '/fr/a-propos', '/fr/changelog'];
 
 /** What axe finds on the page as it is displayed. */
 async function problemsOf(page: Page): Promise<string[]> {
@@ -63,7 +63,9 @@ test('on a computer, the menu is a list of links that says which page is open', 
   await expect(page).toHaveURL('/fr/cartes');
   await expect(menu.getByRole('link', { name: 'Cartes' })).toHaveAttribute('aria-current', 'page');
   await expect(menu.getByRole('link', { name: 'Accueil' })).not.toHaveAttribute('aria-current');
-  await expect(menu.getByRole('link', { name: 'Annonces' })).toHaveCount(0);
+  await menu.getByRole('link', { name: 'Changelog' }).click();
+  await expect(page).toHaveURL('/fr/changelog');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Changelog');
 });
 
 test('on a computer, the closed menu cannot be reached with the keyboard', async ({ page }) => {
