@@ -3798,11 +3798,13 @@
     es: [Islas Ultramarinas Menores de los Estados Unidos, Islas menores alejadas de EE. UU.]
     pt: [Ilhas Menores Distantes dos Estados Unidos, Ilhas Menores Afastadas dos Estados Unidos, Ilhas Menores Afastadas dos EUA]
   capital:
-    fr: ['Atoll Johnston (nom arbitraire, pas de villes)', Atoll Johnston]
-    en: ['Johnston Atoll (arbitrary name, no cities)', Johnston Atoll]
-    de: ['Johnston-Atoll (willkürlicher Name, keine Städte)', Johnston-Atoll]
-    es: ['Atolón Johnston (nombre arbitrario, sin pueblos)', Atolón Johnston]
-    pt: ['Atol Johnston (nome arbitrário, sem cidades)', Atol Johnston, Johnston Atoll]
+    # No town: Wake has the last active base, as that of Johnston closed in 2004 (https://coris.noaa.gov/portals/pria.html).
+    # Johnston was the expected answer until December 2026: it still works.
+    fr: ['Wake (base militaire, aucune ville)', Wake, Île de Wake, Île Wake, Atoll de Wake, Atoll Johnston]
+    en: ['Wake (military base, no city)', Wake, Wake Island, Wake Atoll, Johnston Atoll]
+    de: ['Wake (Militärbasis, keine Stadt)', Wake, Wake-Insel, Wake Island, Johnston-Atoll]
+    es: ['Wake (base militar, ninguna ciudad)', Wake, Isla Wake, Isla de Wake, Atolón Johnston]
+    pt: ['Wake (base militar, nenhuma cidade)', Wake, Ilha Wake, Ilha de Wake, Atol Johnston, Johnston Atoll]
   parent: OCEANIA
   numericCode: '581'
 

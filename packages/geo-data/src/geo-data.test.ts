@@ -324,7 +324,7 @@ describe('published data', () => {
       ['france', ['FRANCE_DEPARTMENTS', 'FRANCE_DEPARTMENTS_CAPITAL']],
       ['japon', ['JAPAN_PREFECTURES', 'JAPAN_PREFECTURES_CAPITAL']],
       ['monde', [
-        'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_UN', 'WORLD_COUNTRIES_ISO3166_CAPITAL', 'WORLD_COUNTRIES_UN_CAPITAL',
+        'WORLD_COUNTRIES_UN', 'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_UN_CAPITAL', 'WORLD_COUNTRIES_ISO3166_CAPITAL',
       ]],
       ['europe', [
         'EUROPE_COUNTRIES_UN', 'EUROPEAN_UNION', 'SCHENGEN_AREA', 'EUROPE_COUNTRIES_ISO3166',
@@ -371,6 +371,13 @@ describe('published data', () => {
   it('expects the capital on capital maps, for the same territory', () => {
     expect(find(exported('fr', 'FRANCE_DEPARTMENTS'), 'FR-23')?.answers).toEqual(['Creuse']);
     expect(find(exported('fr', 'FRANCE_DEPARTMENTS_CAPITAL'), 'FR-23')?.answers).toEqual(['Guéret']);
+  });
+
+  it.each(LANGUAGES)('expects Wake for the outlying islands of the United States in %s, and still accepts Johnston', (language) => {
+    const { answers = [] } = find(exported(language, 'WORLD_COUNTRIES_ISO3166_CAPITAL'), 'UM') ?? {};
+    expect(answers[0]).toMatch(/^Wake \(/);
+    expect(answers).toContain('Wake');
+    expect(answers.some((answer) => answer.includes('Johnston'))).toBe(true);
   });
 
   it.each(LANGUAGES)('accepts in %s a capital without the note in brackets that is displayed with it', (language) => {

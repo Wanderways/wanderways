@@ -212,5 +212,6 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - L'atoll Johnston était dit « seule île habitée » : il ne l'est plus depuis 2005, et le texte est corrigé.
   - « Bouvet » seul était refusé sur les cartes de capitales, y compris celle du monde : corrigé, et un test couvre toutes les capitales affichées avec une parenthèse. « South Georgia » seul est aussi accepté, comme en français.
   - **À décider** : un nom long tapé d'une traite est validé dès sa forme courte (« Svalbard »), et la suite (« et Jan Mayen ») reste dans le champ.
+  - Une autre pull request faisait déjà ces cartes (#196), vue trop tard. Trois points en sont repris avec l'accord d'Arno (version 0.37.0) : liste ONU en premier sur la page Monde, second encart autour de Saint-Martin, « Wake » au lieu de « Atoll Johnston », qui reste accepté. Elle est fermée ; sa branche `feat/iso-continents` est gardée pour ses 12 photos. Regarder les pull requests ouvertes avant de commencer un ticket.
   - Les îles Éparses, à la souveraineté disputée, ne sont pas dessinées : choix de l'agent, à confirmer par Arno.
   - Passage de l'agent `maintenance` fait : rien d'urgent. Tickets créés avec l'accord d'Arno : fin d'un nom long (#207), commandes sans Google Chrome (#208), petits ménages (#209). #75 relu et fermé.

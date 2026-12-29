@@ -30,6 +30,16 @@ function exportMap(atlas: Atlas, map: MapDefinition, language: Language): Export
   };
 }
 
+/**
+ * Names first, then capitals. Among them, the lists in the order of the group, or those with borrowed photos last.
+ * The first map of a group is the one its page opens on.
+ */
+function inOrder(maps: MapSummary[], lists: string[] = []): MapSummary[] {
+  const place = ({ list }: MapSummary) => lists.indexOf(list?.id ?? '');
+  return [...maps].sort((a, b) =>
+    Number(a.answer === 'capital') - Number(b.answer === 'capital') || place(a) - place(b) || Number(!!a.photosFrom) - Number(!!b.photosFrom));
+}
+
 function exportGroups(data: GeoData, catalogue: MapSummary[], language: Language): ExportedMapGroup[] {
   return data.mapGroups.map((group) => ({
     id: group.id,
@@ -40,10 +50,7 @@ function exportGroups(data: GeoData, catalogue: MapSummary[], language: Language
     description: group.description[language],
     note: group.note?.[language],
     flag: group.flag,
-    maps: catalogue
-      .filter((map) => map.group === group.id)
-      // The lists with borrowed photos come last: the first map of a group is the one its page opens on.
-      .sort((a, b) => Number(a.answer === 'capital') - Number(b.answer === 'capital') || Number(!!a.photosFrom) - Number(!!b.photosFrom)),
+    maps: inOrder(catalogue.filter((map) => map.group === group.id), group.lists),
   }));
 }
 

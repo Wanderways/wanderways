@@ -105,7 +105,7 @@ export const CONTINENTS = [
     // Puerto Rico, the Virgin Islands of the United States and Navassa Island
     attached: { PR: 'US', VI: 'US', UM: 'US' },
     /** The Lesser Antilles, enlarged in the Pacific Ocean: `at` is the left and top of the inset, in metres. */
-    inset: { frame: [2850000, -3400000, 3435000, -2480000], scale: 2.5, at: [-3900000, -1950000] },
+    insets: [{ frame: [2850000, -3400000, 3435000, -2480000], scale: 2.5, at: [-3900000, -1950000] }],
     lakes: true
   },
   {
@@ -117,8 +117,12 @@ export const CONTINENTS = [
     frame: [-4700000, -4300000, 3520000, 4780000],
     attached: {},
     scattered: true,
-    /** From the Virgin Islands to Grenada */
-    inset: { frame: [2655000, -3400000, 3435000, -2420000], scale: 2.5, at: [-4650000, -1780000] },
+    insets: [
+      // From the Virgin Islands to Grenada
+      { frame: [2655000, -3400000, 3435000, -2420000], scale: 2.5, at: [-4650000, -1780000] },
+      // In the Atlantic Ocean, the islands around Saint Martin: too small and too close to each other for a finger in the first inset
+      { only: ['AI', 'BL', 'BQ', 'MF', 'SX'], frame: [2849000, -2599000, 2921000, -2496000], scale: 11, at: [2436000, -1220000] }
+    ],
     lakes: true
   },
   {

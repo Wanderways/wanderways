@@ -107,6 +107,18 @@ describe('validate', () => {
     expect(named({ ...everywhere('Other'), de: 'List' })).toEqual(['group GROUP has two lists named List (de)']);
   });
 
+  it('orders all the lists of a group, and only them', () => {
+    const maps = [map({ list: everywhere('List') }), map({ id: 'OTHER', slug: everywhere('other'), list: everywhere('Other') })];
+    const ordered = (...lists: [string, ...string[]]) => {
+      const valid = data({ maps });
+      return validate({ ...valid, mapGroups: valid.mapGroups.map((group) => ({ ...group, lists })) });
+    };
+    expect(ordered('OTHER', 'MAP')).toEqual([]);
+    for (const lists of [['MAP'], ['MAP', 'OTHER', 'OTHER'], ['MAP', 'NOWHERE']] as [string, ...string[]][]) {
+      expect(ordered(...lists)).toEqual([`group GROUP orders ${lists.join(', ')}, but its lists are MAP, OTHER`]);
+    }
+  });
+
   it('only borrows photos from a map that has its own', () => {
     const lender = map({ id: 'LENDER', slug: everywhere('lender'), photosFrom: 'OTHER' });
     expect(validate(data({ maps: [map({ photosFrom: 'NOWHERE' })] })).join()).toContain('NOWHERE has none of its own');

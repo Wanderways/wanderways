@@ -65,7 +65,7 @@ for (const { name, list, path, slug, count, note, target, selected, neighbours, 
   });
 }
 
-const WORLD_MAPS = [['ISO 3166', 'pays-du-monde-iso-3166'], ['ONU', 'pays-du-monde-onu']] as const;
+const WORLD_MAPS = [['ONU', 'pays-du-monde-onu'], ['ISO 3166', 'pays-du-monde-iso-3166']] as const;
 
 for (const [name, slug] of WORLD_MAPS) {
   test(`every area of the map of the world "${name}" can be clicked and shows its country, or is neutral`, async ({ page }) => {
@@ -118,6 +118,8 @@ for (const [name, slug] of WORLD_MAPS) {
 
 test('the page of the world explains its two lists and takes no position', async ({ page }) => {
   await page.goto('/fr/cartes/monde');
+  // The UN list comes first, as on the continents.
+  await expect(page.getByRole('button', { name: 'ONU', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Les deux listes diffèrent')).toBeVisible();
   await expect(page.getByText("n'expriment aucune opinion de Wanderways")).toBeVisible();
 });

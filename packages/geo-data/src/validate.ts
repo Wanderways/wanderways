@@ -94,11 +94,15 @@ export function validate(data: GeoData): string[] {
     ...data.mapGroups
       .filter(({ id }) => !data.maps.some((map) => map.group === id && map.listed))
       .map(({ id }) => `group ${id} has no listed map`),
-    ...data.mapGroups.flatMap(({ id }) => {
+    ...data.mapGroups.flatMap(({ id, lists }) => {
       const listed = data.maps.filter((map) => map.group === id && map.listed);
       const owners = [...new Set(listed.flatMap((map) => atlas.listOwner(map) ?? []))];
-      if (owners.length < 2) return [];
+      const ids = owners.map((owner) => owner.id);
+      const order = lists && [...lists].sort().join() !== [...ids].sort().join()
+        ? [`group ${id} orders ${lists.join(', ')}, but its lists are ${ids.join(', ')}`] : [];
+      if (owners.length < 2) return order;
       return [
+        ...order,
         ...owners.filter(({ list }) => !list).map((owner) => `group ${id} has several lists: ${owner.id} needs a name for its own`),
         ...LANGUAGES.flatMap((language) =>
           duplicates(owners.flatMap(({ list }) => list?.[language] ?? [])).map((name) => `group ${id} has two lists named ${name} (${language})`),
