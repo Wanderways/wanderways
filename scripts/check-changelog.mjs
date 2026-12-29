@@ -35,7 +35,7 @@ try {
 
 const wrong = versions.filter(version => version !== next && !published.includes(version));
 if (wrong.length > 0) {
-  console.error(`Wrong version in the changelog: ${wrong.join(', ')}. ${next ? `The next one is ${next}.` : 'These commits do not make a new version: tell the change in the entry of the next one.'}`);
+  console.error(`Wrong version in the changelog: ${wrong.join(', ')}. ${next ? `The next one is ${next}.` : 'These commits do not make a new version: tell the change later, with the next version.'}`);
   process.exit(1);
 }
 console.log(next ? `The next version is ${next}: ${versions.includes(next) ? 'it is' : 'it is not'} in the changelog.` : 'No new version.');
