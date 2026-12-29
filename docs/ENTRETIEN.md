@@ -23,6 +23,7 @@ Comment les lire :
 | 2026-12-28 | `dd88631` | Ce que le lot 6 a changé, clavier dans les tiroirs, axe pendant et après une partie, sélection de la semaine, largeur de 320 px |
 | 2026-12-28 | `64e72f2` | Ce que le lot 7 a changé (#151, #152, #154), passage du lundi, durée de la CI. Pas encore #153 ni #155 |
 | 2026-12-29 | `4aadd26` | Ce que le lot 8 a changé (#166, #168, #170), avec #153, #155, #162 et #164 ; vitesse comparée à la 0.25.1, couleurs forcées, en-têtes du site publié |
+| 2026-12-29 | `c36f367` | Ce que le lot 9 a changé (#178 à #181, #184 à #186) : pannes de réseau sur chaque page, sélection avec 24 cartes, page Europe sur téléphone, lenteur de l'installation de WebKit |
 
 ## Vérifié et sain
 
@@ -31,7 +32,7 @@ Comment les lire :
 | Sujet | Constat | Fichiers |
 |---|---|---|
 | Fluidité en jeu | Processeur ralenti 4 fois : une lettre est traitée en 28 ms au plus, l'affichage suit en 92 ms au plus | `core/games/time-trial`, `map-generic` |
-| Traductions | Mêmes 99 textes dans les 5 langues, tous utilisés (revérifié au lot 6) | `src/locale` |
+| Traductions | Mêmes 155 textes dans les 5 langues, tous utilisés (revérifié au lot 9) | `src/locale` |
 | Données écrites dans la page (#134) | Pages plus légères : 54 Ko de moins pour l'Asie, 97 Ko pour une partie du monde | `page-data.ts` |
 | Caractères affichés | Pages et données des 5 langues : tout tient dans `latin` et `latin-ext`, sauf la flèche « → » de la page Cartes | `geo-data`, `src/locale` |
 | Droits de la CI | Lecture seule par défaut, écriture pour `version` et `release` seulement ; les forks n'ont pas les secrets | `.github/workflows/ci.yml` |
@@ -48,6 +49,8 @@ Comment les lire :
 | Tests des deux colonnes (#170) | 5 tests de 5 à 6 s ; toutes les parties dans Chrome : 3,1 min | `map-tiles.spec.ts` |
 | En-têtes du site publié | `nosniff`, `X-Frame-Options`, `Referrer-Policy` et `noindex` présents ; une adresse inconnue répond 404 | `_headers` |
 | Largeur de 320 px | Aucune page ne défile de côté (accueil, Cartes, Asie, crédits, à propos, une partie) | styles des pages |
+| Sélection de la semaine avec 24 cartes | Quatre lieux différents chaque semaine, toutes les cartes en 6 semaines. Une carte d'Europe par semaine : normal, elle en a 6 sur 24 | `weekly-selection.ts`, `map-groups.yaml` |
+| Changer de carte sur un même tracé | Le tracé n'est pas rechargé : seulement la liste et la photo. Chypre est cliquable sur la carte de l'Union | `map-group-page`, `map-generic` |
 
 ## Trouvé
 
@@ -60,13 +63,13 @@ Comment les lire :
 | Rien ne contrôle le site après sa publication, ni WebKit | Fait (#125) |
 | Alertes de sécurité de GitHub désactivées ; 32 paquets signalés par `npm audit`, des outils | Alertes activées le 2026-12-28 ; correctifs simples faits (#138), 30 paquets restent, voir plus bas |
 | Seuil de 1 024 px : le menu et les pages comptent 1 024 px comme un petit écran, le jeu non | Fait (#137) |
-| Action SonarQube désignée par une étiquette et non par un commit ; Node 22 au déploiement, 24 ailleurs | Proposé à Arno |
+| Action SonarQube désignée par une étiquette et non par un commit ; Node 22 au déploiement, 24 ailleurs | Fait (#184) |
 | `npm run measure` comptait les images écrites dans la page (`data:`) comme des requêtes | Corrigé à la fin du lot 5 |
 | Trois polices de symboles préchargées pour rien (33 Ko) : `beasties` compte le retour à la ligne comme un symbole. Environ 0,3 s sur l'affichage principal de l'accueil et de l'Asie, 0,1 s sur Cartes | Fait (#154) |
 | `world.png` : 118 Ko, 72 en WebP sans perte. C'est le plus grand élément de l'accueil : 0,45 s de moins sur l'affichage principal (2,97 à 2,52 s, 7 mesures de chaque) | Fait (#175), en plus léger : 30 Ko, un seul gris et 16 niveaux de transparence, avec une version de 1,2 Ko écrite dans la page |
-| Les traces doublent la durée des parties du monde, à cause de `snapshots` ; `every-map` passe de 16,3 à 11,0 s sans elles | Proposé à Arno |
+| Les traces doublent la durée des parties du monde, à cause de `snapshots` ; `every-map` passe de 16,3 à 11,0 s sans elles | Fait (#184) : plus de `snapshots` dans `every-map` |
 | README : 24 cartes annoncées, 20 proposées | Fait à la fin du lot 8 |
-| Un tracé qui ne se charge pas laisse un cadre vide, sans message | Proposé à Arno |
+| Un tracé qui ne se charge pas laisse un cadre vide, sans message | Fait (#185) ; les listes restent, voir plus bas |
 | Photos des tuiles de l'accueil : la couleur de la tuile se voyait avant la photo | Fait (#147) |
 | Chaque lundi, jusqu'à la publication suivante, l'accueil affiche les cartes de la semaine passée, puis les remplace au démarrage du site (0,3 s puis 3,3 s sur téléphone simulé) | Fait (#151) : la CI republie le site chaque lundi |
 | Sélection de la semaine : 1 ou 2 lieux différents sur 4 cartes, car les cartes d'un lieu se suivent | Fait (#151) |
@@ -75,11 +78,15 @@ Comment les lire :
 | Textes blancs des tuiles de l'accueil : 13 tuiles sur 20 sous le contraste de 4,5, la pire à 1,46 (« Pays d'Afrique ») | Fait (#152) |
 | Photo de tuile qui ne se charge pas : icône d'image cassée, aussi sur la page Cartes | Connu depuis le lot 6 |
 | Tablette de 1 024 px tournée en portrait : le menu s'ouvre sur la page | Connu depuis le lot 6 |
-| Quatre lieux différents par semaine : garanti avec 20 cartes (chaque quart de la liste commence à un nouveau lieu). Avec 22 ou 26, certaines semaines n'en auraient que trois. Au-delà de 20, allonger aussi les cinq semaines écrites en dur dans `accessibility.spec.ts` et `map-tiles.spec.ts` | À revoir au prochain ajout de cartes, dans `weekly-selection.ts` |
+| Quatre lieux différents par semaine : vrai avec 24 cartes, vérifié par `map-tiles.spec.ts`. Un autre nombre peut casser la règle : en simulant de nouveaux lieux en fin de liste, 26 ou 30 cartes donnent des semaines à deux lieux, 28 et 32 non. Allonger aussi les six semaines écrites en dur dans `accessibility.spec.ts` et `map-tiles.spec.ts` | À revoir au prochain ajout de cartes (#98, #27) |
 | Menu du site : si le focus y est déjà quand la fenêtre rétrécit, il est perdu à la fermeture ; Échap ferme le menu entier même si la liste des langues est ouverte | Connu depuis le lot 7 |
 | Aucune durée maximale dans la CI : le 2026-12-28, l'installation de WebKit a dépassé 20 min sur `main` (serveur de paquets Ubuntu très lent) et a retenu la publication du lot 7 | Fait (#173) : 15 min par job, 20 pour `games` |
 | Numéro du changelog : une branche qui contient une version pas encore sortie échoue à `check:changelog` (PR 172). Si deux versions attendent ensemble sur `main`, le contrôle échouerait et bloquerait la publication | Attendre la release avant de fusionner la version suivante |
 | Couleurs forcées, thème clair : les icônes blanches disparaissent (flèche de retour, « Jouer », « Cartes »). Le jeu reste jouable | Connu depuis le lot 8, peu de joueurs |
+| Installation de WebKit : 4 passages sur une cinquantaine au-delà de 4 min les 2026-12-28 et 29, dont deux coupés. Seul le téléchargement des paquets Ubuntu (140 Mo) est lent, depuis `azure.archive.ubuntu.com`. Écartés : image Docker de Playwright (1 Go), job séparé, nouvel essai dans le même job | Fait (#191) : paquets gardés en cache, 0 octet sur 140 Mo téléchargé au second passage. Troisième coupure le 2026-12-29 (#187), avant la fusion. À vérifier : un passage avec cache un jour de panne |
+| Une liste qui ne se charge pas ne dit rien : carte inerte sur la page d'un lieu, renvoi vers Cartes au départ d'une partie, page Cartes vide, accueil sans tuiles | Fait (#192) pour la page d'un lieu et la partie. Restent Cartes et l'accueil, écartés du ticket |
+| Page Europe à 360 × 640 : les 6 cartes empilées poussent « Contre-la-montre » à 627 px (419 pour l'Asie) ; les noms sur deux lignes sont centrés, les autres à gauche | Fait (#193) : choix en deux temps, « Contre-la-montre » à 515 px |
+| Page d'un lieu, au clavier : quand « Réessayer » réussit, le bouton disparaît et le focus est perdu | Connu depuis le lot 9 |
 
 ## Écarté ou en attente
 

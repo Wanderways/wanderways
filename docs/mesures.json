@@ -1,52 +1,52 @@
 {
-  "commit": "8b5acae",
+  "commit": "a4dd31f",
   "date": "2026-12-29",
   "processor": "Intel(R) Core(TM) i5-5300U CPU @ 2.30GHz, 4 threads",
   "pages": {
     "/fr/": {
-      "weight": 487,
-      "requests": 25,
-      "first": 460,
-      "display": 1736,
-      "shift": 0.004
+      "weight": 490,
+      "requests": 26,
+      "first": 448,
+      "display": 1780,
+      "shift": 0.003
     },
     "/fr/cartes": {
-      "weight": 803,
+      "weight": 805,
       "requests": 26,
-      "first": 536,
-      "display": 3752,
+      "first": 548,
+      "display": 3196,
       "shift": 0.001
     },
     "/fr/cartes/asie": {
-      "weight": 541,
+      "weight": 545,
       "requests": 22,
-      "first": 452,
-      "display": 2468,
+      "first": 448,
+      "display": 2488,
       "shift": 0.012
     },
     "/fr/cartes/pays-du-monde-onu": {
-      "weight": 493,
+      "weight": 497,
       "requests": 21,
-      "first": 1204,
-      "display": 3672,
+      "first": 1272,
+      "display": 3664,
       "shift": 0
     },
     "/fr/credits": {
-      "weight": 415,
+      "weight": 418,
       "requests": 19,
-      "first": 548,
-      "display": 548,
+      "first": 536,
+      "display": 536,
       "shift": 0.003
     }
   },
   "tests": {
-    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 32.9,
-    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 26.5,
-    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 21.9,
-    "e2e/every-map.spec.ts › pays-du-monde-onu can be won": 20.3,
-    "e2e/time-trial.spec.ts › from the home page to victory": 16.2,
-    "src/outlines.test.ts": 3.4,
-    "src/geo-data.test.ts": 2.3,
+    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 14.7,
+    "e2e/time-trial.spec.ts › from the home page to victory": 14.5,
+    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 12.9,
+    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 11.2,
+    "e2e/accessibility.spec.ts › the texts of every tile of the home page are readable": 10.3,
+    "src/outlines.test.ts": 4.1,
+    "src/geo-data.test.ts": 3,
     "src/app/core/games/time-trial/time-trial.component.spec.ts": 1.1
   }
 }

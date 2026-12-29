@@ -6,7 +6,7 @@
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Les cartes ONU du monde et des six continents sont en ligne, pays et capitales (`adr/0008-cartes-des-continents.md`). Prochaines pistes de ce thème : les listes ISO 3166 (#98), l'Union européenne et Schengen (#99). `UPCOMING_PLACES` est vide : y ajouter un lieu l'annonce « pas encore disponible » sur la page des cartes.
+Les cartes ONU du monde et des six continents sont en ligne, pays et capitales (`adr/0008-cartes-des-continents.md`). L'Union européenne et l'espace Schengen aussi, sur la page Europe. Prochaine piste de ce thème : les listes ISO 3166 (#98). `UPCOMING_PLACES` est vide : y ajouter un lieu l'annonce « pas encore disponible » sur la page des cartes.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -14,7 +14,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 - `npm ci` et le build des 5 langues, avec Node 24 et Angular 22.
 - Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, meilleur résultat de chaque carte gardé dans le navigateur, confirmation avant de quitter la page.
-- Les données (`packages/geo-data`) : 24 cartes et 427 territoires valides, un JSON par carte et par langue.
+- Les données (`packages/geo-data`) : 28 cartes, dont 24 proposées sur le site, et 427 territoires valides, un JSON par carte et par langue.
 - La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome, quelques-unes dans WebKit (le moteur de Safari), puis contrôle du site publié.
 
 ## Ce qui est cassé
@@ -31,7 +31,7 @@ Rien de connu.
 
 ## Ce qui n'a jamais été fait (périmètre V1)
 
-- Cartes : 9 tracés SVG existent (départements, préfectures du Japon, monde et les six continents). Ils couvrent les 24 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
+- Cartes : 9 tracés SVG existent (départements, préfectures du Japon, monde et les six continents). Ils couvrent les 28 cartes : les chefs-lieux et capitales reprennent le tracé de leur territoire, les régions regroupent des tracés (leurs tracés viennent des départements ou préfectures qu'elles contiennent).
 - Quizz, recherche de carte, vraie sélection de la semaine, FAQ, panneau d'administration.
 
 ## Branches
@@ -188,4 +188,14 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Écran de fin : dans une petite fenêtre, il défile d'un seul bloc (Arno a vu que le tableau défilait dans un panneau qui défilait aussi). Pas vu sur un vrai téléphone.
   - `npm run measure` enregistre le processeur et ne compare plus les temps de deux ordinateurs (#178).
   - Tests instables : deux échecs dus au hasard sur environ 265 passages de la CI, corrigés (#179, et `loading.spec.ts` dans WebKit). Arno garde l'idée d'un dispositif pour plus tard (`ENTRETIEN.md`).
-  - **À reprendre** : les petites propositions encore ouvertes de `ENTRETIEN.md`.
+- **2026-12-29** : fin du **lot 9**.
+  - Une carte qui ne se charge pas le dit et propose de réessayer (#182, version 0.29.0).
+  - Union européenne et espace Schengen, pays et capitales (#99, version 0.30.0). Noms, adresses, textes, photos et drapeaux approuvés par Arno. Chypre est un territoire du tracé `europe-un`, en gris sur la carte ONU. L'Europe a 6 cartes sur 24 : une chaque semaine dans la sélection.
+  - La description de Schengen ne dit pas « sans contrôle aux frontières » : plusieurs pays, dont la France, ont rétabli des contrôles.
+  - CI : action SonarQube fixée à un commit, publication avec le Node du projet, traces plus légères (#183).
+  - Propositions de l'agent d'entretien acceptées par Arno :
+    - Paquets de WebKit gardés en cache dans la CI (#188). Le gain est surtout pour les jours où le serveur d'Ubuntu est lent : trois passages coupés en deux jours.
+    - Message et nouvel essai quand les territoires d'une carte ne se chargent pas, sur la page d'un lieu et dans la partie (#189, version 0.31.0).
+    - Choix de la carte en deux temps quand un lieu a plusieurs listes : la liste, puis pays ou capitales (#190, version 0.32.0).
+  - **Questions ouvertes par Arno, à trancher plus tard** : les cartes des capitales de l'Union européenne et de l'espace Schengen sont-elles utiles ? Le contre-la-montre est-il le bon mode pour apprendre l'espace Schengen ? Piste de l'agent : un mode où l'on dit si un pays en fait partie.
+  - **À reprendre** : les petites lignes encore ouvertes de `ENTRETIEN.md`, puis les listes ISO 3166 (#98), dont l'ordre des boutons est à décider.
