@@ -107,6 +107,13 @@ describe('validate', () => {
     expect(named({ ...everywhere('Other'), de: 'List' })).toEqual(['group GROUP has two lists named List (de)']);
   });
 
+  it('only borrows photos from a map that has its own', () => {
+    const lender = map({ id: 'LENDER', slug: everywhere('lender'), photosFrom: 'OTHER' });
+    expect(validate(data({ maps: [map({ photosFrom: 'NOWHERE' })] })).join()).toContain('NOWHERE has none of its own');
+    expect(validate(data({ maps: [map({ photosFrom: 'LENDER' }), lender] })).join()).toContain('LENDER has none of its own');
+    expect(validate(data({ maps: [map(), map({ id: 'OTHER', slug: everywhere('other'), photosFrom: 'MAP' })] })).join()).not.toContain('none of its own');
+  });
+
   it('reports unknown territories, parents, tags and outlines', () => {
     const problems = validate(
       data({

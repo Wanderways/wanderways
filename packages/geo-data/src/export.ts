@@ -25,6 +25,7 @@ function exportMap(atlas: Atlas, map: MapDefinition, language: Language): Export
     territoryCount: territories.length,
     sources: owner?.sources ?? [],
     list: owner?.list && { id: owner.id, name: owner.list[language] },
+    photosFrom: map.photosFrom,
     territories,
   };
 }
@@ -41,7 +42,8 @@ function exportGroups(data: GeoData, catalogue: MapSummary[], language: Language
     flag: group.flag,
     maps: catalogue
       .filter((map) => map.group === group.id)
-      .sort((a, b) => Number(a.answer === 'capital') - Number(b.answer === 'capital')),
+      // The lists with borrowed photos come last: the first map of a group is the one its page opens on.
+      .sort((a, b) => Number(a.answer === 'capital') - Number(b.answer === 'capital') || Number(!!a.photosFrom) - Number(!!b.photosFrom)),
   }));
 }
 

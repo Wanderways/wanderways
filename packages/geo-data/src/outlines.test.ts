@@ -121,6 +121,21 @@ describe('inset of the Lesser Antilles', () => {
   });
 });
 
+describe('box of Svalbard', () => {
+  const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/europe-iso.svg.json', import.meta.url), 'utf8'));
+
+  it('only has Svalbard, with its capital, while Jan Mayen stays in its place', () => {
+    const boxes = outline.contentPath.filter((path) => path.class === 'separator').flatMap(({ d }) => ringsOf(d));
+    expect(boxes).toHaveLength(1);
+    const isIn = (ring: Point[]) => ring.some((point) => isInside(point, boxes));
+    const areas = [...outline.contentPath, ...outline.contentGroup.flatMap(({ id, contentPath }) => contentPath.map((path) => ({ ...path, id })))]
+      .filter((path) => ['land', 'neighbour'].includes(path.class));
+    expect(areas.filter(({ d }) => ringsOf(d).some(isIn)).map(({ id }) => id)).toEqual(['SJ']);
+    expect(ringsOf(areas.find(({ id }) => id === 'SJ')!.d).filter((ring) => !isIn(ring))).toHaveLength(1);
+    expect(outline.capitals?.filter(({ x, y }) => isInside([x, y], boxes)).map(({ id }) => id)).toEqual(['SJ']);
+  });
+});
+
 describe('circles of the tiny countries of a continent', () => {
   /** Points around a zone, whether it is a whole circle or cut next to a small country. */
   const zoneOf = (d: string): Point[] => {
@@ -131,7 +146,7 @@ describe('circles of the tiny countries of a continent', () => {
   };
   const steps = Array.from({ length: 30 }, (_, i) => (i + 0.5) / 30);
 
-  it.each(['europe-un', 'africa-un', 'south-america-un', 'north-america-un', 'asia-un', 'oceania-un'])('leave most of every other country of %s free', (name) => {
+  it.each(['europe-un', 'europe-iso', 'africa-un', 'south-america-un', 'north-america-un', 'asia-un', 'oceania-un'])('leave most of every other country of %s free', (name) => {
     const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
     const zones = outline.contentGroup.flatMap(({ contentPath }) => contentPath)
       .filter((path) => path.class === 'zone').map(({ d }) => zoneOf(d));
@@ -213,6 +228,9 @@ describe('disputed areas', () => {
     ['Crimea', 'europe-un', [751.9, 574.1], 'UA'],
     ['Transnistria', 'europe-un', [672.6, 555.2], 'MD'],
     ['Kosovo', 'europe-un', [551.6, 669.4], 'RS'],
+    ['Crimea', 'europe-iso', [751.9, 574.1], 'UA'],
+    ['Transnistria', 'europe-iso', [672.6, 555.2], 'MD'],
+    ['Kosovo', 'europe-iso', [551.6, 669.4], 'XK'],
     ['northern Cyprus', 'europe-un', [796, 789.5], 'CY'],
     ['Kashmir', 'asia-un', [354.7, 243.7], undefined],
     ['the Aksai Chin', 'asia-un', [384.7, 242.6], undefined],

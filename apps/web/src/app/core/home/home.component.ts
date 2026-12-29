@@ -24,7 +24,7 @@ export class HomeComponent {
   isWorldLoaded = false;
 
   selection$: Observable<MapSummary[]> = this.mapCatalogService.getMaps$().pipe(
-    map(maps => weeklySelection(maps, SELECTION_SIZE, Date.now()))
+    map(maps => weeklySelection(maps.filter(({ photosFrom }) => !photosFrom), SELECTION_SIZE, Date.now()))
   );
 
   constructor(private mapCatalogService: MapCatalogService, pageMeta: PageMetaService) {

@@ -27,6 +27,8 @@ describe('published data', () => {
       AFRICA_COUNTRIES_UN_CAPITAL: 54,
       ASIA_COUNTRIES_UN: 48,
       ASIA_COUNTRIES_UN_CAPITAL: 48,
+      EUROPE_COUNTRIES_ISO3166: 52,
+      EUROPE_COUNTRIES_ISO3166_CAPITAL: 52,
       EUROPE_COUNTRIES_UN: 44,
       EUROPE_COUNTRIES_UN_CAPITAL: 44,
       EUROPEAN_UNION: 27,
@@ -80,6 +82,13 @@ describe('published data', () => {
     expect(countries.map(({ id }) => id).sort()).toEqual(world.map(({ id }) => id).sort());
   });
 
+  it.each(['EUROPE'])('lists all the ISO 3166 countries of %s, each with its own area', (continent) => {
+    const world = exported('fr', 'WORLD_COUNTRIES_ISO3166').territories.filter(({ parent }) => parent === continent);
+    const { territories } = exported('fr', `${continent}_COUNTRIES_ISO3166`);
+    expect(territories.map(({ id }) => id).sort()).toEqual(world.map(({ id }) => id).sort());
+    expect(territories.every(({ id, areas }) => areas.join() === id)).toBe(true);
+  });
+
   it('follows the official lists of the European Union and of the Schengen area, which differ', () => {
     const ids = (map: string) => exported('fr', map).territories.map(({ id }) => id);
     const [union, schengen, europe] = [ids('EUROPEAN_UNION'), ids('SCHENGEN_AREA'), ids('EUROPE_COUNTRIES_UN')];
@@ -91,7 +100,7 @@ describe('published data', () => {
 
   it('lists every map but those of regions', () => {
     const listed = (files['fr/maps.json'] as MapSummary[]).map(({ id }) => id);
-    expect(listed).toHaveLength(24);
+    expect(listed).toHaveLength(26);
     expect(listed.filter((id) => id.includes('REGIONS'))).toEqual([]);
   });
 
@@ -103,6 +112,8 @@ describe('published data', () => {
         "pays-d-afrique-onu",
         "capitales-d-asie-onu",
         "pays-d-asie-onu",
+        "capitales-d-europe-iso-3166",
+        "pays-d-europe-iso-3166",
         "capitales-d-europe-onu",
         "pays-d-europe-onu",
         "union-europeenne-capitales",
@@ -131,6 +142,8 @@ describe('published data', () => {
         "countries-of-africa-un",
         "capitals-of-asia-un",
         "countries-of-asia-un",
+        "capitals-of-europe-iso-3166",
+        "countries-of-europe-iso-3166",
         "capitals-of-europe-un",
         "countries-of-europe-un",
         "european-union-capitals",
@@ -159,6 +172,8 @@ describe('published data', () => {
         "laender-afrikas-un",
         "hauptstaedte-asiens-un",
         "laender-asiens-un",
+        "hauptstaedte-europas-iso-3166",
+        "laender-europas-iso-3166",
         "hauptstaedte-europas-un",
         "laender-europas-un",
         "europaeische-union-hauptstaedte",
@@ -187,6 +202,8 @@ describe('published data', () => {
         "paises-de-africa-onu",
         "capitales-de-asia-onu",
         "paises-de-asia-onu",
+        "capitales-de-europa-iso-3166",
+        "paises-de-europa-iso-3166",
         "capitales-de-europa-onu",
         "paises-de-europa-onu",
         "union-europea-capitales",
@@ -215,6 +232,8 @@ describe('published data', () => {
         "paises-de-africa-onu",
         "capitais-da-asia-onu",
         "paises-da-asia-onu",
+        "capitais-da-europa-iso-3166",
+        "paises-da-europa-iso-3166",
         "capitais-da-europa-onu",
         "paises-da-europa-onu",
         "uniao-europeia-capitais",
@@ -248,7 +267,8 @@ describe('published data', () => {
         'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_UN', 'WORLD_COUNTRIES_ISO3166_CAPITAL', 'WORLD_COUNTRIES_UN_CAPITAL',
       ]],
       ['europe', [
-        'EUROPE_COUNTRIES_UN', 'EUROPEAN_UNION', 'SCHENGEN_AREA', 'EUROPE_COUNTRIES_UN_CAPITAL', 'EUROPEAN_UNION_CAPITAL', 'SCHENGEN_AREA_CAPITAL',
+        'EUROPE_COUNTRIES_UN', 'EUROPEAN_UNION', 'SCHENGEN_AREA', 'EUROPE_COUNTRIES_ISO3166',
+        'EUROPE_COUNTRIES_UN_CAPITAL', 'EUROPEAN_UNION_CAPITAL', 'SCHENGEN_AREA_CAPITAL', 'EUROPE_COUNTRIES_ISO3166_CAPITAL',
       ]],
       ['afrique', ['AFRICA_COUNTRIES_UN', 'AFRICA_COUNTRIES_UN_CAPITAL']],
       ['amerique-du-sud', ['SOUTH_AMERICA_COUNTRIES_UN', 'SOUTH_AMERICA_COUNTRIES_UN_CAPITAL']],

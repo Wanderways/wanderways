@@ -24,7 +24,7 @@
   capital:
     fr: [Mariehamn, Maarianhamina]
     en: [Mariehamn]
-    de: [Mariehamns, Maarianhamina]
+    de: [Mariehamn, Maarianhamina, Mariehamns]
     es: [Mariehamn, Maarianhamina]
     pt: [Mariehamn, Maarianhamina]
   parent: EUROPE
@@ -1175,7 +1175,7 @@
     pt: [Ilhas Faroé, Ilhas Feroé, Ilhas Féroe]
   capital:
     fr: [Tórshavn]
-    en: [Torshavn]
+    en: [Tórshavn]
     de: [Tórshavn]
     es: [Tórshavn]
     pt: [Tórshavn]
@@ -1474,7 +1474,7 @@
   name:
     fr: [Guernesey]
     en: [Guernsey]
-    de: [Guernsey, Kanalinsel]
+    de: [Guernsey]
     es: [Guernsey, Guernesey]
     pt: [Guernsey, Guernesey, Bailiado de Guernsey, Bailiado de Guernesey, Guernesei]
   capital:
@@ -1482,7 +1482,7 @@
     en: [St Peter Port]
     de: [Saint Peter Port]
     es: [Saint Peter Port]
-    pt: [Porto de São Pedro]
+    pt: [Saint Peter Port, Porto de São Pedro]
   parent: EUROPE
   numericCode: '831'
 
@@ -1818,7 +1818,7 @@
     en: [Saint Helier]
     de: [Saint Helier]
     es: [Saint Helier]
-    pt: [Santo Helério]
+    pt: [Saint Helier, Santo Helério]
   parent: EUROPE
   numericCode: '832'
 

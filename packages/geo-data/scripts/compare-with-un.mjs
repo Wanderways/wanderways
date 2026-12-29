@@ -43,6 +43,7 @@ const CODES = Object.fromEntries((
 
 const HALAIB = 'the Halaib Triangle, coloured with Sudan but behind an administrative line: disputed with Egypt';
 const BASES = 'the British bases of Cyprus, too small to be drawn apart';
+const KOSOVO = 'Kosovo, apart on our ISO list only';
 const LAGOON = 'the Garabogazköl, a lagoon of the Caspian Sea';
 /** Differences that we want: what we draw, what the UN draws, around which point of the map, on how many points at most, and why. */
 const ACCEPTED = [
@@ -51,6 +52,7 @@ const ACCEPTED = [
   { file: 'asia-un.svg', difference: 'CY here, xUK for the UN', near: [30, 141], points: 3, why: BASES },
   { file: 'europe-un.svg', difference: 'CY here, xUK for the UN', near: [794, 795], points: 3, why: BASES },
   { file: 'world-country-iso.svg', difference: 'CY here, xUK for the UN', near: [1108, 273], points: 3, why: BASES },
+  { file: 'europe-iso.svg', difference: 'XK here, SRB for the UN', near: [551, 668], points: 450, why: KOSOVO },
   { file: 'asia-un.svg', difference: 'nothing here, TKM for the UN', near: [201, 141], points: 170, why: LAGOON },
   { file: 'world-country-iso.svg', difference: 'nothing here, TKM for the UN', near: [1209, 232], points: 70, why: LAGOON }
 ];

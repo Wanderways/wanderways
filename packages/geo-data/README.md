@@ -17,6 +17,6 @@ Source of truth for the maps and territories of the game.
 
 The `slug` of a map is its address on the site, in each language, such as `/fr/cartes/departements-francais`. Never change a published one: links to it would break. A group has its address in the same section, such as `/fr/cartes/france`, so validation rejects a slug shared by a group and a map.
 
-When a group has several lists of territories, such as the UN and the European Union, the map that owns each list gives it a short name, `list`: the page of the group asks for the list, then for countries or capitals. These two words are written in the page: a group with several lists of something else, such as departments and regions, needs others.
+When a group has several lists of territories, such as the UN and the European Union, the map that owns each list gives it a short name, `list`: the page of the group asks for the list, then for countries or capitals. These two words are written in the page: a group with several lists of something else, such as departments and regions, needs others. A map can borrow the photos of another one with `photosFrom`: it then has no tile on the home page, and its list comes last.
 
 Validation rejects duplicates, unknown references, territories that cannot be drawn, and answers designating two territories of the same map. When two places really share a name, like the two Kingstons, declare it in `sharedAnswers`.

@@ -8,6 +8,8 @@ import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catal
 import { HomeComponent } from './home.component';
 
 const maps = Array.from({ length: 12 }, (_, index) => ({ id: `MAP_${index}` } as MapSummary));
+/** Without a photo of its own, so without a tile. */
+const borrowing = Array.from({ length: 12 }, () => ({ id: 'BORROWING', name: 'Borrowing', photosFrom: 'MAP_0' } as MapSummary));
 
 describe('HomeComponent', () => {
   let fixture: ComponentFixture<HomeComponent>;
@@ -18,7 +20,7 @@ describe('HomeComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [HomeComponent],
-      providers: [{ provide: MapCatalogService, useValue: { getMaps$: () => of(maps) } }],
+      providers: [{ provide: MapCatalogService, useValue: { getMaps$: () => of([...borrowing, ...maps]) } }],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
     fixture = TestBed.createComponent(HomeComponent);
@@ -42,5 +44,10 @@ describe('HomeComponent', () => {
 
   it('should show a selection of maps', () => {
     expect(fixture.debugElement.queryAll(By.css('#weekly-selection article')).length).toBe(4);
+  });
+
+  it('should leave out the maps that borrow their photos', () => {
+    const shown = fixture.debugElement.queryAll(By.css('#weekly-selection article')).map(tile => tile.properties['map'] as MapSummary);
+    expect(shown.map(({ id }) => id).filter(id => id.startsWith('MAP_')).length).toBe(4);
   });
 });

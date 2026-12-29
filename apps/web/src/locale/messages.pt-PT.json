@@ -105,7 +105,7 @@
     "disclaimer-territories":"Territórios não autónomos",
     "disclaimer-maps":"Mapas da ONU",
     "about-borders":"Mapas e fronteiras",
-    "about-borders-continents":"Os mapas dos continentes seguem a ONU: a sua lista de países, a sua classificação, em que cada país tem um só continente, e a sua posição sobre os lugares disputados.",
+    "about-borders-continents":"Os mapas dos continentes seguem a ONU: a sua lista de países, a sua classificação, em que cada país tem um só continente, e a sua posição sobre os lugares disputados. Os mapas ISO 3166 seguem antes a lista dessa norma, à qual se acrescenta o Kosovo.",
     "page-home-description":"Jogo gratuito e de código aberto para aprender mapas: escreva de memória os nomes de países, departamentos ou prefeituras, e eles ganham cor no mapa.",
     "page-maps-description":"Todos os mapas do Wanderways: países do mundo, departamentos franceses, prefeituras do Japão e as suas capitais.",
     "page-map-description":"Encontre-os todos de memória antes de o tempo acabar.",
@@ -164,6 +164,7 @@
     "changelog-choose-list":"Nas páginas da Europa e do mundo, o mapa escolhe-se em dois passos: a lista, como a ONU ou a União Europeia, e depois países ou capitais. Num telemóvel pequeno, «Contra-relógio» já não sai do ecrã.",
     "changelog-map-near-choices":"Na página de um lugar, o mapa fica agora logo abaixo das opções: vê-se a mudança ao escolher. As explicações passam para baixo.",
     "changelog-light-flags":"As bandeiras aparecem logo e já não deslocam o texto ao chegar. Durante um jogo, as do mapa são carregadas com antecedência, exceto se o seu navegador poupar dados.",
-    "changelog-light-flags-technical":"Cada bandeira tem uma versão leve, com menos de 6 KB, para os tamanhos pequenos: a de Espanha passa de 15 para 0,8 KB e a de Tarn e Garona, de 70 para 2,9 KB. O SVG só é usado onde a bandeira é grande."
+    "changelog-light-flags-technical":"Cada bandeira tem uma versão leve, com menos de 6 KB, para os tamanhos pequenos: a de Espanha passa de 15 para 0,8 KB e a de Tarn e Garona, de 70 para 2,9 KB. O SVG só é usado onde a bandeira é grande.",
+    "changelog-europe-iso":"Dois novos mapas na página da Europa: os 51 países e territórios da Europa da norma ISO 3166, o Kosovo e as suas capitais, com Jersey, as Ilhas Faroé ou Svalbard, que a lista da ONU não conta à parte."
   }
 }

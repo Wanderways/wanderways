@@ -5,8 +5,12 @@ import { join } from 'node:path';
 
 const DATA = join(__dirname, '../dist/wanderways/assets/geo-data/fr/maps');
 
-const CONTINENTS = [
+/** `list`: another list of the continent, to choose on its page. */
+const CONTINENTS: {
+  name: string; list?: string; path: string; slug: string; count: number; note: string; target: string; selected: string; neighbours: number; absent: string[];
+}[] = [
   { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', target: '#VA .zone', selected: 'Vatican', neighbours: 18, absent: ['TR'] },
+  { name: 'Europe', list: 'ISO 3166', path: 'europe', slug: 'pays-d-europe-iso-3166', count: 52, note: 'La liste ISO 3166 les compte à part', target: '#XK', selected: 'Kosovo', neighbours: 18, absent: ['TR', 'CY'] },
   { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", target: '#SC .zone', selected: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] },
   { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 21, absent: ['GF', 'FK', 'PA'] },
   { name: 'Asie', path: 'asie', slug: 'pays-d-asie-onu', count: 48, note: 'Taïwan est dessinée avec la Chine', target: '#SG .zone', selected: 'Singapour', neighbours: 37, absent: ['RU', 'EG', 'TW'] },
@@ -14,14 +18,15 @@ const CONTINENTS = [
   { name: 'Océanie', path: 'oceanie', slug: 'pays-d-oceanie-onu', count: 14, note: "l'Indonésie est en Asie", target: '#NR .zone', selected: 'Nauru', neighbours: 15, absent: ['ID', 'NC', 'GU', 'PF', 'CK'] }
 ];
 
-for (const { name, path, slug, count, note, target, selected, neighbours, absent } of CONTINENTS) {
-  test(`the page of the continent "${name}" explains its list, and every country can be selected`, async ({ page }) => {
+for (const { name, list, path, slug, count, note, target, selected, neighbours, absent } of CONTINENTS) {
+  test(`the page of the continent "${name}" (${slug}) explains its list, and every country can be selected`, async ({ page }) => {
     await page.goto('/fr/cartes');
     await page.getByRole('link', { name, exact: true }).click();
     await expect(page).toHaveURL(`/fr/cartes/${path}`);
     await expect(page.getByText(note)).toBeVisible();
     await expect(page.getByText("n'expriment aucune opinion de Wanderways")).toBeVisible();
 
+    if (list) await page.getByRole('button', { name: list }).click();
     const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, `${slug}.json`), 'utf8'));
     expect(territories).toHaveLength(count);
     const map = page.locator('#map-container');
@@ -47,8 +52,9 @@ for (const { name, path, slug, count, note, target, selected, neighbours, absent
     await expect(page.locator('app-territory-line')).toContainText(selected);
   });
 
-  test(`the neighbours of the continent "${name}" cannot be selected`, async ({ page }) => {
+  test(`the neighbours of the continent "${name}" (${slug}) cannot be selected`, async ({ page }) => {
     await page.goto(`/fr/cartes/${path}`);
+    if (list) await page.getByRole('button', { name: list }).click();
     await expect(page.locator('#map-container .neighbour')).toHaveCount(neighbours);
     await expect(page.locator(absent.map(id => `#map-container #${id}`).join())).toHaveCount(0);
   });
@@ -239,4 +245,26 @@ test('the maps of the continents have no edge', async ({ page }) => {
   await page.goto('/fr/cartes/pays-d-oceanie-onu');
   await expect(page.locator('#map-container .land').first()).toBeVisible();
   await expect(page.locator('#map-container .ocean')).toHaveCount(0);
+});
+
+test('the ISO 3166 map of Europe shows every territory, with Svalbard in its box, and the photos of the UN map', async ({ page }) => {
+  await page.goto('/fr/cartes/europe');
+  await page.getByRole('button', { name: 'ISO 3166' }).click();
+  await expect(page.locator('.banner')).toHaveCSS('background-image', /EUROPE_COUNTRIES_UN\//);
+  const map = page.locator('#map-container');
+  await expect(map.locator('[id].neutral:not([id=""])')).toHaveCount(0);
+  const line = page.locator('app-territory-line');
+  for (const [target, name] of [['#XK', 'Kosovo'], ['#JE .zone', 'Jersey'], ['#GG .zone', 'Guernesey'], ['#GI .zone', 'Gibraltar'], ['#FO .zone', 'Îles Féroé']]) {
+    await map.locator(target).click();
+    await expect(line).toContainText(name);
+  }
+  await page.getByRole('button', { name: 'Capitales' }).click();
+  await expect(page.getByRole('link', { name: 'Contre-la-montre' })).toHaveAttribute('href', '/fr/cartes/capitales-d-europe-iso-3166');
+  // The mark of Longyearbyen is on Svalbard, in the box.
+  const box = (await map.locator('.separator').boundingBox())!;
+  const marks = await map.locator('.capital').evaluateAll(all => all.map(mark => {
+    const { x, y, width, height } = mark.getBoundingClientRect();
+    return [x + width / 2, y + height / 2];
+  }));
+  expect(marks.filter(([x, y]) => x > box.x && x < box.x + box.width && y > box.y && y < box.y + box.height)).toHaveLength(1);
 });
