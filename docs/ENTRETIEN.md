@@ -91,10 +91,10 @@ Comment les lire :
 | Une liste qui ne se charge pas ne dit rien : carte inerte sur la page d'un lieu, renvoi vers Cartes au départ d'une partie, page Cartes vide, accueil sans tuiles | Fait (#192) pour la page d'un lieu et la partie. Restent Cartes et l'accueil, écartés du ticket |
 | Page Europe à 360 × 640 : les 6 cartes empilées poussent « Contre-la-montre » à 627 px (419 pour l'Asie) ; les noms sur deux lignes sont centrés, les autres à gauche | Fait (#193) : choix en deux temps. Depuis #195 et avec quatre listes, « Contre-la-montre » finit à 417 px (377 pour l'Asie) ; rien ne défile de côté, même à 320 px |
 | Page d'un lieu, au clavier : quand « Réessayer » réussit, le bouton disparaît et le focus est perdu | Connu depuis le lot 9 |
-| Un nom long est validé dès sa forme courte, et la suite reste dans le champ : « Svalbard » puis « et Jan Mayen », « Washington » puis « D.C. », « Teerã » puis « o » en portugais. 33 à 47 noms affichés par langue, surtout des précisions entre parenthèses ; une dizaine en français sont voulus (« Loire » puis « Loiret ») | Priorité moyenne, à trancher par Arno. Piste : ignorer les lettres qui continuent une réponse du territoire tout juste trouvé |
-| `npm run measure` et `npm run e2e` demandent Google Chrome (`channel: 'chrome'`) : ils échouent sur l'ordinateur i5-12400F, qui n'a que le Chromium de Playwright | Proposé au lot 10 |
-| Le test « gives no zone to other countries on the UN map » ne vérifie rien sur la carte ISO | Priorité basse : `it.runIf` |
-| `photosFrom ?? id` écrit quatre fois ; `check:flags` ne vérifie pas `unusual-flag-widths.json` | Priorité basse, à faire ensemble |
+| Un nom long est validé dès sa forme courte, et la suite reste dans le champ : « Svalbard » puis « et Jan Mayen », « Washington » puis « D.C. », « Teerã » puis « o » en portugais. 33 à 47 noms affichés par langue, surtout des précisions entre parenthèses ; une dizaine en français sont voulus (« Loire » puis « Loiret ») | #207. Piste : ignorer les lettres qui continuent une réponse du territoire tout juste trouvé |
+| `npm run measure` et `npm run e2e` demandent Google Chrome (`channel: 'chrome'`) : ils échouent sur l'ordinateur i5-12400F, qui n'a que le Chromium de Playwright | #208 |
+| Le test « gives no zone to other countries on the UN map » ne vérifie rien sur la carte ISO | #209 |
+| `photosFrom ?? id` écrit quatre fois ; `check:flags` ne vérifie pas `unusual-flag-widths.json` | #209 |
 | La validation ne vérifie pas qu'une carte qui prête ses photos en a. Les 12 prêteuses actuelles en ont | Priorité très basse, à revoir avec #27 |
 
 ## Écarté ou en attente
