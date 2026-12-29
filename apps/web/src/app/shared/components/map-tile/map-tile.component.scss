@@ -1,3 +1,4 @@
+@import "../../../theming/breakpoints";
 @import "../../../theming/gradients";
 
 :host {
@@ -116,6 +117,38 @@
       img {
         filter: unset;
       }
+    }
+  }
+}
+
+// On a phone, two tiles side by side: each takes the width of its column.
+@media screen and (max-width: $small-screen) {
+  :host {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    min-width: 0;
+
+    // The name goes on under the flag, to have the whole width for its long words.
+    h1 {
+      display: block;
+      margin: 8px;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+
+      img {
+        display: inline;
+        margin-right: 0.4rem;
+        vertical-align: -0.15rem;
+      }
+    }
+
+    // At the bottom, so that the buttons of a row stay aligned under names of different lengths.
+    a {
+      justify-content: center;
+      margin: auto 8px 8px;
+      padding: 4px;
     }
   }
 }

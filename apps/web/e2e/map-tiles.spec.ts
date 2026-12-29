@@ -73,3 +73,48 @@ test('the tiles of the home page show their photos before the site starts, and n
   await expect(real).toHaveCSS('opacity', '1');
   expect(await sizes()).toEqual(before);
 });
+
+for (const language of ['en', 'fr', 'de', 'es', 'pt']) {
+  test(`on a phone, the maps of the week are in two columns in ${language}`, async ({ page }) => {
+    // Five weeks show the twenty maps.
+    for (let week = 0; week < 5; week++) {
+      await page.clock.setFixedTime(Date.parse('2026-12-28T12:00:00Z') + week * WEEK_MS);
+      await page.goto(`/${language}/`, { waitUntil: 'networkidle' });
+      for (const [width, letters] of [[320, 16], [390, 16], [599, 16], [320, 32]]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.evaluate(size => { document.documentElement.style.fontSize = `${size}px`; }, letters);
+        const tiles = await page.locator('article[app-map-tile]').evaluateAll(all => all.map(tile => {
+          const { left, right, top } = tile.getBoundingClientRect();
+          const [title, name, play] = ['h1', 'h1 span', 'a'].map(selector => tile.querySelector(selector)!);
+          const button = play.getBoundingClientRect();
+          const text = name.firstChild as Text;
+          const lineOf = (at: number) => {
+            const letter = document.createRange();
+            letter.setStart(text, at);
+            letter.setEnd(text, at + 1);
+            return letter.getBoundingClientRect().top;
+          };
+          // A word is cut when one of its letters starts a line.
+          const isCut = [...text.data.matchAll(/(?<=\p{L})\p{L}/gu)].some(({ index }) => lineOf(index) > lineOf(index - 1) + 5);
+          return {
+            name: text.data, left, right, isCut, top: Math.round(top), buttonTop: Math.round(button.top),
+            titleFits: title.scrollWidth <= title.clientWidth, buttonFits: play.scrollWidth <= play.clientWidth && button.right <= right,
+            isNameAboveButton: name.getBoundingClientRect().bottom <= button.top
+          };
+        }));
+        const where = `week ${week}, ${width} px, letters of ${letters} px`;
+        expect(tiles, where).toHaveLength(4);
+        // A single column for letters twice as large
+        const rows = letters === 16 ? [tiles.slice(0, 2), tiles.slice(2)] : tiles.map(tile => [tile, tile]);
+        for (const [one, two] of rows) {
+          expect([one.top, one.buttonTop], where).toEqual([two.top, two.buttonTop]);
+          expect(one.left, where).toBeCloseTo(width - two.right);
+          if (one !== two) expect(two.left, where).toBeGreaterThan(one.right);
+        }
+        const wrong = tiles.filter(tile => !tile.titleFits || !tile.buttonFits || !tile.isNameAboveButton || tile.isCut);
+        expect(wrong, where).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), where).toBe(true);
+      }
+    }
+  });
+}
