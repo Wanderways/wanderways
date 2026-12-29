@@ -136,7 +136,7 @@
   capital:
     fr: [Base antarctique McMurdo, McMurdo]
     en: ['McMurdo Station (biggest station, not formal capital)', McMurdo]
-    de: ['McMurdo-Station (größter Bahnhof, nicht formale Hauptstadt)', McMurdo]
+    de: ['McMurdo-Station (größte Station, keine offizielle Hauptstadt)', McMurdo]
     es: ['Base McMurdo (la mayor estación, no la capital formal)', McMurdo]
     pt: ['Estação McMurdo (maior estação, não capital formal)', McMurdo]
   parent: ANTARCTICA
@@ -486,11 +486,11 @@
     es: [Isla Bouvet, Bouvet]
     pt: [Ilha Bouvet]
   capital:
-    fr: [Bouvet (aucune ville)]
-    en: [Bouvet (no city)]
-    de: [Bouvet (keine Stadt)]
-    es: [Bouvet (ninguna ciudad)]
-    pt: [Bouvet (nenhuma cidade)]
+    fr: [Bouvet (aucune ville), Bouvet]
+    en: [Bouvet (no city), Bouvet]
+    de: [Bouvet (keine Stadt), Bouvet]
+    es: [Bouvet (ninguna ciudad), Bouvet]
+    pt: [Bouvet (nenhuma cidade), Bouvet]
   parent: SOUTH_AMERICA
   numericCode: '074'
 
@@ -519,7 +519,7 @@
     pt: [Território Britânico do Oceano Índico]
   capital:
     fr: ['Camp Thunder Cove (Camp militaire américain, pas d''autres habitants)', Camp Thunder Cove]
-    en: ['Camp Thunder Cove (U.S military camp, no other inhabitants)', Camp Thunder Cove]
+    en: ['Camp Thunder Cove (U.S. military camp, no other inhabitants)', Camp Thunder Cove]
     de: ['Camp Thunder Cove (U.S.-Militärlager, keine anderen Bewohner)', Camp Thunder Cove]
     es: ['Camp Thunder Cove (Campo militar estadounidense, sin otros habitantes)', Camp Thunder Cove]
     pt: ['Camp Thunder Cove (Campo militar dos E.U.A., sem outros habitantes)', Camp Thunder Cove]
@@ -762,7 +762,7 @@
     en: [West Island]
     de: [West Island]
     es: [West Island]
-    pt: [Ilha Ocidental]
+    pt: [West Island, Ilha Ocidental]
   parent: OCEANIA
   numericCode: '166'
 
@@ -1271,7 +1271,7 @@
     pt: [Terras Austrais e Antárticas Francesas, Território das Terras Austrais e Antárcticas Francesas, Territórios Austrais Franceses]
   capital:
     fr: [Port-aux-Français]
-    en: [Port-aux-Francais]
+    en: [Port-aux-Français]
     de: [Port-aux-Français]
     es: [Port-aux-Français]
     pt: [Port-aux-Français]
@@ -2250,7 +2250,7 @@
     en: [Fort-de-France]
     de: [Fort-de-France]
     es: [Fort-de-France]
-    pt: [Forte da França]
+    pt: [Fort-de-France, Forte da França]
   parent: NORTH_AMERICA
   numericCode: '474'
 
@@ -2664,7 +2664,7 @@
   capital:
     fr: [Saipan]
     en: [Saipan]
-    de: [Saipán]
+    de: [Saipan]
     es: [Saipan]
     pt: [Saipã]
   parent: OCEANIA
@@ -2922,7 +2922,7 @@
     en: [Saint-Denis]
     de: [Saint-Denis]
     es: [Saint-Denis]
-    pt: [São Dinis]
+    pt: [Saint-Denis, São Dinis]
   parent: AFRICA
   numericCode: '638'
 
@@ -3329,10 +3329,10 @@
 - id: GS
   name:
     fr: [Géorgie du Sud-et-les Îles Sandwich du Sud, Géorgie du Sud, Îles Sandwich du Sud]
-    en: [South Georgia and the South Sandwich Islands, South Georgia and South Sandwich Islands]
-    de: [Südgeorgien und die Südlichen Sandwichinseln]
-    es: [Islas Georgias del Sur y Sandwich del Sur, Islas Georgia del Sur y Sandwich del Sur]
-    pt: [Ilhas Geórgia do Sul e Sandwich do Sul, Ilhas Geórgias do Sul e Sandwich do Sul, Ilhas Geórgia do Sul e Sanduíche do Sul]
+    en: [South Georgia and the South Sandwich Islands, South Georgia and South Sandwich Islands, South Georgia]
+    de: [Südgeorgien und die Südlichen Sandwichinseln, Südgeorgien]
+    es: [Islas Georgias del Sur y Sandwich del Sur, Islas Georgia del Sur y Sandwich del Sur, Georgias del Sur, Georgia del Sur]
+    pt: [Ilhas Geórgia do Sul e Sandwich do Sul, Ilhas Geórgias do Sul e Sandwich do Sul, Ilhas Geórgia do Sul e Sanduíche do Sul, Geórgia do Sul]
   capital:
     fr: [King Edward Point]
     en: [King Edward Point]
@@ -3889,7 +3889,7 @@
 - id: VG
   name:
     fr: [Îles Vierges britanniques]
-    en: [British Virgin Islands, Virgin Islands]
+    en: [British Virgin Islands]
     de: [Britische Jungferninseln]
     es: [Islas Vírgenes Británicas]
     pt: [Ilhas Virgens Britânicas]
@@ -3904,7 +3904,7 @@
 
 - id: VI
   name:
-    fr: [Îles Vierges des États-Unis]
+    fr: [Îles Vierges des États-Unis, Îles Vierges américaines]
     en: [U.S. Virgin Islands, Virgin Islands U.S.]
     de: [Amerikanische Jungferninseln]
     es: [Islas Vírgenes de los Estados Unidos, Islas Vírgenes de EE. UU.]

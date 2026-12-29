@@ -373,6 +373,12 @@ describe('published data', () => {
     expect(find(exported('fr', 'FRANCE_DEPARTMENTS_CAPITAL'), 'FR-23')?.answers).toEqual(['Guéret']);
   });
 
+  it.each(LANGUAGES)('accepts in %s a capital without the note in brackets that is displayed with it', (language) => {
+    const stuck = exported(language, 'WORLD_COUNTRIES_ISO3166_CAPITAL').territories
+      .filter(({ answers }) => answers[0]?.includes('(') && !answers.some((answer) => !answer.includes('(')));
+    expect(stuck.map(({ id }) => id)).toEqual([]);
+  });
+
   it.each(['WORLD_COUNTRIES_ISO3166', 'EUROPE_COUNTRIES_ISO3166'])('accepts Svalbard without Jan Mayen on %s', (map) => {
     for (const language of LANGUAGES) expect(find(exported(language, map), 'SJ')?.answers).toContain('Svalbard');
     expect(find(exported('de', map), 'SJ')?.answers).toContain('Spitzbergen');

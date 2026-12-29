@@ -210,5 +210,6 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - « Svalbard » seul est accepté, et « Spitzbergen » en allemand (accord d'Arno), aussi sur la carte ISO du monde.
 - **2026-12-29** : cartes ISO 3166 des cinq autres continents (#98, version 0.36.0), après l'accord d'Arno sur l'Europe. Tracés comparés à la carte de l'ONU : 99,57 % d'accord au moins, sans nouvel écart.
   - L'atoll Johnston était dit « seule île habitée » : il ne l'est plus depuis 2005, et le texte est corrigé.
+  - « Bouvet » seul était refusé sur les cartes de capitales, y compris celle du monde : corrigé, et un test couvre toutes les capitales affichées avec une parenthèse. « South Georgia » seul est aussi accepté, comme en français.
   - **À décider** : un nom long tapé d'une traite est validé dès sa forme courte (« Svalbard »), et la suite (« et Jan Mayen ») reste dans le champ.
   - **À reprendre** : le passage de l'agent `maintenance` en fin de lot.

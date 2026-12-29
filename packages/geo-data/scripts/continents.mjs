@@ -64,6 +64,8 @@ export const CONTINENTS = [
     frame: [-4750000, -4450000, 4750000, 4150000],
     attached: {},
     scattered: true,
+    // The Kerguelen Islands are too thin for a finger
+    tiny: 18,
     atolls: true,
     // Of the French Southern Territories, only the Kerguelen Islands, with their capital, are in the box
     remote: [
@@ -88,6 +90,8 @@ export const CONTINENTS = [
     frame: [-3750000, -4200000, 2950000, 3850000],
     attached: {},
     scattered: true,
+    // South Georgia and the Falkland Islands are too thin for a finger
+    tiny: 20,
     remote: [{ id: 'BV', frame: [3647000, -5078000, 3947000, -4778000], at: [2550000, -3700000] }]
   },
   {

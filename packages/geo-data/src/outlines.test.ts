@@ -115,6 +115,30 @@ describe.each([
     }
   });
 
+  it('gives no zone to other countries on the UN map', () => {
+    if (name === 'north-america-un') expect(outline.contentGroup.map(({ id }) => id).sort()).toEqual(ids);
+  });
+
+  it.runIf(ids.includes('MF'))('leaves each half of Saint Martin a place to touch', () => {
+    const areaOf = (ring: Point[]) => Math.abs(ring.reduce((sum, [x, y], i) => {
+      const [nextX, nextY] = ring[(i + 1) % ring.length]!;
+      return sum + x * nextY - nextX * y;
+    }, 0)) / 2;
+    const half = (id: string) => {
+      const group = outline.contentGroup.find((one) => one.id === id)!;
+      const [zone] = ringsOfClass(group, 'zone');
+      const island = ringsOfClass(group, 'land').filter((ring) => inside(ring, inset)).sort((a, b) => areaOf(b) - areaOf(a))[0]!;
+      const centre: Point = [island.reduce((sum, [x]) => sum + x, 0) / island.length, island.reduce((sum, [, y]) => sum + y, 0) / island.length];
+      return { zone: zone!, centre };
+    };
+    const [north, south] = [half('MF'), half('SX')];
+    for (const [own, other] of [[north, south], [south, north]] as const) {
+      expect(areaOf(own.zone)).toBeGreaterThan(40);
+      expect(isInside(own.centre, [own.zone])).toBe(true);
+      expect(isInside(own.centre, [other.zone])).toBe(false);
+    }
+  });
+
   it('gives each country a zone around its own islands only', () => {
     // The two halves of Saint Martin share one island, cut in a straight line rather than along their border.
     for (const group of tiny.filter(({ id }) => !['MF', 'SX'].includes(id))) {
