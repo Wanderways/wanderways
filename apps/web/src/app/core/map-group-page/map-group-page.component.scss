@@ -93,17 +93,20 @@
   }
 }
 
-h2 {
-  margin: 0 0 1.5rem;
-  font-size: 1.5rem;
-  font-weight: 900;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-}
-
+// As low as possible: the choices above and the map below must fit together on a screen.
 .start {
-  padding-top: 3.5rem;
-  padding-bottom: 3.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
 }
 
 .game-mode {
@@ -124,29 +127,16 @@ h2 {
 }
 
 .best-result {
-  display: inline-block;
-  margin: 0.5rem 0 0.5rem 1.25rem;
+  margin: 0;
 
   strong {
     white-space: nowrap;
   }
-
-  @media screen and (max-width: $small-screen) {
-    display: block;
-    margin: 1rem 0 0;
-  }
 }
 
-.explore {
-  padding-bottom: 1rem;
-
-  h2 {
-    margin-bottom: 0.25rem;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: normal;
-    text-transform: none;
-  }
+.about {
+  padding-top: 1.25rem;
+  padding-bottom: 1.5rem;
 
   p {
     margin: 0 0 0.25rem;
@@ -203,6 +193,32 @@ app-map-generic {
 
     .flag {
       height: 3rem;
+    }
+  }
+}
+
+@media screen and (max-width: $small-screen) {
+  // The choices take the whole width, under the flag and the name: fewer lines, and the map is closer.
+  .hero header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.5rem 1rem;
+
+    > div {
+      display: contents;
+    }
+
+    h1 {
+      margin: 0;
+    }
+  }
+
+  .maps {
+    grid-column: 1 / -1;
+
+    & + & {
+      margin-top: 0;
     }
   }
 }

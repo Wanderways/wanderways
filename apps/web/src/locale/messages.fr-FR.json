@@ -161,6 +161,7 @@
     "changelog-map-not-loaded":"Quand une carte ne peut pas être chargée, la page le dit et propose de réessayer, au lieu d'un cadre vide.",
     "changelog-european-union":"Quatre nouvelles cartes sur la page Europe : les 27 pays de l'Union européenne, les 29 de l'espace Schengen, et leurs capitales.",
     "changelog-territories-not-loaded":"Quand le réseau coupe avant l'arrivée des territoires d'une carte, la page et la partie le disent et proposent de réessayer. Avant, la carte ne réagissait pas, ou la partie renvoyait aux cartes.",
-    "changelog-choose-list":"Sur les pages Europe et Monde, la carte se choisit en deux temps : la liste, comme l'ONU ou l'Union européenne, puis pays ou capitales. Sur un petit téléphone, « Contre-la-montre » ne sort plus de l'écran."
+    "changelog-choose-list":"Sur les pages Europe et Monde, la carte se choisit en deux temps : la liste, comme l'ONU ou l'Union européenne, puis pays ou capitales. Sur un petit téléphone, « Contre-la-montre » ne sort plus de l'écran.",
+    "changelog-map-near-choices":"Sur la page d’un lieu, la carte est maintenant juste sous les choix : on la voit changer sans faire défiler la page. Les explications passent en dessous."
   }
 }

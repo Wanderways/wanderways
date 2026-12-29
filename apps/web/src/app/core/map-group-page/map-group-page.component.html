@@ -43,8 +43,22 @@
       }
     </section>
 
-    <section class="page-flow explore">
-      <h2 i18n="@@explore">Explore</h2>
+    <!-- Right under the choices: the player sees the map change with them. -->
+    <h2 class="sr-only" i18n="@@explore">Explore</h2>
+    <!-- The outline is known before the territories: both load at the same time. -->
+    @let loaded = loaded$ | async;
+    <div class="map">
+      <app-map-generic [pageScrolls]="true" [outline]="chosen.outline"
+        [territories]="loaded?.territories ?? []" [territoriesState]="loaded?.state ?? 'loading'"
+        [showCapitals]="chosen.answer === 'capital'" [(selected)]="selected" (triedAgain)="reload$.next()"></app-map-generic>
+      <div class="over-map" role="status">
+        @if (selected) {
+          <app-territory-line [territory]="selected" (closed)="selected = undefined"></app-territory-line>
+        }
+      </div>
+    </div>
+
+    <section class="page-flow about">
       <p>{{ group.description }}</p>
       <p class="sources">
         <span i18n="@@territory-sources">List of territories:</span>
@@ -59,18 +73,5 @@
         <p class="note"><app-map-disclaimer></app-map-disclaimer></p>
       }
     </section>
-
-    <!-- The outline is known before the territories: both load at the same time. -->
-    @let loaded = loaded$ | async;
-    <div class="map">
-      <app-map-generic [pageScrolls]="true" [outline]="chosen.outline"
-        [territories]="loaded?.territories ?? []" [territoriesState]="loaded?.state ?? 'loading'"
-        [showCapitals]="chosen.answer === 'capital'" [(selected)]="selected" (triedAgain)="reload$.next()"></app-map-generic>
-      <div class="over-map" role="status">
-        @if (selected) {
-          <app-territory-line [territory]="selected" (closed)="selected = undefined"></app-territory-line>
-        }
-      </div>
-    </div>
   }
 }

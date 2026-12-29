@@ -161,6 +161,7 @@
     "changelog-map-not-loaded":"Quando não é possível carregar um mapa, a página indica-o e propõe tentar novamente, em vez de uma moldura vazia.",
     "changelog-european-union":"Quatro novos mapas na página da Europa: os 27 países da União Europeia, os 29 do espaço Schengen e as suas capitais.",
     "changelog-territories-not-loaded":"Quando a rede falha antes de chegarem os territórios de um mapa, a página e o jogo avisam e propõem tentar de novo. Antes, o mapa não reagia, ou o jogo voltava aos mapas.",
-    "changelog-choose-list":"Nas páginas da Europa e do mundo, o mapa escolhe-se em dois passos: a lista, como a ONU ou a União Europeia, e depois países ou capitais. Num telemóvel pequeno, «Contra-relógio» já não sai do ecrã."
+    "changelog-choose-list":"Nas páginas da Europa e do mundo, o mapa escolhe-se em dois passos: a lista, como a ONU ou a União Europeia, e depois países ou capitais. Num telemóvel pequeno, «Contra-relógio» já não sai do ecrã.",
+    "changelog-map-near-choices":"Na página de um lugar, o mapa fica agora logo abaixo das opções: vê-se a mudança sem deslocar a página. As explicações passam para baixo."
   }
 }

@@ -56,7 +56,7 @@ describe('MapGroupPageComponent', () => {
     expect(page.querySelector('.flag')?.getAttribute('src')).toBe('/assets/flags/jp.svg');
     expect(pressed()).toEqual(['Prefectures']);
     expect(page.querySelector('.game-mode')?.getAttribute('href')).toBe('/maps/japan-prefectures');
-    expect(text('.explore p')).toBe('The 47 prefectures of Japan.');
+    expect(text('.about p')).toBe('The 47 prefectures of Japan.');
     expect(text('.sources a')).toBe('Statistics Bureau');
   });
 
