@@ -386,4 +386,23 @@ describe('TimeTrialComponent', () => {
     http.expectOne('/assets/geo-data/en/maps/loires.json').flush('', { status: 404, statusText: 'Not Found' });
     expect(router.navigate).toHaveBeenCalledWith(['/', 'maps']);
   });
+
+  it('should tell when the map cannot be loaded, then start the game once it is there', () => {
+    fixture.detectChanges();
+    const page: HTMLElement = fixture.nativeElement;
+    const address = '/assets/geo-data/en/maps/loires.json';
+    http.expectOne(address).error(new ProgressEvent('error'));
+    fixture.detectChanges();
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(page.querySelector('input')).toBeNull();
+    expect(page.querySelector('app-map-generic .loading')?.textContent).toContain('The map could not be loaded.');
+
+    page.querySelector<HTMLButtonElement>('#load-map-again')!.click();
+    fixture.detectChanges();
+    expect(page.querySelector('app-map-generic .loading')?.textContent?.trim()).toBe('Loading the map…');
+    http.expectOne(address).flush(map);
+    fixture.detectChanges();
+    expect(page.querySelector('input')).not.toBeNull();
+    expect(page.querySelector('#load-map-again')).toBeNull();
+  });
 });

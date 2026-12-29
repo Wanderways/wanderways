@@ -155,6 +155,7 @@
     "changelog-best-result":"Le jeu garde votre meilleur résultat sur chaque carte : l'écran de fin vous dit quand vous le battez, et la page du lieu vous le rappelle. Il reste dans votre navigateur, et vous pouvez l'effacer depuis la page « En savoir plus ».",
     "changelog-end-screen-scroll":"Sur téléphone ou dans une fenêtre peu haute, l'écran de fin défile d'un seul bloc : la liste des résultats ne défile plus dans un panneau qui défile aussi.",
     "changelog-map-not-loaded":"Quand une carte ne peut pas être chargée, la page le dit et propose de réessayer, au lieu d'un cadre vide.",
-    "changelog-european-union":"Quatre nouvelles cartes sur la page Europe : les 27 pays de l'Union européenne, les 29 de l'espace Schengen, et leurs capitales."
+    "changelog-european-union":"Quatre nouvelles cartes sur la page Europe : les 27 pays de l'Union européenne, les 29 de l'espace Schengen, et leurs capitales.",
+    "changelog-territories-not-loaded":"Quand le réseau coupe avant l'arrivée des territoires d'une carte, la page et la partie le disent et proposent de réessayer. Avant, la carte ne réagissait pas, ou la partie renvoyait aux cartes."
   }
 }

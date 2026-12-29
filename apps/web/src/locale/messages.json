@@ -155,6 +155,7 @@
     "changelog-best-result":"The game keeps your best result on each map: the end screen tells you when you beat it, and the page of the place reminds you of it. It stays in your browser, and you can erase it from the “Learn more” page.",
     "changelog-end-screen-scroll":"On a phone or in a low window, the end screen scrolls as a whole: the list of results no longer scrolls inside a panel that scrolls too.",
     "changelog-map-not-loaded":"When a map cannot be loaded, the page says so and offers to try again, instead of an empty frame.",
-    "changelog-european-union":"Four new maps on the page of Europe: the 27 countries of the European Union, the 29 of the Schengen Area, and their capitals."
+    "changelog-european-union":"Four new maps on the page of Europe: the 27 countries of the European Union, the 29 of the Schengen Area, and their capitals.",
+    "changelog-territories-not-loaded":"When the network fails before the territories of a map are there, the page and the game say so and offer to try again. Before, the map did not react, or the game sent you back to the maps."
   }
 }

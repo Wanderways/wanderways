@@ -155,6 +155,7 @@
     "changelog-best-result":"El juego guarda tu mejor resultado en cada mapa: la pantalla final te dice cuándo lo superas, y la página del lugar te lo recuerda. Se queda en tu navegador, y puedes borrarlo desde la página «Más información».",
     "changelog-end-screen-scroll":"En el móvil o en una ventana baja, la pantalla final se desplaza entera: la lista de resultados ya no se desplaza dentro de un panel que también se desplaza.",
     "changelog-map-not-loaded":"Cuando no se puede cargar un mapa, la página lo indica y propone reintentarlo, en lugar de un marco vacío.",
-    "changelog-european-union":"Cuatro mapas nuevos en la página de Europa: los 27 países de la Unión Europea, los 29 del espacio Schengen y sus capitales."
+    "changelog-european-union":"Cuatro mapas nuevos en la página de Europa: los 27 países de la Unión Europea, los 29 del espacio Schengen y sus capitales.",
+    "changelog-territories-not-loaded":"Cuando la red falla antes de que lleguen los territorios de un mapa, la página y la partida lo dicen y proponen intentarlo de nuevo. Antes, el mapa no reaccionaba, o la partida volvía a los mapas."
   }
 }

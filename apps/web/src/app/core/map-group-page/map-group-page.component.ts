@@ -1,9 +1,10 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ExportedMap, ExportedMapGroup, ExportedTerritory, MapSummary } from '@wanderways/geo-data';
+import { ExportedMapGroup, ExportedTerritory, MapSummary } from '@wanderways/geo-data';
 import { BehaviorSubject, combineLatest, Observable, of } from 'rxjs';
-import { catchError, distinctUntilChanged, map, shareReplay, switchMap, tap } from 'rxjs/operators';
+import { catchError, distinctUntilChanged, map, scan, shareReplay, startWith, switchMap, tap } from 'rxjs/operators';
 
+import { TerritoriesState } from 'src/app/shared/components/map-generic/map-generic.component';
 import { mapLink } from 'src/app/shared/addresses/addresses';
 import { BestResultsService } from 'src/app/shared/services/best-results/best-results.service';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
@@ -11,6 +12,11 @@ import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
 import { resultText } from 'src/app/shared/utils/result-text';
 import { inBrowser } from 'src/app/shared/utils/window-width';
+
+interface LoadedTerritories {
+  territories: readonly ExportedTerritory[];
+  state: TerritoriesState;
+}
 
 /** The maps about the same place, such as France: choose one, explore it, and start a game. */
 @Component({
@@ -42,13 +48,19 @@ export class MapGroupPageComponent {
   readonly reload$ = new BehaviorSubject<void>(undefined);
 
   /** The territories of the chosen map, to explore. */
-  readonly loadedMap$: Observable<ExportedMap | undefined> = this.chosenMap$.pipe(
+  readonly loaded$: Observable<LoadedTerritories> = this.chosenMap$.pipe(
     switchMap(summary => this.reload$.pipe(map(() => summary))),
-    switchMap(summary => summary ? this.mapCatalogService.getMap$(summary.slug).pipe(catchError((error: unknown) => {
-      // A page must not be generated without its territories. In a browser, they can be asked for again.
-      if (!inBrowser()) throw error;
-      return of(undefined);
-    })) : [])
+    switchMap(summary => summary ? this.mapCatalogService.getMap$(summary.slug).pipe(
+      map(({ territories }): LoadedTerritories => ({ territories, state: 'ready' })),
+      catchError((error: unknown) => {
+        // A page must not be generated without its territories. In a browser, they can be asked for again.
+        if (!inBrowser()) throw error;
+        return of<LoadedTerritories>({ territories: [], state: 'failed' });
+      }),
+      startWith<LoadedTerritories>({ territories: [], state: 'loading' })
+    ) : []),
+    // Those of the former map stay until the others come: the map does not flash.
+    scan((former, loaded) => loaded.state === 'loading' ? { ...former, state: loaded.state } : loaded)
   );
 
   /** The best result of the player on the chosen map, if any. */

@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.31.0',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-territories-not-loaded:When the network fails before the territories of a map are there, the page and the game say so and offer to try again. Before, the map did not react, or the game sent you back to the maps.`
+    ],
+    technical: []
+  },
+  {
     version: '0.30.0',
     date: '2026-12-29',
     changes: [

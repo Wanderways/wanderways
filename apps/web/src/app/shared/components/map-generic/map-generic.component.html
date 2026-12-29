@@ -1,4 +1,4 @@
-@if (loadedMap) {
+@if (loadedMap && !hasFailed) {
   <svg #mapRef id="map-container" [class.visible-border]="visibleBorder" [attr.xlmns]="loadedMap.xlmns"
     attr.viewBox="{{ loadedMap.viewBox.x }} {{ loadedMap.viewBox.y }} {{loadedMap.viewBox.width}} {{ loadedMap.viewBox.height }}"
     [class.panning]="mouseStates.isPanned" [class.page-scrolls]="pageScrolls" (wheel)="wheelEvent($event)" (pointerdown)="panningBegin($event)"
@@ -60,9 +60,9 @@
 }
 <!-- Always there, and filled later: a screen reader only reads what changes in it. -->
 <div class="loading" role="status">
-  @if (isSlow && !loadedMap) {
+  @if ((isSlow && !loadedMap) || (hasFailed && territoriesState === 'loading')) {
     <p class="waiting" i18n="@@loading-map">Loading the map…</p>
-  } @else if (hasFailed && !isLoading) {
+  } @else if (hasFailed && !isLoading && territoriesState !== 'loading') {
     <p i18n="@@map-not-loaded">The map could not be loaded.</p>
   }
 </div>
