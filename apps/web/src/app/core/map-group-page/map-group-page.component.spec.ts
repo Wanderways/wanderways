@@ -54,6 +54,7 @@ describe('MapGroupPageComponent', () => {
   it('should present the group and its first map', () => {
     expect(text('h1')).toBe('Japan');
     expect(page.querySelector('.flag')?.getAttribute('src')).toBe('/assets/flags/jp.svg');
+    expect(page.querySelector<HTMLElement>('.flag')?.style.backgroundImage).toContain('/assets/flags/light/jp.webp');
     expect(pressed()).toEqual(['Prefectures']);
     expect(page.querySelector('.game-mode')?.getAttribute('href')).toBe('/maps/japan-prefectures');
     expect(text('.about p')).toBe('The 47 prefectures of Japan.');

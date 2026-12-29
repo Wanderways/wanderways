@@ -162,6 +162,8 @@
     "changelog-european-union":"Vier neue Karten auf der Seite Europa: die 27 Länder der Europäischen Union, die 29 des Schengen-Raums und ihre Hauptstädte.",
     "changelog-territories-not-loaded":"Wenn das Netz ausfällt, bevor die Gebiete einer Karte da sind, weisen die Seite und das Spiel darauf hin und bieten einen neuen Versuch an. Vorher reagierte die Karte nicht, oder das Spiel führte Sie zu den Karten zurück.",
     "changelog-choose-list":"Auf den Seiten Europa und Welt wählen Sie die Karte in zwei Schritten: die Liste, etwa UNO oder Europäische Union, dann Länder oder Hauptstädte. Auf einem kleinen Handy rutscht „Zeitfahren“ nicht mehr aus dem Bild.",
-    "changelog-map-near-choices":"Auf der Seite eines Ortes liegt die Karte jetzt direkt unter der Auswahl: Man sieht beim Auswählen, wie sie sich ändert. Die Erklärungen stehen darunter."
+    "changelog-map-near-choices":"Auf der Seite eines Ortes liegt die Karte jetzt direkt unter der Auswahl: Man sieht beim Auswählen, wie sie sich ändert. Die Erklärungen stehen darunter.",
+    "changelog-light-flags":"Flaggen erscheinen sofort und verschieben den Text nicht mehr, wenn sie ankommen. Während eines Spiels werden die Flaggen der Karte im Voraus geladen, außer wenn Ihr Browser Daten spart.",
+    "changelog-light-flags-technical":"Jede Flagge hat für kleine Anzeigen eine leichte Version von höchstens 5 KB: Die spanische schrumpft von 15 auf 0,8 KB, die von Tarn-et-Garonne von 70 auf 2,9 KB. Das SVG wird nur noch dort verwendet, wo die Flagge groß ist."
   }
 }

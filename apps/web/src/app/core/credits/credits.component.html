@@ -69,7 +69,7 @@
     <ul class="flags">
       @for (flag of lists.flags; track flag) {
         <li>
-          <img src="/assets/flags/{{ flag.territories[0] }}.svg" alt="" loading="lazy">
+          <img [src]="lightFlagUrl(flag.territories[0])" alt="" loading="lazy">
           <span>
             <a [href]="flag.url">{{ flag.title }}</a><br>
             {{ flag.author }},

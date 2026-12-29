@@ -74,6 +74,8 @@
 
     img {
       height: 1.1rem;
+      // Its place is known before it arrives.
+      aspect-ratio: 4 / 3;
 
       border-radius: 0.15rem;
     }
@@ -138,7 +140,7 @@
       overflow-wrap: anywhere;
 
       img {
-        display: inline;
+        display: inline-block;
         margin-right: 0.4rem;
         vertical-align: -0.15rem;
       }

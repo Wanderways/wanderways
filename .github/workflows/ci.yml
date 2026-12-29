@@ -33,6 +33,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run check:changelog
+      - run: npm run check:flags
       - run: npm run test -w @wanderways/game-core -- --coverage
       - run: npm run test -w @wanderways/geo-data -- --coverage
       - run: npm run build -w @wanderways/geo-data

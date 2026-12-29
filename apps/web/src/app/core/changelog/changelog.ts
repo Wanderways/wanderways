@@ -15,6 +15,16 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.34.0',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-light-flags:Flags show up at once and no longer push the text when they arrive. During a game, those of the map are loaded in advance, unless your browser is set to save data.`
+    ],
+    technical: [
+      $localize`:@@changelog-light-flags-technical:Each flag has a light version, 5 KB at most, for small displays: the Spanish one goes from 15 to 0.8 KB, and that of Tarn-et-Garonne from 70 to 2.9 KB. The SVG is only used where the flag is large.`
+    ]
+  },
+  {
     version: '0.33.0',
     date: '2026-12-29',
     changes: [

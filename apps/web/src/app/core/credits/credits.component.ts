@@ -6,6 +6,7 @@ import { catchError, map } from 'rxjs/operators';
 
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
+import { lightFlagUrl } from 'src/app/shared/utils/flag-url';
 import { UPCOMING_PLACES } from 'src/app/shared/utils/upcoming-places';
 import { CAPITALS, CODE, COUNTRY_FLAGS, FlagCredit, FONTS, OUTLINES, PICTURES } from './credits';
 
@@ -29,6 +30,7 @@ export class CreditsComponent {
   readonly countryFlags = COUNTRY_FLAGS;
   readonly fonts = FONTS;
   readonly code = CODE;
+  readonly lightFlagUrl = lightFlagUrl;
 
   /**
    * All at once: each list would push the rest of the page down when it comes.
