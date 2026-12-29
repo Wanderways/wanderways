@@ -212,4 +212,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - L'atoll Johnston était dit « seule île habitée » : il ne l'est plus depuis 2005, et le texte est corrigé.
   - « Bouvet » seul était refusé sur les cartes de capitales, y compris celle du monde : corrigé, et un test couvre toutes les capitales affichées avec une parenthèse. « South Georgia » seul est aussi accepté, comme en français.
   - **À décider** : un nom long tapé d'une traite est validé dès sa forme courte (« Svalbard »), et la suite (« et Jan Mayen ») reste dans le champ.
-  - **À reprendre** : le passage de l'agent `maintenance` en fin de lot.
+  - Les îles Éparses, à la souveraineté disputée, ne sont pas dessinées : choix de l'agent, à confirmer par Arno.
+  - Passage de l'agent `maintenance` fait : rien d'urgent. Propositions en attente d'Arno dans `ENTRETIEN.md` : la fin d'un nom long, les commandes qui demandent Google Chrome, trois petits ménages, et l'issue #75, qui semble finie mais reste ouverte.

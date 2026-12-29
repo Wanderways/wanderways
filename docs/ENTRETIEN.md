@@ -24,6 +24,7 @@ Comment les lire :
 | 2026-12-28 | `64e72f2` | Ce que le lot 7 a changé (#151, #152, #154), passage du lundi, durée de la CI. Pas encore #153 ni #155 |
 | 2026-12-29 | `4aadd26` | Ce que le lot 8 a changé (#166, #168, #170), avec #153, #155, #162 et #164 ; vitesse comparée à la 0.25.1, couleurs forcées, en-têtes du site publié |
 | 2026-12-29 | `c36f367` | Ce que le lot 9 a changé (#178 à #181, #184 à #186) : pannes de réseau sur chaque page, sélection avec 24 cartes, page Europe sur téléphone, lenteur de l'installation de WebKit |
+| 2026-12-29 | `4f8a401` | Ce que le lot 10 a changé (#195, #198, #201, #202, #204, #205) : drapeaux légers, cartes ISO 3166 des six continents, page d'un lieu sur téléphone, frappe pendant le chargement des drapeaux, noms longs validés avant la fin |
 
 ## Vérifié et sain
 
@@ -31,8 +32,8 @@ Comment les lire :
 
 | Sujet | Constat | Fichiers |
 |---|---|---|
-| Fluidité en jeu | Processeur ralenti 4 fois : une lettre est traitée en 28 ms au plus, l'affichage suit en 92 ms au plus | `core/games/time-trial`, `map-generic` |
-| Traductions | Mêmes 155 textes dans les 5 langues, tous utilisés (revérifié au lot 9) | `src/locale` |
+| Fluidité en jeu | Processeur ralenti 4 fois : une lettre est traitée en 28 ms au plus, l'affichage suit en 92 ms au plus. Revérifié au lot 10 pendant le chargement des drapeaux, sur l'autre ordinateur et dans Chromium : 16 et 32 ms | `core/games/time-trial`, `map-generic`, `preload-flags.ts` |
+| Traductions | Mêmes 166 textes dans les 5 langues, tous utilisés (revérifié au lot 10) | `src/locale` |
 | Données écrites dans la page (#134) | Pages plus légères : 54 Ko de moins pour l'Asie, 97 Ko pour une partie du monde | `page-data.ts` |
 | Caractères affichés | Pages et données des 5 langues : tout tient dans `latin` et `latin-ext`, sauf la flèche « → » de la page Cartes | `geo-data`, `src/locale` |
 | Droits de la CI | Lecture seule par défaut, écriture pour `version` et `release` seulement ; les forks n'ont pas les secrets | `.github/workflows/ci.yml` |
@@ -51,6 +52,9 @@ Comment les lire :
 | Largeur de 320 px | Aucune page ne défile de côté (accueil, Cartes, Asie, crédits, à propos, une partie) | styles des pages |
 | Sélection de la semaine avec 24 cartes | Quatre lieux différents chaque semaine, toutes les cartes en 6 semaines. Une carte d'Europe par semaine : normal, elle en a 6 sur 24 | `weekly-selection.ts`, `map-groups.yaml` |
 | Changer de carte sur un même tracé | Le tracé n'est pas rechargé : seulement la liste et la photo. Chypre est cliquable sur la carte de l'Union | `map-group-page`, `map-generic` |
+| Drapeaux légers (#198) | 419 fichiers, 520 Ko en tout ; seules les régions n'en ont pas. Une partie du monde ONU charge 194 fichiers et 189 Ko de plus, exprès : après le tracé, 4 à la fois, rien si le joueur économise ses données. Les 250 de la carte ISO arrivent en 13 s sur téléphone simulé | `light-flags.mjs`, `preload-flags.ts`, `flag-url.ts` |
+| Crédits : saut de 0,026 | Des liens de sources se décalent dans leur ligne, sans doute à l'arrivée de la police. Seuil gênant : 0,1. L'affichage principal (2,7 s) est un texte déjà visible à 0,4 s, puis redessiné | `credits` |
+| Durée des parties avec 36 cartes | 184 s dans Chrome sur `main` (198 au lot 9), 184 à 245 s selon les passages réussis | `every-map.spec.ts` |
 
 ## Trouvé
 
@@ -78,15 +82,20 @@ Comment les lire :
 | Textes blancs des tuiles de l'accueil : 13 tuiles sur 20 sous le contraste de 4,5, la pire à 1,46 (« Pays d'Afrique ») | Fait (#152) |
 | Photo de tuile qui ne se charge pas : icône d'image cassée, aussi sur la page Cartes | Connu depuis le lot 6 |
 | Tablette de 1 024 px tournée en portrait : le menu s'ouvre sur la page | Connu depuis le lot 6 |
-| Quatre lieux différents par semaine : vrai avec 24 cartes, vérifié par `map-tiles.spec.ts`. Un autre nombre peut casser la règle : en simulant de nouveaux lieux en fin de liste, 26 ou 30 cartes donnent des semaines à deux lieux, 28 et 32 non. Allonger aussi les six semaines écrites en dur dans `accessibility.spec.ts` et `map-tiles.spec.ts` | À revoir au prochain ajout de cartes (#98, #27) |
+| Quatre lieux différents par semaine : vrai avec 24 cartes, vérifié par `map-tiles.spec.ts`. Un autre nombre peut casser la règle : en simulant de nouveaux lieux en fin de liste, 26 ou 30 cartes donnent des semaines à deux lieux, 28 et 32 non. Allonger aussi les six semaines écrites en dur dans `accessibility.spec.ts` et `map-tiles.spec.ts` | Les cartes ISO des continents (#98) n'ont pas de tuile : la sélection reste à 24 cartes. À revoir avec #27 |
 | Menu du site : si le focus y est déjà quand la fenêtre rétrécit, il est perdu à la fermeture ; Échap ferme le menu entier même si la liste des langues est ouverte | Connu depuis le lot 7 |
 | Aucune durée maximale dans la CI : le 2026-12-28, l'installation de WebKit a dépassé 20 min sur `main` (serveur de paquets Ubuntu très lent) et a retenu la publication du lot 7 | Fait (#173) : 15 min par job, 20 pour `games` |
 | Numéro du changelog : une branche qui contient une version pas encore sortie échoue à `check:changelog` (PR 172). Si deux versions attendent ensemble sur `main`, le contrôle échouerait et bloquerait la publication | Attendre la release avant de fusionner la version suivante |
 | Couleurs forcées, thème clair : les icônes blanches disparaissent (flèche de retour, « Jouer », « Cartes »). Le jeu reste jouable | Connu depuis le lot 8, peu de joueurs |
 | Installation de WebKit : 4 passages sur une cinquantaine au-delà de 4 min les 2026-12-28 et 29, dont deux coupés. Seul le téléchargement des paquets Ubuntu (140 Mo) est lent, depuis `azure.archive.ubuntu.com`. Écartés : image Docker de Playwright (1 Go), job séparé, nouvel essai dans le même job | Fait (#191) : paquets gardés en cache, 0 octet sur 140 Mo téléchargé au second passage. Troisième coupure le 2026-12-29 (#187), avant la fusion. À vérifier : un passage avec cache un jour de panne |
 | Une liste qui ne se charge pas ne dit rien : carte inerte sur la page d'un lieu, renvoi vers Cartes au départ d'une partie, page Cartes vide, accueil sans tuiles | Fait (#192) pour la page d'un lieu et la partie. Restent Cartes et l'accueil, écartés du ticket |
-| Page Europe à 360 × 640 : les 6 cartes empilées poussent « Contre-la-montre » à 627 px (419 pour l'Asie) ; les noms sur deux lignes sont centrés, les autres à gauche | Fait (#193) : choix en deux temps, « Contre-la-montre » à 515 px |
+| Page Europe à 360 × 640 : les 6 cartes empilées poussent « Contre-la-montre » à 627 px (419 pour l'Asie) ; les noms sur deux lignes sont centrés, les autres à gauche | Fait (#193) : choix en deux temps. Depuis #195 et avec quatre listes, « Contre-la-montre » finit à 417 px (377 pour l'Asie) ; rien ne défile de côté, même à 320 px |
 | Page d'un lieu, au clavier : quand « Réessayer » réussit, le bouton disparaît et le focus est perdu | Connu depuis le lot 9 |
+| Un nom long est validé dès sa forme courte, et la suite reste dans le champ : « Svalbard » puis « et Jan Mayen », « Washington » puis « D.C. », « Teerã » puis « o » en portugais. 33 à 47 noms affichés par langue, surtout des précisions entre parenthèses ; une dizaine en français sont voulus (« Loire » puis « Loiret ») | Priorité moyenne, à trancher par Arno. Piste : ignorer les lettres qui continuent une réponse du territoire tout juste trouvé |
+| `npm run measure` et `npm run e2e` demandent Google Chrome (`channel: 'chrome'`) : ils échouent sur l'ordinateur i5-12400F, qui n'a que le Chromium de Playwright | Proposé au lot 10 |
+| Le test « gives no zone to other countries on the UN map » ne vérifie rien sur la carte ISO | Priorité basse : `it.runIf` |
+| `photosFrom ?? id` écrit quatre fois ; `check:flags` ne vérifie pas `unusual-flag-widths.json` | Priorité basse, à faire ensemble |
+| La validation ne vérifie pas qu'une carte qui prête ses photos en a. Les 12 prêteuses actuelles en ont | Priorité très basse, à revoir avec #27 |
 
 ## Écarté ou en attente
 
