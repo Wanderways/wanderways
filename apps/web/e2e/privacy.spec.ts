@@ -6,7 +6,7 @@ test('the site calls no other server and stores nothing', async ({ page, context
     if (!request.url().startsWith(baseURL!) && !request.url().startsWith('data:')) others.push(request.url());
   });
 
-  for (const address of ['/fr/', '/fr/cartes', '/fr/credits', '/fr/a-propos', '/fr/cartes/departements-francais']) {
+  for (const address of ['/fr/', '/fr/cartes', '/fr/credits', '/fr/a-propos', '/fr/changelog', '/fr/cartes/departements-francais']) {
     await page.goto(address, { waitUntil: 'networkidle' });
   }
   await page.getByRole('textbox').pressSequentially('ain');

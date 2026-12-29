@@ -21,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The number of the next version depends on the tags and on the commits that follow.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -28,6 +31,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run check:changelog
       - run: npm run test -w @wanderways/game-core -- --coverage
       - run: npm run test -w @wanderways/geo-data -- --coverage
       - run: npm run build -w @wanderways/geo-data

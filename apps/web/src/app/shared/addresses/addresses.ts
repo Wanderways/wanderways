@@ -12,6 +12,7 @@ export const LANGUAGE = ($localize.locale ?? 'en').slice(0, 2) as SiteLanguage;
 export const MAPS_PATH = addresses.maps[LANGUAGE];
 export const CREDITS_PATH = addresses.credits[LANGUAGE];
 export const ABOUT_PATH = addresses.about[LANGUAGE];
+export const CHANGELOG_PATH = addresses.changelog[LANGUAGE];
 
 /** A section of the site, or its home page. */
 export type PageSection = Section | 'home';

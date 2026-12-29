@@ -19,6 +19,7 @@ You judge one pull request of Wanderways. The prompt gives you its number. You d
 - Anything added that nobody asked for.
 - Data: check a sample against the source it cites, and every surprising entry. Names, capitals, spellings, continents, coordinates.
 - Texts in French, English, German, Spanish and Portuguese: meaning, grammar, agreement, natural wording, and the same content in the five. Arno does not read them again: you are the last reader.
+- The changelog page (`apps/web/src/app/core/changelog/changelog.ts`): a change that players notice, or that is interesting technically, has its line there, true and in the 5 languages. Small fixes do not need one.
 - A question that belongs to Arno (see the ADR 0009) and that the author settled alone.
 
 ## Limits

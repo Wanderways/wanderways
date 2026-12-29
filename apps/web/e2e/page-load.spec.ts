@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/en/', '/fr/', '/fr/cartes', '/fr/cartes/asie', '/fr/cartes/capitales-du-monde-onu', '/fr/credits', '/fr/a-propos', '/de/karten', '/es/mapas', '/pt/mapas'];
+const PAGES = ['/en/', '/fr/', '/fr/cartes', '/fr/cartes/asie', '/fr/cartes/capitales-du-monde-onu', '/fr/credits', '/fr/a-propos', '/fr/changelog', '/de/karten', '/es/mapas', '/pt/mapas'];
 
 for (const [device, viewport] of [
   ['a computer', { width: 1440, height: 900 }],

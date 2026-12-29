@@ -35,6 +35,7 @@ npm start           # site en français, port 4201
 npm test            # tous les paquets ; ceux du site tournent dans le Chrome de `CHROME_BIN`, sinon dans le Chromium de Playwright
 npm run lint        # code (ESLint) et sens des dépendances (dependency-cruiser)
 npm run validate    # contrôle des données géographiques
+npm run check:changelog # numéro de version écrit dans la page Changelog, à lancer après le commit
 npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
 npm run e2e         # parties complètes dans Chrome, sur le site construit
 npm run e2e:webkit  # quelques-unes de ces parties dans le moteur de Safari ; tourne surtout dans la CI
@@ -46,6 +47,7 @@ npm run measure     # poids et vitesse du site construit sur un téléphone lent
 - Le site lit l'export de `geo-data` : relance `npm run build:data` après avoir modifié un YAML (`npm start` et `npm run build` le font).
 - Rien ne va directement sur `main` : une branche et une pull request par changement. GitHub refuse une fusion si un contrôle est rouge.
 - Commits au format conventionnel (`git-conventional-commits.yaml`).
+- Un changement qu'un joueur remarque, ou intéressant techniquement, a sa ligne dans la page Changelog, dans la même pull request : `apps/web/src/app/core/changelog/changelog.ts` et les 5 fichiers de `src/locale`. Si le contrôle du numéro échoue parce qu'une autre version est sortie entre-temps, corrige le numéro.
 - Chaque fusion sur `main` publie le site et, s'il y a un `feat`, un `fix` ou un `perf`, crée une version, son tag et sa release GitHub (`docs/adr/0007-versions-automatiques.md`). Pas de `!` ni de `BREAKING CHANGE` avant la 1.0.0.
 
 ## Méthode

@@ -1,0 +1,27 @@
+<h1 i18n="@@changelog-title">Changelog</h1>
+<p i18n="@@changelog-intro">What each version brings to the game, and what is interesting behind the scenes. Small fixes are only in the notes on GitHub.</p>
+
+@for (entry of entries; track entry.version) {
+  <section>
+    <h2 [id]="entry.version">{{ entry.version }}</h2>
+    <p class="about-version">
+      <time [attr.datetime]="entry.date">{{ entry.date | date:'longDate' }}</time> ·
+      <a [href]="entry.notes" [attr.aria-describedby]="entry.version" i18n="@@changelog-notes">Notes on GitHub</a>
+    </p>
+    @if (entry.changes.length) {
+      <ul>
+        @for (change of entry.changes; track change) {
+          <li>{{ change }}</li>
+        }
+      </ul>
+    }
+    @if (entry.technical.length) {
+      <h3 i18n="@@changelog-technical">Behind the scenes</h3>
+      <ul>
+        @for (change of entry.technical; track change) {
+          <li>{{ change }}</li>
+        }
+      </ul>
+    }
+  </section>
+}
