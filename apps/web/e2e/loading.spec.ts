@@ -86,3 +86,27 @@ test('on a large screen, the menu is there before the site starts', async ({ pag
   await expect(page.locator('#side-menu-container')).toBeVisible();
   await expect(page.locator('#header button')).toBeHidden();
 });
+
+for (const width of [390, 1440]) {
+  test(`on a window ${width} px wide, a tiny world is on the home page until the real one takes its exact place`, { tag: '@webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const { promise: asked, resolve: send } = Promise.withResolvers<void>();
+    await page.route(/\/world\.webp$/, async route => {
+      await asked;
+      await route.continue();
+    });
+    await page.goto('/fr/', { waitUntil: 'commit' });
+    const worlds = page.locator('#home-rotating-maps img');
+    await expect(worlds).toHaveCount(3);
+    for (const world of await worlds.all()) await expect(world).toHaveCSS('background-image', /^url\("data:image\/webp/);
+    const places = () => worlds.evaluateAll(all => all.map(world => [world.offsetLeft, world.clientWidth, world.clientHeight]));
+    const before = await places();
+    expect(before[0][1]).toBe(Math.min(1024, 2 * width));
+
+    send();
+    await expect(worlds.first()).toHaveCSS('background-image', 'none');
+    expect(await worlds.first().evaluate((world: HTMLImageElement) => world.naturalWidth)).toBe(1024);
+    expect(await places()).toEqual(before);
+  });
+}

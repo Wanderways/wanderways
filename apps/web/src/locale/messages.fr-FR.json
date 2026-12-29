@@ -141,6 +141,7 @@
     "changelog-beginnings":"Les débuts, d'octobre 2021 à juillet 2023 : les départements français, puis le Japon et le monde, un minuteur, le zoom et les premières traductions.",
     "changelog-api":"Une API en Rust avec une base PostgreSQL avait été commencée, puis abandonnée à la reprise du projet.",
     "changelog-phone-first-display":"Sur téléphone, la page a toute sa largeur dès le début : le menu ne l'écrase plus pendant que le site se charge.",
-    "changelog-weekly-columns":"Sur téléphone, la sélection de la semaine s'affiche sur deux colonnes, sans défilement sur le côté."
+    "changelog-weekly-columns":"Sur téléphone, la sélection de la semaine s'affiche sur deux colonnes, sans défilement sur le côté.",
+    "changelog-light-world":"La carte du monde derrière l'accueil passe de 118 à 29 Ko : elle n'a qu'un gris, et 16 niveaux de transparence lui suffisent. Une version de 1,2 Ko, écrite dans la page, s'affiche en attendant."
   }
 }
