@@ -6,7 +6,7 @@
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Les cartes ONU du monde et des six continents sont en ligne, pays et capitales (`adr/0008-cartes-des-continents.md`). L'Union européenne et l'espace Schengen aussi, sur la page Europe. Prochaine piste de ce thème : les listes ISO 3166 (#98). `UPCOMING_PLACES` est vide : y ajouter un lieu l'annonce « pas encore disponible » sur la page des cartes.
+Les cartes ONU du monde et des six continents sont en ligne, pays et capitales (`adr/0008-cartes-des-continents.md`). L'Union européenne et l'espace Schengen aussi, sur la page Europe. Les listes ISO 3166 (#98) ont commencé par l'Europe ; les cinq autres continents attendent qu'Arno l'ait regardée. `UPCOMING_PLACES` est vide : y ajouter un lieu l'annonce « pas encore disponible » sur la page des cartes.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -14,7 +14,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 - `npm ci` et le build des 5 langues, avec Node 24 et Angular 22.
 - Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, meilleur résultat de chaque carte gardé dans le navigateur, confirmation avant de quitter la page.
-- Les données (`packages/geo-data`) : 28 cartes, dont 24 proposées sur le site, et 427 territoires valides, un JSON par carte et par langue.
+- Les données (`packages/geo-data`) : 30 cartes, dont 26 proposées sur le site, et 427 territoires valides, un JSON par carte et par langue.
 - La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome, quelques-unes dans WebKit (le moteur de Safari), puis contrôle du site publié.
 
 ## Ce qui est cassé
@@ -198,8 +198,14 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
     - Message et nouvel essai quand les territoires d'une carte ne se chargent pas, sur la page d'un lieu et dans la partie (#189, version 0.31.0).
     - Choix de la carte en deux temps quand un lieu a plusieurs listes : la liste, puis pays ou capitales (#190, version 0.32.0).
   - **Questions ouvertes par Arno, à trancher plus tard** : les cartes des capitales de l'Union européenne et de l'espace Schengen sont-elles utiles ? Le contre-la-montre est-il le bon mode pour apprendre l'espace Schengen ? Piste de l'agent : un mode où l'on dit si un pays en fait partie.
-  - **À reprendre** : les petites lignes encore ouvertes de `ENTRETIEN.md`, puis les listes ISO 3166 (#98), dont l'ordre des boutons est à décider.
+  - **À reprendre** : les petites lignes encore ouvertes de `ENTRETIEN.md`, puis les listes ISO 3166 (#98).
 - **2026-12-29** : drapeaux légers (#197, version 0.34.0), demandés par Arno. Chaque drapeau a une version WebP de 72 px de haut, faite par `npm run flags -w @wanderways/web` ; la CI vérifie avec `npm run check:flags` qu'elle suit son SVG. Le SVG ne sert plus que sur la page d'un lieu.
   - Les régions n'ont pas de drapeau : `territoryFlagUrl()` les reconnaît à leur parent, qui est un pays. Un futur pays dont les divisions n'ont pas de région serait pris pour elles, et ses drapeaux ne s'afficheraient pas.
   - Dans la ligne d'un territoire, les drapeaux des départements et des préfectures plus étroits que 5:3 n'ont plus les coins arrondis, à regarder par Arno.
   - Dans WebKit, `document.fonts.ready` attend toute la page : ne pas s'en servir dans un test qui retient des fichiers.
+  - Coins arrondis retrouvés (#200, version 0.34.1) : la place réservée a la forme exacte de chaque drapeau, lue dans `unusual-flag-widths.json`, écrit par le même script.
+- **2026-12-29** : cartes ISO 3166 de l'Europe, pays et capitales (#98, version 0.35.0) : 51 territoires de la norme, plus le Kosovo.
+  - Décidé par Arno : liste ONU en premier et ISO en dernier ; pas de tuile sur l'accueil, photos des cartes ONU (`photosFrom`) ; l'Europe d'abord, les cinq autres continents après son avis.
+  - Le Svalbard est dans un encart, à la même échelle (`remote` dans `continents.mjs`). Le même mécanisme peut servir pour les territoires lointains des autres continents.
+  - **Question ouverte** : accepter « Svalbard » seul (« Spitzbergen » en allemand) ? Aujourd'hui, il faut taper « Svalbard et Jan Mayen », comme sur la carte ISO du monde.
+  - **À reprendre** : les cinq autres continents, puis le passage de l'agent `maintenance` en fin de lot.
