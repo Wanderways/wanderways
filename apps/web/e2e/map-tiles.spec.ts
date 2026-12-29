@@ -76,6 +76,8 @@ test('the tiles of the home page show their photos before the site starts, and n
 
 for (const language of ['en', 'fr', 'de', 'es', 'pt']) {
   test(`on a phone, the maps of the week are in two columns in ${language}`, async ({ page }) => {
+    // From the start: just after a large window shrinks, the menu is still beside the page for a moment.
+    await page.setViewportSize({ width: 320, height: 800 });
     const names = new Set<string>();
     // Five weeks show the twenty maps.
     for (let week = 0; week < 5; week++) {
