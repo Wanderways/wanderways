@@ -23,7 +23,8 @@ async function hiddenOn(page: Page, slug: string, count: number): Promise<string
   await expect(map.locator('#scaled-map-container')).toHaveAttribute('transform', /./);
   await expect(map.locator(`#${territories[0].id}`)).not.toHaveClass(/neutral/);
   return map.evaluate((svg, ids) => {
-    svg.scrollIntoView({ block: 'center' });
+    // The whole map, below the fixed header of the site
+    svg.scrollIntoView({ block: 'end' });
     return ids.filter(id => {
       const area = svg.querySelector(`#${id}`)!;
       // A country of an inset is drawn at two places: its zones tell where to touch it.
