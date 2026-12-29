@@ -98,7 +98,7 @@ export function validate(data: GeoData): string[] {
       const listed = data.maps.filter((map) => map.group === id && map.listed);
       const owners = [...new Set(listed.flatMap((map) => atlas.listOwner(map) ?? []))];
       const ids = owners.map((owner) => owner.id);
-      const order = lists && [...lists].sort().join() !== [...ids].sort().join()
+      const order = lists && (lists.length !== ids.length || ids.some((list) => !lists.includes(list)))
         ? [`group ${id} orders ${lists.join(', ')}, but its lists are ${ids.join(', ')}`] : [];
       if (owners.length < 2) return order;
       return [

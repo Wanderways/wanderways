@@ -121,7 +121,8 @@ export const CONTINENTS = [
       // From the Virgin Islands to Grenada
       { frame: [2655000, -3400000, 3435000, -2420000], scale: 2.5, at: [-4650000, -1780000] },
       // In the Atlantic Ocean, the islands around Saint Martin: too small and too close to each other for a finger in the first inset
-      { only: ['AI', 'BL', 'BQ', 'MF', 'SX'], frame: [2849000, -2599000, 2921000, -2496000], scale: 11, at: [2436000, -1220000] }
+      // The last one is above: the zones of the two halves are cut in a straight line, and that of SX would cover a part of MF.
+      { only: ['AI', 'BL', 'BQ', 'SX', 'MF'], frame: [2849000, -2599000, 2921000, -2496000], scale: 11, at: [2436000, -1220000] }
     ],
     lakes: true
   },

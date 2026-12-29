@@ -328,6 +328,8 @@ function insetOf(inset, continent, areas, territories, place, scale) {
   const copies = draw(...areas, undefined, { ...continent, frame: inset.frame, width }, height)
     .filter(({ properties: { id } }) => !inset.only || inset.only.includes(id))
     .map(({ properties: { id }, geometry }) => ({ id, ...shapeOf(geometry, placeInside) }));
+  const absent = (inset.only ?? []).filter(id => !copies.some(copy => copy.id === id));
+  if (absent.length) throw new Error(`The inset does not show ${absent.join(', ')}`);
   // One zone per country, cut halfway to the others; a piece of the continent has none.
   copies.filter(({ size }) => inset.only || size < height / 4).forEach(copy => { [copy.group] = groupsOf(copy.islands, height); });
   const cut = copies.filter(({ id, group }) => !group && territories.includes(id));
@@ -336,6 +338,7 @@ function insetOf(inset, continent, areas, territories, place, scale) {
   const countries = copies.filter(({ id, group }) => group && territories.includes(id));
   const [[x1, y1], [x2, y2]] = [place([left, top]), place([right, bottom])];
   return {
+    only: inset.only,
     countries: countries.map(({ id, path, group }) => ({ id, path, zone: pathOf(shared(group.zone, group, groups.filter(other => other !== group))) })),
     neighbours: copies.filter(copy => !countries.includes(copy)).map(({ path }) => `        <path class="neighbour" d="${path}"></path>`),
     borders: [separator(x0, y0, width, height), separator(x1, y1, x2 - x1, y2 - y1)],
@@ -352,7 +355,9 @@ function insetElements(insets, { scattered }, shapes, everyGroup) {
   // With the smallest islands, such as Saba, on the maps where they are not left out
   const inPlace = ({ path, islands }) => scattered
     ? islands.filter(island => areaOf(island) >= SMALLEST_ISLET).map(ring => pathOf(ring, 2)).join('') : path;
-  return [...new Set(insets.flatMap(({ countries }) => countries.map(({ id }) => id)))].map(id => {
+  const order = insets.flatMap(({ only = [] }) => only);
+  const ids = [...new Set(insets.flatMap(({ countries }) => countries.map(({ id }) => id)))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  return ids.map(id => {
     const copies = insets.flatMap(({ countries }) => countries.filter(country => country.id === id));
     const shape = shapes.find(one => one.id === id);
     const outside = (shape.groups ?? []).filter(({ centre }) => !insets.some(({ covers }) => covers(centre)))

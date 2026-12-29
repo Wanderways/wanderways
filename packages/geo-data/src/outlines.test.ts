@@ -167,6 +167,19 @@ describe('second inset of the islands around Saint Martin', () => {
     }
   });
 
+  it.each(['AI', 'BL', 'BQ', 'MF', 'SX'])('answers %s wherever its land is touched', (id) => {
+    const land = ringsIn(id, 'land');
+    const [xs, ys] = [land.flat().map(([x]) => x), land.flat().map(([, y]) => y)];
+    const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const points = Array.from({ length: 3600 }, (_, i): Point =>
+      [left + ((i % 60) + 0.5) / 60 * (right - left), top + (Math.floor(i / 60) + 0.5) / 60 * (bottom - top)]).filter((point) => isInside(point, land));
+    // The last area drawn is above the others.
+    const touched = (point: Point) => outline.contentGroup.filter(({ contentPath }) => contentPath.some(({ d }) => isInside(point, ringsOf(d)))).at(-1)?.id;
+    expect(points.length).toBeGreaterThan(20);
+    // A few points on the border, simplified
+    expect(points.filter((point) => touched(point) !== id).length / points.length).toBeLessThan(0.01);
+  });
+
   it('covers no other territory', () => {
     const inside = outline.contentGroup.filter(({ contentPath }) => contentPath.flatMap(({ d }) => ringsOf(d)).flat().some((point) => isInside(point, [inset])));
     expect(inside.map(({ id }) => id).sort()).toEqual(['AI', 'BL', 'BQ', 'MF', 'SX']);
