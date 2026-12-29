@@ -171,6 +171,11 @@
 }
 
 @media screen and (max-width: $below-large-screen) {
+  // Written open beside the page. Once the site starts, it is closed, and over the page.
+  :host(.generated) {
+    display: none;
+  }
+
   #side-menu-container {
     padding-top: 15px !important;
   }

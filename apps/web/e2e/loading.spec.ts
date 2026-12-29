@@ -52,3 +52,35 @@ test('from the maps to a place, the frame of the map comes before its data, and 
   await expect(map.getByRole('status')).toHaveText('');
   expect((await map.boundingBox())!.height).toBe(height);
 });
+
+for (const width of [390, 1023]) {
+  test(`on a window ${width} px wide, the page has its whole width and its header before the site starts`, { tag: '@webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const look = () => page.evaluate(() => ['#main-content', '#header button', '#header .logo-and-title', 'app-side-menu'].map(selector => {
+      const element = document.querySelector(selector)!;
+      const { x, y, width: size } = element.getBoundingClientRect();
+      return { selector, x, y, size, visibility: getComputedStyle(element).visibility };
+    }));
+    for (const address of ['/fr/', '/fr/cartes', '/fr/cartes/asie']) {
+      // The site never starts: the page is only what was generated in advance.
+      await page.route(/\.js$/, () => undefined);
+      await page.goto(address, { waitUntil: 'commit' });
+      await expect(page.locator('#header button'), address).toBeVisible();
+      await page.waitForFunction(() => document.readyState !== 'loading');
+      const before = await look();
+      expect(before[0], address).toMatchObject({ x: 0, size: width });
+
+      await page.unroute(/\.js$/);
+      await page.goto(address, { waitUntil: 'networkidle' });
+      expect(await look(), address).toEqual(before);
+    }
+  });
+}
+
+test('on a large screen, the menu is there before the site starts', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await page.route(/\.js$/, () => undefined);
+  await page.goto('/fr/', { waitUntil: 'commit' });
+  await expect(page.locator('#side-menu-container')).toBeVisible();
+  await expect(page.locator('#header button')).toBeHidden();
+});

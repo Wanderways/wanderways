@@ -4,6 +4,12 @@ export function inBrowser(): boolean {
 }
 
 /**
+ * Class of what is only written for a large screen in the generated pages: until the site starts,
+ * the styles alone can put it right on a small one.
+ */
+export const GENERATED_CLASS = 'generated';
+
+/**
  * Whether the window is below `$large-screen`, exactly like `$below-large-screen` in the styles.
  * The width in pixels is not enough: with the zoom of the browser, it can be 1023.6 and be rounded to 1024.
  * Pages generated at build time are laid out for a large screen.

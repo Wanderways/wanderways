@@ -139,6 +139,7 @@
     "changelog-static":"O site já não precisa de um servidor próprio: cada página é gerada com antecedência, e as regras do jogo são executadas no navegador.",
     "changelog-angular":"O Angular passa da versão 15 para a 22, e o número de cada versão é calculado a partir dos seus commits.",
     "changelog-beginnings":"Os primórdios, de outubro de 2021 a julho de 2023: os departamentos franceses, depois o Japão e o mundo, um temporizador, o zoom e as primeiras traduções.",
-    "changelog-api":"Foi iniciada uma API em Rust com uma base de dados PostgreSQL, abandonada quando o projeto recomeçou."
+    "changelog-api":"Foi iniciada uma API em Rust com uma base de dados PostgreSQL, abandonada quando o projeto recomeçou.",
+    "changelog-phone-first-display":"No telemóvel, a página ocupa toda a largura desde o início: o menu já não a comprime enquanto o site carrega."
   }
 }
