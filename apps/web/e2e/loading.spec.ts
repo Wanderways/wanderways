@@ -274,7 +274,9 @@ test('the name of a territory does not move when its flag comes, whatever its sh
     await asked;
     await route.continue();
   });
-  await page.goto('/fr/cartes/departements-francais');
+  // The page is only loaded once the flags of the map are there.
+  await page.goto('/fr/cartes/departements-francais', { waitUntil: 'commit' });
+  await expect(page.locator('.generated')).toHaveCount(0);
   // Its flag is a square.
   await page.getByRole('textbox').pressSequentially('Paris');
   const name = page.locator('app-territory-line strong');
