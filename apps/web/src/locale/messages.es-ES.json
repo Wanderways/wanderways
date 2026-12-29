@@ -105,7 +105,7 @@
     "disclaimer-territories":"Territorios no autónomos",
     "disclaimer-maps":"Mapas de la ONU",
     "about-borders":"Mapas y fronteras",
-    "about-borders-continents":"Los mapas de los continentes siguen a la ONU: su lista de países, su clasificación, en la que cada país tiene un solo continente, y su posición sobre los lugares en disputa.",
+    "about-borders-continents":"Los mapas de los continentes siguen a la ONU: su lista de países, su clasificación, en la que cada país tiene un solo continente, y su posición sobre los lugares en disputa. Los mapas ISO 3166 siguen, en cambio, la lista de esa norma, a la que se añade Kosovo.",
     "page-home-description":"Juego gratuito y de código abierto para aprender mapas: escribe de memoria los nombres de países, departamentos o prefecturas, y se colorean en el mapa.",
     "page-maps-description":"Todos los mapas de Wanderways: países del mundo, departamentos franceses, prefecturas de Japón y sus capitales.",
     "page-map-description":"Encuéntralos todos de memoria antes de que se acabe el tiempo.",
@@ -165,6 +165,6 @@
     "changelog-map-near-choices":"En la página de un lugar, el mapa está ahora justo debajo de las opciones: se ve cómo cambia al elegir. Las explicaciones pasan debajo.",
     "changelog-light-flags":"Las banderas aparecen enseguida y ya no desplazan el texto al llegar. Durante una partida, las del mapa se cargan por adelantado, salvo si su navegador ahorra datos.",
     "changelog-light-flags-technical":"Cada bandera tiene una versión ligera, de menos de 6 KB, para los tamaños pequeños: la de España pasa de 15 a 0,8 KB y la de Tarn y Garona, de 70 a 2,9 KB. El SVG solo se usa donde la bandera es grande.",
-    "changelog-europe-iso":"Dos nuevos mapas en la página de Europa: los 52 países y territorios de la lista ISO 3166 y sus capitales, con Jersey, las islas Feroe o Svalbard, que la lista de la ONU no cuenta por separado."
+    "changelog-europe-iso":"Dos nuevos mapas en la página de Europa: los 51 países y territorios de Europa de la norma ISO 3166, Kosovo y sus capitales, con Jersey, las islas Feroe o Svalbard, que la lista de la ONU no cuenta por separado."
   }
 }

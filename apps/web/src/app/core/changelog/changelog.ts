@@ -18,7 +18,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     version: '0.35.0',
     date: '2026-12-29',
     changes: [
-      $localize`:@@changelog-europe-iso:Two new maps on the page of Europe: the 52 countries and territories of the ISO 3166 list and their capitals, with Jersey, the Faroe Islands or Svalbard, which the UN list does not count separately.`
+      $localize`:@@changelog-europe-iso:Two new maps on the page of Europe: the 51 countries and territories of Europe in the ISO 3166 standard, Kosovo, and their capitals, with Jersey, the Faroe Islands or Svalbard, which the UN list does not count separately.`
     ],
     technical: []
   },
