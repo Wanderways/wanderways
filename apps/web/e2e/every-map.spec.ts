@@ -7,6 +7,9 @@ import { join } from 'node:path';
 const DATA = join(__dirname, '../dist/wanderways/assets/geo-data/fr');
 const read = <T>(path: string): T => JSON.parse(readFileSync(join(DATA, path), 'utf8'));
 
+// Up to 250 copies of the largest maps: these games are about a quarter shorter without them. The screenshots of the trace stay.
+test.use({ trace: { mode: 'retain-on-failure', snapshots: false } });
+
 for (const { slug } of read<MapSummary[]>('maps.json')) {
   test(`${slug} can be won`, async ({ page }) => {
     test.slow(); // Up to 250 answers
