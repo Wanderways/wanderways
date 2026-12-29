@@ -21,7 +21,7 @@ for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], 
 }
 
 test('the texts of every tile of the home page are readable', async ({ page }) => {
-  for (let week = 0; week < 5; week++) {
+  for (let week = 0; week < 6; week++) {
     await page.clock.setFixedTime(Date.parse('2026-12-28T12:00:00Z') + week * 7 * 24 * 60 * 60 * 1000);
     await page.goto('/fr/', { waitUntil: 'networkidle' });
     expect(await problemsOf(page), `week ${week}`).toEqual([]);

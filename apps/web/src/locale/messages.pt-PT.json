@@ -154,6 +154,7 @@
     "changelog-light-world":"O mapa do mundo atrás da página inicial passa de 118 para 30 KB: tem um único cinzento, e bastam-lhe 16 níveis de transparência. Uma versão de 1,2 KB, escrita na página, aparece enquanto ele carrega.",
     "changelog-best-result":"O jogo guarda o seu melhor resultado em cada mapa: o ecrã final diz-lhe quando o supera, e a página do lugar recorda-lho. Fica no seu navegador, e pode apagá-lo na página «Saiba mais».",
     "changelog-end-screen-scroll":"No telemóvel ou numa janela baixa, o ecrã final desloca-se por inteiro: a lista de resultados já não se desloca dentro de um painel que também se desloca.",
-    "changelog-map-not-loaded":"Quando não é possível carregar um mapa, a página indica-o e propõe tentar novamente, em vez de uma moldura vazia."
+    "changelog-map-not-loaded":"Quando não é possível carregar um mapa, a página indica-o e propõe tentar novamente, em vez de uma moldura vazia.",
+    "changelog-european-union":"Quatro novos mapas na página da Europa: os 27 países da União Europeia, os 29 do espaço Schengen e as suas capitais."
   }
 }

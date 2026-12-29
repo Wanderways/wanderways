@@ -6,7 +6,7 @@ import { join } from 'node:path';
 const DATA = join(__dirname, '../dist/wanderways/assets/geo-data/fr/maps');
 
 const CONTINENTS = [
-  { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', target: '#VA .zone', selected: 'Vatican', neighbours: 19, absent: ['TR', 'CY'] },
+  { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', target: '#VA .zone', selected: 'Vatican', neighbours: 18, absent: ['TR'] },
   { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", target: '#SC .zone', selected: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] },
   { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 21, absent: ['GF', 'FK', 'PA'] },
   { name: 'Asie', path: 'asie', slug: 'pays-d-asie-onu', count: 48, note: 'Taïwan est dessinée avec la Chine', target: '#SG .zone', selected: 'Singapour', neighbours: 37, absent: ['RU', 'EG', 'TW'] },
@@ -152,6 +152,47 @@ test('the capitals are marked on their maps, from the start of a game, at the sa
   await expect(marks).toHaveCount(0);
   await page.getByRole('button', { name: "Capitales d'Europe - ONU" }).click();
   await expect(marks).toHaveCount(39);
+});
+
+for (const [name, slug, count, lacks] of [
+  ['Union européenne', 'union-europeenne', 27, ['CH', 'NO', 'GB', 'UA', 'VA']],
+  ['Union européenne - Capitales', 'union-europeenne-capitales', 27, ['CH', 'NO', 'GB', 'UA', 'VA']],
+  ['Espace Schengen', 'espace-schengen', 29, ['CY', 'IE', 'GB', 'UA', 'VA']],
+  ['Espace Schengen - Capitales', 'espace-schengen-capitales', 29, ['CY', 'IE', 'GB', 'UA', 'VA']],
+  // Cyprus is in Asia for the UN.
+  ["Pays d'Europe - ONU", 'pays-d-europe-onu', 44, ['CY']]
+] as const) {
+  test(`on the map "${name}", the countries out of its list are grey like the neighbours`, async ({ page }) => {
+    const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, `${slug}.json`), 'utf8'));
+    expect(territories).toHaveLength(count);
+    await page.goto('/fr/cartes/europe');
+    await page.getByRole('button', { name, exact: true }).click();
+    const map = page.locator('#map-container');
+    // The 44 countries of Europe and Cyprus. The neighbours have no code.
+    await expect(map.locator('[id].neutral:not([id=""])')).toHaveCount(45 - count);
+
+    const style = (area: Element) => {
+      const { fill, stroke, cursor } = getComputedStyle(area.querySelector('.land') ?? area);
+      return { fill, stroke, cursor };
+    };
+    const neighbour = await map.locator('.neighbour').first().evaluate(style);
+    for (const id of lacks) expect(await map.locator(`#${id}`).evaluate(style), id).toEqual(neighbour);
+
+    const line = page.locator('app-territory-line');
+    await map.locator(`#${lacks[0]}`).click();
+    await expect(line).toHaveCount(0);
+    await map.locator('#DE').click();
+    await expect(line).toContainText('Allemagne');
+  });
+}
+
+test('Cyprus and its capital can be found on the map of the European Union', async ({ page }) => {
+  await page.goto('/fr/cartes/europe');
+  await page.getByRole('button', { name: 'Union européenne - Capitales' }).click();
+  const map = page.locator('#map-container');
+  await expect(map.locator('.capital')).toHaveCount(27);
+  await map.locator('#CY').click();
+  await expect(page.locator('app-territory-line')).toContainText('Nicosie');
 });
 
 test('a country too small to be seen is drawn as a dot in its circle', async ({ page }) => {

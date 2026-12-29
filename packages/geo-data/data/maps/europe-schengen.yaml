@@ -1,0 +1,28 @@
+id: SCHENGEN_AREA
+group: EUROPE
+answer: name
+outline: europe-un
+slug:
+  fr: espace-schengen
+  en: schengen-area
+  de: schengen-raum
+  es: espacio-schengen
+  pt: espaco-schengen
+name:
+  fr: Espace Schengen
+  en: Schengen Area
+  de: Schengen-Raum
+  es: Espacio Schengen
+  pt: Espaço Schengen
+description:
+  fr: Les 29 pays de l'espace Schengen
+  en: The 29 countries of the Schengen Area
+  de: Die 29 Länder des Schengen-Raums
+  es: Los 29 países del espacio Schengen
+  pt: Os 29 países do espaço Schengen
+tags: [EUROPE]
+sources:
+  # Read on 2026-12-29: Ireland does not take part, and the border checks of Cyprus are not lifted yet
+  - label: European Commission, Schengen area
+    url: https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en
+territories: [AT, BE, BG, HR, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IT, LV, LI, LT, LU, MT, NL, 'NO', PL, PT, RO, SK, SI, ES, SE, CH]

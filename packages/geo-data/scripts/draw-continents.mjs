@@ -6,10 +6,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
-import { parse } from 'yaml';
 import { capitalMarks } from './capital-marks.mjs';
 import { globeOf } from './globe.mjs';
-import { CONTINENTS, MAPSHAPER, NATURAL_EARTH, WIDTH } from './continents.mjs';
+import { CONTINENTS, MAPSHAPER, NATURAL_EARTH, territoriesOf, WIDTH } from './continents.mjs';
 
 /** The npm running this script, by its full path: nothing is looked up in the PATH. */
 const NPM = process.env.npm_execpath;
@@ -350,7 +349,7 @@ function insetOf({ inset, ...continent }, areas, shapes, territories, place, sca
 
 const only = process.argv.slice(2);
 for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.includes(file))) {
-  const { territories } = parse(readFileSync(new URL(`data/maps/${continent.map}.yaml`, PACKAGE), 'utf8'));
+  const territories = territoriesOf(continent);
   const [left, bottom, right, top] = continent.frame;
   const width = continent.width ?? WIDTH;
   const scale = width / (right - left);
