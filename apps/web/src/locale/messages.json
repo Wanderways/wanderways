@@ -141,6 +141,7 @@
     "changelog-beginnings":"The beginnings, from October 2021 to July 2023: the French departments, then Japan and the world, a timer, zoom and the first translations.",
     "changelog-api":"An API in Rust with a PostgreSQL database was started, then abandoned when the project came back.",
     "changelog-phone-first-display":"On a phone, the page has its whole width from the start: the menu no longer squeezes it while the site loads.",
-    "changelog-weekly-columns":"On a phone, the weekly selection is shown in two columns, without scrolling sideways."
+    "changelog-weekly-columns":"On a phone, the weekly selection is shown in two columns, without scrolling sideways.",
+    "changelog-light-world":"The world map behind the home page went from 118 to 30 KB: it is a single grey, so 16 levels of transparency are enough. A 1.2 KB version, written in the page, is shown until the real one is there."
   }
 }

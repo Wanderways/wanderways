@@ -20,6 +20,11 @@
     -webkit-user-select: none;
     user-select: none;
 
+    // The tiny picture is blurred by its size.
+    div#home-rotating-maps.waiting img {
+      image-rendering: auto;
+    }
+
     div#home-rotating-maps {
       display: flex;
       width: 200vw;
@@ -29,6 +34,12 @@
 
       img {
         image-rendering: pixelated;
+        background: var(--tiny-world, none) center / 100% 100%;
+        // The same size before the picture is there.
+        flex: none;
+        width: 1024px;
+        max-width: 100%;
+        aspect-ratio: 1024 / 562;
         animation: move-left 20s infinite;
         animation-timing-function: linear;
 

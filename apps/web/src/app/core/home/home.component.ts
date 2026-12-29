@@ -5,6 +5,8 @@ import { map } from 'rxjs/operators';
 
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
+// The world in 128 pixels, written in the page itself. Both pictures are a single grey, whose transparency has few levels to be light.
+import TINY_WORLD from './tiny-world.webp' with { loader: 'dataurl' };
 import { weeklySelection } from './weekly-selection';
 
 const SELECTION_SIZE = 4;
@@ -17,6 +19,10 @@ const SELECTION_SIZE = 4;
   standalone: false
 })
 export class HomeComponent {
+  readonly tinyWorld = `url(${TINY_WORLD})`;
+  /** The real picture lets the tiny one show through the seas: it is removed then, or when the site starts if the picture came first. */
+  isWorldLoaded = false;
+
   selection$: Observable<MapSummary[]> = this.mapCatalogService.getMaps$().pipe(
     map(maps => weeklySelection(maps, SELECTION_SIZE, Date.now()))
   );

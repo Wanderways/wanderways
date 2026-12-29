@@ -30,6 +30,16 @@ describe('HomeComponent', () => {
     expect(text('#home-catch-phrase')).toMatch(/To learn maps the fun way/i);
   });
 
+  it('should show a tiny world until the real one is there', () => {
+    const world: HTMLElement = fixture.debugElement.query(By.css('#home-rotating-maps')).nativeElement;
+    expect(world.style.getPropertyValue('--tiny-world')).toMatch(/^url\(/);
+    expect(world.classList).toContain('waiting');
+    world.querySelector('img')!.dispatchEvent(new Event('load'));
+    fixture.detectChanges();
+    expect(world.style.getPropertyValue('--tiny-world')).toBe('');
+    expect(world.classList).not.toContain('waiting');
+  });
+
   it('should show a selection of maps', () => {
     expect(fixture.debugElement.queryAll(By.css('#weekly-selection article')).length).toBe(4);
   });

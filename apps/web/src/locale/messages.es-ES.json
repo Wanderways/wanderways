@@ -141,6 +141,7 @@
     "changelog-beginnings":"Los comienzos, de octubre de 2021 a julio de 2023: los departamentos franceses, luego Japón y el mundo, un temporizador, el zoom y las primeras traducciones.",
     "changelog-api":"Se empezó una API en Rust con una base de datos PostgreSQL, abandonada al retomar el proyecto.",
     "changelog-phone-first-display":"En el móvil, la página ocupa todo el ancho desde el principio: el menú ya no la comprime mientras se carga el sitio.",
-    "changelog-weekly-columns":"En el móvil, la selección de la semana se muestra en dos columnas, sin desplazamiento lateral."
+    "changelog-weekly-columns":"En el móvil, la selección de la semana se muestra en dos columnas, sin desplazamiento lateral.",
+    "changelog-light-world":"El mapa del mundo que hay detrás de la página de inicio pasa de 118 a 30 KB: tiene un solo gris, y le bastan 16 niveles de transparencia. Una versión de 1,2 KB, escrita en la página, se muestra hasta que llega la imagen real."
   }
 }
