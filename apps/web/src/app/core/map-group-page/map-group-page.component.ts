@@ -18,6 +18,13 @@ interface LoadedTerritories {
   state: TerritoriesState;
 }
 
+/** One button, and the map it leads to. */
+interface Choice {
+  name: string;
+  map: MapSummary;
+  isChosen: boolean;
+}
+
 /** The maps about the same place, such as France: choose one, explore it, and start a game. */
 @Component({
   selector: 'app-map-group-page',
@@ -43,6 +50,26 @@ export class MapGroupPageComponent {
     tap(() => this.selected = undefined),
     shareReplay(1)
   );
+
+  /** The lists of a group that has several, such as the UN and the European Union: its maps are too many for a single choice. */
+  listsOf(group: ExportedMapGroup, chosen: MapSummary): Choice[] {
+    const lists = new Map(group.maps.flatMap(({ list }) => list ? [[list.id, list.name]] : []));
+    if (lists.size < 2) return [];
+    return [...lists].map(([id, name]) => {
+      const maps = group.maps.filter(({ list }) => list?.id === id);
+      // Countries stay countries, and capitals stay capitals.
+      return { name, map: maps.find(({ answer }) => answer === chosen.answer) ?? maps[0], isChosen: chosen.list?.id === id };
+    });
+  }
+
+  /** Countries or capitals, on the chosen list. */
+  answersOf(group: ExportedMapGroup, chosen: MapSummary): Choice[] {
+    return group.maps.filter(({ list }) => list?.id === chosen.list?.id).map(summary => ({
+      name: summary.answer === 'capital' ? $localize`:@@capitals:Capitals` : $localize`:@@countries:Countries`,
+      map: summary,
+      isChosen: summary.id === chosen.id
+    }));
+  }
 
   /** Asks for the territories again, when the map could not be loaded. */
   readonly reload$ = new BehaviorSubject<void>(undefined);

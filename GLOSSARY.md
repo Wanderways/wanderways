@@ -12,6 +12,10 @@ _Avoid_: area, data, geo_data, land, zone
 Un ensemble de territoires à trouver, avec le type de réponse attendu, comme « Départements français » ou « Chefs-lieux des départements ».
 _Avoid_: niveau, sous-carte
 
+**Liste** (`list`):
+Les territoires d'une carte, partagés avec celle de leurs capitales, comme « Union européenne ». Un groupe qui en a plusieurs fait choisir la liste, puis pays ou capitales.
+_Avoid_: ensemble, catégorie
+
 **Groupe de cartes** (`map group`):
 Les cartes qui portent sur un même lieu, comme « France ».
 _Avoid_: carte (pour parler du lieu entier), page

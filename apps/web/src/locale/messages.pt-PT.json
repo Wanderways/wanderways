@@ -4,6 +4,10 @@
     "name":"Nome",
     "results":"Resultados",
     "selected-map":"Mapa seleccionado",
+    "capitals":"Capitais",
+    "countries":"Países",
+    "choose-list":"Lista de países",
+    "choose-answer":"A encontrar",
     "open-menu":"Abrir o menu",
     "close":"Fechar",
     "hint-wheel":"Mantenha {$INTERPOLATION} premido e use a roda para ampliar",
@@ -156,6 +160,7 @@
     "changelog-end-screen-scroll":"No telemóvel ou numa janela baixa, o ecrã final desloca-se por inteiro: a lista de resultados já não se desloca dentro de um painel que também se desloca.",
     "changelog-map-not-loaded":"Quando não é possível carregar um mapa, a página indica-o e propõe tentar novamente, em vez de uma moldura vazia.",
     "changelog-european-union":"Quatro novos mapas na página da Europa: os 27 países da União Europeia, os 29 do espaço Schengen e as suas capitais.",
-    "changelog-territories-not-loaded":"Quando a rede falha antes de chegarem os territórios de um mapa, a página e o jogo avisam e propõem tentar de novo. Antes, o mapa não reagia, ou o jogo voltava aos mapas."
+    "changelog-territories-not-loaded":"Quando a rede falha antes de chegarem os territórios de um mapa, a página e o jogo avisam e propõem tentar de novo. Antes, o mapa não reagia, ou o jogo voltava aos mapas.",
+    "changelog-choose-list":"Nas páginas da Europa e do mundo, o mapa escolhe-se em dois passos: a lista, como a ONU ou a União Europeia, e depois países ou capitais. Num telemóvel pequeno, «Contra-relógio» já não sai do ecrã."
   }
 }

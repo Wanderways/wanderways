@@ -92,6 +92,17 @@ export function validate(data: GeoData): string[] {
     ...data.mapGroups
       .filter(({ id }) => !data.maps.some((map) => map.group === id && map.listed))
       .map(({ id }) => `group ${id} has no listed map`),
+    ...data.mapGroups.flatMap(({ id }) => {
+      const listed = data.maps.filter((map) => map.group === id && map.listed);
+      const owners = [...new Set(listed.flatMap((map) => atlas.listOwner(map) ?? []))];
+      if (owners.length < 2) return [];
+      return [
+        ...owners.filter(({ list }) => !list).map((owner) => `group ${id} has several lists: ${owner.id} needs a name for its own`),
+        ...LANGUAGES.flatMap((language) =>
+          duplicates(owners.flatMap(({ list }) => list?.[language] ?? [])).map((name) => `group ${id} has two lists named ${name} (${language})`),
+        ),
+      ];
+    }),
     ...data.territories
       .filter(({ parent }) => parent && !atlas.territory(parent))
       .map(({ id, parent }) => `territory ${id} has an unknown parent ${parent}`),

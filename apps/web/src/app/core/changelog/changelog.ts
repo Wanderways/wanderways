@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.32.0',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-choose-list:On the pages of Europe and of the World, you choose a map in two steps: the list, such as the UN or the European Union, then countries or capitals. On a small phone, “Time trial” no longer slips out of the screen.`
+    ],
+    technical: []
+  },
+  {
     version: '0.31.0',
     date: '2026-12-29',
     changes: [

@@ -62,8 +62,8 @@ describe('validate', () => {
   });
 
   it('reports an address used by two maps', () => {
-    const other = map({ id: 'OTHER', slug: { ...everywhere('other'), fr: 'map' } });
-    expect(validate(data({ maps: [map(), other] }))).toEqual(['slug map (fr) is used twice']);
+    const other = map({ id: 'OTHER', slug: { ...everywhere('other'), fr: 'map' }, list: everywhere('Other') });
+    expect(validate(data({ maps: [map({ list: everywhere('List') }), other] }))).toEqual(['slug map (fr) is used twice']);
   });
 
   it('reports a group and a map sharing an address', () => {
@@ -90,6 +90,21 @@ describe('validate', () => {
     expect(validate(data({ maps: [map({ territories: ['A', 'B', 'A'] })] }))).toEqual([
       'MAP: lists A twice',
     ]);
+  });
+
+  it('asks for the name of each list in a group that has several', () => {
+    const maps = [map(), map({ id: 'CAPITALS', slug: everywhere('capitals'), answer: 'capital', territories: undefined, territoriesFrom: 'MAP' })];
+    delete (maps[1] as { territories?: unknown }).territories;
+    expect(validate(data({ maps }))).toEqual([]);
+    const other = map({ id: 'OTHER', slug: everywhere('other') });
+    expect(validate(data({ maps: [...maps, other] }))).toEqual([
+      'group GROUP has several lists: MAP needs a name for its own',
+      'group GROUP has several lists: OTHER needs a name for its own',
+    ]);
+    expect(validate(data({ maps: [map({ list: everywhere('List') }), { ...other, listed: false }] }))).toEqual([]);
+    const named = (list: object) => validate(data({ maps: [map({ list: everywhere('List') }), map({ id: 'OTHER', slug: everywhere('other'), list })] }));
+    expect(named(everywhere('Other'))).toEqual([]);
+    expect(named({ ...everywhere('Other'), de: 'List' })).toEqual(['group GROUP has two lists named List (de)']);
   });
 
   it('reports unknown territories, parents, tags and outlines', () => {

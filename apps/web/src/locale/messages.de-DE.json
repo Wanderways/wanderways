@@ -4,6 +4,10 @@
     "name":"Name",
     "results":"Ergebnisse",
     "selected-map":"Ausgewählte Karte",
+    "capitals":"Hauptstädte",
+    "countries":"Länder",
+    "choose-list":"Länderliste",
+    "choose-answer":"Gesucht",
     "open-menu":"Menü öffnen",
     "close":"Schließen",
     "hint-wheel":"{$INTERPOLATION} gedrückt halten und scrollen, um zu zoomen",
@@ -156,6 +160,7 @@
     "changelog-end-screen-scroll":"Auf dem Handy oder in einem niedrigen Fenster scrollt der Endbildschirm als Ganzes: Die Ergebnisliste scrollt nicht mehr in einem Feld, das selbst scrollt.",
     "changelog-map-not-loaded":"Wenn eine Karte nicht geladen werden kann, weist die Seite darauf hin und bietet einen neuen Versuch an, statt einen leeren Rahmen zu zeigen.",
     "changelog-european-union":"Vier neue Karten auf der Seite Europa: die 27 Länder der Europäischen Union, die 29 des Schengen-Raums und ihre Hauptstädte.",
-    "changelog-territories-not-loaded":"Wenn das Netz ausfällt, bevor die Gebiete einer Karte da sind, weisen die Seite und das Spiel darauf hin und bieten einen neuen Versuch an. Vorher reagierte die Karte nicht, oder das Spiel führte Sie zu den Karten zurück."
+    "changelog-territories-not-loaded":"Wenn das Netz ausfällt, bevor die Gebiete einer Karte da sind, weisen die Seite und das Spiel darauf hin und bieten einen neuen Versuch an. Vorher reagierte die Karte nicht, oder das Spiel führte Sie zu den Karten zurück.",
+    "changelog-choose-list":"Auf den Seiten Europa und Welt wählen Sie die Karte in zwei Schritten: die Liste, etwa UNO oder Europäische Union, dann Länder oder Hauptstädte. Auf einem kleinen Handy rutscht „Zeitfahren“ nicht mehr aus dem Bild."
   }
 }

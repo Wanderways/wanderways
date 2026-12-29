@@ -14,6 +14,12 @@ name:
   de: Schengen-Raum
   es: Espacio Schengen
   pt: Espaço Schengen
+list:
+  fr: Espace Schengen
+  en: Schengen Area
+  de: Schengen-Raum
+  es: Espacio Schengen
+  pt: Espaço Schengen
 description:
   fr: Les 29 pays de l'espace Schengen
   en: The 29 countries of the Schengen Area

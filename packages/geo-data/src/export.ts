@@ -11,6 +11,7 @@ function exportMap(atlas: Atlas, map: MapDefinition, language: Language): Export
     answers: atlas.answersOf(map, territory, language),
     areas: atlas.areasOf(map, territory),
   }));
+  const owner = atlas.listOwner(map);
   return {
     id: map.id,
     slug: map.slug[language],
@@ -22,7 +23,8 @@ function exportMap(atlas: Atlas, map: MapDefinition, language: Language): Export
     description: map.description[language],
     tags: map.tags,
     territoryCount: territories.length,
-    sources: atlas.listOwner(map)?.sources ?? [],
+    sources: owner?.sources ?? [],
+    list: owner?.list && { id: owner.id, name: owner.list[language] },
     territories,
   };
 }
