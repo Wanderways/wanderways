@@ -6,7 +6,7 @@ Les chiffres du site sont dans `mesures.json`. `npm run measure` les compare au 
 
 Comment les lire :
 
-- **Affichage principal** : le moment où le plus grand élément visible est en place. Le site redessine la page à son démarrage : aux crédits, le premier affichage est à 0,35 s, même si ce chiffre dit 2,7 s. Sur une partie du monde, il dit 3,0 s depuis #134 parce que le score est redessiné un peu plus grand ; il est visible dès 1,3 s.
+- **Affichage principal** : le moment où le plus grand élément visible est en place. Sur une partie du monde, il dit 3,0 s depuis #134 parce que le score est redessiné un peu plus grand ; il est visible dès 1,3 s.
 - **Premier affichage** : le premier grand élément visible, souvent un titre.
 - **Bruit** : sur un ordinateur au repos, deux mesures de suite diffèrent de moins de 100 ms. S'il travaille, les temps peuvent doubler sans que le site ait changé : la commande prévient et refuse `--save`. Elle charge elle-même l'ordinateur : attendre une minute avant de la relancer. Le poids reste juste à 1 % près ; il peut manquer quelques requêtes.
 - **Tests** : leur durée vient de la dernière CI réussie de `main`. Une même partie peut varier de 12 à 21 s : ne regarder que les écarts signalés, et les confirmer sur plusieurs CI.
@@ -20,6 +20,7 @@ Comment les lire :
 | 2026-12-28 | `d008758` | Ce que le lot 5 a changé, polices et images chargées, coût des traces |
 | 2026-12-28 | `dd88631` | Ce que le lot 6 a changé, clavier dans les tiroirs, axe pendant et après une partie, sélection de la semaine, largeur de 320 px |
 | 2026-12-28 | `64e72f2` | Ce que le lot 7 a changé (#151, #152, #154), passage du lundi, durée de la CI. Pas encore #153 ni #155 |
+| 2026-12-29 | `4aadd26` | Ce que le lot 8 a changé (#166, #168, #170), avec #153, #155, #162 et #164 ; vitesse comparée à la 0.25.1, couleurs forcées, en-têtes du site publié |
 
 ## Vérifié et sain
 
@@ -40,6 +41,10 @@ Comment les lire :
 | Contrôle du site publié (#125) | Passe en 1 s sur une pull request (13 contrôles) | `check-published.mjs`, `ci.yml` |
 | WebKit dans la CI (#125) | 10 parties, environ 1 min de plus par CI : 35 s d'installation, 24 s de tests | `ci.yml`, `playwright.config.ts` |
 | axe pendant une partie | Rien à signaler : territoire trouvé, déjà trouvé, résultats sur téléphone, question d'abandon, carte après la partie | `core/games/time-trial` |
+| Vitesse depuis la 0.25.1 | Trois versions du site mesurées en alternance, 4 fois chacune : premier affichage inchangé. Affichage principal : 3,5 à 2,5 s sur l'Asie, 3,1 à 0,5 s sur les crédits (#166). Aux crédits, c'est surtout le chiffre qui change : le texte était déjà visible à 0,5 s | `side-menu`, `header` |
+| Page Changelog (#168) | 5 à 6 Ko de plus sur chaque page, dont 1,7 Ko de textes. Chargée avec le site exprès : un fichier à part disparaîtrait à la publication suivante. Dates conformes aux releases | `changelog.ts`, `app-routing.module.ts` |
+| Tests des deux colonnes (#170) | 5 tests de 5 à 6 s ; toutes les parties dans Chrome : 3,1 min | `map-tiles.spec.ts` |
+| En-têtes du site publié | `nosniff`, `X-Frame-Options`, `Referrer-Policy` et `noindex` présents ; une adresse inconnue répond 404 | `_headers` |
 | Largeur de 320 px | Aucune page ne défile de côté (accueil, Cartes, Asie, crédits, à propos, une partie) | styles des pages |
 
 ## Trouvé
@@ -56,21 +61,23 @@ Comment les lire :
 | Action SonarQube désignée par une étiquette et non par un commit ; Node 22 au déploiement, 24 ailleurs | Proposé à Arno |
 | `npm run measure` comptait les images écrites dans la page (`data:`) comme des requêtes | Corrigé à la fin du lot 5 |
 | Trois polices de symboles préchargées pour rien (33 Ko) : `beasties` compte le retour à la ligne comme un symbole. Environ 0,3 s sur l'affichage principal de l'accueil et de l'Asie, 0,1 s sur Cartes | Fait (#154) |
-| `world.png` : 118 Ko, 72 en WebP sans perte | Proposé à Arno |
+| `world.png` : 118 Ko, 72 en WebP sans perte. C'est le plus grand élément de l'accueil : 0,45 s de moins sur l'affichage principal (2,97 à 2,52 s, 7 mesures de chaque) | Proposé à Arno |
 | Les traces doublent la durée des parties du monde, à cause de `snapshots` ; `every-map` passe de 16,3 à 11,0 s sans elles | Proposé à Arno |
-| README : 24 cartes annoncées, 20 proposées | Proposé à Arno |
+| README : 24 cartes annoncées, 20 proposées | Fait à la fin du lot 8 |
 | Un tracé qui ne se charge pas laisse un cadre vide, sans message | Proposé à Arno |
 | Photos des tuiles de l'accueil : la couleur de la tuile se voyait avant la photo | Fait (#147) |
 | Chaque lundi, jusqu'à la publication suivante, l'accueil affiche les cartes de la semaine passée, puis les remplace au démarrage du site (0,3 s puis 3,3 s sur téléphone simulé) | Fait (#151) : la CI republie le site chaque lundi |
 | Sélection de la semaine : 1 ou 2 lieux différents sur 4 cartes, car les cartes d'un lieu se suivent | Fait (#151) |
 | Tiroirs sur petit écran : le focus n'y entre pas, Échap ne les ferme pas ; focus perdu après « Voir la carte » ; axe ne teste pas l'écran de fin, dont le tableau a une alerte | Fait (#153) |
-| Playwright 1.55 n'a pas WebKit pour Ubuntu 26.04 : `games` est fixé à Ubuntu 24.04. La 1.66.1 l'a | Fait (#155), PR 156 à fusionner |
+| Playwright 1.55 n'a pas WebKit pour Ubuntu 26.04 : `games` est fixé à Ubuntu 24.04. La 1.66.1 l'a | Fait (#155) |
 | Textes blancs des tuiles de l'accueil : 13 tuiles sur 20 sous le contraste de 4,5, la pire à 1,46 (« Pays d'Afrique ») | Fait (#152) |
 | Photo de tuile qui ne se charge pas : icône d'image cassée, aussi sur la page Cartes | Connu depuis le lot 6 |
 | Tablette de 1 024 px tournée en portrait : le menu s'ouvre sur la page | Connu depuis le lot 6 |
 | Quatre lieux différents par semaine : garanti avec 20 cartes (chaque quart de la liste commence à un nouveau lieu). Avec 22 ou 26, certaines semaines n'en auraient que trois. Au-delà de 20, allonger aussi les cinq semaines écrites en dur dans `accessibility.spec.ts` et `map-tiles.spec.ts` | À revoir au prochain ajout de cartes, dans `weekly-selection.ts` |
 | Menu du site : si le focus y est déjà quand la fenêtre rétrécit, il est perdu à la fermeture ; Échap ferme le menu entier même si la liste des langues est ouverte | Connu depuis le lot 7 |
 | Aucune durée maximale dans la CI : le 2026-12-28, l'installation de WebKit a dépassé 20 min sur `main` (serveur de paquets Ubuntu très lent) et a retenu la publication du lot 7 | Proposé à Arno |
+| Numéro du changelog : une branche qui contient une version pas encore sortie échoue à `check:changelog` (PR 172). Si deux versions attendent ensemble sur `main`, le contrôle échouerait et bloquerait la publication | Attendre la release avant de fusionner la version suivante |
+| Couleurs forcées, thème clair : les icônes blanches disparaissent (flèche de retour, « Jouer », « Cartes »). Le jeu reste jouable | Connu depuis le lot 8, peu de joueurs |
 
 ## Écarté ou en attente
 
