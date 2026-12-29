@@ -123,6 +123,44 @@ describe('MapGenericComponent', () => {
     expect((fixture.nativeElement as HTMLElement).querySelector('#map-container')).toBeNull();
   });
 
+  it('should only show the map again once both its outline and its territories are there', () => {
+    let answer = new Subject<typeof outline>();
+    const loadAgain = vi.fn(() => answer = new Subject());
+    load(true, loadAgain);
+    const page: HTMLElement = fixture.nativeElement;
+    const set = (state: string) => {
+      fixture.componentRef.setInput('territoriesState', state);
+      fixture.detectChanges();
+    };
+    const send = () => {
+      answer.next(outline);
+      answer.complete();
+      fixture.detectChanges();
+    };
+    const seen = () => [!!page.querySelector('#map-container'), !!page.querySelector('#load-map-again')];
+    set('failed');
+    send();
+    expect(seen(), 'outline only').toEqual([false, true]);
+
+    page.querySelector<HTMLButtonElement>('#load-map-again')!.click();
+    expect(loadAgain, 'the outline is already there').toHaveBeenCalledTimes(1);
+    set('loading');
+    expect(seen(), 'trying again').toEqual([false, true]);
+    expect(page.querySelector('.loading')!.textContent!.trim()).toBe('Loading the map…');
+    set('ready');
+    expect(seen(), 'both').toEqual([true, false]);
+
+    // Another map: its outline fails, then the player chooses yet another one.
+    fixture.componentRef.setInput('outline', 'other');
+    fixture.detectChanges();
+    answer.error(new Error('offline'));
+    fixture.detectChanges();
+    expect(seen(), 'territories only').toEqual([false, true]);
+    fixture.componentRef.setInput('outline', 'third');
+    set('loading');
+    expect(seen()[1], 'a new map has not failed yet').toBe(false);
+  });
+
   it('should forget the outline it waits for once it is gone', () => {
     load(true, () => NEVER);
     fixture.destroy();

@@ -155,6 +155,7 @@
     "changelog-best-result":"Das Spiel merkt sich dein bestes Ergebnis auf jeder Karte: Am Ende erfährst du, ob du es übertroffen hast, und die Seite des Ortes erinnert dich daran. Es bleibt in deinem Browser, und du kannst es auf der Seite „Mehr erfahren“ löschen.",
     "changelog-end-screen-scroll":"Auf dem Handy oder in einem niedrigen Fenster scrollt der Endbildschirm als Ganzes: Die Ergebnisliste scrollt nicht mehr in einem Feld, das selbst scrollt.",
     "changelog-map-not-loaded":"Wenn eine Karte nicht geladen werden kann, weist die Seite darauf hin und bietet einen neuen Versuch an, statt einen leeren Rahmen zu zeigen.",
-    "changelog-european-union":"Vier neue Karten auf der Seite Europa: die 27 Länder der Europäischen Union, die 29 des Schengen-Raums und ihre Hauptstädte."
+    "changelog-european-union":"Vier neue Karten auf der Seite Europa: die 27 Länder der Europäischen Union, die 29 des Schengen-Raums und ihre Hauptstädte.",
+    "changelog-territories-not-loaded":"Wenn das Netz ausfällt, bevor die Gebiete einer Karte da sind, weisen die Seite und das Spiel darauf hin und bieten einen neuen Versuch an. Vorher reagierte die Karte nicht, oder das Spiel führte Sie zu den Karten zurück."
   }
 }

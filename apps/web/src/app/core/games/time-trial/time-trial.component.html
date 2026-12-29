@@ -2,11 +2,10 @@
   @if (!mobileDisplay) {
     <app-leave-button (leave)="leave()"></app-leave-button>
   }
-  @if (map) {
-    <app-map-generic class="map" [visibleBorder]="true" [outline]="map.outline"
-      [territories]="map.territories" [showCapitals]="map.answer === 'capital'" [inGame]="true" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
-      [selected]="selected" (selectedChange)="select($event)" (loadedAgain)="returnToGame()"></app-map-generic>
-  }
+  <!-- There before the map is known, to tell if it cannot be loaded -->
+  <app-map-generic class="map" [visibleBorder]="true" [outline]="map?.outline ?? ''"
+      [territories]="map?.territories ?? []" [territoriesState]="mapState" [showCapitals]="map?.answer === 'capital'" [inGame]="true" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
+      [selected]="selected" (selectedChange)="select($event)" (triedAgain)="loadMapAgain()" (loadedAgain)="returnToGame()"></app-map-generic>
   @if (map) {
     <div class="answer">
       <div class="over-map" role="status">

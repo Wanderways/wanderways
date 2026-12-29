@@ -154,3 +154,56 @@ for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], 
     await expect(field).toBeFocused();
   });
 }
+
+const LISTS = /maps\/[^/]+\.json$/;
+
+test('a map whose countries cannot be loaded says so instead of showing a map that does not react', async ({ page }) => {
+  await page.goto('/fr/cartes');
+  await page.route(LISTS, route => route.abort());
+  await page.getByRole('link', { name: 'Europe' }).click();
+  const map = page.locator('app-map-generic');
+  const again = map.getByRole('button', { name: 'Réessayer' });
+  await expect(map.getByRole('status')).toHaveText(NOT_LOADED);
+  await expect(map.locator('#map-container')).toHaveCount(0);
+  // Still without network
+  await again.press('Enter');
+  await expect(map.getByRole('status')).toHaveText(NOT_LOADED);
+  await expect(again).toBeFocused();
+
+  await page.unroute(LISTS);
+  await again.click();
+  await expect(map.getByRole('status')).toHaveText('');
+  await map.locator('#DE').click();
+  await expect(page.locator('app-territory-line')).toContainText('Allemagne');
+
+  // The outline is the same, but not the countries.
+  await page.route(LISTS, route => route.abort());
+  await page.getByRole('button', { name: 'Espace Schengen', exact: true }).click();
+  await expect(map.getByRole('status')).toHaveText(NOT_LOADED);
+  await page.unroute(LISTS);
+  await again.click();
+  await expect(map.locator('#IE')).toHaveClass(/neutral/);
+  // Placed again in its frame
+  await expect(map.locator('#scaled-map-container')).toHaveAttribute('transform', /./);
+});
+
+for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], ['a phone', { width: 360, height: 640 }]] as const) {
+  test(`on ${device}, a game whose map cannot be loaded says so, and starts once it is there`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/fr/cartes');
+    await page.route(LISTS, route => route.abort());
+    await page.getByRole('link', { name: 'Asie' }).click();
+    await page.getByRole('link', { name: 'Contre-la-montre' }).click();
+    const map = page.locator('app-map-generic');
+    await expect(page).toHaveURL('/fr/cartes/pays-d-asie-onu');
+    await expect(map.getByRole('status')).toHaveText(NOT_LOADED);
+
+    await page.unroute(LISTS);
+    await map.getByRole('button', { name: 'Réessayer' }).press('Enter');
+    const field = page.getByRole('textbox');
+    await expect(field).toBeFocused();
+    await expect(map.locator('#map-container')).toBeVisible();
+    await field.pressSequentially('Mongolie');
+    await expect(page.locator('#current-found')).toHaveText('1');
+  });
+}

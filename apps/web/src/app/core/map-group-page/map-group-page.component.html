@@ -47,8 +47,10 @@
     </section>
 
     <!-- The outline is known before the territories: both load at the same time. -->
+    @let loaded = loaded$ | async;
     <div class="map">
-      <app-map-generic [pageScrolls]="true" [outline]="chosen.outline" [territories]="(loadedMap$ | async)?.territories ?? []"
+      <app-map-generic [pageScrolls]="true" [outline]="chosen.outline"
+        [territories]="loaded?.territories ?? []" [territoriesState]="loaded?.state ?? 'loading'"
         [showCapitals]="chosen.answer === 'capital'" [(selected)]="selected" (triedAgain)="reload$.next()"></app-map-generic>
       <div class="over-map" role="status">
         @if (selected) {

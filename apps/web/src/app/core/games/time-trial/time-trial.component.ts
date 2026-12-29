@@ -1,19 +1,21 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { resultOf, TimeTrial } from '@wanderways/game-core';
 import { ExportedMap, ExportedMapGroup, ExportedTerritory } from '@wanderways/geo-data';
-import { Observable, of, Subscription } from 'rxjs';
+import { BehaviorSubject, EMPTY, Observable, of, Subscription } from 'rxjs';
 import { catchError, map, switchMap, takeUntil, tap } from 'rxjs/operators';
 
 import { MAPS_PATH, mapLink } from 'src/app/shared/addresses/addresses';
 import { BestResultsService } from 'src/app/shared/services/best-results/best-results.service';
+import { TerritoriesState } from 'src/app/shared/components/map-generic/map-generic.component';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
 import { EndScreenChoice, EndScreenComponent, FinishedGame } from './end-screen/end-screen.component';
 import { isOver, TimeTrialService } from './time-trial.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
-import { isBelowLargeScreen } from 'src/app/shared/utils/window-width';
+import { inBrowser, isBelowLargeScreen } from 'src/app/shared/utils/window-width';
 
 const BLINK_MS = 1200;
 const ALREADY_FOUND_MS = 1500;
@@ -38,6 +40,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   @ViewChild('playAgainButton') private playAgainButton?: ElementRef<HTMLButtonElement>;
 
   map?: ExportedMap;
+  mapState: TerritoriesState = 'loading';
+  private readonly reload$ = new BehaviorSubject<void>(undefined);
   private group?: ExportedMapGroup;
   selected?: ExportedTerritory;
   /** The territory described above the field, for a few seconds. */
@@ -68,14 +72,27 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.subscriptions.add(this.timeTrial.ended$.subscribe(game => this.showEndScreen(game)));
     this.subscriptions.add(this.route.paramMap.pipe(
-      switchMap(params => this.mapCatalogService.getMap$(params.get("slug") ?? "")),
+      switchMap(params => this.reload$.pipe(map(() => params.get("slug") ?? ""))),
+      switchMap(slug => {
+        this.mapState = 'loading';
+        return this.mapCatalogService.getMap$(slug).pipe(catchError((error: unknown) => this.onMapError(error)));
+      }),
       tap(loaded => this.startOn(loaded)),
       // Without its group, the game still works: the arrow leads to the maps.
       switchMap(loaded => this.mapCatalogService.groupOf$(loaded).pipe(catchError(() => of(undefined))))
-    ).subscribe({
-      next: group => this.group = group,
-      error: () => this.backToMaps()
-    }));
+    ).subscribe(group => this.group = group));
+  }
+
+  /** The territories first: the outline is only known with them. */
+  loadMapAgain() {
+    if (this.mapState === 'failed') this.reload$.next();
+  }
+
+  private onMapError(error: unknown): Observable<never> {
+    // An unknown address. Otherwise, the map exists but the network failed: the player can try again.
+    if (!inBrowser() || (error instanceof HttpErrorResponse && error.status === 404)) this.backToMaps();
+    else this.mapState = 'failed';
+    return EMPTY;
   }
 
   ngOnDestroy(): void {
@@ -208,6 +225,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   private startOn(loaded: ExportedMap) {
     this.pageMeta.describe({ section: 'maps', title: loaded.name, description: describeGame(loaded), slugs: loaded.slugs, mapId: loaded.id });
     this.map = loaded;
+    this.mapState = 'ready';
     this.selected = undefined;
     this.hideDetails();
     this.missed = [];
