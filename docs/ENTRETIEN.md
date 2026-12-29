@@ -42,6 +42,7 @@ Comment les lire :
 | WebKit dans la CI (#125) | 10 parties, environ 1 min de plus par CI : 35 s d'installation, 24 s de tests | `ci.yml`, `playwright.config.ts` |
 | axe pendant une partie | Rien à signaler : territoire trouvé, déjà trouvé, résultats sur téléphone, question d'abandon, carte après la partie | `core/games/time-trial` |
 | Vitesse depuis la 0.25.1 | Trois versions du site mesurées en alternance, 4 fois chacune : premier affichage inchangé. Affichage principal : 3,5 à 2,5 s sur l'Asie, 3,1 à 0,5 s sur les crédits (#166). Aux crédits, c'est surtout le chiffre qui change : le texte était déjà visible à 0,5 s | `side-menu`, `header` |
+| Partie du monde : 3,7 s d'affichage principal au lieu de 2,9 | La 0.25.1 donnait le même chiffre le 2026-12-29 : cela ne vient pas du lot 8. Cause pas trouvée, à regarder si le chiffre monte encore | `mesures.json` |
 | Page Changelog (#168) | 5 à 6 Ko de plus sur chaque page, dont 1,7 Ko de textes. Chargée avec le site exprès : un fichier à part disparaîtrait à la publication suivante. Dates conformes aux releases | `changelog.ts`, `app-routing.module.ts` |
 | Tests des deux colonnes (#170) | 5 tests de 5 à 6 s ; toutes les parties dans Chrome : 3,1 min | `map-tiles.spec.ts` |
 | En-têtes du site publié | `nosniff`, `X-Frame-Options`, `Referrer-Policy` et `noindex` présents ; une adresse inconnue répond 404 | `_headers` |
@@ -61,7 +62,7 @@ Comment les lire :
 | Action SonarQube désignée par une étiquette et non par un commit ; Node 22 au déploiement, 24 ailleurs | Proposé à Arno |
 | `npm run measure` comptait les images écrites dans la page (`data:`) comme des requêtes | Corrigé à la fin du lot 5 |
 | Trois polices de symboles préchargées pour rien (33 Ko) : `beasties` compte le retour à la ligne comme un symbole. Environ 0,3 s sur l'affichage principal de l'accueil et de l'Asie, 0,1 s sur Cartes | Fait (#154) |
-| `world.png` : 118 Ko, 72 en WebP sans perte. C'est le plus grand élément de l'accueil : 0,45 s de moins sur l'affichage principal (2,97 à 2,52 s, 7 mesures de chaque) | Proposé à Arno |
+| `world.png` : 118 Ko, 72 en WebP sans perte. C'est le plus grand élément de l'accueil : 0,45 s de moins sur l'affichage principal (2,97 à 2,52 s, 7 mesures de chaque) | Fait (#175), en plus léger : 30 Ko, un seul gris et 16 niveaux de transparence, avec une version de 1,2 Ko écrite dans la page |
 | Les traces doublent la durée des parties du monde, à cause de `snapshots` ; `every-map` passe de 16,3 à 11,0 s sans elles | Proposé à Arno |
 | README : 24 cartes annoncées, 20 proposées | Fait à la fin du lot 8 |
 | Un tracé qui ne se charge pas laisse un cadre vide, sans message | Proposé à Arno |
