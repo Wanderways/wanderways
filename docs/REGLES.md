@@ -33,6 +33,9 @@ Règles validées par Arno. Elles remplacent `archive/games-2023.md`. Vocabulair
 - « Voir la carte » ferme l'écran : les territoires manqués ont leur propre couleur, et cliquer dessus affiche leurs informations. On peut recommencer depuis cette vue.
 - Recommencer relance tout de suite : carte vide, minuteur plein, champ prêt.
 
-## Après la première version
+## Meilleur résultat
 
-- Garder le meilleur résultat de chaque carte dans le navigateur du joueur.
+- Le jeu garde le meilleur résultat de chaque carte : le plus de territoires trouvés, puis le temps le plus court, en secondes entières. Une partie perdue ou abandonnée compte ; une partie sans aucun territoire trouvé, non.
+- Il est gardé dans le navigateur du joueur, sans être envoyé, et vaut pour les 5 langues. La page « En savoir plus » le dit et permet de tout effacer.
+- L'écran de fin annonce un nouveau record, ou rappelle le résultat à battre. La page du lieu montre celui de la carte choisie.
+- Si le nombre de territoires d'une carte change, son ancien résultat est oublié : il ne se compare plus.

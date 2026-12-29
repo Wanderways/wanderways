@@ -26,7 +26,10 @@ describe('MapGroupPageComponent', () => {
   let fixture: ComponentFixture<MapGroupPageComponent>;
   let page: HTMLElement;
 
+  afterEach(() => localStorage.clear());
+
   beforeEach(() => {
+    localStorage.setItem('wanderways.best-results', '{"JAPAN_PREFECTURES_CAPITAL":{"found":31,"total":47,"seconds":282}}');
     TestBed.configureTestingModule({
       declarations: [MapGroupPageComponent],
       imports: [ComponentsModule, RouterTestingModule],
@@ -55,6 +58,13 @@ describe('MapGroupPageComponent', () => {
     expect(page.querySelector('.game-mode')?.getAttribute('href')).toBe('/maps/japan-prefectures');
     expect(text('.explore p')).toBe('The 47 prefectures of Japan.');
     expect(text('.sources a')).toBe('Statistics Bureau');
+  });
+
+  it('should show the best result of the player on the chosen map only', () => {
+    expect(page.querySelector('.best-result')).toBeNull();
+    page.querySelectorAll<HTMLButtonElement>('.maps button')[1].click();
+    fixture.detectChanges();
+    expect(text('.best-result')).toBe('Your best result: 31 / 47 · 04:42');
   });
 
   it('should start a game on the chosen map, and show where its territories come from', () => {

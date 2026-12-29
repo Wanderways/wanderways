@@ -1,13 +1,17 @@
 import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { elapsedMs, TimeTrial } from '@wanderways/game-core';
+import { isBetter, Result, TimeTrial } from '@wanderways/game-core';
 import { ExportedTerritory } from '@wanderways/geo-data';
 
 import { minutesAndSeconds } from 'src/app/shared/utils/minutes-and-seconds';
+import { resultText } from 'src/app/shared/utils/result-text';
 
 export interface FinishedGame {
   game: TimeTrial;
   territories: readonly ExportedTerritory[];
+  result: Result;
+  /** The best result on this map before this game, if any. */
+  formerBest?: Result;
 }
 
 /** What the player wants to do next. */
@@ -23,9 +27,11 @@ export type EndScreenChoice = 'play-again' | 'back-to-maps' | 'see-map';
 })
 export class EndScreenComponent {
   readonly status = this.finished.game.status;
-  readonly foundCount = this.finished.game.found.length;
-  readonly total = this.finished.territories.length;
-  readonly timeUsed = minutesAndSeconds(Math.floor(elapsedMs(this.finished.game, Date.now()) / 1000));
+  readonly foundCount = this.finished.result.found;
+  readonly total = this.finished.result.total;
+  readonly timeUsed = minutesAndSeconds(this.finished.result.seconds);
+  readonly formerBest = this.finished.formerBest && resultText(this.finished.formerBest);
+  readonly isBest = isBetter(this.finished.result, this.finished.formerBest);
   readonly rows = this.missedFirst();
 
   constructor(@Inject(MAT_DIALOG_DATA) private finished: FinishedGame) { }

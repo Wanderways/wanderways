@@ -27,6 +27,10 @@
     "given-up-message":"Vous avez abandonné.",
     "found-territories":"Territoires trouvés",
     "time-used":"Temps utilisé",
+    "new-record":"Nouveau record !",
+    "former-best-result":"Avant :",
+    "first-result":"Premier résultat sur cette carte : à vous de le battre !",
+    "best-result":"Votre meilleur résultat :",
     "back-to-maps":"Retour aux cartes",
     "see-map":"Voir la carte",
     "play-again":"Recommencer",
@@ -53,7 +57,10 @@
     "about-rules-answers":"Une réponse compte dès qu'elle est complète, sans appuyer sur Entrée. Les majuscules, les accents et les tirets n'ont pas d'importance.",
     "about-rules-end":"À la fin, la carte montre les lieux que vous avez manqués. Vous pouvez l'explorer, puis recommencer.",
     "about-privacy":"Vos données",
-    "about-privacy-nothing":"Il n'y a ni compte ni cookie, et vos parties ne sont pas enregistrées.",
+    "about-privacy-nothing":"Il n'y a ni compte ni cookie.",
+    "about-privacy-best-results":"Votre meilleur résultat sur chaque carte est gardé dans ce navigateur, et seulement là : il n'est jamais envoyé.",
+    "erase-best-results":"Effacer mes meilleurs résultats",
+    "best-results-erased":"Vos meilleurs résultats sont effacés.",
     "about-privacy-audience":"Le nombre de visites est mesuré avec Cloudflare Web Analytics : pages vues, site précédent, pays, navigateur, type d'appareil et vitesse de chargement. Cela ne sert pas à vous identifier.",
     "about-privacy-host":"Le site est hébergé par Cloudflare qui, comme tout hébergeur, reçoit votre adresse IP pour vous envoyer les pages.",
     "about-contribute":"Participer",
@@ -142,6 +149,8 @@
     "changelog-api":"Une API en Rust avec une base PostgreSQL avait été commencée, puis abandonnée à la reprise du projet.",
     "changelog-phone-first-display":"Sur téléphone, la page a toute sa largeur dès le début : le menu ne l'écrase plus pendant que le site se charge.",
     "changelog-weekly-columns":"Sur téléphone, la sélection de la semaine s'affiche sur deux colonnes, sans défilement sur le côté.",
-    "changelog-light-world":"La carte du monde derrière l'accueil passe de 118 à 30 Ko : elle n'a qu'un gris, et 16 niveaux de transparence lui suffisent. Une version de 1,2 Ko, écrite dans la page, s'affiche en attendant."
+    "changelog-light-world":"La carte du monde derrière l'accueil passe de 118 à 30 Ko : elle n'a qu'un gris, et 16 niveaux de transparence lui suffisent. Une version de 1,2 Ko, écrite dans la page, s'affiche en attendant.",
+    "changelog-best-result":"Le jeu garde votre meilleur résultat sur chaque carte : l'écran de fin vous dit quand vous le battez, et la page du lieu vous le rappelle. Il reste dans votre navigateur, et vous pouvez l'effacer depuis la page « En savoir plus ».",
+    "changelog-end-screen-scroll":"Sur téléphone ou dans une fenêtre peu haute, l'écran de fin défile d'un seul bloc : la liste des résultats ne défile plus dans un panneau qui défile aussi."
   }
 }

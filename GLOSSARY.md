@@ -40,6 +40,10 @@ _Avoid_: erreur, échec
 Fin de partie choisie par le joueur avant la fin du temps. C'est une défaite.
 _Avoid_: pause, quitter
 
+**Meilleur résultat** (`best result`):
+Le plus de territoires trouvés sur une carte, puis le temps le plus court. Gardé dans le navigateur du joueur.
+_Avoid_: score, high score
+
 **Taux de connaissance** (`average awareness`):
 Part des parties d'une carte où un territoire donné a été trouvé.
 _Avoid_: popularité, score

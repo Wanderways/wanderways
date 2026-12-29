@@ -5,9 +5,11 @@ import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
 import { distinctUntilChanged, map, shareReplay, switchMap, tap } from 'rxjs/operators';
 
 import { mapLink } from 'src/app/shared/addresses/addresses';
+import { BestResultsService } from 'src/app/shared/services/best-results/best-results.service';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
+import { resultText } from 'src/app/shared/utils/result-text';
 
 /** The maps about the same place, such as France: choose one, explore it, and start a game. */
 @Component({
@@ -40,12 +42,19 @@ export class MapGroupPageComponent {
     switchMap(summary => summary ? this.mapCatalogService.getMap$(summary.slug) : [])
   );
 
+  /** The best result of the player on the chosen map, if any. */
+  readonly bestResult$: Observable<string | undefined> = this.chosenMap$.pipe(map(summary => {
+    const best = summary && this.bestResults.of(summary.id, summary.territoryCount);
+    return best && resultText(best);
+  }));
+
   selected: ExportedTerritory | undefined = undefined;
 
   constructor(
     private mapCatalogService: MapCatalogService,
     private route: ActivatedRoute,
-    private pageMeta: PageMetaService) { }
+    private pageMeta: PageMetaService,
+    private bestResults: BestResultsService) { }
 
   flagOf(group: ExportedMapGroup): string {
     return groupFlagUrl(group.flag);

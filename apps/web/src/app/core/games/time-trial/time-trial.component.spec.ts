@@ -37,9 +37,13 @@ describe('TimeTrialComponent', () => {
   let page: HTMLElement;
   const router = { navigate: vi.fn() };
 
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    localStorage.clear();
+  });
 
   beforeEach(() => {
+    localStorage.clear();
     vi.useFakeTimers();
     router.navigate.mockClear();
     TestBed.configureTestingModule({
@@ -274,6 +278,26 @@ describe('TimeTrialComponent', () => {
     };
 
     beforeEach(() => router.navigate.mockClear());
+
+    it('should keep the best result of the map, and tell when it is beaten', () => {
+      const giveUp = () => {
+        click('#give-up');
+        click('#give-up-confirm');
+      };
+      load();
+      enter('loire');
+      giveUp();
+      expect(text('#end-screen-best')).toBe('First result on this map: now try to beat it!');
+      click('#play-again');
+      enter('loire');
+      enter('loiret');
+      settle();
+      expect(text('#end-screen-best')).toBe('New record! Before: 1 / 2 · 00:01');
+      click('#play-again');
+      enter('loire');
+      giveUp();
+      expect(text('#end-screen-best')).toBe('Your best result: 2 / 2 · 00:00');
+    });
 
     it('should show a victory', () => {
       load();

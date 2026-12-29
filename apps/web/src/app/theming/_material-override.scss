@@ -72,26 +72,32 @@ mat-select {
     backdrop-filter: blur(20px);
   }
 
-  .mdc-dialog__surface {
-    padding: 3rem 2rem;
+  .mat-mdc-dialog-inner-container {
+    position: relative;
 
-    @media screen and (max-width: 600px) {
-      padding: 2rem 1rem;
-    }
-
-    // A gradient border, around a see-through inside.
+    // A gradient border, around a see-through inside. It stays in place when the inside scrolls.
     &::before {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 1;
       padding: 2px;
-      border-radius: inherit;
+      border-radius: 10px;
       background: linear-gradient(90deg, var(--candy-secondary) 0%, var(--candy-primary) 100%);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
+    }
+  }
+
+  .mdc-dialog__surface {
+    // The panel keeps a margin with the window, and scrolls when its content is higher.
+    max-height: calc(100dvh - 3rem);
+    padding: 3rem 2rem;
+
+    @media screen and (max-width: 600px) {
+      padding: 2rem 1rem;
     }
   }
 }

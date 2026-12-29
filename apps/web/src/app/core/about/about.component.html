@@ -24,7 +24,14 @@
 <section>
   <h2 i18n="@@about-privacy">Your privacy</h2>
   <ul>
-    <li i18n="@@about-privacy-nothing">There is no account and no cookie, and your games are not recorded.</li>
+    <li i18n="@@about-privacy-nothing">There is no account and no cookie.</li>
+    <li>
+      <ng-container i18n="@@about-privacy-best-results">Your best result on each map is kept in this browser, and only there: it is never sent.</ng-container>
+      @if (hasBestResults) {
+        <button type="button" id="erase-best-results" (click)="eraseBestResults()" i18n="@@erase-best-results">Erase my best results</button>
+        <span role="status">@if (areErased) {<ng-container i18n="@@best-results-erased">Your best results are erased.</ng-container>}</span>
+      }
+    </li>
     <li i18n="@@about-privacy-audience">The number of visits is measured with Cloudflare Web Analytics: pages viewed, previous site, country, browser and device type, and loading speed. It is not used to identify you.</li>
     <li i18n="@@about-privacy-host">The site is hosted by Cloudflare which, like any host, receives your IP address in order to send you the pages.</li>
   </ul>

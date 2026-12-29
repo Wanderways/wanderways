@@ -27,6 +27,10 @@
     "given-up-message":"Ha abandonado.",
     "found-territories":"Territorios encontrados",
     "time-used":"Tiempo empleado",
+    "new-record":"¡Nuevo récord!",
+    "former-best-result":"Antes:",
+    "first-result":"Primer resultado en este mapa: ¡ahora intenta superarlo!",
+    "best-result":"Tu mejor resultado:",
     "back-to-maps":"Volver a los mapas",
     "see-map":"Ver el mapa",
     "play-again":"Volver a jugar",
@@ -53,7 +57,10 @@
     "about-rules-answers":"Una respuesta cuenta en cuanto está completa, sin pulsar Intro. Las mayúsculas, los acentos y los guiones no importan.",
     "about-rules-end":"Al final, el mapa muestra los lugares que te faltaron. Puedes explorarlo y volver a intentarlo.",
     "about-privacy":"Tus datos",
-    "about-privacy-nothing":"No hay cuenta ni cookies, y tus partidas no se guardan.",
+    "about-privacy-nothing":"No hay cuenta ni cookies.",
+    "about-privacy-best-results":"Tu mejor resultado en cada mapa se guarda en este navegador, y solo ahí: nunca se envía.",
+    "erase-best-results":"Borrar mis mejores resultados",
+    "best-results-erased":"Tus mejores resultados se han borrado.",
     "about-privacy-audience":"El número de visitas se mide con Cloudflare Web Analytics: páginas vistas, sitio anterior, país, navegador, tipo de dispositivo y velocidad de carga. No sirve para identificarte.",
     "about-privacy-host":"El sitio está alojado en Cloudflare que, como cualquier proveedor de alojamiento, recibe tu dirección IP para enviarte las páginas.",
     "about-contribute":"Participar",
@@ -142,6 +149,8 @@
     "changelog-api":"Se empezó una API en Rust con una base de datos PostgreSQL, abandonada al retomar el proyecto.",
     "changelog-phone-first-display":"En el móvil, la página ocupa todo el ancho desde el principio: el menú ya no la comprime mientras se carga el sitio.",
     "changelog-weekly-columns":"En el móvil, la selección de la semana se muestra en dos columnas, sin desplazamiento lateral.",
-    "changelog-light-world":"El mapa del mundo que hay detrás de la página de inicio pasa de 118 a 30 KB: tiene un solo gris, y le bastan 16 niveles de transparencia. Una versión de 1,2 KB, escrita en la página, se muestra hasta que llega la imagen real."
+    "changelog-light-world":"El mapa del mundo que hay detrás de la página de inicio pasa de 118 a 30 KB: tiene un solo gris, y le bastan 16 niveles de transparencia. Una versión de 1,2 KB, escrita en la página, se muestra hasta que llega la imagen real.",
+    "changelog-best-result":"El juego guarda tu mejor resultado en cada mapa: la pantalla final te dice cuándo lo superas, y la página del lugar te lo recuerda. Se queda en tu navegador, y puedes borrarlo desde la página «Más información».",
+    "changelog-end-screen-scroll":"En el móvil o en una ventana baja, la pantalla final se desplaza entera: la lista de resultados ya no se desplaza dentro de un panel que también se desplaza."
   }
 }
