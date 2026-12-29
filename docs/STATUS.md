@@ -6,7 +6,7 @@
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Les cartes ONU du monde et des six continents sont en ligne, pays et capitales (`adr/0008-cartes-des-continents.md`). L'Union européenne et l'espace Schengen aussi, sur la page Europe. Prochaine piste de ce thème : les listes ISO 3166 (#98). `UPCOMING_PLACES` est vide : y ajouter un lieu l'annonce « pas encore disponible » sur la page des cartes.
+Les cartes ONU du monde et des six continents sont en ligne, pays et capitales (`adr/0008-cartes-des-continents.md`). L'Union européenne et l'espace Schengen aussi, sur la page Europe. Les listes ISO 3166 des continents (#98) sont dans la version 0.34.0, avec l'ONU en premier partout. `UPCOMING_PLACES` est vide : y ajouter un lieu l'annonce « pas encore disponible » sur la page des cartes.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -198,4 +198,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
     - Message et nouvel essai quand les territoires d'une carte ne se chargent pas, sur la page d'un lieu et dans la partie (#189, version 0.31.0).
     - Choix de la carte en deux temps quand un lieu a plusieurs listes : la liste, puis pays ou capitales (#190, version 0.32.0).
   - **Questions ouvertes par Arno, à trancher plus tard** : les cartes des capitales de l'Union européenne et de l'espace Schengen sont-elles utiles ? Le contre-la-montre est-il le bon mode pour apprendre l'espace Schengen ? Piste de l'agent : un mode où l'on dit si un pays en fait partie.
-  - **À reprendre** : les petites lignes encore ouvertes de `ENTRETIEN.md`, puis les listes ISO 3166 (#98), dont l'ordre des boutons est à décider.
+  - **Après le lot** : carte juste sous les choix sur la page d'un lieu (#194, 0.33.0), à la demande d'Arno, et listes ISO 3166 des continents (#98, 0.34.0). La capitale des îles mineures des États-Unis était fausse : Wake remplace Johnston, inhabitée depuis 2004 et toujours acceptée.
+  - **À reprendre** : les petites lignes encore ouvertes de `ENTRETIEN.md`.

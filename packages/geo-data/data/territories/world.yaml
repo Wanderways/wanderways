@@ -24,7 +24,7 @@
   capital:
     fr: [Mariehamn, Maarianhamina]
     en: [Mariehamn]
-    de: [Mariehamns, Maarianhamina]
+    de: [Mariehamn, Maarianhamina]
     es: [Mariehamn, Maarianhamina]
     pt: [Mariehamn, Maarianhamina]
   parent: EUROPE
@@ -136,7 +136,7 @@
   capital:
     fr: [Base antarctique McMurdo, McMurdo]
     en: ['McMurdo Station (biggest station, not formal capital)', McMurdo]
-    de: ['McMurdo-Station (größter Bahnhof, nicht formale Hauptstadt)', McMurdo]
+    de: ['McMurdo-Station (größte Station, nicht formale Hauptstadt)', McMurdo]
     es: ['Base McMurdo (la mayor estación, no la capital formal)', McMurdo]
     pt: ['Estação McMurdo (maior estação, não capital formal)', McMurdo]
   parent: ANTARCTICA
@@ -1608,7 +1608,7 @@
   capital:
     fr: [Hong Kong]
     en: [Hong Kong]
-    de: [Hong Kong]
+    de: [Hongkong, Hong Kong]
     es: [Hong Kong]
     pt: [Hong Kong]
   parent: ASIA
@@ -2664,7 +2664,7 @@
   capital:
     fr: [Saipan]
     en: [Saipan]
-    de: [Saipán]
+    de: [Saipan]
     es: [Saipan]
     pt: [Saipã]
   parent: OCEANIA
@@ -3798,11 +3798,13 @@
     es: [Islas Ultramarinas Menores de los Estados Unidos, Islas menores alejadas de EE. UU.]
     pt: [Ilhas Menores Distantes dos Estados Unidos, Ilhas Menores Afastadas dos Estados Unidos, Ilhas Menores Afastadas dos EUA]
   capital:
-    fr: [Atoll Johnston (seule ile habitée), Atoll Johnston]
-    en: [Johnston Atoll (only inhabited island), Johnston Atoll]
-    de: [Johnston-Atoll (einzige bewohnte Insel), Johnston-Atoll]
-    es: [Atolón Johnston (única isla habitada), Atolón Johnston]
-    pt: [Johnston Atoll (apenas ilha habitada), Atol Johnston]
+    # No town: Wake is the only island with an active base since Johnston's closed in 2004 (https://coris.noaa.gov/portals/pria.html).
+    # Johnston was the expected answer until December 2026: it still works.
+    fr: ['Wake (base militaire, aucune ville)', Wake, Atoll Johnston]
+    en: ['Wake (military base, no city)', Wake, Johnston Atoll]
+    de: ['Wake (Militärbasis, keine Stadt)', Wake, Johnston-Atoll]
+    es: ['Wake (base militar, ninguna ciudad)', Wake, Atolón Johnston]
+    pt: ['Wake (base militar, nenhuma cidade)', Wake, Atol Johnston]
   parent: OCEANIA
   numericCode: '581'
 

@@ -105,7 +105,7 @@
     "disclaimer-territories":"Non-Self-Governing Territories",
     "disclaimer-maps":"UN maps",
     "about-borders":"Maps and borders",
-    "about-borders-continents":"The maps of continents follow the UN: its list of countries, its classification, where each country has only one continent, and its position on disputed places.",
+    "about-borders-continents":"The maps of continents follow the classification of the UN, where each country has only one continent, and its position on disputed places. The list of countries is that of the UN or that of the ISO 3166 standard, which also counts separately territories such as Greenland or Taiwan; we add Kosovo to it.",
     "page-home-description":"Free and open source game to learn maps: type the names of countries, departments or prefectures from memory, and watch them colour in on the map.",
     "page-maps-description":"Every map of Wanderways: countries of the world, French departments, Japanese prefectures, and their capitals.",
     "page-map-description":"Name them all from memory before the time runs out.",

@@ -368,7 +368,7 @@ describe('published data', () => {
       expect(territories.length - game.found.length, slug).toBe(0);
       expect(game.status, slug).toBe('won');
     }
-  });
+  }, 20_000); // Every answer of 36 maps: up to 4 s, and more on a busy computer.
 
   it('expects the capital on capital maps, for the same territory', () => {
     expect(find(exported('fr', 'FRANCE_DEPARTMENTS'), 'FR-23')?.answers).toEqual(['Creuse']);

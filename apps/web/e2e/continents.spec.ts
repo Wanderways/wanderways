@@ -14,7 +14,7 @@ const CONTINENTS = [
   { name: 'Océanie', path: 'oceanie', slug: 'pays-d-oceanie-onu', count: 14, note: "l'Indonésie est en Asie", target: '#NR .zone', selected: 'Nauru', neighbours: 15, absent: ['ID', 'NC', 'GU', 'PF', 'CK'] }
 ];
 
-/** The territories of this list that a player could not touch: something covers every point of them. */
+/** The territories of this list with a place that a player could not touch: something covers every point of it. */
 async function hiddenOn(page: Page, slug: string, count: number): Promise<string[]> {
   const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, `${slug}.json`), 'utf8'));
   expect(territories).toHaveLength(count);
@@ -29,7 +29,7 @@ async function hiddenOn(page: Page, slug: string, count: number): Promise<string
       // A country of an inset is drawn at two places: its zones tell where to touch it.
       const zones = Array.from(area.querySelectorAll('.zone'));
       const steps = Array.from({ length: 40 }, (_, i) => (i + 0.5) / 40);
-      return !(zones.length ? zones : [area]).some(place => {
+      return !(zones.length ? zones : [area]).every(place => {
         const { left, top, width, height } = place.getBoundingClientRect();
         return steps.some(x => steps.some(y => {
           const target = document.elementFromPoint(left + x * width, top + y * height);

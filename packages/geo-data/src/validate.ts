@@ -112,6 +112,11 @@ export function validate(data: GeoData): string[] {
       .filter(({ parent }) => parent && !atlas.territory(parent))
       .map(({ id, parent }) => `territory ${id} has an unknown parent ${parent}`),
     ...cyclic.map(({ id }) => `territory ${id} is its own ancestor`),
+    // An unquoted comma in the YAML cuts a note in two: "Wake (military base, no city)" would become two answers.
+    ...data.territories.flatMap(({ id, name, capital }) =>
+      LANGUAGES.flatMap((language) => [...name[language], ...(capital?.[language] ?? [])])
+        .filter((answer) => answer.split('(').length !== answer.split(')').length)
+        .map((answer) => `territory ${id} has a parenthesis alone in "${answer}"`)),
   ];
   // Drawing follows parents: a cycle would make the next checks endless.
   if (cyclic.length > 0) return structural;

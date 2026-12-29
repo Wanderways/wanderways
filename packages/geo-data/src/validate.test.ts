@@ -86,6 +86,14 @@ describe('validate', () => {
     ]);
   });
 
+  it('reports a note cut in two by a comma', () => {
+    const cut = { ...territory('A'), capital: { ...everywhere(['Town']), fr: ['Wake (base militaire', 'aucune ville)', 'Wake (base)'] } } as Territory;
+    expect(validate(data({ territories: [cut, territory('B')] }))).toEqual([
+      'territory A has a parenthesis alone in "Wake (base militaire"',
+      'territory A has a parenthesis alone in "aucune ville)"',
+    ]);
+  });
+
   it('reports a territory listed twice', () => {
     expect(validate(data({ maps: [map({ territories: ['A', 'B', 'A'] })] }))).toEqual([
       'MAP: lists A twice',
