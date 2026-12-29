@@ -1,6 +1,7 @@
 {
   "commit": "8b5acae",
   "date": "2026-12-29",
+  "processor": "Intel(R) Core(TM) i5-5300U CPU @ 2.30GHz, 4 threads",
   "pages": {
     "/fr/": {
       "weight": 487,

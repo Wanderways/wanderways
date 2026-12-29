@@ -3,7 +3,7 @@
 // `npm run measure` compares with docs/mesures.json, `npm run measure -- --save` replaces these figures.
 import { execFile, execFileSync, spawn } from 'node:child_process';
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { availableParallelism, loadavg } from 'node:os';
+import { availableParallelism, cpus, loadavg } from 'node:os';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath, URL } from 'node:url';
 import { promisify, stripVTControlCharacters } from 'node:util';
@@ -26,14 +26,16 @@ const LONGEST_LOAD = 30_000;
 const FIGURES = {
   weight: { label: 'weight (KB)', share: 0.03, amount: 10 },
   requests: { label: 'requests', share: 0, amount: 1 },
-  first: { label: 'first display (ms)', share: 0.2, amount: 200 },
-  display: { label: 'main display (ms)', share: 0.1, amount: 300 },
+  first: { label: 'first display (ms)', isTime: true, share: 0.2, amount: 200 },
+  display: { label: 'main display (ms)', isTime: true, share: 0.1, amount: 300 },
   shift: { label: 'layout shift', share: 0, amount: 0.02 }
 };
 /** The games played in Chrome are much longer than the files of unit tests: each kind has its own places. */
 const SLOWEST = { games: 5, files: 3 };
 /** Work already waiting for the processor above which the times are not reliable. */
 const BUSY = availableParallelism() / 2;
+/** The times of a computer say nothing about those of another one. */
+const PROCESSOR = `${cpus()[0]?.model.trim() ?? 'unknown'}, ${availableParallelism()} threads`;
 
 const RECORDS = new URL('../../../docs/mesures.json', import.meta.url);
 const BUILT = fileURLToPath(new URL('../dist/wanderways/index.html', import.meta.url));
@@ -158,9 +160,14 @@ if (busy) console.log(`The computer is busy (load ${loadavg()[0].toFixed(1)}): t
 const former = existsSync(RECORDS) ? JSON.parse(readFileSync(RECORDS, 'utf8')) : { pages: {} };
 const [pages, tests = former.tests] = await Promise.all([measurePages(), measureTests()]);
 
+const isSameComputer = !former.commit || former.processor === PROCESSOR;
+if (!isSameComputer) {
+  console.log(`These figures come from another computer: ${former.processor ?? 'unknown'}. This one: ${PROCESSOR}.`);
+  console.log('The times are not compared. To judge a change, measure both versions of the site on this computer.');
+}
 console.log(former.commit ? `Compared with ${former.commit}, on ${former.date}` : 'First measure');
 console.table(Object.fromEntries(Object.entries(pages).map(([address, figures]) => [address, Object.fromEntries(
-  Object.entries(FIGURES).map(([name, figure]) => [figure.label, compared(figures[name], former.pages[address]?.[name], figure)]))])));
+  Object.entries(FIGURES).map(([name, figure]) => [figure.label, compared(figures[name], figure.isTime && !isSameComputer ? undefined : former.pages[address]?.[name], figure)]))])));
 console.log('Slowest games in Chrome, then slowest files of unit tests, in the last CI run on main, in seconds:');
 for (const [name, duration] of Object.entries(tests ?? {})) {
   const isNew = former.tests && !(name in former.tests);
@@ -171,7 +178,7 @@ if (process.argv.includes('--save') && busy) {
   console.log('Not saved: run it again when the computer is at rest.');
   process.exitCode = 1;
 } else if (process.argv.includes('--save')) {
-  const record = { commit: git('rev-parse', '--short', 'HEAD'), date: new Date().toISOString().slice(0, 10), pages, tests };
+  const record = { commit: git('rev-parse', '--short', 'HEAD'), date: new Date().toISOString().slice(0, 10), processor: PROCESSOR, pages, tests };
   writeFileSync(RECORDS, `${JSON.stringify(record, null, 2)}\n`);
   console.log('Saved in docs/mesures.json');
 }
