@@ -1,51 +1,51 @@
 {
-  "commit": "d70a593",
-  "date": "2026-12-28",
+  "commit": "8b5acae",
+  "date": "2026-12-29",
   "pages": {
     "/fr/": {
-      "weight": 545,
-      "requests": 24,
-      "first": 328,
-      "display": 2764,
-      "shift": 0
+      "weight": 487,
+      "requests": 25,
+      "first": 460,
+      "display": 1736,
+      "shift": 0.004
     },
     "/fr/cartes": {
-      "weight": 826,
-      "requests": 28,
-      "first": 336,
-      "display": 4672,
-      "shift": 0
+      "weight": 803,
+      "requests": 26,
+      "first": 536,
+      "display": 3752,
+      "shift": 0.001
     },
     "/fr/cartes/asie": {
-      "weight": 534,
+      "weight": 541,
       "requests": 22,
-      "first": 332,
-      "display": 3108,
-      "shift": 0.006
+      "first": 452,
+      "display": 2468,
+      "shift": 0.012
     },
     "/fr/cartes/pays-du-monde-onu": {
-      "weight": 486,
+      "weight": 493,
       "requests": 21,
-      "first": 1148,
-      "display": 2896,
+      "first": 1204,
+      "display": 3672,
       "shift": 0
     },
     "/fr/credits": {
-      "weight": 407,
+      "weight": 415,
       "requests": 19,
-      "first": 356,
-      "display": 2592,
-      "shift": 0
+      "first": 548,
+      "display": 548,
+      "shift": 0.003
     }
   },
   "tests": {
-    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 32.6,
-    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 27.4,
-    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 23.5,
-    "e2e/time-trial.spec.ts › from the home page to victory": 17.8,
-    "e2e/every-map.spec.ts › pays-du-monde-onu can be won": 17.4,
-    "src/outlines.test.ts": 3.2,
+    "e2e/every-map.spec.ts › capitales-du-monde-iso-3166 can be won": 32.9,
+    "e2e/every-map.spec.ts › pays-du-monde-iso-3166 can be won": 26.5,
+    "e2e/every-map.spec.ts › capitales-du-monde-onu can be won": 21.9,
+    "e2e/every-map.spec.ts › pays-du-monde-onu can be won": 20.3,
+    "e2e/time-trial.spec.ts › from the home page to victory": 16.2,
+    "src/outlines.test.ts": 3.4,
     "src/geo-data.test.ts": 2.3,
-    "src/app/core/games/time-trial/time-trial.component.spec.ts": 1.4
+    "src/app/core/games/time-trial/time-trial.component.spec.ts": 1.1
   }
 }

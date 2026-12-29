@@ -183,4 +183,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-29** : **Lot 8**, accepté par Arno : Playwright 1.66 (#155), page en pleine largeur sur téléphone avant le démarrage du site (#166, version 0.26.1), sélection de la semaine sur deux colonnes (#170, version 0.27.0).
   - Les pages sont générées pour un grand écran : ce qui doit changer sur téléphone avant le démarrage se règle dans les styles, avec la classe `generated`. Le bouton du menu y est visible mais ne répond qu'une fois le site démarré.
   - Une version à la fois : attendre la release avant de fusionner la suivante, sinon le numéro du changelog est refusé.
-  - **À reprendre** : le choix d'Arno parmi les propositions de `ENTRETIEN.md` (d'abord l'image du monde de l'accueil, `world.png`). Prochain sujet proposé : le meilleur résultat par carte (#28), à cadrer avec lui.
+  - Propositions de l'agent d'entretien acceptées par Arno : durée maximale des jobs de la CI (#173), nombre de cartes du README, et image du monde de l'accueil (#175, version 0.27.1). Tant que le site n'a pas démarré, la petite image reste sous la vraie : un léger halo le long des côtes, à regarder par Arno.
+  - **À reprendre** : les petites propositions encore ouvertes de `ENTRETIEN.md`. Prochain sujet proposé : le meilleur résultat par carte (#28), à cadrer avec lui.
