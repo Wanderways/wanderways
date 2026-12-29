@@ -111,3 +111,46 @@ for (const width of [390, 1440]) {
     expect(await places()).toEqual(before);
   });
 }
+
+const OFFLINE = /(asia-un\.svg|maps\/[^/]+)\.json$/;
+const NOT_LOADED = "La carte n'a pas pu être chargée.";
+
+test('when the network comes back, trying again brings the map of a place with its countries', async ({ page }) => {
+  await page.goto('/fr/cartes');
+  // Neither the outline nor the territories
+  await page.route(OFFLINE, route => route.abort());
+  await page.getByRole('link', { name: 'Asie' }).click();
+  const map = page.locator('app-map-generic');
+  await expect(map.getByRole('status')).toHaveText(NOT_LOADED);
+
+  await page.unroute(OFFLINE);
+  await map.getByRole('button', { name: 'Réessayer' }).click();
+  await expect(map.locator('#map-container')).toBeVisible();
+  await expect(map.getByRole('status')).toHaveText('');
+  // The countries around Asia are only told apart once the territories are there.
+  await expect(map.locator('.neutral').first()).toBeAttached();
+  await map.locator('#MN').click();
+  await expect(page.locator('app-territory-line')).toContainText('Mongolie');
+});
+
+for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], ['a phone', { width: 360, height: 640 }]] as const) {
+  test(`in a game on ${device}, trying again to load the map leaves the player ready to type`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/fr/cartes');
+    await page.route(/asia-un\.svg\.json$/, route => route.abort());
+    await page.getByRole('link', { name: 'Asie' }).click();
+    await page.getByRole('link', { name: 'Contre-la-montre' }).click();
+    const [map, field] = [page.locator('app-map-generic'), page.getByRole('textbox')];
+    await expect(field).toBeFocused();
+    await expect(map.getByRole('status')).toHaveText(NOT_LOADED);
+
+    // Once with the mouse, still without network, then with the keyboard
+    await map.getByRole('button', { name: 'Réessayer' }).click();
+    await expect(field).toBeFocused();
+    await expect(map.getByRole('status')).toHaveText(NOT_LOADED);
+    await page.unroute(/asia-un\.svg\.json$/);
+    await map.getByRole('button', { name: 'Réessayer' }).press('Enter');
+    await expect(map.locator('#map-container')).toBeVisible();
+    await expect(field).toBeFocused();
+  });
+}

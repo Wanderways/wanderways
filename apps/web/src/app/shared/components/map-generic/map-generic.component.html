@@ -61,6 +61,12 @@
 <!-- Always there, and filled later: a screen reader only reads what changes in it. -->
 <div class="loading" role="status">
   @if (isSlow && !loadedMap) {
-    <p i18n="@@loading-map">Loading the map…</p>
+    <p class="waiting" i18n="@@loading-map">Loading the map…</p>
+  } @else if (hasFailed && !isLoading) {
+    <p i18n="@@map-not-loaded">The map could not be loaded.</p>
   }
 </div>
+@if (hasFailed) {
+  <!-- A click leaves the focus where it is: in the field, during a game. -->
+  <button type="button" id="load-map-again" (mousedown)="$event.preventDefault()" (click)="tryAgain()" i18n="@@try-again">Try again</button>
+}

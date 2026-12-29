@@ -1,8 +1,8 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ExportedMap, ExportedMapGroup, ExportedTerritory, MapSummary } from '@wanderways/geo-data';
-import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
-import { distinctUntilChanged, map, shareReplay, switchMap, tap } from 'rxjs/operators';
+import { BehaviorSubject, combineLatest, Observable, of } from 'rxjs';
+import { catchError, distinctUntilChanged, map, shareReplay, switchMap, tap } from 'rxjs/operators';
 
 import { mapLink } from 'src/app/shared/addresses/addresses';
 import { BestResultsService } from 'src/app/shared/services/best-results/best-results.service';
@@ -10,6 +10,7 @@ import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catal
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
 import { resultText } from 'src/app/shared/utils/result-text';
+import { inBrowser } from 'src/app/shared/utils/window-width';
 
 /** The maps about the same place, such as France: choose one, explore it, and start a game. */
 @Component({
@@ -37,9 +38,17 @@ export class MapGroupPageComponent {
     shareReplay(1)
   );
 
+  /** Asks for the territories again, when the map could not be loaded. */
+  readonly reload$ = new BehaviorSubject<void>(undefined);
+
   /** The territories of the chosen map, to explore. */
-  readonly loadedMap$: Observable<ExportedMap> = this.chosenMap$.pipe(
-    switchMap(summary => summary ? this.mapCatalogService.getMap$(summary.slug) : [])
+  readonly loadedMap$: Observable<ExportedMap | undefined> = this.chosenMap$.pipe(
+    switchMap(summary => this.reload$.pipe(map(() => summary))),
+    switchMap(summary => summary ? this.mapCatalogService.getMap$(summary.slug).pipe(catchError((error: unknown) => {
+      // A page must not be generated without its territories. In a browser, they can be asked for again.
+      if (!inBrowser()) throw error;
+      return of(undefined);
+    })) : [])
   );
 
   /** The best result of the player on the chosen map, if any. */

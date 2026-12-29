@@ -5,7 +5,7 @@
   @if (map) {
     <app-map-generic class="map" [visibleBorder]="true" [outline]="map.outline"
       [territories]="map.territories" [showCapitals]="map.answer === 'capital'" [inGame]="true" [found]="timeTrial.game.found" [missed]="missed" [blinking]="blinking"
-      [selected]="selected" (selectedChange)="select($event)"></app-map-generic>
+      [selected]="selected" (selectedChange)="select($event)" (loadedAgain)="returnToGame()"></app-map-generic>
   }
   @if (map) {
     <div class="answer">
