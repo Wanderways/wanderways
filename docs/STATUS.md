@@ -199,3 +199,7 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
     - Choix de la carte en deux temps quand un lieu a plusieurs listes : la liste, puis pays ou capitales (#190, version 0.32.0).
   - **Questions ouvertes par Arno, à trancher plus tard** : les cartes des capitales de l'Union européenne et de l'espace Schengen sont-elles utiles ? Le contre-la-montre est-il le bon mode pour apprendre l'espace Schengen ? Piste de l'agent : un mode où l'on dit si un pays en fait partie.
   - **À reprendre** : les petites lignes encore ouvertes de `ENTRETIEN.md`, puis les listes ISO 3166 (#98), dont l'ordre des boutons est à décider.
+- **2026-12-29** : drapeaux légers (#197, version 0.34.0), demandés par Arno. Chaque drapeau a une version WebP de 72 px de haut, faite par `npm run flags -w @wanderways/web` ; la CI vérifie avec `npm run check:flags` qu'elle suit son SVG. Le SVG ne sert plus que sur la page d'un lieu.
+  - Les régions n'ont pas de drapeau : `territoryFlagUrl()` les reconnaît à leur parent, qui est un pays. Un futur pays dont les divisions n'ont pas de région serait pris pour elles, et ses drapeaux ne s'afficheraient pas.
+  - Dans la ligne d'un territoire, les drapeaux des départements et des préfectures plus étroits que 5:3 n'ont plus les coins arrondis, à regarder par Arno.
+  - Dans WebKit, `document.fonts.ready` attend toute la page : ne pas s'en servir dans un test qui retient des fichiers.
