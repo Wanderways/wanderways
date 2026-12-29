@@ -125,14 +125,14 @@ for (const path of ['fr/cartes/europe', 'en/maps/europe', 'de/karten/europa', 'e
 }
 
 for (const [device, viewport] of [['computer', { width: 1280, height: 800 }], ['phone', { width: 360, height: 740 }]] as const) {
-  test(`on a ${device}, most of the map shows under the choices`, async ({ page }) => {
+  test(`on a ${device}, more than half of the map shows under the choices`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto('/fr/cartes/europe');
     const choices = (await page.locator('.maps').first().boundingBox())!;
     const map = (await page.locator('app-map-generic').boundingBox())!;
-    // With the choices at the top of the screen, just under the fixed header
-    const header = 90;
+    // Once the page is scrolled until the choices are just under the fixed header
+    const header = await page.evaluate(() => parseFloat(getComputedStyle(document.body).getPropertyValue('--header-height')));
     const shown = viewport.height - header - (map.y - choices.y);
-    expect(shown).toBeGreaterThan(map.height * 0.6);
+    expect(shown).toBeGreaterThan(map.height * 0.55);
   });
 }

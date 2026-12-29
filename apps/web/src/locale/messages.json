@@ -162,6 +162,6 @@
     "changelog-european-union":"Four new maps on the page of Europe: the 27 countries of the European Union, the 29 of the Schengen Area, and their capitals.",
     "changelog-territories-not-loaded":"When the network fails before the territories of a map are there, the page and the game say so and offer to try again. Before, the map did not react, or the game sent you back to the maps.",
     "changelog-choose-list":"On the pages of Europe and of the World, you choose a map in two steps: the list, such as the UN or the European Union, then countries or capitals. On a small phone, “Time trial” no longer slips out of the screen.",
-    "changelog-map-near-choices":"On the page of a place, the map is now right under the choices: you see it change without scrolling. The explanations moved below it."
+    "changelog-map-near-choices":"On the page of a place, the map is now right under the choices: you see it change as you choose. The explanations moved below it."
   }
 }

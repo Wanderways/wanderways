@@ -90,10 +90,15 @@ export class MapGroupPageComponent {
     scan((former, loaded) => loaded.state === 'loading' ? { ...former, state: loaded.state } : loaded)
   );
 
-  /** The best result of the player on the chosen map, if any. */
-  readonly bestResult$: Observable<string | undefined> = this.chosenMap$.pipe(map(summary => {
-    const best = summary && this.bestResults.of(summary.id, summary.territoryCount);
-    return best && resultText(best);
+  /**
+   * The best result of the player on the chosen map. A dash when only the others have one:
+   * the line stays, and the map under it does not jump from one choice to the next.
+   */
+  readonly bestResult$: Observable<string | undefined> = combineLatest([this.group$, this.chosenMap$]).pipe(map(([group, chosen]) => {
+    const bestOf = ({ id, territoryCount }: MapSummary) => this.bestResults.of(id, territoryCount);
+    const best = chosen && bestOf(chosen);
+    if (best) return resultText(best);
+    return group?.maps.some(bestOf) ? '–' : undefined;
   }));
 
   selected: ExportedTerritory | undefined = undefined;

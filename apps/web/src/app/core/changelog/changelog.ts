@@ -18,7 +18,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     version: '0.33.0',
     date: '2026-12-29',
     changes: [
-      $localize`:@@changelog-map-near-choices:On the page of a place, the map is now right under the choices: you see it change without scrolling. The explanations moved below it.`
+      $localize`:@@changelog-map-near-choices:On the page of a place, the map is now right under the choices: you see it change as you choose. The explanations moved below it.`
     ],
     technical: []
   },
