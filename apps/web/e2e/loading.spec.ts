@@ -224,7 +224,11 @@ for (const [address, selector, width] of [
     await page.goto(address, { waitUntil: 'commit' });
     // The site has started: it writes its own page over the generated one.
     await expect(page.locator('.generated')).toHaveCount(0);
-    await page.evaluate(() => document.fonts.ready);
+    // Not `document.fonts.ready`: in WebKit, it waits for the whole page, so for the flags too.
+    await expect.poll(() => page.evaluate(() => {
+      const states = [...document.fonts].map(({ status }) => status);
+      return states.includes('loaded') && !states.includes('loading');
+    })).toBe(true);
     // The text itself: its block can stay in place while the words move.
     const places = () => page.locator(selector).evaluateAll(all => all.map(element => {
       const text = document.createRange();
@@ -289,7 +293,7 @@ test('the name of a territory does not move when its flag comes, whatever its sh
   expect(await name.boundingBox()).toEqual(before);
 });
 
-test('a region has no flag: none is asked for, and its name does not move', async ({ page }) => {
+test('a region has no flag: none is asked for, and no space is kept for it', async ({ page }) => {
   const asked: string[] = [];
   page.on('request', request => { if (/\/flags\//.test(request.url())) asked.push(request.url()); });
   await page.goto('/fr/cartes/regions-francaises');
