@@ -34,6 +34,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.field?.focus();
   }
 
+  @ViewChild('playAgainButton') private playAgainButton?: ElementRef<HTMLButtonElement>;
+
   map?: ExportedMap;
   private group?: ExportedMapGroup;
   selected?: ExportedTerritory;
@@ -142,7 +144,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   onGiveUp() {
     this.confirmGiveUp().subscribe(confirmed => {
       if (confirmed) this.timeTrial.giveUp();
-      else this.field?.focus();
+      else this.returnToGame();
     });
   }
 
@@ -154,7 +156,12 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   /** Leaving the page in the middle of a game means giving up. */
   canLeave(): Observable<boolean> {
     if (this.timeTrial.game.status !== 'playing') return of(true);
-    return this.confirmGiveUp().pipe(tap(confirmed => !confirmed && this.field?.focus()));
+    return this.confirmGiveUp().pipe(tap(confirmed => !confirmed && this.returnToGame()));
+  }
+
+  /** Ready to type again, unless the results are open over the game: the focus stays in their drawer. */
+  private returnToGame() {
+    if (!(this.mobileDisplay && this.displaySideMenu)) this.field?.focus();
   }
 
   /** The time goes on during the question, which goes away if the game ends. */
@@ -184,7 +191,9 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
       backdropClass: 'end-screen-backdrop'
     }).afterClosed().subscribe(choice => {
       if (choice === 'play-again') this.playAgain();
-      if (choice === 'back-to-maps') this.backToMaps();
+      else if (choice === 'back-to-maps') this.backToMaps();
+      // The field that had the focus is gone.
+      else this.playAgainButton?.nativeElement.focus();
     });
   }
 

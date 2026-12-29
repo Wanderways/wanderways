@@ -3,6 +3,7 @@ import { RouterModule } from '@angular/router';
 import { MapSummary } from '@wanderways/geo-data';
 import { mapLink } from '../../addresses/addresses';
 import { mapFlagUrl } from '../../utils/flag-url';
+import { readableLightness } from '../../utils/readable-color';
 import { TINY_TILE_PHOTOS } from './tiny-tile-photos';
 
 @Component({
@@ -17,7 +18,8 @@ import { TINY_TILE_PHOTOS } from './tiny-tile-photos';
 export class MapTileComponent {
   @Input() map?: MapSummary;
   @HostBinding("style.backgroundColor") get backgroundColor(): string {
-    return `hsl(${this.currentHue}, 75%, 50%)`;
+    // White texts are written on it.
+    return `hsl(${this.currentHue}, 75%, ${readableLightness(this.currentHue, 75, 50)}%)`;
   }
 
   get link(): string[] {

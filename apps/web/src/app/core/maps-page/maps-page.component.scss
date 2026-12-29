@@ -154,16 +154,11 @@ img {
   }
 }
 
-// On a phone, each section scrolls sideways, up to the edges of the screen.
+// On a phone, the photos keep their shape instead of their height, and the page takes less room.
 @media screen and (max-width: $small-screen) {
   :host {
     gap: 2.5rem;
-    padding: 1.5rem 0 3rem;
-  }
-
-  h2,
-  p {
-    padding: 0 1.45rem;
+    padding: 1.5rem 1.45rem 3rem;
   }
 
   h2 {
@@ -175,26 +170,29 @@ img {
   }
 
   ul {
-    display: flex;
-    gap: 1rem;
+    // Equal columns, even when a long name in large letters would push its own.
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.75rem;
     margin-top: 1.25rem;
-    padding: 0 1.45rem 0.5rem;
-    overflow-x: auto;
-    scroll-padding: 0 1.45rem;
-    scroll-snap-type: x proximity;
-  }
-
-  li {
-    flex: 0 0 13rem;
-    scroll-snap-align: start;
-
-    &.wide {
-      // Narrow enough to show that other places follow.
-      flex-basis: 17rem;
-    }
   }
 
   img {
-    height: 9rem;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .wide img {
+    aspect-ratio: 9 / 4;
+  }
+
+  .name {
+    font-size: 1rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  // The arrow only shows under a pointer: here, it could take a line of its own, unseen.
+  a .name::after {
+    content: none;
   }
 }

@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    # The home page is written with the maps of the week: a new one is published every Monday, when they change (UTC).
+    - cron: '5 0 * * 1'
 
 permissions:
   contents: read
@@ -18,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The number of the next version depends on the tags and on the commits that follow.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -25,6 +31,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run check:changelog
       - run: npm run test -w @wanderways/game-core -- --coverage
       - run: npm run test -w @wanderways/geo-data -- --coverage
       - run: npm run build -w @wanderways/geo-data
@@ -56,7 +63,7 @@ jobs:
   quality:
     needs: [packages, web]
     # Pull requests from forks have no access to the secrets.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -75,7 +82,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   version:
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       # semantic-release checks that it could push a tag, even when it only computes the version.
@@ -132,10 +139,10 @@ jobs:
   deploy:
     needs: [packages, web, games]
     # Pull requests from forks have no access to the secrets.
-    if: ${{ !cancelled() && !failure() && vars.CLOUDFLARE_ACCOUNT_ID && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ !cancelled() && !failure() && vars.CLOUDFLARE_ACCOUNT_ID && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     environment:
-      name: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+      name: ${{ github.event_name != 'pull_request' && 'production' || 'preview' }}
       url: https://${{ github.event_name == 'pull_request' && format('pr-{0}.', github.event.number) || '' }}wanderways.pages.dev
     env:
       BRANCH: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}
@@ -160,7 +167,7 @@ jobs:
 
   release:
     needs: deploy
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.deploy.result == 'success' }}
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.deploy.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -1,5 +1,6 @@
 {
   "maps": { "en": "maps", "fr": "cartes", "de": "karten", "es": "mapas", "pt": "mapas" },
   "credits": { "en": "credits", "fr": "credits", "de": "quellen", "es": "creditos", "pt": "creditos" },
-  "about": { "en": "about", "fr": "a-propos", "de": "ueber", "es": "acerca-de", "pt": "sobre" }
+  "about": { "en": "about", "fr": "a-propos", "de": "ueber", "es": "acerca-de", "pt": "sobre" },
+  "changelog": { "en": "changelog", "fr": "changelog", "de": "changelog", "es": "changelog", "pt": "changelog" }
 }

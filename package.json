@@ -19,6 +19,7 @@
     "lint": "npm run lint:code && npm run lint:architecture",
     "lint:code": "eslint . --max-warnings 0",
     "lint:architecture": "depcruise apps/web/src packages/*/src",
+    "check:changelog": "node scripts/check-changelog.mjs",
     "e2e": "npm run e2e -w @wanderways/web",
     "e2e:webkit": "npm run e2e:webkit -w @wanderways/web",
     "measure": "node apps/web/scripts/measure.mjs",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@semantic-release/commit-analyzer": "^13.0.1",
     "angular-eslint": "^19.8.1",
     "conventional-changelog-conventionalcommits": "^9.3.1",
     "dependency-cruiser": "^18.9.1",

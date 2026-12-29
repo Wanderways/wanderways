@@ -13,6 +13,14 @@ describe('weeklySelection', () => {
     expect(on('2026-12-28T00:00:00Z').some(map => thisWeek.includes(map))).toBe(false);
   });
 
+  it('should show every map in turn, whatever their number', () => {
+    for (const count of [4, 18, 20, 23, 24]) {
+      const many = Array.from({ length: count }, (_, index) => index);
+      const weeks = Array.from({ length: Math.ceil(count / 4) }, (_, week) => weeklySelection(many, 4, Date.parse('2026-12-28') + week * 7 * 24 * 60 * 60 * 1000));
+      expect(new Set(weeks.flat()).size, `${count} maps`).toBe(count);
+    }
+  });
+
   it('should never repeat a map', () => {
     expect(weeklySelection(maps, 9, Date.parse('2026-12-23')).sort()).toEqual(maps);
   });

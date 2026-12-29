@@ -4,6 +4,8 @@ La CI publie le site sur Cloudflare Pages (`adr/0002-cloudflare-pages.md`) une f
 
 Juste après, `apps/web/scripts/check-published.mjs` demande quelques pages et fichiers à l'adresse publiée, et les compare au site construit. Il réessaie pendant une minute environ, un peu plus si le site ne répond pas, le temps que Cloudflare les donne partout. S'il échoue sur `main`, la CI est rouge et la version n'est pas créée, mais le site est déjà en ligne : revenir au déploiement d'avant dans Cloudflare, *Workers & Pages > wanderways > Deployments > Rollback*.
 
+Chaque lundi, peu après minuit UTC, la CI de `main` tourne d'elle-même et republie le site : l'accueil est écrit avec les cartes de la semaine. GitHub suspend ces passages après 60 jours sans activité dans le dépôt, et prévient par e-mail ; ils se réactivent dans l'onglet *Actions*. Sans eux, l'accueil montre les cartes de la dernière publication, puis celles de la semaine quand le site démarre.
+
 ## À faire une seule fois
 
 1. Se connecter à Cloudflare : `npx wrangler@4 login` (Node 22 ou plus).

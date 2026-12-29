@@ -1,3 +1,4 @@
+import { A11yModule } from '@angular/cdk/a11y';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SideMenuComponent } from './side-menu.component';
 import { By } from '@angular/platform-browser';
@@ -14,6 +15,7 @@ describe('SideMenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [A11yModule],
       declarations: [SideMenuComponent]
     })
       .compileComponents();
@@ -181,6 +183,88 @@ describe('SideMenuComponent', () => {
     menu.componentRef.setInput('displaySideMenu', false);
     menu.detectChanges();
     expect(container().classList).toContain('toggled');
+  });
+
+  describe('with the keyboard', () => {
+    let menu: ComponentFixture<SideMenuComponent>;
+    let opener: HTMLButtonElement;
+
+    const container = () => menu.debugElement.query(By.css('#side-menu-container')).nativeElement as HTMLElement;
+    const show = async (displayed: boolean) => {
+      menu.componentRef.setInput('displaySideMenu', displayed);
+      menu.detectChanges();
+      await new Promise(resolve => setTimeout(resolve));
+    };
+    const start = async (behavior: 'fixed' | 'reactive', displayed: boolean) => {
+      menu.componentRef.setInput('behavior', behavior);
+      await show(displayed);
+      opener.focus();
+    };
+    const escape = () => container().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+
+    beforeEach(() => {
+      opener = document.body.appendChild(document.createElement('button'));
+      menu = TestBed.createComponent(SideMenuComponent);
+    });
+
+    afterEach(() => {
+      opener.remove();
+      viewport.reset();
+    });
+
+    it('should take the focus when it opens over the page, and give it back', async () => {
+      await start('fixed', false);
+      await show(true);
+      expect(document.activeElement).toBe(container());
+      await show(false);
+      expect(document.activeElement).toBe(opener);
+    });
+
+    it('should leave the focus where something else took it', async () => {
+      await start('fixed', false);
+      await show(true);
+      const other = document.body.appendChild(document.createElement('button'));
+      const closed = show(false);
+      other.focus();
+      await closed;
+      expect(document.activeElement).toBe(other);
+      other.remove();
+    });
+
+    it('should close with Escape, only when it is open over the page', async () => {
+      await start('fixed', false);
+      vi.spyOn(menu.componentInstance.displaySideMenuChange, 'emit');
+      escape();
+      expect(menu.componentInstance.displaySideMenuChange.emit).not.toHaveBeenCalled();
+      await show(true);
+      escape();
+      expect(menu.componentInstance.displaySideMenuChange.emit).toHaveBeenCalledOnce();
+    });
+
+    it('should not touch the focus beside the page, until the window gets small', async () => {
+      viewport.set('screen');
+      await start('reactive', false);
+      await show(true);
+      expect(document.activeElement).toBe(opener);
+      vi.spyOn(menu.componentInstance.displaySideMenuChange, 'emit');
+      escape();
+      expect(menu.componentInstance.displaySideMenuChange.emit).not.toHaveBeenCalled();
+
+      viewport.reset();
+      viewport.set('mobile');
+      window.dispatchEvent(new Event('resize'));
+      menu.detectChanges();
+      await new Promise(resolve => setTimeout(resolve));
+      expect(document.activeElement).toBe(container());
+    });
+
+    it('should not change with the window when its behavior is given', async () => {
+      await start('fixed', true);
+      viewport.set('screen');
+      window.dispatchEvent(new Event('resize'));
+      menu.detectChanges();
+      expect(menu.nativeElement.classList).toContain('fixed');
+    });
   });
 
   it('should emit displaySideMenuEvent', () => {

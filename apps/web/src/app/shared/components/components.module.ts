@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { A11yModule } from '@angular/cdk/a11y';
 import { CommonModule } from '@angular/common';
 import { LanguageSelectorComponent, FilterLanguagePipe } from './language-selector/language-selector.component';
 import { SideMenuComponent } from './side-menu/side-menu.component';
@@ -26,6 +27,7 @@ const components = [
     ...components,
   ],
   imports: [
+    A11yModule,
     CommonModule,
     RouterModule,
     FilterLanguagePipe

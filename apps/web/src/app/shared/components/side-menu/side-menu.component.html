@@ -1,10 +1,11 @@
 <!-- isSmallDevice is only computed when reactive behavior -->
-@if (isSmallDevice || behavior === 'fixed') {
+@if (isOverPage) {
   <button type="button" tabindex="-1" aria-hidden="true" id="side-menu-backdrop" [class.shown]="displaySideMenu"
-    (click)="displaySideMenuEvent()"></button>
+    (mousedown)="$event.preventDefault()" (click)="displaySideMenuEvent()"></button>
 }
 @if (displaySideMenu!==undefined) {
-  <div id="side-menu-container" class="{{direction}} slide-sidemenu-{{displaySideMenu ? 'show':'hide' }}" [class.toggled]="toggled">
+  <div #container id="side-menu-container" tabindex="-1" [cdkTrapFocus]="isOverPage && displaySideMenu"
+    class="{{direction}} slide-sidemenu-{{displaySideMenu ? 'show':'hide' }}" [class.toggled]="toggled">
     <ng-content></ng-content>
   </div>
 }
