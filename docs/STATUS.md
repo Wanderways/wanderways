@@ -184,8 +184,8 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Les pages sont générées pour un grand écran : ce qui doit changer sur téléphone avant le démarrage se règle dans les styles, avec la classe `generated`. Le bouton du menu y est visible mais ne répond qu'une fois le site démarré.
   - Une version à la fois : attendre la release avant de fusionner la suivante, sinon le numéro du changelog est refusé.
   - Propositions de l'agent d'entretien acceptées par Arno : durée maximale des jobs de la CI (#173), nombre de cartes du README, et image du monde de l'accueil (#175, version 0.27.1). Tant que le site n'a pas démarré, la petite image reste sous la vraie : un léger halo le long des côtes, à regarder par Arno.
-- **2026-12-29** : meilleur résultat par carte (#28, version 0.28.0), cadré avec Arno : règles dans `REGLES.md`. Trois détails viennent de l'agent : une partie sans territoire trouvé ne compte pas, les temps se comparent en secondes entières, et l'ancien résultat est oublié si le nombre de territoires de la carte change.
+- **2026-12-29** : meilleur résultat par carte (#28, version 0.28.0), cadré avec Arno : règles dans `REGLES.md`. Trois détails proposés par l'agent et acceptés par Arno : une partie sans territoire trouvé ne compte pas, les temps se comparent en secondes entières, et l'ancien résultat est oublié si le nombre de territoires de la carte change.
   - Écran de fin : dans une petite fenêtre, il défile d'un seul bloc (Arno a vu que le tableau défilait dans un panneau qui défilait aussi). Pas vu sur un vrai téléphone.
   - `npm run measure` enregistre le processeur et ne compare plus les temps de deux ordinateurs (#178).
-  - Tests instables : un seul échec dû au hasard sur 260 passages de la CI, corrigé (#179). Arno garde l'idée d'un dispositif pour plus tard (`ENTRETIEN.md`).
+  - Tests instables : deux échecs dus au hasard sur environ 265 passages de la CI, corrigés (#179, et `loading.spec.ts` dans WebKit). Arno garde l'idée d'un dispositif pour plus tard (`ENTRETIEN.md`).
   - **À reprendre** : les petites propositions encore ouvertes de `ENTRETIEN.md`.
