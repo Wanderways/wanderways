@@ -5,8 +5,10 @@
   <section>
     <h2 [id]="entry.version">{{ entry.version }}</h2>
     <p class="about-version">
-      <time [attr.datetime]="entry.date">{{ entry.date | date:'longDate' }}</time> ·
-      <a [href]="entry.notes" [attr.aria-describedby]="entry.version" i18n="@@changelog-notes">Notes on GitHub</a>
+      <time [attr.datetime]="entry.date">{{ entry.date | date:'longDate' }}</time>
+      @if (entry.notes) {
+        · <a [href]="entry.notes" [attr.aria-describedby]="entry.version" i18n="@@changelog-notes">Notes on GitHub</a>
+      }
     </p>
     @if (entry.changes.length) {
       <ul>

@@ -42,7 +42,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     version: '0.24.0',
     date: '2026-12-28',
     changes: [
-      $localize`:@@changelog-weekly:The weekly selection shows four different maps, and the menus and the end of a game can be used with the keyboard.`
+      $localize`:@@changelog-weekly:The weekly selection shows maps from four different places, and the menus and the end of a game can be used with the keyboard.`
     ],
     technical: [
       $localize`:@@changelog-tile-colors:The color of each home tile is darkened just enough for its white text to stay readable.`,
@@ -53,7 +53,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     version: '0.23.0',
     date: '2026-12-28',
     changes: [
-      $localize`:@@changelog-screen-reader:The site can be used with a screen reader and a keyboard.`
+      $localize`:@@changelog-screen-reader:The site is much easier to use with a screen reader and a keyboard.`
     ],
     technical: [
       $localize`:@@changelog-checks:Games are also tested in WebKit, the engine of Safari, and after each publication the online pages are compared with the ones that were built.`
@@ -159,7 +159,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     version: '0.11.0',
     date: '2026-12-28',
     changes: [
-      $localize`:@@changelog-capitals:A dot marks the capitals on the maps of Europe, France and Japan.`
+      $localize`:@@changelog-capitals:A dot marks the capitals and chief towns on the maps of Europe, France and Japan.`
     ],
     technical: []
   },
@@ -184,6 +184,14 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     date: '2026-12-28',
     changes: [
       $localize`:@@changelog-scroll:On the page of a place, the page scrolls over the map. To zoom, use two fingers, or Ctrl and the mouse wheel.`
+    ],
+    technical: []
+  },
+  {
+    version: '0.7.0',
+    date: '2026-12-28',
+    changes: [
+      $localize`:@@changelog-already-found:The message about a territory already found is shown above the answer field, and no longer hides the score on a phone.`
     ],
     technical: []
   },

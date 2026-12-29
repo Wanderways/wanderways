@@ -18,7 +18,8 @@ describe('ChangelogComponent', () => {
     expect(page.querySelectorAll('section').length).toBe(CHANGELOG.length);
     const section = sectionOf(page, '0.2.5');
     expect(section.querySelector('time')!.textContent).toBe('July 23, 2023');
-    expect(section.querySelector('a[href="https://github.com/Wanderways/wanderways/releases/tag/v0.2.5"]')).not.toBeNull();
+    expect(section.querySelector('a')).toBeNull();
+    expect(sectionOf(page, '0.3.0').querySelector('a[href="https://github.com/Wanderways/wanderways/releases/tag/v0.3.0"]')).not.toBeNull();
   });
 
   it('should tell the technical changes apart, only where there are some', () => {
