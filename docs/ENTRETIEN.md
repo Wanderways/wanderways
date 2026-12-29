@@ -75,7 +75,7 @@ Comment les lire :
 | Tablette de 1 024 px tournée en portrait : le menu s'ouvre sur la page | Connu depuis le lot 6 |
 | Quatre lieux différents par semaine : garanti avec 20 cartes (chaque quart de la liste commence à un nouveau lieu). Avec 22 ou 26, certaines semaines n'en auraient que trois. Au-delà de 20, allonger aussi les cinq semaines écrites en dur dans `accessibility.spec.ts` et `map-tiles.spec.ts` | À revoir au prochain ajout de cartes, dans `weekly-selection.ts` |
 | Menu du site : si le focus y est déjà quand la fenêtre rétrécit, il est perdu à la fermeture ; Échap ferme le menu entier même si la liste des langues est ouverte | Connu depuis le lot 7 |
-| Aucune durée maximale dans la CI : le 2026-12-28, l'installation de WebKit a dépassé 20 min sur `main` (serveur de paquets Ubuntu très lent) et a retenu la publication du lot 7 | Proposé à Arno |
+| Aucune durée maximale dans la CI : le 2026-12-28, l'installation de WebKit a dépassé 20 min sur `main` (serveur de paquets Ubuntu très lent) et a retenu la publication du lot 7 | Fait (#173) : 15 min par job, 20 pour `games` |
 | Numéro du changelog : une branche qui contient une version pas encore sortie échoue à `check:changelog` (PR 172). Si deux versions attendent ensemble sur `main`, le contrôle échouerait et bloquerait la publication | Attendre la release avant de fusionner la version suivante |
 | Couleurs forcées, thème clair : les icônes blanches disparaissent (flèche de retour, « Jouer », « Cartes »). Le jeu reste jouable | Connu depuis le lot 8, peu de joueurs |
 
