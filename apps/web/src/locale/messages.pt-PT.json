@@ -142,6 +142,6 @@
     "changelog-api":"Foi iniciada uma API em Rust com uma base de dados PostgreSQL, abandonada quando o projeto recomeçou.",
     "changelog-phone-first-display":"No telemóvel, a página ocupa toda a largura desde o início: o menu já não a comprime enquanto o site carrega.",
     "changelog-weekly-columns":"No telemóvel, a seleção da semana aparece em duas colunas, sem deslocamento lateral.",
-    "changelog-light-world":"O mapa do mundo atrás da página inicial passa de 118 para 29 KB: tem um único cinzento, e bastam-lhe 16 níveis de transparência. Uma versão de 1,2 KB, escrita na página, aparece enquanto ele carrega."
+    "changelog-light-world":"O mapa do mundo atrás da página inicial passa de 118 para 30 KB: tem um único cinzento, e bastam-lhe 16 níveis de transparência. Uma versão de 1,2 KB, escrita na página, aparece enquanto ele carrega."
   }
 }

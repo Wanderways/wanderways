@@ -142,6 +142,6 @@
     "changelog-api":"Eine API in Rust mit einer PostgreSQL-Datenbank wurde begonnen und bei der Wiederaufnahme des Projekts aufgegeben.",
     "changelog-phone-first-display":"Auf dem Handy hat die Seite von Anfang an ihre volle Breite: Das Menü engt sie nicht mehr ein, während die Website lädt.",
     "changelog-weekly-columns":"Auf dem Handy wird die Auswahl der Woche in zwei Spalten angezeigt, ohne seitliches Scrollen.",
-    "changelog-light-world":"Die Weltkarte hinter der Startseite ist nur noch 29 statt 118 KB groß: Sie besteht aus einem einzigen Grau, für das 16 Transparenzstufen reichen. Eine 1,2 KB kleine Version, die direkt in der Seite steht, wird angezeigt, während sie lädt."
+    "changelog-light-world":"Die Weltkarte hinter der Startseite ist nur noch 30 statt 118 KB groß: Sie besteht aus einem einzigen Grau, für das 16 Transparenzstufen reichen. Eine 1,2 KB kleine Version, die direkt in der Seite steht, wird angezeigt, bis die richtige geladen ist."
   }
 }

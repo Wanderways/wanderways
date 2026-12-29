@@ -19,7 +19,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     date: '2026-12-29',
     changes: [],
     technical: [
-      $localize`:@@changelog-light-world:The world map behind the home page went from 118 to 29 KB: it is a single grey, so 16 levels of transparency are enough. A 1.2 KB version, written in the page, is shown while it loads.`
+      $localize`:@@changelog-light-world:The world map behind the home page went from 118 to 30 KB: it is a single grey, so 16 levels of transparency are enough. A 1.2 KB version, written in the page, is shown until the real one is there.`
     ]
   },
   {
