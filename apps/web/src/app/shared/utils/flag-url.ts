@@ -1,3 +1,5 @@
+import { ExportedTerritory } from '@wanderways/geo-data';
+
 /** Countries (FR) come from the flag-icons package, and the territories inside them (FR-01) from this site. */
 export function flagUrl(territoryId: string): string {
   return `/assets/flags/${fileName(territoryId)}.svg`;
@@ -6,6 +8,12 @@ export function flagUrl(territoryId: string): string {
 /** The same flags for a small display, drawn by `scripts/light-flags.mjs`: a detailed SVG can weigh 100 times more. */
 export function lightFlagUrl(territoryId: string): string {
   return `/assets/flags/light/${fileName(territoryId)}.webp`;
+}
+
+/** The light flag of a territory, if it has one: the site has none for the regions, right under a country. */
+export function territoryFlagUrl({ id, parent }: Pick<ExportedTerritory, 'id' | 'parent'>): string | undefined {
+  const isRegion = !isCountry(id) && parent !== undefined && isCountry(parent);
+  return isRegion ? undefined : lightFlagUrl(id);
 }
 
 /** The flags of countries all have the same shape, 4:3. */

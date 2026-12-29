@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { ExportedTerritory } from '@wanderways/geo-data';
 
-import { isCountry, lightFlagUrl } from 'src/app/shared/utils/flag-url';
+import { isCountry, territoryFlagUrl } from 'src/app/shared/utils/flag-url';
 
 /** One line about a territory, over the bottom of a map: its flag, the answer, and what goes with it. */
 @Component({
@@ -13,7 +13,7 @@ import { isCountry, lightFlagUrl } from 'src/app/shared/utils/flag-url';
 })
 export class TerritoryLineComponent {
   @Input({ required: true }) set territory(territory: ExportedTerritory) {
-    this.flag = lightFlagUrl(territory.id);
+    this.flag = territoryFlagUrl(territory);
     this.isCountry = isCountry(territory.id);
     this.answer = territory.answers[0];
     this.other = [territory.name, territory.capital].find(text => text && text !== this.answer);
@@ -21,7 +21,7 @@ export class TerritoryLineComponent {
 
   @Output() closed = new EventEmitter<void>();
 
-  /** Undefined when the territory has no flag. */
+  /** Undefined when the territory has no flag, or when it cannot be loaded. */
   flag?: string;
   isCountry = false;
   answer = '';

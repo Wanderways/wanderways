@@ -23,12 +23,17 @@ describe('preloadFlags', () => {
     expect(asked.every(({ fetchPriority }) => fetchPriority === 'low')).toBe(true);
   });
 
-  it('should go on after each flag, even one that does not exist', () => {
+  it('should go on after each flag, even one that cannot be loaded', () => {
     preloadFlags(territories);
     asked[0].onload!();
     asked[1].onerror!();
     asked[2].onload!();
     expect(names().slice(4)).toEqual(['es.webp', 'pt.webp']);
+  });
+
+  it('should ask for nothing on a map of regions, which have no flag', () => {
+    preloadFlags([{ id: 'FR-BRE', parent: 'FR' } as ExportedTerritory]);
+    expect(asked.length).toBe(0);
   });
 
   it('should stop when asked', () => {

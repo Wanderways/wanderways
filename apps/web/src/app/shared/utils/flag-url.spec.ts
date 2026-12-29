@@ -1,4 +1,4 @@
-import { flagUrl, groupFlagUrl, lightFlagUrl, lightGroupFlagUrl, mapFlagUrl } from './flag-url';
+import { flagUrl, groupFlagUrl, lightFlagUrl, lightGroupFlagUrl, mapFlagUrl, territoryFlagUrl } from './flag-url';
 
 describe('flags', () => {
   it('should tell countries from the territories inside them', () => {
@@ -10,6 +10,12 @@ describe('flags', () => {
   it('should give a light version of each flag', () => {
     expect(lightFlagUrl('FR')).toBe('/assets/flags/light/fr.webp');
     expect(lightFlagUrl('FR-2A')).toBe('/assets/flags/light/FR-2A.webp');
+  });
+
+  it('should know that regions have no flag', () => {
+    expect(territoryFlagUrl({ id: 'FR-BRE', parent: 'FR' })).toBeUndefined();
+    expect(territoryFlagUrl({ id: 'FR-29', parent: 'FR-BRE' })).toBe('/assets/flags/light/FR-29.webp');
+    expect(territoryFlagUrl({ id: 'FR', parent: 'EUROPE' })).toBe('/assets/flags/light/fr.webp');
   });
 
   it('should give each map a flag', () => {

@@ -7,16 +7,18 @@ import { basename, join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 
 const HEIGHT = 72;
+/** The lightest is kept: plain flags are lighter without loss, which is what a quality of 1 means. */
+const QUALITIES = [0.85, 1];
 const folder = path => fileURLToPath(new URL(path, import.meta.url));
 const SOURCES = [folder('../external/flags'), folder('../src/assets/flags')];
 const LIGHT = folder('../src/assets/flags/light');
-/** What each light flag was drawn from: a changed flag is seen without drawing it again. */
+/** What each light flag was drawn from, and how: a change is seen without drawing it again. */
 const DRAWN_FROM = folder('light-flags.json');
 
 const flags = new Map(SOURCES.flatMap(source => readdirSync(source).filter(file => file.endsWith('.svg'))
   .map(file => [basename(file, '.svg'), readFileSync(join(source, file))])));
 const hashes = Object.fromEntries([...flags].sort(([a], [b]) => a < b ? -1 : 1)
-  .map(([name, svg]) => [name, createHash('sha256').update(svg).digest('hex').slice(0, 16)]));
+  .map(([name, svg]) => [name, createHash('sha256').update(svg).update(JSON.stringify([HEIGHT, QUALITIES])).digest('hex').slice(0, 16)]));
 
 if (process.argv.includes('--check')) check();
 else await draw();
@@ -42,7 +44,7 @@ async function draw() {
   mkdirSync(LIGHT);
   let total = 0;
   for (const [name, svg] of flags) {
-    const pictures = await page.evaluate(drawInPage, { address: `data:image/svg+xml;base64,${svg.toString('base64')}`, height: HEIGHT });
+    const pictures = await page.evaluate(drawInPage, { address: `data:image/svg+xml;base64,${svg.toString('base64')}`, height: HEIGHT, qualities: QUALITIES });
     const [lightest] = pictures.map(picture => withoutProfile(Buffer.from(picture.split(',')[1], 'base64'))).sort((a, b) => a.length - b.length);
     writeFileSync(join(LIGHT, `${name}.webp`), lightest);
     total += lightest.length;
@@ -52,8 +54,8 @@ async function draw() {
   console.log(`${flags.size} light flags drawn, ${Math.round(total / 1024)} KB in all.`);
 }
 
-/** Runs in the browser. Plain flags are lighter without loss, which is what a quality of 1 means. */
-async function drawInPage({ address, height }) {
+/** Runs in the browser. */
+async function drawInPage({ address, height, qualities }) {
   const { document, Image } = globalThis;
   const flag = new Image();
   flag.src = address;
@@ -62,7 +64,7 @@ async function drawInPage({ address, height }) {
   canvas.height = height;
   canvas.width = Math.round(height * flag.naturalWidth / flag.naturalHeight);
   canvas.getContext('2d').drawImage(flag, 0, 0, canvas.width, canvas.height);
-  return [0.85, 1].map(quality => canvas.toDataURL('image/webp', quality));
+  return qualities.map(quality => canvas.toDataURL('image/webp', quality));
 }
 
 /** Chrome adds a colour profile of 500 bytes, for the colours that every browser takes by default. */

@@ -288,3 +288,14 @@ test('the name of a territory does not move when its flag comes, whatever its sh
   await expect.poll(() => page.locator('app-territory-line .flag').evaluate((flag: HTMLImageElement) => flag.naturalWidth)).toBe(72);
   expect(await name.boundingBox()).toEqual(before);
 });
+
+test('a region has no flag: none is asked for, and its name does not move', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', request => { if (/\/flags\//.test(request.url())) asked.push(request.url()); });
+  await page.goto('/fr/cartes/regions-francaises');
+  await expect(page.locator('.generated')).toHaveCount(0);
+  await page.getByRole('textbox').pressSequentially('Bretagne');
+  await expect(page.locator('app-territory-line strong')).toHaveText('Bretagne');
+  await expect(page.locator('app-territory-line .flag')).toHaveCount(0);
+  expect(asked).toEqual([]);
+});

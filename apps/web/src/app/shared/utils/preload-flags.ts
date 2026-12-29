@@ -1,6 +1,6 @@
 import { ExportedTerritory } from '@wanderways/geo-data';
 
-import { lightFlagUrl } from './flag-url';
+import { territoryFlagUrl } from './flag-url';
 
 /** Few at a time, so that whatever the player asks for goes first. */
 const AT_ONCE = 4;
@@ -13,7 +13,7 @@ export function preloadFlags(territories: readonly ExportedTerritory[]): () => v
   const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
   if (connection?.saveData) return () => undefined;
 
-  const waiting = territories.map(({ id }) => lightFlagUrl(id));
+  const waiting = territories.map(territoryFlagUrl).filter(url => url !== undefined);
   // Kept until the end: the browser may forget a picture that nothing uses.
   const loaded: HTMLImageElement[] = [];
   const loadNext = () => {
@@ -21,7 +21,7 @@ export function preloadFlags(territories: readonly ExportedTerritory[]): () => v
     if (!url) return;
     const flag = new Image();
     flag.fetchPriority = 'low';
-    // A territory without a flag must not stop the others.
+    // A flag that cannot be loaded must not stop the others.
     flag.onload = flag.onerror = loadNext;
     flag.src = url;
     loaded.push(flag);
