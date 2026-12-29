@@ -72,6 +72,8 @@ for (const width of [390, 1023]) {
 
       await page.unroute(/\.js$/);
       await page.goto(address, { waitUntil: 'networkidle' });
+      // Only written by the site once started, on this width
+      await expect(page.locator('app-side-menu'), address).toHaveClass(/fixed/);
       expect(await look(), address).toEqual(before);
     }
   });
