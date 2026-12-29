@@ -9,6 +9,7 @@ Comment les lire :
 - **Affichage principal** : le moment où le plus grand élément visible est en place. Sur une partie du monde, il dit 3,0 s depuis #134 parce que le score est redessiné un peu plus grand ; il est visible dès 1,3 s.
 - **Premier affichage** : le premier grand élément visible, souvent un titre.
 - **Bruit** : sur un ordinateur au repos, deux mesures de suite diffèrent de moins de 100 ms. S'il travaille, les temps peuvent doubler sans que le site ait changé : la commande prévient et refuse `--save`. Elle charge elle-même l'ordinateur : attendre une minute avant de la relancer. Le poids reste juste à 1 % près ; il peut manquer quelques requêtes.
+- **Ordinateur** : Arno en utilise deux, celui du travail étant nettement plus lent que celui de la maison. Ne comparer les temps qu'entre mesures du même ordinateur ; le poids et les requêtes se comparent partout. Les chiffres du 2026-12-29 (lot 8) viennent de l'ordinateur du travail, ceux d'avant sans doute de l'autre : la partie du monde, à 3,7 s au lieu de 2,9, n'a donc pas forcément ralenti. Pour juger un changement, mesurer les deux versions du site à la suite.
 - **Tests** : leur durée vient de la dernière CI réussie de `main`. Une même partie peut varier de 12 à 21 s : ne regarder que les écarts signalés, et les confirmer sur plusieurs CI.
 
 ## Passages
@@ -42,7 +43,6 @@ Comment les lire :
 | WebKit dans la CI (#125) | 10 parties, environ 1 min de plus par CI : 35 s d'installation, 24 s de tests | `ci.yml`, `playwright.config.ts` |
 | axe pendant une partie | Rien à signaler : territoire trouvé, déjà trouvé, résultats sur téléphone, question d'abandon, carte après la partie | `core/games/time-trial` |
 | Vitesse depuis la 0.25.1 | Trois versions du site mesurées en alternance, 4 fois chacune : premier affichage inchangé. Affichage principal : 3,5 à 2,5 s sur l'Asie, 3,1 à 0,5 s sur les crédits (#166). Aux crédits, c'est surtout le chiffre qui change : le texte était déjà visible à 0,5 s | `side-menu`, `header` |
-| Partie du monde : 3,7 s d'affichage principal au lieu de 2,9 | La 0.25.1 donnait le même chiffre le 2026-12-29 : cela ne vient pas du lot 8. Cause pas trouvée, à regarder si le chiffre monte encore | `mesures.json` |
 | Page Changelog (#168) | 5 à 6 Ko de plus sur chaque page, dont 1,7 Ko de textes. Chargée avec le site exprès : un fichier à part disparaîtrait à la publication suivante. Dates conformes aux releases | `changelog.ts`, `app-routing.module.ts` |
 | Tests des deux colonnes (#170) | 5 tests de 5 à 6 s ; toutes les parties dans Chrome : 3,1 min | `map-tiles.spec.ts` |
 | En-têtes du site publié | `nosniff`, `X-Frame-Options`, `Referrer-Policy` et `noindex` présents ; une adresse inconnue répond 404 | `_headers` |
