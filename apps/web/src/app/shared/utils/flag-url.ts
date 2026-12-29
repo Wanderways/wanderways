@@ -1,5 +1,7 @@
 import { ExportedTerritory } from '@wanderways/geo-data';
 
+import UNUSUAL_WIDTHS from './unusual-flag-widths.json';
+
 /** Countries (FR) come from the flag-icons package, and the territories inside them (FR-01) from this site. */
 export function flagUrl(territoryId: string): string {
   return `/assets/flags/${fileName(territoryId)}.svg`;
@@ -16,8 +18,13 @@ export function territoryFlagUrl({ id, parent }: Pick<ExportedTerritory, 'id' | 
   return isRegion ? undefined : lightFlagUrl(id);
 }
 
-/** The flags of countries all have the same shape, 4:3. */
-export function isCountry(territoryId: string): boolean {
+/** Width over height, to keep the exact place of a flag before it arrives. The light flags are 72 pixels high. */
+export function flagRatio(territoryId: string): number {
+  if (isCountry(territoryId)) return 4 / 3;
+  return ((UNUSUAL_WIDTHS as Record<string, number>)[territoryId] ?? 108) / 72;
+}
+
+function isCountry(territoryId: string): boolean {
   return !territoryId.includes('-');
 }
 

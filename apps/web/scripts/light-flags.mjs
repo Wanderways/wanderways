@@ -14,6 +14,8 @@ const SOURCES = [folder('../external/flags'), folder('../src/assets/flags')];
 const LIGHT = folder('../src/assets/flags/light');
 /** What each light flag was drawn from, and how: a change is seen without drawing it again. */
 const DRAWN_FROM = folder('light-flags.json');
+/** The widths of the flags that have neither the shape of a country (4:3) nor the usual one inside a country (3:2). */
+const UNUSUAL_WIDTHS = folder('../src/app/shared/utils/unusual-flag-widths.json');
 
 const flags = new Map(SOURCES.flatMap(source => readdirSync(source).filter(file => file.endsWith('.svg'))
   .map(file => [basename(file, '.svg'), readFileSync(join(source, file))])));
@@ -43,13 +45,16 @@ async function draw() {
   if (existsSync(LIGHT)) rmSync(LIGHT, { recursive: true });
   mkdirSync(LIGHT);
   let total = 0;
+  const widths = {};
   for (const [name, svg] of flags) {
-    const pictures = await page.evaluate(drawInPage, { address: `data:image/svg+xml;base64,${svg.toString('base64')}`, height: HEIGHT, qualities: QUALITIES });
+    const { width, pictures } = await page.evaluate(drawInPage, { address: `data:image/svg+xml;base64,${svg.toString('base64')}`, height: HEIGHT, qualities: QUALITIES });
     const [lightest] = pictures.map(picture => withoutProfile(Buffer.from(picture.split(',')[1], 'base64'))).sort((a, b) => a.length - b.length);
+    if (width !== HEIGHT * (name.includes('-') && name === name.toUpperCase() ? 3 / 2 : 4 / 3)) widths[name] = width;
     writeFileSync(join(LIGHT, `${name}.webp`), lightest);
     total += lightest.length;
   }
   await browser.close();
+  writeFileSync(UNUSUAL_WIDTHS, `${JSON.stringify(widths, Object.keys(widths).sort(), 2)}\n`);
   writeFileSync(DRAWN_FROM, `${JSON.stringify(hashes, null, 2)}\n`);
   console.log(`${flags.size} light flags drawn, ${Math.round(total / 1024)} KB in all.`);
 }
@@ -64,7 +69,7 @@ async function drawInPage({ address, height, qualities }) {
   canvas.height = height;
   canvas.width = Math.round(height * flag.naturalWidth / flag.naturalHeight);
   canvas.getContext('2d').drawImage(flag, 0, 0, canvas.width, canvas.height);
-  return qualities.map(quality => canvas.toDataURL('image/webp', quality));
+  return { width: canvas.width, pictures: qualities.map(quality => canvas.toDataURL('image/webp', quality)) };
 }
 
 /** Chrome adds a colour profile of 500 bytes, for the colours that every browser takes by default. */
