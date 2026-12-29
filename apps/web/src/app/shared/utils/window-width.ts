@@ -5,9 +5,9 @@ export function inBrowser(): boolean {
 
 /**
  * Class of what is only written for a large screen in the generated pages: until the site starts,
- * the styles alone can put it right on a small one.
+ * the styles alone can put it right on a small one. Empty in a browser.
  */
-export const GENERATED_CLASS = 'generated';
+export const GENERATED_CLASS = inBrowser() ? '' : 'generated';
 
 /**
  * Whether the window is below `$large-screen`, exactly like `$below-large-screen` in the styles.

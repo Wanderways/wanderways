@@ -1,5 +1,5 @@
 import { Component, ElementRef, EventEmitter, HostBinding, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { GENERATED_CLASS, inBrowser, isBelowLargeScreen } from '../../utils/window-width';
+import { GENERATED_CLASS, isBelowLargeScreen } from '../../utils/window-width';
 
 @Component({
   selector: 'app-side-menu',
@@ -95,7 +95,6 @@ export class SideMenuComponent implements OnChanges, OnInit {
   private followWindow() {
     this.isSmallDevice = isBelowLargeScreen();
     this.class = this.isSmallDevice ? 'fixed' : 'sticky';
-    this.class += ' ' + this.direction;
-    if (!inBrowser()) this.class += ' ' + GENERATED_CLASS;
+    this.class += ` ${this.direction} ${GENERATED_CLASS}`;
   }
 }
