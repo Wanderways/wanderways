@@ -7,7 +7,7 @@ Autre choix possible : release-please, qui garde ouverte une pull request de ver
 ## Conséquences
 
 - La version vit dans les tags git. Aucun commit de version ni de changelog sur `main`, et les `package.json` restent à `0.0.0`.
-- La page « Changelog » du site (#168) est écrite à la main dans les 5 langues, dans la pull request du changement : elle raconte ce qu'un joueur remarque et ce qui est intéressant techniquement, sans les petites versions. Les notes complètes restent sur GitHub. Écarté : générer la page depuis les commits, en anglais et trop détaillés. Le numéro y est écrit avant d'être calculé : `npm run check:changelog`, lancé par la CI, vérifie que c'est bien le prochain.
+- La page « Changelog » du site (#168) est écrite à la main dans les 5 langues, dans la pull request du changement : elle raconte ce qu'un joueur remarque et ce qui est intéressant techniquement, sans les petites versions. Les notes complètes restent sur GitHub. Écarté : générer la page depuis les commits, en anglais et trop détaillés. Le numéro y est écrit avant d'être calculé : `npm run check:changelog`, lancé par la CI, vérifie que c'est bien le prochain. Si une autre version sort avant la fusion, relancer la CI de la pull request : sinon le contrôle n'échoue que sur `main`, et bloque la publication.
 - Une seule version, celle du site. `game-core` et `geo-data` ne sont pas publiés séparément.
 - La version 1.0.0 attend l'ouverture aux moteurs de recherche (#26). D'ici là, ne pas écrire `!` ni `BREAKING CHANGE` dans un commit : semantic-release passerait aussitôt à 1.0.0.
 - Le site construit sur une machine ou pour une pull request affiche `dev`.

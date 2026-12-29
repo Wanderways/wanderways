@@ -8,7 +8,6 @@ import { CHANGELOG } from './changelog';
 /** The versions of 2023 have a tag, but no notes. */
 const WITHOUT_NOTES = ['0.2.5'];
 
-/** Loaded only when it is opened: its texts grow with each version. */
 @Component({
   selector: 'app-changelog',
   templateUrl: './changelog.component.html',

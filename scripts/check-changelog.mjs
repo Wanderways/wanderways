@@ -1,5 +1,6 @@
 // Checks the versions of the changelog page (docs/adr/0007-versions-automatiques.md): one that was not there at the last
 // release must have the number that semantic-release will give to the commits made since.
+// It reads neither the dates nor the texts: a line added to a version already released is not seen.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { analyzeCommits } from '@semantic-release/commit-analyzer';
@@ -34,7 +35,7 @@ try {
 
 const wrong = versions.filter(version => version !== next && !published.includes(version));
 if (wrong.length > 0) {
-  console.error(`Wrong version in the changelog: ${wrong.join(', ')}. ${next ? `The next one is ${next}.` : 'These commits do not make a new version.'}`);
+  console.error(`Wrong version in the changelog: ${wrong.join(', ')}. ${next ? `The next one is ${next}.` : 'These commits do not make a new version: tell the change in the entry of the next one.'}`);
   process.exit(1);
 }
 console.log(next ? `The next version is ${next}: ${versions.includes(next) ? 'it is' : 'it is not'} in the changelog.` : 'No new version.');
