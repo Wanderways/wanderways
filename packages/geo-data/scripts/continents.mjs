@@ -67,10 +67,11 @@ export const CONTINENTS = [
     // The Kerguelen Islands are too thin for a finger
     tiny: 18,
     atolls: true,
-    // Of the French Southern Territories, only the Kerguelen Islands, with their capital, are in the box
+    // Of the French Southern Territories, only the Kerguelen Islands, with their capital, are drawn: `alone` leaves out
+    // the Scattered Islands around Madagascar, whose sovereignty is disputed.
     remote: [
       { id: 'IO', frame: [5670000, -1140000, 6070000, -680000], at: [4310000, 560000] },
-      { id: 'TF', frame: [3790000, -6090000, 4190000, -5760000], at: [4100000, -3950000] }
+      { id: 'TF', frame: [3790000, -6090000, 4190000, -5760000], at: [4100000, -3950000], alone: true }
     ]
   },
   {

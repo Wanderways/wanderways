@@ -354,8 +354,8 @@ function insetOf({ inset, ...continent }, areas, shapes, territories, place, sca
   };
 }
 
-/** Draws a territory that is out of the frame, such as Svalbard, in a box at the same scale. What it has in the frame stays there. */
-function moveIn({ id, frame, at }, continent, areas, shapes, scale, place) {
+/** Draws a territory that is out of the frame, such as Svalbard, in a box at the same scale. What it has in the frame stays there, unless the box is `alone`. */
+function moveIn({ id, frame, at, alone }, continent, areas, shapes, scale, place) {
   const [left, bottom, right, top] = frame;
   const [width, height] = [(right - left) * scale, (top - bottom) * scale];
   const [x0, y0] = place(at);
@@ -364,7 +364,8 @@ function moveIn({ id, frame, at }, continent, areas, shapes, scale, place) {
   if (!drawn) throw new Error(`${id} is not in its box`);
   const box = shapeOf(drawn.geometry, placeInside, continent.tiny);
   const inFrame = shapes.find(shape => shape.id === id);
-  const moved = { ...box, id, path: box.path + (inFrame?.path ?? ''), islands: [...box.islands, ...(inFrame?.islands ?? [])] };
+  const kept = alone ? undefined : inFrame;
+  const moved = { ...box, id, path: box.path + (kept?.path ?? ''), islands: [...box.islands, ...(kept?.islands ?? [])] };
   return { id, shapes: [...shapes.filter(shape => shape !== inFrame), moved], border: separator(x0, y0, width, height), placeInside };
 }
 

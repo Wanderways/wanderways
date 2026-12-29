@@ -172,6 +172,14 @@ describe('boxes of the territories out of the frame', () => {
     });
   });
 
+  it('have nothing of the French Southern Territories outside: the islands around Madagascar are disputed', () => {
+    const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/africa-iso.svg.json', import.meta.url), 'utf8'));
+    const boxes = outline.contentPath.filter((path) => path.class === 'separator').flatMap(({ d }) => ringsOf(d));
+    const drawn = outline.contentGroup.find(({ id }) => id === 'TF')!.contentPath.flatMap(({ d }) => ringsOf(d)).flat();
+    expect(drawn.length).toBeGreaterThan(0);
+    expect(drawn.every((point) => isInside(point, boxes))).toBe(true);
+  });
+
   it('leave Jan Mayen in its place', () => {
     const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/europe-iso.svg.json', import.meta.url), 'utf8'));
     const boxes = outline.contentPath.filter((path) => path.class === 'separator').flatMap(({ d }) => ringsOf(d));
