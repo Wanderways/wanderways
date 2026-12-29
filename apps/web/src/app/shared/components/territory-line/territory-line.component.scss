@@ -19,9 +19,15 @@
 
 .flag {
   flex: none;
-  max-width: 2.5rem;
   height: 1.5rem;
+  // The same place for every flag, known before it arrives: inside a country, they go from the square to 5:3.
+  aspect-ratio: 5 / 3;
+  object-fit: contain;
   border-radius: 2px;
+
+  &.country {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 p {

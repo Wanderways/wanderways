@@ -5,7 +5,7 @@
         [style.--light-photo]="'url(/assets/thumbnails/' + chosen.id + '/L.webp)'"
         [style.--tiny-photo]="'url(/assets/thumbnails/' + chosen.id + '/XS.webp)'"></div>
       <header class="page-flow">
-        <img class="flag" [src]="flagOf(group)" alt="">
+        <img class="flag" [src]="flagOf(group)" [style.background-image]="lightFlagOf(group)" alt="">
         <div>
           <h1>{{ group.name }}</h1>
           @let lists = listsOf(group, chosen);

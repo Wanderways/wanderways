@@ -6,6 +6,11 @@ import { catchError, map, switchMap } from 'rxjs/operators';
 import { SITE_LANGUAGES, slugIn, translateAddress } from '../../addresses/addresses';
 import { MapCatalogService } from '../../services/map-catalog/map-catalog.service';
 import { Language } from './language.interface';
+import de from '../../../../assets/flags/light/de.webp' with { loader: 'dataurl' };
+import es from '../../../../assets/flags/light/es.webp' with { loader: 'dataurl' };
+import fr from '../../../../assets/flags/light/fr.webp' with { loader: 'dataurl' };
+import pt from '../../../../assets/flags/light/pt.webp' with { loader: 'dataurl' };
+import us from '../../../../assets/flags/light/us.webp' with { loader: 'dataurl' };
 
 @Component({
   selector: 'app-language-selector',
@@ -21,27 +26,32 @@ export class LanguageSelectorComponent implements OnInit {
     {
       displayName:"English",
       localeId:"en-US",
-      iso3166:"us"
+      iso3166:"us",
+      flag:us
     },
     {
       displayName:"Français",
       localeId:"fr-FR",
-      iso3166:"fr"
+      iso3166:"fr",
+      flag:fr
     },
     {
       displayName:"Deutsch",
       localeId:"de-DE",
-      iso3166:"de"
+      iso3166:"de",
+      flag:de
     },
     {
       displayName:"Español",
       localeId:"es-ES",
-      iso3166:"es"
+      iso3166:"es",
+      flag:es
     },
     {
       displayName:"Portuguese",
       localeId:"pt-PT",
-      iso3166:"pt"
+      iso3166:"pt",
+      flag:pt
     },
   ];
 

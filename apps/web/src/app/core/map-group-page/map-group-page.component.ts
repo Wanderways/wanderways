@@ -9,7 +9,7 @@ import { mapLink } from 'src/app/shared/addresses/addresses';
 import { BestResultsService } from 'src/app/shared/services/best-results/best-results.service';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
-import { groupFlagUrl } from 'src/app/shared/utils/flag-url';
+import { groupFlagUrl, lightGroupFlagUrl } from 'src/app/shared/utils/flag-url';
 import { resultText } from 'src/app/shared/utils/result-text';
 import { inBrowser } from 'src/app/shared/utils/window-width';
 
@@ -111,6 +111,10 @@ export class MapGroupPageComponent {
 
   flagOf(group: ExportedMapGroup): string {
     return groupFlagUrl(group.flag);
+  }
+
+  lightFlagOf(group: ExportedMapGroup): string {
+    return `url(${lightGroupFlagUrl(group.flag)})`;
   }
 
   linkTo(summary: MapSummary): string[] {

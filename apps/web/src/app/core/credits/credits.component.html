@@ -65,11 +65,11 @@
       <ng-container i18n="@@credits-country-flags">Countries:</ng-container>&ngsp;
       <ng-container [ngTemplateOutlet]="credit" [ngTemplateOutletContext]="{ $implicit: countryFlags }"></ng-container>
     </p>
-    <p i18n="@@credits-regional-flags">The flags of French departments and Japanese prefectures come from Wikimedia Commons, unchanged. Many French departments have no official flag: theirs is a proposal.</p>
+    <p i18n="@@credits-regional-flags">The flags of French departments and Japanese prefectures come from Wikimedia Commons: the drawings are unchanged, the files are reduced and converted to WebP. Many French departments have no official flag: theirs is a proposal.</p>
     <ul class="flags">
       @for (flag of lists.flags; track flag) {
         <li>
-          <img src="/assets/flags/{{ flag.territories[0] }}.svg" alt="" loading="lazy">
+          <img [src]="lightFlagUrl(flag.territories[0])" alt="" loading="lazy">
           <span>
             <a [href]="flag.url">{{ flag.title }}</a><br>
             {{ flag.author }},

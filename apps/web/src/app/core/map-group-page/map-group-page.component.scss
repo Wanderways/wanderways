@@ -55,6 +55,9 @@
 
   .flag {
     height: 4.75rem;
+    // Its place is known before it arrives. The light flag shows until this one covers it.
+    aspect-ratio: 4 / 3;
+    background-size: 100% 100%;
     border-radius: 0.2rem;
   }
 

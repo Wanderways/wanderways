@@ -54,7 +54,7 @@
     "credits-fonts":"Code et polices",
     "credits-flags":"Drapeaux",
     "credits-country-flags":"Pays :",
-    "credits-regional-flags":"Les drapeaux des départements français et des préfectures japonaises viennent de Wikimedia Commons, sans modification. Beaucoup de départements n'ont pas de drapeau officiel : le leur est une proposition.",
+    "credits-regional-flags":"Les drapeaux des départements français et des préfectures japonaises viennent de Wikimedia Commons : les dessins sont inchangés, les fichiers sont réduits et convertis en WebP. Beaucoup de départements n'ont pas de drapeau officiel : le leur est une proposition.",
     "about-game":"Le jeu",
     "about-story":"Wanderways est parti d'un petit site, aujourd'hui disparu, où l'on apprenait les pays du monde en tapant leur nom. Ce jeu reprend l'idée, avec plus de cartes. Il est gratuit, sans publicité et open source.",
     "about-rules":"Comment jouer",
@@ -162,6 +162,8 @@
     "changelog-european-union":"Quatre nouvelles cartes sur la page Europe : les 27 pays de l'Union européenne, les 29 de l'espace Schengen, et leurs capitales.",
     "changelog-territories-not-loaded":"Quand le réseau coupe avant l'arrivée des territoires d'une carte, la page et la partie le disent et proposent de réessayer. Avant, la carte ne réagissait pas, ou la partie renvoyait aux cartes.",
     "changelog-choose-list":"Sur les pages Europe et Monde, la carte se choisit en deux temps : la liste, comme l'ONU ou l'Union européenne, puis pays ou capitales. Sur un petit téléphone, « Contre-la-montre » ne sort plus de l'écran.",
-    "changelog-map-near-choices":"Sur la page d'un lieu, la carte est maintenant juste sous les choix : on la voit changer en choisissant. Les explications passent en dessous."
+    "changelog-map-near-choices":"Sur la page d'un lieu, la carte est maintenant juste sous les choix : on la voit changer en choisissant. Les explications passent en dessous.",
+    "changelog-light-flags":"Les drapeaux s'affichent tout de suite et ne décalent plus le texte en arrivant. Pendant une partie, ceux de la carte sont chargés à l'avance, sauf si votre navigateur économise les données.",
+    "changelog-light-flags-technical":"Chaque drapeau a une version légère, de moins de 6 Ko, pour les petits affichages : celui de l'Espagne passe de 15 à 0,8 Ko, celui du Tarn-et-Garonne de 70 à 2,9 Ko. Le SVG ne sert plus que là où le drapeau est grand."
   }
 }

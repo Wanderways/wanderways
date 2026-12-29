@@ -54,7 +54,7 @@
     "credits-fonts":"Código y tipografías",
     "credits-flags":"Banderas",
     "credits-country-flags":"Países:",
-    "credits-regional-flags":"Las banderas de los departamentos franceses y de las prefecturas japonesas proceden de Wikimedia Commons, sin cambios. Muchos departamentos no tienen bandera oficial: la suya es una propuesta.",
+    "credits-regional-flags":"Las banderas de los departamentos franceses y de las prefecturas japonesas proceden de Wikimedia Commons: los dibujos no han cambiado, los archivos se han reducido y convertido a WebP. Muchos departamentos no tienen bandera oficial: la suya es una propuesta.",
     "about-game":"El juego",
     "about-story":"Wanderways nació de un pequeño sitio web, ya desaparecido, donde se aprendían los países del mundo escribiendo sus nombres. Este juego continúa la idea, con más mapas. Es gratuito, sin publicidad y de código abierto.",
     "about-rules":"Cómo jugar",
@@ -162,6 +162,8 @@
     "changelog-european-union":"Cuatro mapas nuevos en la página de Europa: los 27 países de la Unión Europea, los 29 del espacio Schengen y sus capitales.",
     "changelog-territories-not-loaded":"Cuando la red falla antes de que lleguen los territorios de un mapa, la página y la partida lo dicen y proponen intentarlo de nuevo. Antes, el mapa no reaccionaba, o la partida volvía a los mapas.",
     "changelog-choose-list":"En las páginas de Europa y del mundo, el mapa se elige en dos pasos: la lista, como la ONU o la Unión Europea, y luego países o capitales. En un teléfono pequeño, «Contrarreloj» ya no se sale de la pantalla.",
-    "changelog-map-near-choices":"En la página de un lugar, el mapa está ahora justo debajo de las opciones: se ve cómo cambia al elegir. Las explicaciones pasan debajo."
+    "changelog-map-near-choices":"En la página de un lugar, el mapa está ahora justo debajo de las opciones: se ve cómo cambia al elegir. Las explicaciones pasan debajo.",
+    "changelog-light-flags":"Las banderas aparecen enseguida y ya no desplazan el texto al llegar. Durante una partida, las del mapa se cargan por adelantado, salvo si su navegador ahorra datos.",
+    "changelog-light-flags-technical":"Cada bandera tiene una versión ligera, de menos de 6 KB, para los tamaños pequeños: la de España pasa de 15 a 0,8 KB y la de Tarn y Garona, de 70 a 2,9 KB. El SVG solo se usa donde la bandera es grande."
   }
 }

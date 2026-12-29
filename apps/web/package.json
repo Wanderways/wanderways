@@ -11,6 +11,7 @@
     "de": "ng serve --configuration=de-DE --port 4202",
     "es": "ng serve --configuration=es-ES --port 4203",
     "pt": "ng serve --configuration=pt-PT --port 4204",
+    "flags": "node scripts/light-flags.mjs",
     "test": "ng test --watch=false",
     "e2e": "playwright test --project=chrome",
     "e2e:webkit": "playwright test --project=webkit"

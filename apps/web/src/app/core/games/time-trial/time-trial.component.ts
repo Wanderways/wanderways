@@ -15,6 +15,7 @@ import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component
 import { EndScreenChoice, EndScreenComponent, FinishedGame } from './end-screen/end-screen.component';
 import { isOver, TimeTrialService } from './time-trial.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
+import { preloadFlags } from 'src/app/shared/utils/preload-flags';
 import { inBrowser, isBelowLargeScreen } from 'src/app/shared/utils/window-width';
 
 const BLINK_MS = 1200;
@@ -55,6 +56,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   mobileDisplay = isBelowLargeScreen();
 
   private field?: HTMLInputElement;
+  private stopLoadingFlags?: () => void;
   private readonly subscriptions = new Subscription();
   private blinkTimeout?: number;
   private detailsTimeout?: number;
@@ -88,6 +90,13 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     if (this.mapState === 'failed') this.reload$.next();
   }
 
+  /** After the outline and the territories, which matter more. */
+  loadFlags() {
+    if (!inBrowser() || !this.map) return;
+    this.stopLoadingFlags?.();
+    this.stopLoadingFlags = preloadFlags(this.map.territories);
+  }
+
   private onMapError(error: unknown): Observable<never> {
     // An unknown address. Otherwise, the map exists but the network failed: the player can try again.
     if (!inBrowser() || (error instanceof HttpErrorResponse && error.status === 404)) this.backToMaps();
@@ -97,6 +106,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
+    this.stopLoadingFlags?.();
     clearTimeout(this.blinkTimeout);
     clearTimeout(this.detailsTimeout);
     clearTimeout(this.alreadyFoundTimeout);

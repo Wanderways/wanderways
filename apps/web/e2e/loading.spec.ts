@@ -207,3 +207,99 @@ for (const [device, viewport] of [['a computer', { width: 1440, height: 900 }], 
     await expect(page.locator('#current-found')).toHaveText('1');
   });
 }
+
+const FLAGS = /\/assets\/flags\/.*\.(svg|webp)$/;
+
+for (const [address, selector, width] of [
+  ['/fr/', '.map-cards h1', 1440], ['/fr/', '.map-cards h1', 390],
+  ['/fr/cartes/japon', '.hero h1', 1440], ['/fr/cartes/japon', '.hero h1', 390]
+] as const) {
+  test(`${address}, ${width} px wide, does not move when its flags come`, { tag: '@webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const { promise: asked, resolve: send } = Promise.withResolvers<void>();
+    await page.route(FLAGS, async route => {
+      await asked;
+      await route.continue();
+    });
+    await page.goto(address, { waitUntil: 'commit' });
+    // The site has started: it writes its own page over the generated one.
+    await expect(page.locator('.generated')).toHaveCount(0);
+    // Not `document.fonts.ready`: in WebKit, it waits for the whole page, so for the flags too.
+    await expect.poll(() => page.evaluate(() => {
+      const states = [...document.fonts].map(({ status }) => status);
+      return states.includes('loaded') && !states.includes('loading');
+    })).toBe(true);
+    // The text itself: its block can stay in place while the words move.
+    const places = () => page.locator(selector).evaluateAll(all => all.map(element => {
+      const text = document.createRange();
+      text.selectNodeContents(element.querySelector('span') ?? element);
+      const { x, y, width: size, height } = text.getBoundingClientRect();
+      return { x, y, size, height };
+    }));
+    const before = await places();
+    expect(before.length).toBeGreaterThan(0);
+
+    send();
+    await expect.poll(() => page.locator('h1 img, img.flag').evaluateAll(all =>
+      all.length > 0 && all.every(flag => (flag as HTMLImageElement).naturalWidth > 0))).toBe(true);
+    expect(await places()).toEqual(before);
+  });
+}
+
+test('the flags of the languages are in the page, without any request', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', request => { if (/\/flags\//.test(request.url())) asked.push(request.url()); });
+  await page.goto('/fr/credits');
+  await page.locator('app-language-selector button[aria-expanded]').click();
+  const flags = page.locator('app-language-selector img');
+  await expect(flags).toHaveCount(5);
+  for (const flag of await flags.all()) await expect(flag).toHaveAttribute('src', /^data:image\/webp/);
+  expect(asked.filter(url => /\/(us|fr|de|es|pt)\.(svg|webp)$/.test(url))).toEqual([]);
+});
+
+test('in a game, the flags come after the map, and once only', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', request => asked.push(new URL(request.url()).pathname));
+  await page.goto('/fr/cartes/pays-d-asie-onu');
+  const flags = () => asked.filter(path => path.startsWith('/assets/flags/light/'));
+  await expect.poll(() => flags().length).toBe(48);
+  expect(asked.findIndex(path => path.includes('/outlines/'))).toBeLessThan(asked.indexOf(flags()[0]));
+
+  await page.getByRole('textbox').pressSequentially('Mongolie');
+  const flag = page.locator('app-territory-line .flag');
+  await expect(flag).toHaveAttribute('src', '/assets/flags/light/mn.webp');
+  await expect.poll(() => flag.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(96);
+  expect(flags().length).toBe(48);
+});
+
+test('the name of a territory does not move when its flag comes, whatever its shape', async ({ page }) => {
+  const { promise: asked, resolve: send } = Promise.withResolvers<void>();
+  await page.route(FLAGS, async route => {
+    await asked;
+    await route.continue();
+  });
+  // The page is only loaded once the flags of the map are there.
+  await page.goto('/fr/cartes/departements-francais', { waitUntil: 'commit' });
+  await expect(page.locator('.generated')).toHaveCount(0);
+  // Its flag is a square.
+  await page.getByRole('textbox').pressSequentially('Paris');
+  const name = page.locator('app-territory-line strong');
+  await expect(name).toHaveText('Paris');
+  await expect(page.locator('app-territory-line')).toHaveCSS('opacity', '1');
+  const before = await name.boundingBox();
+
+  send();
+  await expect.poll(() => page.locator('app-territory-line .flag').evaluate((flag: HTMLImageElement) => flag.naturalWidth)).toBe(72);
+  expect(await name.boundingBox()).toEqual(before);
+});
+
+test('a region has no flag: none is asked for, and no space is kept for it', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', request => { if (/\/flags\//.test(request.url())) asked.push(request.url()); });
+  await page.goto('/fr/cartes/regions-francaises');
+  await expect(page.locator('.generated')).toHaveCount(0);
+  await page.getByRole('textbox').pressSequentially('Bretagne');
+  await expect(page.locator('app-territory-line strong')).toHaveText('Bretagne');
+  await expect(page.locator('app-territory-line .flag')).toHaveCount(0);
+  expect(asked).toEqual([]);
+});

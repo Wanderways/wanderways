@@ -52,6 +52,9 @@ export class MapGenericComponent implements OnChanges, OnDestroy {
   /** The map is there after another try, and the button that had the focus goes away. */
   @Output() loadedAgain = new EventEmitter<void>();
 
+  /** The outline is there: what can wait may be loaded. */
+  @Output() outlineLoaded = new EventEmitter<void>();
+
   @ViewChild('mapRef') mapRef: ElementRef<SVGSVGElement> | undefined;
   @ViewChild('groupRef') groupRef: ElementRef<SVGGElement> | undefined;
 
@@ -171,6 +174,7 @@ export class MapGenericComponent implements OnChanges, OnDestroy {
         this.placeCapitals();
         this.settle();
         this.placeMap();
+        this.outlineLoaded.emit();
       },
       error: (error: unknown) => {
         // A page must not be generated without its map: the build fails.
