@@ -1,0 +1,36 @@
+id: SOUTH_AMERICA_COUNTRIES_ISO3166
+group: SOUTH_AMERICA
+answer: name
+outline: south-america-iso
+photosFrom: SOUTH_AMERICA_COUNTRIES_UN
+slug:
+  fr: pays-d-amerique-du-sud-iso-3166
+  en: countries-of-south-america-iso-3166
+  de: laender-suedamerikas-iso-3166
+  es: paises-de-america-del-sur-iso-3166
+  pt: paises-da-america-do-sul-iso-3166
+name:
+  fr: Pays d'Amérique du Sud - ISO 3166
+  en: Countries of South America - ISO 3166
+  de: Länder Südamerikas - ISO 3166
+  es: Países de América del Sur - ISO 3166
+  pt: Países da América do Sul - ISO 3166
+list:
+  fr: ISO 3166
+  en: ISO 3166
+  de: ISO 3166
+  es: ISO 3166
+  pt: ISO 3166
+description:
+  fr: Les 16 pays et territoires d'Amérique du Sud de la norme ISO 3166
+  en: The 16 countries and territories of South America in the ISO 3166 standard
+  de: Die 16 Länder und Gebiete Südamerikas in der Norm ISO 3166
+  es: Los 16 países y territorios de América del Sur de la norma ISO 3166
+  pt: Os 16 países e territórios da América do Sul da norma ISO 3166
+tags: [SOUTH_AMERICA]
+sources:
+  - label: ISO 3166 Country Codes
+    url: https://www.iso.org/iso-3166-country-codes.html
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+territories: [AR, BO, BV, BR, CL, CO, EC, FK, GF, GY, PY, PE, GS, SR, UY, VE]

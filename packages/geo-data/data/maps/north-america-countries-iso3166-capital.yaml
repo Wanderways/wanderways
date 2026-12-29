@@ -1,0 +1,26 @@
+id: NORTH_AMERICA_COUNTRIES_ISO3166_CAPITAL
+group: NORTH_AMERICA
+answer: capital
+outline: north-america-iso
+photosFrom: NORTH_AMERICA_COUNTRIES_UN_CAPITAL
+slug:
+  fr: capitales-d-amerique-du-nord-iso-3166
+  en: capitals-of-north-america-iso-3166
+  de: hauptstaedte-nordamerikas-iso-3166
+  es: capitales-de-america-del-norte-iso-3166
+  pt: capitais-da-america-do-norte-iso-3166
+name:
+  fr: Capitales d'Amérique du Nord - ISO 3166
+  en: Capitals of North America - ISO 3166
+  de: Hauptstädte Nordamerikas - ISO 3166
+  es: Capitales de América del Norte - ISO 3166
+  pt: Capitais da América do Norte - ISO 3166
+description:
+  fr: Les capitales des 41 pays et territoires d'Amérique du Nord de la norme ISO 3166
+  en: The capitals of the 41 countries and territories of North America in the ISO 3166 standard
+  de: Die Hauptstädte der 41 Länder und Gebiete Nordamerikas in der Norm ISO 3166
+  es: Las capitales de los 41 países y territorios de América del Norte de la norma ISO 3166
+  pt: As capitais dos 41 países e territórios da América do Norte da norma ISO 3166
+tags: [NORTH_AMERICA, CITIES]
+sharedAnswers: [Oranjestad, Basse-Terre]
+territoriesFrom: NORTH_AMERICA_COUNTRIES_ISO3166

@@ -1,0 +1,25 @@
+id: AFRICA_COUNTRIES_ISO3166_CAPITAL
+group: AFRICA
+answer: capital
+outline: africa-iso
+photosFrom: AFRICA_COUNTRIES_UN_CAPITAL
+slug:
+  fr: capitales-d-afrique-iso-3166
+  en: capitals-of-africa-iso-3166
+  de: hauptstaedte-afrikas-iso-3166
+  es: capitales-de-africa-iso-3166
+  pt: capitais-de-africa-iso-3166
+name:
+  fr: Capitales d'Afrique - ISO 3166
+  en: Capitals of Africa - ISO 3166
+  de: Hauptstädte Afrikas - ISO 3166
+  es: Capitales de África - ISO 3166
+  pt: Capitais de África - ISO 3166
+description:
+  fr: Les capitales des 60 pays et territoires d'Afrique de la norme ISO 3166
+  en: The capitals of the 60 countries and territories of Africa in the ISO 3166 standard
+  de: Die Hauptstädte der 60 Länder und Gebiete Afrikas in der Norm ISO 3166
+  es: Las capitales de los 60 países y territorios de África de la norma ISO 3166
+  pt: As capitais dos 60 países e territórios de África da norma ISO 3166
+tags: [AFRICA, CITIES]
+territoriesFrom: AFRICA_COUNTRIES_ISO3166

@@ -14,6 +14,12 @@ name:
   de: Länder Südamerikas - UN
   es: Países de América del Sur - ONU
   pt: Países da América do Sul - ONU
+list:
+  fr: ONU
+  en: UN
+  de: UNO
+  es: ONU
+  pt: ONU
 description:
   fr: Les 12 États membres de l'ONU situés en Amérique du Sud
   en: The 12 UN member states in South America

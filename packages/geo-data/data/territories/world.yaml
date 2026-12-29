@@ -3798,11 +3798,11 @@
     es: [Islas Ultramarinas Menores de los Estados Unidos, Islas menores alejadas de EE. UU.]
     pt: [Ilhas Menores Distantes dos Estados Unidos, Ilhas Menores Afastadas dos Estados Unidos, Ilhas Menores Afastadas dos EUA]
   capital:
-    fr: [Atoll Johnston (seule ile habitée), Atoll Johnston]
-    en: [Johnston Atoll (only inhabited island), Johnston Atoll]
-    de: [Johnston-Atoll (einzige bewohnte Insel), Johnston-Atoll]
-    es: [Atolón Johnston (única isla habitada), Atolón Johnston]
-    pt: [Johnston Atoll (apenas ilha habitada), Atol Johnston]
+    fr: ['Atoll Johnston (nom arbitraire, pas de villes)', Atoll Johnston]
+    en: ['Johnston Atoll (arbitrary name, no cities)', Johnston Atoll]
+    de: ['Johnston-Atoll (willkürlicher Name, keine Städte)', Johnston-Atoll]
+    es: ['Atolón Johnston (nombre arbitrario, sin pueblos)', Atolón Johnston]
+    pt: ['Atol Johnston (nome arbitrário, sem cidades)', Atol Johnston, Johnston Atoll]
   parent: OCEANIA
   numericCode: '581'
 

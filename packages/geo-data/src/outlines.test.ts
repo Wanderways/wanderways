@@ -92,18 +92,23 @@ describe('zones of the tiny territories of the world', () => {
   });
 });
 
-describe('inset of the Lesser Antilles', () => {
-  const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/north-america-un.svg.json', import.meta.url), 'utf8'));
+describe.each([
+  ['north-america-un', ['AG', 'BB', 'DM', 'GD', 'KN', 'LC', 'TT', 'VC']],
+  ['north-america-iso', ['AG', 'AI', 'BB', 'BL', 'BQ', 'DM', 'GD', 'GP', 'KN', 'LC', 'MF', 'MQ', 'MS', 'SX', 'TT', 'VC', 'VG', 'VI']],
+])('inset of the Lesser Antilles of %s', (name, ids) => {
+  const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
+  const tiny = outline.contentGroup.filter(({ id }) => ids.includes(id));
   const frames = outline.contentPath.filter((path) => path.class === 'separator').map(({ d }) => ringsOf(d));
   const ringsOfClass = (group: Outline['contentGroup'][number], name: string) =>
     group.contentPath.filter((path) => path.class === name).flatMap(({ d }) => ringsOf(d));
   const inside = (ring: Point[], zones: Point[][]) => ring.every((point) => isInside(point, zones));
   const [inset = [], place = []] = frames;
 
-  it('shows 8 countries, enlarged and where they are', () => {
+  it('shows its countries, enlarged and where they are', () => {
     expect(frames).toHaveLength(2);
-    expect(outline.contentGroup.map(({ id }) => id).sort()).toEqual(['AG', 'BB', 'DM', 'GD', 'KN', 'LC', 'TT', 'VC']);
-    for (const group of outline.contentGroup) {
+    const enlarged = outline.contentGroup.filter((group) => ringsOfClass(group, 'land').some((ring) => inside(ring, inset)));
+    expect(enlarged.map(({ id }) => id).sort()).toEqual(ids);
+    for (const group of tiny) {
       const land = ringsOfClass(group, 'land');
       expect(land.some((ring) => inside(ring, inset)), group.id).toBe(true);
       expect(land.some((ring) => inside(ring, place)), group.id).toBe(true);
@@ -111,9 +116,10 @@ describe('inset of the Lesser Antilles', () => {
   });
 
   it('gives each country a zone around its own islands only', () => {
-    for (const group of outline.contentGroup) {
+    // The two halves of Saint Martin share one island, cut in a straight line rather than along their border.
+    for (const group of tiny.filter(({ id }) => !['MF', 'SX'].includes(id))) {
       const enlarged = ringsOfClass(group, 'land').filter((ring) => inside(ring, inset));
-      const owners = outline.contentGroup.filter((other) => enlarged.some((ring) => ring.some((point) =>
+      const owners = tiny.filter((other) => enlarged.some((ring) => ring.some((point) =>
         distanceOutside(point, ringsOfClass(other, 'zone')) === 0)));
       expect(owners.map(({ id }) => id)).toEqual([group.id]);
       expect(enlarged.every((ring) => inside(ring, ringsOfClass(group, 'zone'))), group.id).toBe(true);
@@ -121,18 +127,32 @@ describe('inset of the Lesser Antilles', () => {
   });
 });
 
-describe('box of Svalbard', () => {
-  const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/europe-iso.svg.json', import.meta.url), 'utf8'));
-
-  it('only has Svalbard, with its capital, while Jan Mayen stays in its place', () => {
+describe('boxes of the territories out of the frame', () => {
+  it.each([
+    ['europe-iso', ['SJ']],
+    ['africa-iso', ['IO', 'TF']],
+    ['south-america-iso', ['BV']],
+    ['oceania-iso', ['CX', 'CC', 'HM']],
+  ])('of %s only have one each, with its capital or its zone', (name, ids) => {
+    const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
     const boxes = outline.contentPath.filter((path) => path.class === 'separator').flatMap(({ d }) => ringsOf(d));
-    expect(boxes).toHaveLength(1);
-    const isIn = (ring: Point[]) => ring.some((point) => isInside(point, boxes));
     const areas = [...outline.contentPath, ...outline.contentGroup.flatMap(({ id, contentPath }) => contentPath.map((path) => ({ ...path, id })))]
       .filter((path) => ['land', 'neighbour'].includes(path.class));
-    expect(areas.filter(({ d }) => ringsOf(d).some(isIn)).map(({ id }) => id)).toEqual(['SJ']);
-    expect(ringsOf(areas.find(({ id }) => id === 'SJ')!.d).filter((ring) => !isIn(ring))).toHaveLength(1);
-    expect(outline.capitals?.filter(({ x, y }) => isInside([x, y], boxes)).map(({ id }) => id)).toEqual(['SJ']);
+    const inBox = (box: Point[]) => [...new Set(areas.filter(({ d }) => ringsOf(d).flat().some((point) => isInside(point, [box]))).map(({ id }) => id))];
+    expect(boxes.map(inBox)).toEqual(ids.map((id) => [id]));
+    boxes.forEach((box, index) => {
+      const zone = outline.contentGroup.find(({ id }) => id === ids[index])?.contentPath.find((path) => path.class === 'zone');
+      const marks = (outline.capitals ?? []).filter(({ x, y }) => isInside([x, y], [box])).map(({ id }) => id);
+      expect(marks).toEqual(zone ? [] : [ids[index]]);
+      if (zone) expect(ringsOf(zone.d).some((ring) => ring.every((point) => isInside(point, [box])))).toBe(true);
+    });
+  });
+
+  it('leave Jan Mayen in its place', () => {
+    const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/europe-iso.svg.json', import.meta.url), 'utf8'));
+    const boxes = outline.contentPath.filter((path) => path.class === 'separator').flatMap(({ d }) => ringsOf(d));
+    const islands = ringsOf(outline.contentPath.find(({ id }) => id === 'SJ')!.d);
+    expect(islands.filter((ring) => !ring.some((point) => isInside(point, boxes)))).toHaveLength(1);
   });
 });
 
@@ -146,7 +166,8 @@ describe('circles of the tiny countries of a continent', () => {
   };
   const steps = Array.from({ length: 30 }, (_, i) => (i + 0.5) / 30);
 
-  it.each(['europe-un', 'europe-iso', 'africa-un', 'south-america-un', 'north-america-un', 'asia-un', 'oceania-un'])('leave most of every other country of %s free', (name) => {
+  it.each(['europe-un', 'europe-iso', 'africa-un', 'south-america-un', 'north-america-un', 'asia-un', 'oceania-un',
+    'africa-iso', 'south-america-iso', 'north-america-iso', 'asia-iso', 'oceania-iso'])('leave most of every other country of %s free', (name) => {
     const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
     const zones = outline.contentGroup.flatMap(({ contentPath }) => contentPath)
       .filter((path) => path.class === 'zone').map(({ d }) => zoneOf(d));
@@ -163,8 +184,8 @@ describe('circles of the tiny countries of a continent', () => {
     expect(hidden.map(({ id }) => id)).toEqual([]);
   });
 
-  it('leave every island of the large countries of Oceania free, such as Bougainville', () => {
-    const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/oceania-un.svg.json', import.meta.url), 'utf8'));
+  it.each(['oceania-un', 'oceania-iso'])('leave every island of the large countries of Oceania free, such as Bougainville (%s)', (name) => {
+    const outline: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
     const zones = outline.contentGroup.flatMap(({ contentPath }) => contentPath)
       .filter((path) => path.class === 'zone').flatMap(({ d }) => ringsOf(d));
     const covered = outline.contentPath.filter(({ id }) => id).filter(({ d }) =>
@@ -173,8 +194,8 @@ describe('circles of the tiny countries of a continent', () => {
     expect(covered.map(({ id }) => id)).toEqual([]);
   });
 
-  it('surround every island of the archipelagos of Oceania, and none of another one', () => {
-    const { contentGroup }: Outline = JSON.parse(readFileSync(new URL('../outlines/oceania-un.svg.json', import.meta.url), 'utf8'));
+  it.each(['oceania-un', 'oceania-iso'])('surround every island of the archipelagos of Oceania, and none of another one (%s)', (name) => {
+    const { contentGroup }: Outline = JSON.parse(readFileSync(new URL(`../outlines/${name}.svg.json`, import.meta.url), 'utf8'));
     type Group = Outline['contentGroup'][number];
     const ringsOfClass = (group: Group, name: string) =>
       group.contentPath.filter((path) => path.class === name).flatMap(({ d }) => ringsOf(d));
@@ -233,6 +254,7 @@ describe('disputed areas', () => {
     ['Kosovo', 'europe-iso', [551.6, 669.4], 'XK'],
     ['northern Cyprus', 'europe-un', [796, 789.5], 'CY'],
     ['Kashmir', 'asia-un', [354.7, 243.7], undefined],
+    ['Kashmir', 'asia-iso', [354.7, 243.7], undefined],
     ['the Aksai Chin', 'asia-un', [384.7, 242.6], undefined],
     ['Arunachal Pradesh', 'asia-un', [510.6, 315.7], undefined],
     ['the Golan Heights', 'asia-un', [40.6, 169.0], 'SY'],

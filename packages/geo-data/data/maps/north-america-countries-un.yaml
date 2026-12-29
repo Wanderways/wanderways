@@ -14,6 +14,12 @@ name:
   de: Länder Nordamerikas - UN
   es: Países de América del Norte - ONU
   pt: Países da América do Norte - ONU
+list:
+  fr: ONU
+  en: UN
+  de: UNO
+  es: ONU
+  pt: ONU
 description:
   fr: Les 23 États membres de l'ONU situés en Amérique du Nord, en Amérique centrale et dans les Caraïbes
   en: The 23 UN member states in North America, Central America and the Caribbean

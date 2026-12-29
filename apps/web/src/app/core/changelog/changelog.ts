@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.36.0',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-continents-iso:Ten new maps: Africa, Asia, Oceania and the two Americas also have their ISO 3166 list, countries and capitals. Greenland, Hong Kong, French Polynesia or Bouvet Island are now to be found.`
+    ],
+    technical: []
+  },
+  {
     version: '0.35.0',
     date: '2026-12-29',
     changes: [
