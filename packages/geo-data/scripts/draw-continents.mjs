@@ -320,9 +320,9 @@ const separator = (left, top, width, height) =>
 
 /**
  * An enlarged copy of a part of the map, in an empty place. Its countries are drawn twice in the same area, so that both
- * take the same colour, and each has a zone in the copy.
+ * take the same colour, and each has a zone in the copy. Its islands out of the copy, such as Bonaire, keep their own zone.
  */
-function insetOf({ inset, ...continent }, areas, shapes, territories, place, scale) {
+function insetOf({ inset, ...continent }, areas, shapes, territories, place, scale, everyGroup) {
   const [left, bottom, right, top] = inset.frame;
   const enlarged = scale * inset.scale;
   const [width, height] = [(right - left) * enlarged, (top - bottom) * enlarged];
@@ -336,30 +336,37 @@ function insetOf({ inset, ...continent }, areas, shapes, territories, place, sca
   if (cut.length) throw new Error(`The inset is too small for ${cut.map(({ id }) => id).join(', ')}`);
   const groups = copies.flatMap(({ group }) => group ?? []);
   const countries = copies.filter(({ id, group }) => group && territories.includes(id));
+  const [[x1, y1], [x2, y2]] = [place([left, top]), place([right, bottom])];
+  // With the smallest islands, such as Saba, on the maps where they are not left out
+  const inPlace = ({ path, islands }) => continent.scattered
+    ? islands.filter(island => areaOf(island) >= SMALLEST_ISLET).map(ring => pathOf(ring, 2)).join('') : path;
+  const zonesOutside = id => (shapes.find(shape => shape.id === id).groups ?? [])
+    .filter(({ centre: [x, y] }) => x < x1 || x > x2 || y < y1 || y > y2)
+    .map(group => pathOf(shared(group.zone, group, everyGroup.filter(other => other !== group)))).join('');
   return {
     ids: countries.map(({ id }) => id),
     neighbours: copies.filter(copy => !countries.includes(copy)).map(({ path }) => `        <path class="neighbour" d="${path}"></path>`),
     elements: countries.map(({ id, path, group }) => `        <g class="tiny" id="${id}">
-            <path class="land" d="${shapes.find(shape => shape.id === id).path}${path}"></path>
-            <path class="zone" d="${pathOf(shared(group.zone, group, groups.filter(other => other !== group)))}"></path>
+            <path class="land" d="${inPlace(shapes.find(shape => shape.id === id))}${path}"></path>
+            <path class="zone" d="${pathOf(shared(group.zone, group, groups.filter(other => other !== group)))}${zonesOutside(id)}"></path>
         </g>`),
     borders: [separator(x0, y0, width, height), separator(...place([left, top]), (right - left) * scale, (top - bottom) * scale)]
   };
 }
 
-/** Draws a territory that is out of the frame, such as Svalbard, in a box at the same scale. What it has in the frame stays there. */
-function moveIn({ remote: { id, frame, at }, ...continent }, areas, shapes, scale, place) {
+/** Draws a territory that is out of the frame, such as Svalbard, in a box at the same scale. What it has in the frame stays there, unless the box is `alone`. */
+function moveIn({ id, frame, at, alone }, continent, areas, shapes, scale, place) {
   const [left, bottom, right, top] = frame;
   const [width, height] = [(right - left) * scale, (top - bottom) * scale];
   const [x0, y0] = place(at);
   const placeInside = ([x, y]) => [x0 + (x - left) * scale, y0 + (top - y) * scale];
   const drawn = draw(...areas, undefined, { ...continent, frame, width }, height).find(({ properties }) => properties.id === id);
   if (!drawn) throw new Error(`${id} is not in its box`);
-  const box = shapeOf(drawn.geometry, placeInside);
+  const box = shapeOf(drawn.geometry, placeInside, continent.tiny);
   const inFrame = shapes.find(shape => shape.id === id);
-  // Large enough to be seen without a circle
-  const moved = { ...box, id, path: box.path + (inFrame?.path ?? ''), islands: [...box.islands, ...(inFrame?.islands ?? [])], tiny: false };
-  return { shapes: [...shapes.filter(shape => shape !== inFrame), moved], border: separator(x0, y0, width, height), placeInside };
+  const kept = alone ? undefined : inFrame;
+  const moved = { ...box, id, path: box.path + (kept?.path ?? ''), islands: [...box.islands, ...(kept?.islands ?? [])] };
+  return { id, shapes: [...shapes.filter(shape => shape !== inFrame), moved], border: separator(x0, y0, width, height), placeInside };
 }
 
 const only = process.argv.slice(2);
@@ -376,8 +383,9 @@ for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.inc
   const areas = [featuresOfAreas(countries), featuresOfAreas(settled)];
   const inPlace = draw(...areas, continent.lakes && lakes, continent, height).map(({ properties: { id }, geometry }) =>
     ({ id, ...shapeOf(geometry, place, continent.tiny) }));
-  const remote = continent.remote && moveIn(continent, areas, inPlace, scale, place);
-  const shapes = remote?.shapes ?? inPlace;
+  const boxes = [];
+  for (const remote of continent.remote ?? []) boxes.push(moveIn(remote, continent, areas, boxes.at(-1)?.shapes ?? inPlace, scale, place));
+  const shapes = boxes.at(-1)?.shapes ?? inPlace;
 
   const missing = territories.filter(id => !shapes.some(shape => shape.id === id));
   if (missing.length) throw new Error(`${continent.file} does not show ${missing.join(', ')}`);
@@ -391,7 +399,7 @@ for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.inc
   const islands = continent.atolls ? shapes.filter(({ id, tiny }) => territories.includes(id) && !tiny)
     .flatMap(shape => shape.islands).filter(island => areaOf(island) >= SMALLEST_ISLAND).map(island => ({ hull: hullOf(island) })) : [];
   const everyGroup = [...scattered.flatMap(({ groups }) => groups), ...small, ...islands];
-  const inset = continent.inset && insetOf(continent, areas, shapes, territories, place, scale);
+  const inset = continent.inset && insetOf(continent, areas, shapes, territories, place, scale, everyGroup);
   const neighbours = [...shapes.filter(({ id }) => !territories.includes(id))
     .map(({ path }) => `        <path class="neighbour" d="${path}"></path>`), ...(inset?.neighbours ?? [])];
   // Circles come last, to stay above the country around them.
@@ -399,16 +407,16 @@ for (const continent of CONTINENTS.filter(({ file }) => !only.length || only.inc
     .map(shape => continent.scattered && shape.tiny ? scatteredElement(shape, everyGroup, continent.atolls) : elementOf(shape.id, shape, small));
   const drawn = [...alone, ...(inset?.elements ?? [])];
   // A tiny country already has its circle.
-  const marked = shapes.filter(({ id, tiny }) => territories.includes(id) && !tiny && !inset?.ids.includes(id) && id !== continent.remote?.id).map(({ id }) => id);
+  const marked = shapes.filter(({ id, tiny }) => territories.includes(id) && !tiny && !inset?.ids.includes(id)).map(({ id }) => id);
   const marks = [
-    ...capitalMarks(marked, MAPSHAPER, continent.projection, place),
-    ...(remote ? capitalMarks([continent.remote.id], MAPSHAPER, continent.projection, remote.placeInside) : [])
+    ...capitalMarks(marked.filter(id => !boxes.some(box => box.id === id)), MAPSHAPER, continent.projection, place),
+    ...boxes.filter(({ id }) => marked.includes(id)).flatMap(box => capitalMarks([box.id], MAPSHAPER, continent.projection, box.placeInside))
   ];
   const globe = continent.globe && globeOf(MAPSHAPER, continent.projection, place);
   writeFileSync(fileURLToPath(new URL(`outlines/source/${continent.file}`, PACKAGE)),
     `<svg viewBox="0 ${globe?.top ?? 0} ${width} ${globe?.height ?? height}" id="map-container" xmlns="http://www.w3.org/2000/svg">
     <g id="scaled-map-container">
-${[...(globe?.elements ?? []), ...neighbours, ...(inset?.borders ?? []), ...(remote ? [remote.border] : []), ...drawn, ...marks].join('\n')}
+${[...(globe?.elements ?? []), ...neighbours, ...(inset?.borders ?? []), ...boxes.map(({ border }) => border), ...drawn, ...marks].join('\n')}
     </g>
 </svg>
 `);

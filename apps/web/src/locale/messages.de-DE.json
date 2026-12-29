@@ -165,6 +165,7 @@
     "changelog-map-near-choices":"Auf der Seite eines Ortes liegt die Karte jetzt direkt unter der Auswahl: Man sieht beim Auswählen, wie sie sich ändert. Die Erklärungen stehen darunter.",
     "changelog-light-flags":"Flaggen erscheinen sofort und verschieben den Text nicht mehr, wenn sie ankommen. Während eines Spiels werden die Flaggen der Karte im Voraus geladen, außer wenn Ihr Browser Daten spart.",
     "changelog-light-flags-technical":"Jede Flagge hat für kleine Anzeigen eine leichte Version von weniger als 6 KB: Die spanische schrumpft von 15 auf 0,8 KB, die von Tarn-et-Garonne von 70 auf 2,9 KB. Das SVG wird nur noch dort verwendet, wo die Flagge groß ist.",
+    "changelog-continents-iso":"Zehn neue Karten: Auch Afrika, Asien, Ozeanien und die beiden Amerikas haben ihre Liste nach ISO 3166, Länder und Hauptstädte. Dazu gehören Grönland, Hongkong, Französisch-Polynesien und die Bouvetinsel.",
     "changelog-europe-iso":"Zwei neue Karten auf der Seite Europa: die 51 Länder und Gebiete Europas in der Norm ISO 3166, Kosovo und ihre Hauptstädte, mit Jersey, den Färöern oder Spitzbergen, die die Liste der UNO nicht einzeln zählt."
   }
 }

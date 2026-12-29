@@ -165,6 +165,7 @@
     "changelog-map-near-choices":"Na página de um lugar, o mapa fica agora logo abaixo das opções: vê-se a mudança ao escolher. As explicações passam para baixo.",
     "changelog-light-flags":"As bandeiras aparecem logo e já não deslocam o texto ao chegar. Durante um jogo, as do mapa são carregadas com antecedência, exceto se o seu navegador poupar dados.",
     "changelog-light-flags-technical":"Cada bandeira tem uma versão leve, com menos de 6 KB, para os tamanhos pequenos: a de Espanha passa de 15 para 0,8 KB e a de Tarn e Garona, de 70 para 2,9 KB. O SVG só é usado onde a bandeira é grande.",
+    "changelog-continents-iso":"Dez novos mapas: África, Ásia, Oceânia e as duas Américas também têm a sua lista ISO 3166, países e capitais. Incluem a Gronelândia, Hong Kong, a Polinésia Francesa e a Ilha Bouvet.",
     "changelog-europe-iso":"Dois novos mapas na página da Europa: os 51 países e territórios da Europa da norma ISO 3166, o Kosovo e as suas capitais, com Jersey, as Ilhas Faroé ou Svalbard, que a lista da ONU não conta à parte."
   }
 }

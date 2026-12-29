@@ -1,0 +1,25 @@
+id: SOUTH_AMERICA_COUNTRIES_ISO3166_CAPITAL
+group: SOUTH_AMERICA
+answer: capital
+outline: south-america-iso
+photosFrom: SOUTH_AMERICA_COUNTRIES_UN_CAPITAL
+slug:
+  fr: capitales-d-amerique-du-sud-iso-3166
+  en: capitals-of-south-america-iso-3166
+  de: hauptstaedte-suedamerikas-iso-3166
+  es: capitales-de-america-del-sur-iso-3166
+  pt: capitais-da-america-do-sul-iso-3166
+name:
+  fr: Capitales d'Amérique du Sud - ISO 3166
+  en: Capitals of South America - ISO 3166
+  de: Hauptstädte Südamerikas - ISO 3166
+  es: Capitales de América del Sur - ISO 3166
+  pt: Capitais da América do Sul - ISO 3166
+description:
+  fr: Les capitales des 16 pays et territoires d'Amérique du Sud de la norme ISO 3166
+  en: The capitals of the 16 countries and territories of South America in the ISO 3166 standard
+  de: Die Hauptstädte der 16 Länder und Gebiete Südamerikas in der Norm ISO 3166
+  es: Las capitales de los 16 países y territorios de América del Sur de la norma ISO 3166
+  pt: As capitais dos 16 países e territórios da América do Sul da norma ISO 3166
+tags: [SOUTH_AMERICA, CITIES]
+territoriesFrom: SOUTH_AMERICA_COUNTRIES_ISO3166

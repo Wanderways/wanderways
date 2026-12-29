@@ -165,6 +165,7 @@
     "changelog-map-near-choices":"On the page of a place, the map is now right under the choices: you see it change as you choose. The explanations moved below it.",
     "changelog-light-flags":"Flags show up at once and no longer push the text when they arrive. During a game, those of the map are loaded in advance, unless your browser is set to save data.",
     "changelog-light-flags-technical":"Each flag has a light version, less than 6 KB, for small displays: the Spanish one goes from 15 to 0.8 KB, and that of Tarn-et-Garonne from 70 to 2.9 KB. The SVG is only used where the flag is large.",
+    "changelog-continents-iso":"Ten new maps: Africa, Asia, Oceania and the two Americas also have their ISO 3166 list, countries and capitals. They include Greenland, Hong Kong, French Polynesia and Bouvet Island.",
     "changelog-europe-iso":"Two new maps on the page of Europe: the 51 countries and territories of Europe in the ISO 3166 standard, Kosovo, and their capitals, with Jersey, the Faroe Islands or Svalbard, which the UN list does not count separately."
   }
 }

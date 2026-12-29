@@ -165,6 +165,7 @@
     "changelog-map-near-choices":"Sur la page d'un lieu, la carte est maintenant juste sous les choix : on la voit changer en choisissant. Les explications passent en dessous.",
     "changelog-light-flags":"Les drapeaux s'affichent tout de suite et ne décalent plus le texte en arrivant. Pendant une partie, ceux de la carte sont chargés à l'avance, sauf si votre navigateur économise les données.",
     "changelog-light-flags-technical":"Chaque drapeau a une version légère, de moins de 6 Ko, pour les petits affichages : celui de l'Espagne passe de 15 à 0,8 Ko, celui du Tarn-et-Garonne de 70 à 2,9 Ko. Le SVG ne sert plus que là où le drapeau est grand.",
+    "changelog-continents-iso":"Dix nouvelles cartes : l'Afrique, l'Asie, l'Océanie et les deux Amériques ont aussi leur liste ISO 3166, pays et capitales. On y trouve le Groenland, Hong Kong, la Polynésie française ou l'île Bouvet.",
     "changelog-europe-iso":"Deux nouvelles cartes sur la page Europe : les 51 pays et territoires d'Europe de la norme ISO 3166, le Kosovo, et leurs capitales, avec Jersey, les îles Féroé ou le Svalbard, que la liste de l'ONU ne compte pas à part."
   }
 }

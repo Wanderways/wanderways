@@ -6,7 +6,7 @@
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
-Les cartes ONU du monde et des six continents sont en ligne, pays et capitales (`adr/0008-cartes-des-continents.md`). L'Union européenne et l'espace Schengen aussi, sur la page Europe. Les listes ISO 3166 (#98) ont commencé par l'Europe ; les cinq autres continents attendent qu'Arno l'ait regardée. `UPCOMING_PLACES` est vide : y ajouter un lieu l'annonce « pas encore disponible » sur la page des cartes.
+Les cartes ONU du monde et des six continents sont en ligne, pays et capitales (`adr/0008-cartes-des-continents.md`). L'Union européenne et l'espace Schengen aussi, sur la page Europe. Chaque continent a aussi sa liste ISO 3166 (#98). `UPCOMING_PLACES` est vide : y ajouter un lieu l'annonce « pas encore disponible » sur la page des cartes.
 
 Le projet s'était arrêté en 2023 au milieu de la migration du front vers une API, aujourd'hui abandonnée.
 
@@ -14,7 +14,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 
 - `npm ci` et le build des 5 langues, avec Node 24 et Angular 22.
 - Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, meilleur résultat de chaque carte gardé dans le navigateur, confirmation avant de quitter la page.
-- Les données (`packages/geo-data`) : 30 cartes, dont 26 proposées sur le site, et 427 territoires valides, un JSON par carte et par langue.
+- Les données (`packages/geo-data`) : 40 cartes, dont 36 proposées sur le site, et 427 territoires valides, un JSON par carte et par langue.
 - La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome, quelques-unes dans WebKit (le moteur de Safari), puis contrôle du site publié.
 
 ## Ce qui est cassé
@@ -208,4 +208,8 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Décidé par Arno : liste ONU en premier et ISO en dernier ; pas de tuile sur l'accueil, photos des cartes ONU (`photosFrom`) ; l'Europe d'abord, les cinq autres continents après son avis.
   - Le Svalbard est dans un encart, à la même échelle (`remote` dans `continents.mjs`). Le même mécanisme peut servir pour les territoires lointains des autres continents.
   - « Svalbard » seul est accepté, et « Spitzbergen » en allemand (accord d'Arno), aussi sur la carte ISO du monde.
-  - **À reprendre** : les cinq autres continents, puis le passage de l'agent `maintenance` en fin de lot.
+- **2026-12-29** : cartes ISO 3166 des cinq autres continents (#98, version 0.36.0), après l'accord d'Arno sur l'Europe. Tracés comparés à la carte de l'ONU : 99,57 % d'accord au moins, sans nouvel écart.
+  - L'atoll Johnston était dit « seule île habitée » : il ne l'est plus depuis 2005, et le texte est corrigé.
+  - « Bouvet » seul était refusé sur les cartes de capitales, y compris celle du monde : corrigé, et un test couvre toutes les capitales affichées avec une parenthèse. « South Georgia » seul est aussi accepté, comme en français.
+  - **À décider** : un nom long tapé d'une traite est validé dès sa forme courte (« Svalbard »), et la suite (« et Jan Mayen ») reste dans le champ.
+  - **À reprendre** : le passage de l'agent `maintenance` en fin de lot.

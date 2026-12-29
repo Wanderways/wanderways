@@ -12,10 +12,15 @@ const CONTINENTS: {
   { name: 'Europe', path: 'europe', slug: 'pays-d-europe-onu', count: 44, note: 'la Russie est en Europe', target: '#VA .zone', selected: 'Vatican', neighbours: 18, absent: ['TR'] },
   { name: 'Europe', list: 'ISO 3166', path: 'europe', slug: 'pays-d-europe-iso-3166', count: 52, note: 'La liste ISO 3166 les compte à part', target: '#XK', selected: 'Kosovo', neighbours: 18, absent: ['TR', 'CY'] },
   { name: 'Afrique', path: 'afrique', slug: 'pays-d-afrique-onu', count: 54, note: "l'Égypte est en Afrique", target: '#SC .zone', selected: 'Seychelles', neighbours: 36, absent: ['EH', 'ES'] },
+  { name: 'Afrique', list: 'ISO 3166', path: 'afrique', slug: 'pays-d-afrique-iso-3166', count: 60, note: 'que l\'ONU rattache à Maurice', target: '#EH', selected: 'Sahara occidental', neighbours: 31, absent: ['ES', 'YE'] },
   { name: 'Amérique du Sud', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-onu', count: 12, note: 'Curaçao sont en Amérique du Nord', target: '#map-container #GY', selected: 'Guyana', neighbours: 21, absent: ['GF', 'FK', 'PA'] },
+  { name: 'Amérique du Sud', list: 'ISO 3166', path: 'amerique-du-sud', slug: 'pays-d-amerique-du-sud-iso-3166', count: 16, note: 'île Bouvet, inhabitée', target: '#BV .zone', selected: 'Île Bouvet', neighbours: 18, absent: ['PA', 'TT'] },
   { name: 'Asie', path: 'asie', slug: 'pays-d-asie-onu', count: 48, note: 'Taïwan est dessinée avec la Chine', target: '#SG .zone', selected: 'Singapour', neighbours: 37, absent: ['RU', 'EG', 'TW'] },
+  { name: 'Asie', list: 'ISO 3166', path: 'asie', slug: 'pays-d-asie-iso-3166', count: 51, note: 'la liste ISO 3166 les compte à part', target: '#MO .zone', selected: 'Macao', neighbours: 37, absent: ['RU', 'EG'] },
   { name: 'Amérique du Nord', path: 'amerique-du-nord', slug: 'pays-d-amerique-du-nord-onu', count: 23, note: "jusqu'au Panama", target: '#LC .zone', selected: 'Sainte-Lucie', neighbours: 33, absent: ['GL', 'PR', 'MQ', 'CO'] },
-  { name: 'Océanie', path: 'oceanie', slug: 'pays-d-oceanie-onu', count: 14, note: "l'Indonésie est en Asie", target: '#NR .zone', selected: 'Nauru', neighbours: 15, absent: ['ID', 'NC', 'GU', 'PF', 'CK'] }
+  { name: 'Amérique du Nord', list: 'ISO 3166', path: 'amerique-du-nord', slug: 'pays-d-amerique-du-nord-iso-3166', count: 41, note: 'La liste ISO 3166 les compte à part', target: '#GL', selected: 'Groenland', neighbours: 11, absent: ['CO', 'IS'] },
+  { name: 'Océanie', path: 'oceanie', slug: 'pays-d-oceanie-onu', count: 14, note: "l'Indonésie est en Asie", target: '#NR .zone', selected: 'Nauru', neighbours: 15, absent: ['ID', 'NC', 'GU', 'PF', 'CK'] },
+  { name: 'Océanie', list: 'ISO 3166', path: 'oceanie', slug: 'pays-d-oceanie-iso-3166', count: 29, note: 'La liste ISO 3166 les compte tous à part', target: '#PF .zone', selected: 'Polynésie française', neighbours: 11, absent: ['ID', 'PH'] }
 ];
 
 for (const { name, list, path, slug, count, note, target, selected, neighbours, absent } of CONTINENTS) {

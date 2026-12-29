@@ -1,0 +1,37 @@
+id: NORTH_AMERICA_COUNTRIES_ISO3166
+group: NORTH_AMERICA
+answer: name
+outline: north-america-iso
+photosFrom: NORTH_AMERICA_COUNTRIES_UN
+slug:
+  fr: pays-d-amerique-du-nord-iso-3166
+  en: countries-of-north-america-iso-3166
+  de: laender-nordamerikas-iso-3166
+  es: paises-de-america-del-norte-iso-3166
+  pt: paises-da-america-do-norte-iso-3166
+name:
+  fr: Pays d'Amérique du Nord - ISO 3166
+  en: Countries of North America - ISO 3166
+  de: Länder Nordamerikas - ISO 3166
+  es: Países de América del Norte - ISO 3166
+  pt: Países da América do Norte - ISO 3166
+list:
+  fr: ISO 3166
+  en: ISO 3166
+  de: ISO 3166
+  es: ISO 3166
+  pt: ISO 3166
+description:
+  fr: Les 41 pays et territoires d'Amérique du Nord de la norme ISO 3166
+  en: The 41 countries and territories of North America in the ISO 3166 standard
+  de: Die 41 Länder und Gebiete Nordamerikas in der Norm ISO 3166
+  es: Los 41 países y territorios de América del Norte de la norma ISO 3166
+  pt: Os 41 países e territórios da América do Norte da norma ISO 3166
+tags: [NORTH_AMERICA]
+sharedAnswers: [San Martín, São Martinho]
+sources:
+  - label: ISO 3166 Country Codes
+    url: https://www.iso.org/iso-3166-country-codes.html
+  - label: United Nations, Geographic Regions (M49)
+    url: https://unstats.un.org/unsd/methodology/m49/
+territories: [AI, AG, AW, BS, BB, BZ, BM, BQ, CA, KY, CR, CU, CW, DM, DO, SV, GL, GD, GP, GT, HT, HN, JM, MQ, MX, MS, NI, PA, PR, BL, KN, LC, MF, PM, VC, SX, TT, TC, US, VG, VI]
