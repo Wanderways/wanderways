@@ -14,6 +14,12 @@ name:
   de: Länder der Welt - UN
   es: Países del mundo - ONU
   pt: Países do mundo - ONU
+list:
+  fr: ONU
+  en: UN
+  de: UNO
+  es: ONU
+  pt: ONU
 description:
   fr: Liste des 193 États membres de l'ONU et des 2 États observateurs (Vatican et Palestine)
   en: List of the 193 UN member states and the 2 observer states (Vatican City and Palestine)

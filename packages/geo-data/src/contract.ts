@@ -14,6 +14,8 @@ export interface MapSummary {
   tags: string[];
   territoryCount: number;
   sources: { label: string; url: string }[];
+  /** Its list of territories, shared with the map of the capitals. Always named in a group that has several. */
+  list?: { id: string; name: string };
 }
 
 export interface ExportedTerritory {

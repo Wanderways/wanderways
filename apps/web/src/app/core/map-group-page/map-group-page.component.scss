@@ -66,11 +66,16 @@
 }
 
 .maps {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   flex-wrap: wrap;
   padding: 0.25rem;
   border-radius: 0.35rem;
   background-color: rgba(36, 59, 85, 0.85);
+
+  & + & {
+    margin-top: 0.5rem;
+  }
 
   button {
     padding: 0.5rem 1.25rem;

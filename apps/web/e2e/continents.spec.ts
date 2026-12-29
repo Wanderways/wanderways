@@ -54,10 +54,10 @@ for (const { name, path, slug, count, note, target, selected, neighbours, absent
   });
 }
 
-const WORLD_MAPS = [['Pays du monde - ISO-3166', 'pays-du-monde-iso-3166'], ['Pays du monde - ONU', 'pays-du-monde-onu']] as const;
+const WORLD_MAPS = [['ISO 3166', 'pays-du-monde-iso-3166'], ['ONU', 'pays-du-monde-onu']] as const;
 
 for (const [name, slug] of WORLD_MAPS) {
-  test(`every area of the map "${name}" can be clicked and shows its country, or is neutral`, async ({ page }) => {
+  test(`every area of the map of the world "${name}" can be clicked and shows its country, or is neutral`, async ({ page }) => {
     test.slow(); // 250 areas
     await page.goto('/fr/cartes/monde');
     await page.getByRole('button', { name, exact: true }).click();
@@ -150,23 +150,24 @@ test('the capitals are marked on their maps, from the start of a game, at the sa
   await page.goto('/fr/cartes/europe');
   await expect(page.locator('#map-container #FR')).toBeVisible();
   await expect(marks).toHaveCount(0);
-  await page.getByRole('button', { name: "Capitales d'Europe - ONU" }).click();
+  await page.getByRole('button', { name: 'Capitales' }).click();
   await expect(marks).toHaveCount(39);
 });
 
-for (const [name, slug, count, lacks] of [
-  ['Union européenne', 'union-europeenne', 27, ['CH', 'NO', 'GB', 'UA', 'VA']],
-  ['Union européenne - Capitales', 'union-europeenne-capitales', 27, ['CH', 'NO', 'GB', 'UA', 'VA']],
-  ['Espace Schengen', 'espace-schengen', 29, ['CY', 'IE', 'GB', 'UA', 'VA']],
-  ['Espace Schengen - Capitales', 'espace-schengen-capitales', 29, ['CY', 'IE', 'GB', 'UA', 'VA']],
+for (const [list, answer, slug, count, lacks] of [
+  ['Union européenne', 'Pays', 'union-europeenne', 27, ['CH', 'NO', 'GB', 'UA', 'VA']],
+  ['Union européenne', 'Capitales', 'union-europeenne-capitales', 27, ['CH', 'NO', 'GB', 'UA', 'VA']],
+  ['Espace Schengen', 'Pays', 'espace-schengen', 29, ['CY', 'IE', 'GB', 'UA', 'VA']],
+  ['Espace Schengen', 'Capitales', 'espace-schengen-capitales', 29, ['CY', 'IE', 'GB', 'UA', 'VA']],
   // Cyprus is in Asia for the UN.
-  ["Pays d'Europe - ONU", 'pays-d-europe-onu', 44, ['CY']]
+  ['ONU', 'Pays', 'pays-d-europe-onu', 44, ['CY']]
 ] as const) {
-  test(`on the map "${name}", the countries out of its list are grey like the neighbours`, async ({ page }) => {
+  test(`on the map "${list}, ${answer}", the countries out of its list are grey like the neighbours`, async ({ page }) => {
     const { territories }: ExportedMap = JSON.parse(readFileSync(join(DATA, `${slug}.json`), 'utf8'));
     expect(territories).toHaveLength(count);
     await page.goto('/fr/cartes/europe');
-    await page.getByRole('button', { name, exact: true }).click();
+    await page.getByRole('button', { name: list }).click();
+    await page.getByRole('button', { name: answer }).click();
     const map = page.locator('#map-container');
     // The 44 countries of Europe and Cyprus. The neighbours have no code.
     await expect(map.locator('[id].neutral:not([id=""])')).toHaveCount(45 - count);
@@ -188,7 +189,8 @@ for (const [name, slug, count, lacks] of [
 
 test('Cyprus and its capital can be found on the map of the European Union', async ({ page }) => {
   await page.goto('/fr/cartes/europe');
-  await page.getByRole('button', { name: 'Union européenne - Capitales' }).click();
+  await page.getByRole('button', { name: 'Union européenne' }).click();
+  await page.getByRole('button', { name: 'Capitales' }).click();
   const map = page.locator('#map-container');
   await expect(map.locator('.capital')).toHaveCount(27);
   await map.locator('#CY').click();

@@ -4,6 +4,10 @@
     "name":"Name",
     "results":"Results",
     "selected-map":"Selected map",
+    "capitals":"Capitals",
+    "countries":"Countries",
+    "choose-list":"List of countries",
+    "choose-answer":"To find",
     "open-menu":"Open the menu",
     "close":"Close",
     "hint-wheel":"Hold {$INTERPOLATION} and scroll to zoom the map",
@@ -156,6 +160,7 @@
     "changelog-end-screen-scroll":"On a phone or in a low window, the end screen scrolls as a whole: the list of results no longer scrolls inside a panel that scrolls too.",
     "changelog-map-not-loaded":"When a map cannot be loaded, the page says so and offers to try again, instead of an empty frame.",
     "changelog-european-union":"Four new maps on the page of Europe: the 27 countries of the European Union, the 29 of the Schengen Area, and their capitals.",
-    "changelog-territories-not-loaded":"When the network fails before the territories of a map are there, the page and the game say so and offer to try again. Before, the map did not react, or the game sent you back to the maps."
+    "changelog-territories-not-loaded":"When the network fails before the territories of a map are there, the page and the game say so and offer to try again. Before, the map did not react, or the game sent you back to the maps.",
+    "changelog-choose-list":"On the pages of Europe and of the World, you choose a map in two steps: the list, such as the UN or the European Union, then countries or capitals. On a small phone, “Time trial” no longer slips out of the screen."
   }
 }

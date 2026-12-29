@@ -74,4 +74,23 @@ describe('MapGroupPageComponent', () => {
     expect(page.querySelector('.game-mode')?.getAttribute('href')).toBe('/maps/japan-prefecture-capitals');
     expect(text('.sources a')).toBe('Wikipedia');
   });
+
+  it('should offer its two maps by their names when it has a single list', () => {
+    expect(Array.from(page.querySelectorAll('.maps')).map(choice => choice.getAttribute('aria-label'))).toEqual(['Selected map']);
+    expect(Array.from(page.querySelectorAll('.maps button')).map(button => button.textContent)).toEqual(['Prefectures', 'Capitals']);
+  });
+
+  it('should offer the list, then countries or capitals, when it has several', () => {
+    const listed = (map: MapSummary, list: string, answer: 'name' | 'capital'): MapSummary => ({ ...map, answer, list: { id: list, name: `List ${list}` } });
+    const maps = [
+      listed(summary('A', 'a', 'A', ''), 'A', 'name'), listed(summary('B', 'b', 'B', ''), 'B', 'name'),
+      listed(summary('A_CAPITAL', 'a-capitals', 'A - Capitals', ''), 'A', 'capital')
+    ];
+    const names = (chosen: MapSummary) => [fixture.componentInstance.listsOf({ ...japan, maps }, chosen), fixture.componentInstance.answersOf({ ...japan, maps }, chosen)]
+      .map(choices => choices.map(({ name, map, isChosen }) => `${name}: ${map.id}${isChosen ? ', chosen' : ''}`));
+    expect(names(maps[0])).toEqual([['List A: A, chosen', 'List B: B'], ['Countries: A, chosen', 'Capitals: A_CAPITAL']]);
+    // List B has no map of its capitals: its countries instead
+    expect(names(maps[2])).toEqual([['List A: A_CAPITAL, chosen', 'List B: B'], ['Countries: A', 'Capitals: A_CAPITAL, chosen']]);
+    expect(names(maps[1])[1]).toEqual(['Countries: B, chosen']);
+  });
 });

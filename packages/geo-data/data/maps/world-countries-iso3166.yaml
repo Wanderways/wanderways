@@ -14,6 +14,12 @@ name:
   de: Länder der Welt - ISO-3166
   es: Países del mundo - ISO-3166
   pt: Países do mundo - ISO-3166
+list:
+  fr: ISO 3166
+  en: ISO 3166
+  de: ISO 3166
+  es: ISO 3166
+  pt: ISO 3166
 description:
   fr: L'ISO-3166 est une norme qui permet de définir des codes pour les noms de pays et de leurs subdivisions. La liste des entitées géographique est plus grande que celle des pays de l'ONU, mais cela est dû à la prise en compte de certaines entités qui ne sont pas considérées comme des États souverains, mais qui ont une certaine autonomie ou une reconnaissance internationale partielle, comme les territoires d'outre-mer, les dépendances et les zones sous souveraineté spéciale. Cependant, le fait qu'un territoire soit inclus dans l'ISO-3166 ne signifie pas nécessairement qu'il soit reconnu comme un État souverain ou qu'il fasse partie des entités géographiques et politiques du monde.
   en: ISO-3166 is a standard that allows for the definition of codes for the names of countries and their subdivisions. The list of geographical entities is larger than that of UN member countries, but this is due to the inclusion of certain entities that are not considered sovereign states, but have some degree of autonomy or partial international recognition, such as overseas territories, dependencies, and areas under special sovereignty. However, the fact that a territory is included in ISO-3166 does not necessarily mean that it is recognized as a sovereign state or that it is part of the world's geographical and political entities.

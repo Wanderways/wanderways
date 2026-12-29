@@ -90,3 +90,36 @@ test('every place of the maps page has its tiny photo', async ({ page }) => {
   await expect(photos).not.toHaveCount(0);
   for (const photo of await photos.all()) await expect(photo).toHaveCSS('background-image', /^url\("data:image\/webp/);
 });
+
+test('a place with several lists offers the list, then countries or capitals', async ({ page }) => {
+  // A key pressed before the site starts would be lost.
+  await page.goto('/fr/cartes/europe', { waitUntil: 'networkidle' });
+  const lists = page.getByRole('group', { name: 'Liste des pays' });
+  const answers = page.getByRole('group', { name: 'À trouver' });
+  const chosen = () => page.locator('.maps [aria-pressed="true"]').allInnerTexts();
+  const game = page.getByRole('link', { name: 'Contre-la-montre' });
+  expect(await lists.getByRole('button').allInnerTexts()).toEqual(['ONU', 'Union européenne', 'Espace Schengen']);
+  expect(await answers.getByRole('button').allInnerTexts()).toEqual(['Pays', 'Capitales']);
+  expect(await chosen()).toEqual(['ONU', 'Pays']);
+
+  // With the keyboard, which stays on the button
+  await answers.getByRole('button', { name: 'Capitales' }).press('Enter');
+  await expect(answers.getByRole('button', { name: 'Capitales' })).toBeFocused();
+  await expect(game).toHaveAttribute('href', '/fr/cartes/capitales-d-europe-onu');
+  // Another list: still its capitals
+  await lists.getByRole('button', { name: 'Espace Schengen' }).press('Enter');
+  await expect(lists.getByRole('button', { name: 'Espace Schengen' })).toBeFocused();
+  expect(await chosen()).toEqual(['Espace Schengen', 'Capitales']);
+  await expect(game).toHaveAttribute('href', '/fr/cartes/espace-schengen-capitales');
+  await answers.getByRole('button', { name: 'Pays' }).click();
+  await expect(game).toHaveAttribute('href', '/fr/cartes/espace-schengen');
+});
+
+for (const path of ['fr/cartes/europe', 'en/maps/europe', 'de/karten/europa', 'es/mapas/europa', 'pt/mapas/europa', 'fr/cartes/monde', 'fr/cartes/france']) {
+  test(`on a small phone, the game can be started without scrolling on /${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto(`/${path}`);
+    await expect(page.locator('.game-mode')).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

@@ -8,12 +8,26 @@
         <img class="flag" [src]="flagOf(group)" alt="">
         <div>
           <h1>{{ group.name }}</h1>
-          <div class="maps" role="group" i18n-aria-label="@@selected-map" aria-label="Selected map">
-            @for (summary of group.maps; track summary) {
-              <button type="button" [attr.aria-pressed]="summary.id === chosen.id"
-                (click)="chosenSlug$.next(summary.slug)">{{ summary.name }}</button>
-            }
-          </div>
+          @let lists = listsOf(group, chosen);
+          @if (lists.length) {
+            <div class="maps" role="group" i18n-aria-label="@@choose-list" aria-label="List of countries">
+              @for (choice of lists; track choice.name) {
+                <button type="button" [attr.aria-pressed]="choice.isChosen" (click)="chosenSlug$.next(choice.map.slug)">{{ choice.name }}</button>
+              }
+            </div>
+            <div class="maps" role="group" i18n-aria-label="@@choose-answer" aria-label="To find">
+              @for (choice of answersOf(group, chosen); track choice.name) {
+                <button type="button" [attr.aria-pressed]="choice.isChosen" (click)="chosenSlug$.next(choice.map.slug)">{{ choice.name }}</button>
+              }
+            </div>
+          } @else {
+            <div class="maps" role="group" i18n-aria-label="@@selected-map" aria-label="Selected map">
+              @for (summary of group.maps; track summary) {
+                <button type="button" [attr.aria-pressed]="summary.id === chosen.id"
+                  (click)="chosenSlug$.next(summary.slug)">{{ summary.name }}</button>
+              }
+            </div>
+          }
         </div>
       </header>
     </div>

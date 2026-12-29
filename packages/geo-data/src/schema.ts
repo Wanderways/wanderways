@@ -46,6 +46,8 @@ export const mapSchema = z.union([
   z
     .object({
       ...mapBase,
+      /** The short name of its list of territories, to choose it on the page of a group that has several. */
+      list: translation.optional(),
       sources: z.array(z.object({ label: text, url: z.string().url() }).strict()).nonempty(),
       territories: z.array(text).nonempty(),
       /** Other areas of the outline to colour with a territory, such as Greenland with Denmark. */
