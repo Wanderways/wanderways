@@ -6,8 +6,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { URL } from 'node:url';
-import { parse } from 'yaml';
-import { CONTINENTS, MAPSHAPER, NATURAL_EARTH, WIDTH } from './continents.mjs';
+import { CONTINENTS, MAPSHAPER, NATURAL_EARTH, territoriesOf, WIDTH } from './continents.mjs';
 
 const NPM = process.env.npm_execpath;
 if (!NPM) throw new Error('Run this script with npm run outlines:compare');
@@ -50,6 +49,7 @@ const ACCEPTED = [
   { file: 'africa-un.svg', difference: 'grey here, SDN for the UN', near: [702, 196], points: 240, why: HALAIB },
   { file: 'world-country-iso.svg', difference: 'grey here, SDN for the UN', near: [1126, 350], points: 70, why: HALAIB },
   { file: 'asia-un.svg', difference: 'CY here, xUK for the UN', near: [30, 141], points: 3, why: BASES },
+  { file: 'europe-un.svg', difference: 'CY here, xUK for the UN', near: [794, 795], points: 3, why: BASES },
   { file: 'world-country-iso.svg', difference: 'CY here, xUK for the UN', near: [1108, 273], points: 3, why: BASES },
   { file: 'asia-un.svg', difference: 'nothing here, TKM for the UN', near: [201, 141], points: 170, why: LAGOON },
   { file: 'world-country-iso.svg', difference: 'nothing here, TKM for the UN', near: [1209, 232], points: 70, why: LAGOON }
@@ -126,8 +126,8 @@ function paint(areas, columns, rows) {
 }
 
 function compare(continent, un, waters, folder) {
-  const { file, map, attached, width = WIDTH, frame: [left, bottom, right, top] } = continent;
-  const { territories } = parse(readFileSync(new URL(`../data/maps/${map}.yaml`, import.meta.url), 'utf8'));
+  const { file, attached, width = WIDTH, frame: [left, bottom, right, top] } = continent;
+  const territories = territoriesOf(continent);
   /** What we should draw there: a country to find, with the areas attached to it, or anything else in grey. */
   const expected = (area) => {
     const country = attached[CODES[area]] ?? CODES[area];

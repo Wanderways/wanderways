@@ -154,6 +154,7 @@
     "changelog-light-world":"The world map behind the home page went from 118 to 30 KB: it is a single grey, so 16 levels of transparency are enough. A 1.2 KB version, written in the page, is shown until the real one is there.",
     "changelog-best-result":"The game keeps your best result on each map: the end screen tells you when you beat it, and the page of the place reminds you of it. It stays in your browser, and you can erase it from the “Learn more” page.",
     "changelog-end-screen-scroll":"On a phone or in a low window, the end screen scrolls as a whole: the list of results no longer scrolls inside a panel that scrolls too.",
-    "changelog-map-not-loaded":"When a map cannot be loaded, the page says so and offers to try again, instead of an empty frame."
+    "changelog-map-not-loaded":"When a map cannot be loaded, the page says so and offers to try again, instead of an empty frame.",
+    "changelog-european-union":"Four new maps on the page of Europe: the 27 countries of the European Union, the 29 of the Schengen Area, and their capitals."
   }
 }

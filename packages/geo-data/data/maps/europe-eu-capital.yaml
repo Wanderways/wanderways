@@ -1,0 +1,24 @@
+id: EUROPEAN_UNION_CAPITAL
+group: EUROPE
+answer: capital
+outline: europe-un
+slug:
+  fr: union-europeenne-capitales
+  en: european-union-capitals
+  de: europaeische-union-hauptstaedte
+  es: union-europea-capitales
+  pt: uniao-europeia-capitais
+name:
+  fr: Union européenne - Capitales
+  en: European Union - Capitals
+  de: Europäische Union - Hauptstädte
+  es: Unión Europea - Capitales
+  pt: União Europeia - Capitais
+description:
+  fr: Les capitales des 27 États membres de l'Union européenne
+  en: The capitals of the 27 member states of the European Union
+  de: Die Hauptstädte der 27 Mitgliedstaaten der Europäischen Union
+  es: Las capitales de los 27 Estados miembros de la Unión Europea
+  pt: As capitais dos 27 Estados-Membros da União Europeia
+tags: [EUROPE, CITIES]
+territoriesFrom: EUROPEAN_UNION

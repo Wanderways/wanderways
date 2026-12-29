@@ -213,6 +213,7 @@ describe('disputed areas', () => {
     ['Crimea', 'europe-un', [751.9, 574.1], 'UA'],
     ['Transnistria', 'europe-un', [672.6, 555.2], 'MD'],
     ['Kosovo', 'europe-un', [551.6, 669.4], 'RS'],
+    ['northern Cyprus', 'europe-un', [796, 789.5], 'CY'],
     ['Kashmir', 'asia-un', [354.7, 243.7], undefined],
     ['the Aksai Chin', 'asia-un', [384.7, 242.6], undefined],
     ['Arunachal Pradesh', 'asia-un', [510.6, 315.7], undefined],

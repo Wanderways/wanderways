@@ -1,0 +1,24 @@
+id: SCHENGEN_AREA_CAPITAL
+group: EUROPE
+answer: capital
+outline: europe-un
+slug:
+  fr: espace-schengen-capitales
+  en: schengen-area-capitals
+  de: schengen-raum-hauptstaedte
+  es: espacio-schengen-capitales
+  pt: espaco-schengen-capitais
+name:
+  fr: Espace Schengen - Capitales
+  en: Schengen Area - Capitals
+  de: Schengen-Raum - Hauptstädte
+  es: Espacio Schengen - Capitales
+  pt: Espaço Schengen - Capitais
+description:
+  fr: Les capitales des 29 pays de l'espace Schengen
+  en: The capitals of the 29 countries of the Schengen Area
+  de: Die Hauptstädte der 29 Länder des Schengen-Raums
+  es: Las capitales de los 29 países del espacio Schengen
+  pt: As capitais dos 29 países do espaço Schengen
+tags: [EUROPE, CITIES]
+territoriesFrom: SCHENGEN_AREA

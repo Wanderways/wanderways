@@ -7,8 +7,8 @@ for (const [language, home] of [
 ]) {
   test(`map tiles and menu in ${language}`, async ({ page }) => {
     const names = new Set<string>();
-    // The home page shows four maps, and others the weeks after: five weeks show the twenty maps.
-    for (const now of [Date.now(), Date.now() + WEEK_MS, Date.now() + 2 * WEEK_MS, Date.now() + 3 * WEEK_MS, Date.now() + 4 * WEEK_MS]) {
+    // The home page shows four maps, and others the weeks after: six weeks show the twenty-four maps.
+    for (const now of Array.from({ length: 6 }, (_, week) => Date.now() + week * WEEK_MS)) {
       await page.clock.setFixedTime(now);
       await page.goto(`/${language}/`);
       await expect(page.getByText(home, { exact: true })).toBeVisible();
@@ -27,7 +27,7 @@ for (const [language, home] of [
         await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
       }
     }
-    expect(names.size).toBe(20);
+    expect(names.size).toBe(24);
   });
 }
 
@@ -79,8 +79,8 @@ for (const language of ['en', 'fr', 'de', 'es', 'pt']) {
     // From the start: just after a large window shrinks, the menu is still beside the page for a moment.
     await page.setViewportSize({ width: 320, height: 800 });
     const names = new Set<string>();
-    // Five weeks show the twenty maps.
-    for (let week = 0; week < 5; week++) {
+    // Six weeks show the twenty-four maps.
+    for (let week = 0; week < 6; week++) {
       await page.clock.setFixedTime(Date.parse('2026-12-28T12:00:00Z') + week * WEEK_MS);
       await page.goto(`/${language}/`, { waitUntil: 'networkidle' });
       for (const [width, letters] of [[320, 16], [390, 16], [599, 16], [320, 32], [320, 40]]) {
@@ -120,6 +120,6 @@ for (const language of ['en', 'fr', 'de', 'es', 'pt']) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), where).toBe(true);
       }
     }
-    expect(names.size).toBe(20);
+    expect(names.size).toBe(24);
   });
 }

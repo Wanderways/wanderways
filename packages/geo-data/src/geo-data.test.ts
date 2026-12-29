@@ -29,6 +29,8 @@ describe('published data', () => {
       ASIA_COUNTRIES_UN_CAPITAL: 48,
       EUROPE_COUNTRIES_UN: 44,
       EUROPE_COUNTRIES_UN_CAPITAL: 44,
+      EUROPEAN_UNION: 27,
+      EUROPEAN_UNION_CAPITAL: 27,
       FRANCE_DEPARTMENTS: 101,
       FRANCE_DEPARTMENTS_CAPITAL: 101,
       FRANCE_REGIONS: 13,
@@ -41,6 +43,8 @@ describe('published data', () => {
       NORTH_AMERICA_COUNTRIES_UN_CAPITAL: 23,
       OCEANIA_COUNTRIES_UN: 14,
       OCEANIA_COUNTRIES_UN_CAPITAL: 14,
+      SCHENGEN_AREA: 29,
+      SCHENGEN_AREA_CAPITAL: 29,
       SOUTH_AMERICA_COUNTRIES_UN: 12,
       SOUTH_AMERICA_COUNTRIES_UN_CAPITAL: 12,
       WORLD_COUNTRIES_ISO3166: 250,
@@ -76,9 +80,18 @@ describe('published data', () => {
     expect(countries.map(({ id }) => id).sort()).toEqual(world.map(({ id }) => id).sort());
   });
 
+  it('follows the official lists of the European Union and of the Schengen area, which differ', () => {
+    const ids = (map: string) => exported('fr', map).territories.map(({ id }) => id);
+    const [union, schengen, europe] = [ids('EUROPEAN_UNION'), ids('SCHENGEN_AREA'), ids('EUROPE_COUNTRIES_UN')];
+    expect(union.filter((id) => !schengen.includes(id)).sort()).toEqual(['CY', 'IE']);
+    expect(schengen.filter((id) => !union.includes(id)).sort()).toEqual(['CH', 'IS', 'LI', 'NO']);
+    // Cyprus is in Asia for the UN (docs/adr/0008-cartes-des-continents.md).
+    expect([...union, ...schengen].filter((id) => !europe.includes(id))).toEqual(['CY']);
+  });
+
   it('lists every map but those of regions', () => {
     const listed = (files['fr/maps.json'] as MapSummary[]).map(({ id }) => id);
-    expect(listed).toHaveLength(20);
+    expect(listed).toHaveLength(24);
     expect(listed.filter((id) => id.includes('REGIONS'))).toEqual([]);
   });
 
@@ -92,6 +105,10 @@ describe('published data', () => {
         "pays-d-asie-onu",
         "capitales-d-europe-onu",
         "pays-d-europe-onu",
+        "union-europeenne-capitales",
+        "union-europeenne",
+        "espace-schengen-capitales",
+        "espace-schengen",
         "chefs-lieux-departements-francais",
         "departements-francais",
         "capitales-prefectures-japon",
@@ -116,6 +133,10 @@ describe('published data', () => {
         "countries-of-asia-un",
         "capitals-of-europe-un",
         "countries-of-europe-un",
+        "european-union-capitals",
+        "european-union",
+        "schengen-area-capitals",
+        "schengen-area",
         "french-department-capitals",
         "french-departments",
         "japan-prefecture-capitals",
@@ -140,6 +161,10 @@ describe('published data', () => {
         "laender-asiens-un",
         "hauptstaedte-europas-un",
         "laender-europas-un",
+        "europaeische-union-hauptstaedte",
+        "europaeische-union",
+        "schengen-raum-hauptstaedte",
+        "schengen-raum",
         "hauptstaedte-franzoesische-departements",
         "franzoesische-departements",
         "hauptstaedte-japanische-praefekturen",
@@ -164,6 +189,10 @@ describe('published data', () => {
         "paises-de-asia-onu",
         "capitales-de-europa-onu",
         "paises-de-europa-onu",
+        "union-europea-capitales",
+        "union-europea",
+        "espacio-schengen-capitales",
+        "espacio-schengen",
         "capitales-departamentos-franceses",
         "departamentos-franceses",
         "capitales-prefecturas-japon",
@@ -188,6 +217,10 @@ describe('published data', () => {
         "paises-da-asia-onu",
         "capitais-da-europa-onu",
         "paises-da-europa-onu",
+        "uniao-europeia-capitais",
+        "uniao-europeia",
+        "espaco-schengen-capitais",
+        "espaco-schengen",
         "capitais-departamentos-franceses",
         "departamentos-franceses",
         "capitais-prefeituras-japao",
@@ -214,7 +247,9 @@ describe('published data', () => {
       ['monde', [
         'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_UN', 'WORLD_COUNTRIES_ISO3166_CAPITAL', 'WORLD_COUNTRIES_UN_CAPITAL',
       ]],
-      ['europe', ['EUROPE_COUNTRIES_UN', 'EUROPE_COUNTRIES_UN_CAPITAL']],
+      ['europe', [
+        'EUROPE_COUNTRIES_UN', 'EUROPEAN_UNION', 'SCHENGEN_AREA', 'EUROPE_COUNTRIES_UN_CAPITAL', 'EUROPEAN_UNION_CAPITAL', 'SCHENGEN_AREA_CAPITAL',
+      ]],
       ['afrique', ['AFRICA_COUNTRIES_UN', 'AFRICA_COUNTRIES_UN_CAPITAL']],
       ['amerique-du-sud', ['SOUTH_AMERICA_COUNTRIES_UN', 'SOUTH_AMERICA_COUNTRIES_UN_CAPITAL']],
       ['asie', ['ASIA_COUNTRIES_UN', 'ASIA_COUNTRIES_UN_CAPITAL']],

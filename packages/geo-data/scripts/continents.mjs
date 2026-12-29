@@ -1,15 +1,27 @@
 /** How the world and each continent are framed, to draw them and to compare them with the UN map. */
+import { readFileSync } from 'node:fs';
+import { URL } from 'node:url';
+import { parse } from 'yaml';
+
 export const MAPSHAPER = 'mapshaper@0.6.102';
 /** Public domain */
 export const NATURAL_EARTH = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson';
 /** Unless an outline has its own. */
 export const WIDTH = 1000;
 
+/** The territories drawn with their identifier, not in grey. */
+export function territoriesOf({ map, others = [] }) {
+  const { territories } = parse(readFileSync(new URL(`../data/maps/${map}.yaml`, import.meta.url), 'utf8'));
+  return [...territories, ...others];
+}
+
 export const CONTINENTS = [
   {
     file: 'europe-un.svg',
     /** The map whose territories are drawn; every other country is a neighbour. */
     map: 'europe-countries-un',
+    /** Not on that map, but on another one with the same outline: Cyprus is in the European Union. */
+    others: ['CY'],
     projection: '+proj=laea +lat_0=52 +lon_0=15',
     /** Kept before projecting: far larger than the frame, so that only the frame cuts the map. */
     around: [-100, 5, 140, 90],

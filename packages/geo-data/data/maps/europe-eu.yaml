@@ -1,0 +1,28 @@
+id: EUROPEAN_UNION
+group: EUROPE
+answer: name
+outline: europe-un
+slug:
+  fr: union-europeenne
+  en: european-union
+  de: europaeische-union
+  es: union-europea
+  pt: uniao-europeia
+name:
+  fr: Union européenne
+  en: European Union
+  de: Europäische Union
+  es: Unión Europea
+  pt: União Europeia
+description:
+  fr: Les 27 États membres de l'Union européenne
+  en: The 27 member states of the European Union
+  de: Die 27 Mitgliedstaaten der Europäischen Union
+  es: Los 27 Estados miembros de la Unión Europea
+  pt: Os 27 Estados-Membros da União Europeia
+tags: [EUROPE]
+sources:
+  # Read on 2026-12-29
+  - label: European Union, EU countries
+    url: https://european-union.europa.eu/principles-countries-history/eu-countries_en
+territories: [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE]

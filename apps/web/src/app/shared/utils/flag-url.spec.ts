@@ -12,6 +12,9 @@ describe('flags', () => {
     expect(mapFlagUrl('JAPAN_PREFECTURES')).toBe('/assets/flags/jp.svg');
     expect(mapFlagUrl('WORLD_COUNTRIES_UN')).toBe('/assets/flags/un.svg');
     expect(mapFlagUrl('EUROPE_COUNTRIES_UN_CAPITAL')).toBe('/assets/flags/un.svg');
+    expect(mapFlagUrl('EUROPEAN_UNION_CAPITAL')).toBe('/assets/flags/eu.svg');
+    // Four of its countries are not in the European Union.
+    expect(mapFlagUrl('SCHENGEN_AREA')).toBe('/assets/icons/globe.svg');
     expect(mapFlagUrl('WORLD_COUNTRIES_ISO3166')).toBe('/assets/icons/globe.svg');
   });
 

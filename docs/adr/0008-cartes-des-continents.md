@@ -7,7 +7,7 @@ Décidé par Arno le 2026-12-28 (#75), et révisable si les essais montrent que 
 ## Conséquences
 
 - **Listes** : chaque continent a des cartes ONU (membres et observateurs), puis des cartes ISO 3166, pays et capitales. La liste ISO garde les territoires inhabités ; leur « capitale » est alors le nom du lieu (Bouvet). Sur les cartes ISO, Taïwan est en Asie et le Kosovo en Europe, car M49 ne les classe pas. L'Antarctique, sans continent, reste sur la carte ISO du monde.
-- **Autres ensembles** : l'Union européenne et l'espace Schengen suivent leur propre liste officielle, sur la page Europe. Chypre y figure donc.
+- **Autres ensembles** : l'Union européenne et l'espace Schengen suivent leur propre liste officielle, sur la page Europe. Chypre y figure donc. Les autres pays d'Europe y sont gris et non cliquables, comme les voisins (Arno, 2026-12-29, #99).
 - **Zones disputées** : le tracé suit l'ONU. La Crimée est dessinée avec l'Ukraine, et le Kosovo n'est pas séparé de la Serbie sur les cartes ONU. Une zone que l'ONU n'attribue à personne est neutre et non cliquable. Un avertissement sur chaque carte concernée dit que Wanderways ne prend pas position.
 - **Carte ONU du monde** (#84) : les territoires se colorent avec leur pays. L'ONU tranche elle-même les cas délicats : Taïwan avec la Chine et le Kosovo avec la Serbie (questions-réponses de M49), les Chagos avec Maurice (résolution 73/295). Restent neutres l'Antarctique, le Sahara occidental, les Malouines, Gibraltar et la Géorgie du Sud. La liste et ses sources sont dans `world-countries-un.yaml`.
 - **Noms** : le nom affiché est le nom usuel. Il est comparé à la liste Unicode (CLDR) par `names.test.ts`, qui donne la raison de chaque écart.

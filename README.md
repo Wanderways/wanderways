@@ -6,7 +6,7 @@ A free, open source game to learn maps: type the names of countries or departmen
 
 **[Play Wanderways](https://wanderways.pages.dev)**, in English, French, German, Spanish or Portuguese.
 
-> **Status**: revived in December 2026 after a stop in 2023. The time trial can be played on 20 maps: the world, its continents, France and Japan. Progress is tracked in [docs/STATUS.md](docs/STATUS.md) (in French).
+> **Status**: revived in December 2026 after a stop in 2023. The time trial can be played on 24 maps: the world, its continents, the European Union, the Schengen Area, France and Japan. Progress is tracked in [docs/STATUS.md](docs/STATUS.md) (in French).
 
 ## Repository
 

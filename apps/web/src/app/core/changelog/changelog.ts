@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.30.0',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-european-union:Four new maps on the page of Europe: the 27 countries of the European Union, the 29 of the Schengen Area, and their capitals.`
+    ],
+    technical: []
+  },
+  {
     version: '0.29.0',
     date: '2026-12-29',
     changes: [
