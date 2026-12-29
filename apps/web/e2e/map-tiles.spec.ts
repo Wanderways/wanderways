@@ -76,11 +76,12 @@ test('the tiles of the home page show their photos before the site starts, and n
 
 for (const language of ['en', 'fr', 'de', 'es', 'pt']) {
   test(`on a phone, the maps of the week are in two columns in ${language}`, async ({ page }) => {
+    const names = new Set<string>();
     // Five weeks show the twenty maps.
     for (let week = 0; week < 5; week++) {
       await page.clock.setFixedTime(Date.parse('2026-12-28T12:00:00Z') + week * WEEK_MS);
       await page.goto(`/${language}/`, { waitUntil: 'networkidle' });
-      for (const [width, letters] of [[320, 16], [390, 16], [599, 16], [320, 32]]) {
+      for (const [width, letters] of [[320, 16], [390, 16], [599, 16], [320, 32], [320, 40]]) {
         await page.setViewportSize({ width, height: 800 });
         await page.evaluate(size => { document.documentElement.style.fontSize = `${size}px`; }, letters);
         const tiles = await page.locator('article[app-map-tile]').evaluateAll(all => all.map(tile => {
@@ -98,12 +99,13 @@ for (const language of ['en', 'fr', 'de', 'es', 'pt']) {
           const isCut = [...text.data.matchAll(/(?<=\p{L})\p{L}/gu)].some(({ index }) => lineOf(index) > lineOf(index - 1) + 5);
           return {
             name: text.data, left, right, isCut, top: Math.round(top), buttonTop: Math.round(button.top),
-            titleFits: title.scrollWidth <= title.clientWidth, buttonFits: play.scrollWidth <= play.clientWidth && button.right <= right,
+            hasPhoto: tile.querySelector('.photo')!.clientHeight === 80, titleFits: title.scrollWidth <= title.clientWidth, buttonFits: play.scrollWidth <= play.clientWidth && button.right <= right,
             isNameAboveButton: name.getBoundingClientRect().bottom <= button.top
           };
         }));
         const where = `week ${week}, ${width} px, letters of ${letters} px`;
         expect(tiles, where).toHaveLength(4);
+        for (const { name } of tiles) names.add(name);
         // A single column for letters twice as large
         const rows = letters === 16 ? [tiles.slice(0, 2), tiles.slice(2)] : tiles.map(tile => [tile, tile]);
         for (const [one, two] of rows) {
@@ -111,10 +113,11 @@ for (const language of ['en', 'fr', 'de', 'es', 'pt']) {
           expect(one.left, where).toBeCloseTo(width - two.right);
           if (one !== two) expect(two.left, where).toBeGreaterThan(one.right);
         }
-        const wrong = tiles.filter(tile => !tile.titleFits || !tile.buttonFits || !tile.isNameAboveButton || tile.isCut);
+        const wrong = tiles.filter(tile => !tile.hasPhoto || !tile.titleFits || !tile.buttonFits || !tile.isNameAboveButton || (letters < 40 && tile.isCut));
         expect(wrong, where).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), where).toBe(true);
       }
     }
+    expect(names.size).toBe(20);
   });
 }

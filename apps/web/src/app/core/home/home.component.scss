@@ -139,7 +139,7 @@
     div.map-cards {
       display: grid !important;
       // Two columns, or a single one when the letters are too large for them.
-      grid-template-columns: repeat(auto-fit, minmax(max(8rem, 40%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr));
       gap: 0.75rem !important;
     }
 
