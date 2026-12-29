@@ -213,4 +213,4 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - « Bouvet » seul était refusé sur les cartes de capitales, y compris celle du monde : corrigé, et un test couvre toutes les capitales affichées avec une parenthèse. « South Georgia » seul est aussi accepté, comme en français.
   - **À décider** : un nom long tapé d'une traite est validé dès sa forme courte (« Svalbard »), et la suite (« et Jan Mayen ») reste dans le champ.
   - Les îles Éparses, à la souveraineté disputée, ne sont pas dessinées : choix de l'agent, à confirmer par Arno.
-  - Passage de l'agent `maintenance` fait : rien d'urgent. Propositions en attente d'Arno dans `ENTRETIEN.md` : la fin d'un nom long, les commandes qui demandent Google Chrome, trois petits ménages, et l'issue #75, qui semble finie mais reste ouverte.
+  - Passage de l'agent `maintenance` fait : rien d'urgent. Tickets créés avec l'accord d'Arno : fin d'un nom long (#207), commandes sans Google Chrome (#208), petits ménages (#209). #75 relu et fermé.
