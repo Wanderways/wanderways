@@ -20,6 +20,8 @@
 .flag {
   flex: none;
   height: 1.5rem;
+  // The former flag, in the place of the next one until it comes, is not stretched.
+  object-fit: contain;
   border-radius: 2px;
 }
 

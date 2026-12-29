@@ -17,9 +17,10 @@ const DRAWN_FROM = folder('light-flags.json');
 /** The widths of the flags that have neither the shape of a country (4:3) nor the usual one inside a country (3:2). */
 const UNUSUAL_WIDTHS = folder('../src/app/shared/utils/unusual-flag-widths.json');
 
+const byName = ([a], [b]) => a < b ? -1 : 1;
 const flags = new Map(SOURCES.flatMap(source => readdirSync(source).filter(file => file.endsWith('.svg'))
   .map(file => [basename(file, '.svg'), readFileSync(join(source, file))])));
-const hashes = Object.fromEntries([...flags].sort(([a], [b]) => a < b ? -1 : 1)
+const hashes = Object.fromEntries([...flags].sort(byName)
   .map(([name, svg]) => [name, createHash('sha256').update(svg).update(JSON.stringify([HEIGHT, QUALITIES])).digest('hex').slice(0, 16)]));
 
 if (process.argv.includes('--check')) check();
@@ -54,7 +55,7 @@ async function draw() {
     total += lightest.length;
   }
   await browser.close();
-  writeFileSync(UNUSUAL_WIDTHS, `${JSON.stringify(widths, Object.keys(widths).sort(), 2)}\n`);
+  writeFileSync(UNUSUAL_WIDTHS, `${JSON.stringify(Object.fromEntries(Object.entries(widths).sort(byName)), null, 2)}\n`);
   writeFileSync(DRAWN_FROM, `${JSON.stringify(hashes, null, 2)}\n`);
   console.log(`${flags.size} light flags drawn, ${Math.round(total / 1024)} KB in all.`);
 }
