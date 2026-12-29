@@ -28,7 +28,8 @@ for (const [address, content] of PAGES) {
     }, content);
     await page.goto(address);
     const seen = () => page.evaluate(() => (window as unknown as { seen: { shown: boolean; emptyFrames: number; started: boolean } }).seen);
-    await expect.poll(async () => (await seen()).started).toBe(true);
+    // On a busy computer, the browser may draw nothing for a while: the content must have been seen on a frame.
+    await expect.poll(seen).toMatchObject({ shown: true, started: true });
     await page.waitForTimeout(300);
     expect(await seen()).toEqual({ shown: true, emptyFrames: 0, started: true });
   });
