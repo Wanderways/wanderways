@@ -2,7 +2,7 @@
 
 > À mettre à jour à chaque fin de session.
 
-## En bref (28 décembre 2026)
+## En bref (29 décembre 2026)
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
@@ -175,9 +175,12 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Tuiles : `readableLightness()` assombrit la couleur juste assez pour un texte blanc.
   - SonarCloud ne compte que les tests unitaires dans la couverture : un comportement testé seulement dans Chrome le fait échouer.
   - Polices : 30 Ko de moins sur la plupart des pages. L'affichage principal gagne 0,15 s environ sur l'Asie, le monde et les crédits, et presque rien sur l'accueil, où 0,3 s étaient espérées.
-  - **À reprendre** : la PR 156 (Playwright), relue et verte, reste à fusionner ; le choix d'Arno sur la durée maximale des jobs de la CI et sur les propositions restantes du lot 5, dans `ENTRETIEN.md`.
 - **2026-12-28** : deux demandes d'Arno après le lot 7.
   - Page Cartes sur téléphone (#164, version 0.25.0) : deux colonnes sous le Monde, plus de défilement sur le côté.
   - Bandeau en verre qui scintillait (#162) : le verre vient en fondu, et son calque continue de 60 px sous le bandeau, caché par un masque, sinon le flou saute quand un élément clair arrive au bord. Pas vu dans Safari ni sur un vrai téléphone.
   - Un flou se mesure sur des captures entières : une capture partielle (`clip`) ne montre pas ce qui vient de l'extérieur du bandeau.
-  - **À reprendre** : sur téléphone, le menu ouvert écrase la page tant que le site n'a pas démarré (#166) ; la sélection de la semaine, sur l'accueil, défile encore sur le côté, question posée à Arno.
+- **2026-12-29** : page Changelog (#168, version 0.26.0), demandée par Arno : par numéro de version, avec les changements techniques intéressants, sans pastille dans le menu. Elle remplace le lien « Annonces ». Textes écrits à la main dans les 5 langues ; la CI vérifie le numéro (`adr/0007-versions-automatiques.md`). Arno a accepté d'exclure `changelog.ts` de la recherche de doublons de SonarCloud.
+- **2026-12-29** : **Lot 8**, accepté par Arno : Playwright 1.66 (#155), page en pleine largeur sur téléphone avant le démarrage du site (#166, version 0.26.1), sélection de la semaine sur deux colonnes (#170, version 0.27.0).
+  - Les pages sont générées pour un grand écran : ce qui doit changer sur téléphone avant le démarrage se règle dans les styles, avec la classe `generated`. Le bouton du menu y est visible mais ne répond qu'une fois le site démarré.
+  - Une version à la fois : attendre la release avant de fusionner la suivante, sinon le numéro du changelog est refusé.
+  - **À reprendre** : le choix d'Arno parmi les propositions de `ENTRETIEN.md` (d'abord `world.png` en WebP et la durée maximale des jobs de la CI). Prochain sujet proposé : le meilleur résultat par carte (#28), à cadrer avec lui.
