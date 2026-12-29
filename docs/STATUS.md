@@ -207,5 +207,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-29** : cartes ISO 3166 de l'Europe, pays et capitales (#98, version 0.35.0) : 51 territoires de la norme, plus le Kosovo.
   - Décidé par Arno : liste ONU en premier et ISO en dernier ; pas de tuile sur l'accueil, photos des cartes ONU (`photosFrom`) ; l'Europe d'abord, les cinq autres continents après son avis.
   - Le Svalbard est dans un encart, à la même échelle (`remote` dans `continents.mjs`). Le même mécanisme peut servir pour les territoires lointains des autres continents.
-  - **Question ouverte** : accepter « Svalbard » seul (« Spitzbergen » en allemand) ? Aujourd'hui, il faut taper « Svalbard et Jan Mayen », comme sur la carte ISO du monde.
+  - « Svalbard » seul est accepté, et « Spitzbergen » en allemand (accord d'Arno), aussi sur la carte ISO du monde.
   - **À reprendre** : les cinq autres continents, puis le passage de l'agent `maintenance` en fin de lot.

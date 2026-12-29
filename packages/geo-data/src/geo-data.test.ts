@@ -303,6 +303,12 @@ describe('published data', () => {
     expect(find(exported('fr', 'FRANCE_DEPARTMENTS_CAPITAL'), 'FR-23')?.answers).toEqual(['Guéret']);
   });
 
+  it.each(['WORLD_COUNTRIES_ISO3166', 'EUROPE_COUNTRIES_ISO3166'])('accepts Svalbard without Jan Mayen on %s', (map) => {
+    for (const language of LANGUAGES) expect(find(exported(language, map), 'SJ')?.answers).toContain('Svalbard');
+    expect(find(exported('de', map), 'SJ')?.answers).toContain('Spitzbergen');
+    expect(find(exported('fr', map), 'SJ')?.name).toBe('Svalbard et Jan Mayen');
+  });
+
   it('colours every department of a region', () => {
     expect(find(exported('fr', 'FRANCE_REGIONS'), 'FR-BRE')?.areas.sort()).toEqual([
       'FR-22', 'FR-29', 'FR-35', 'FR-56',

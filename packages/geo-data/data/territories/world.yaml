@@ -3424,11 +3424,11 @@
 
 - id: SJ
   name:
-    fr: [Svalbard et Jan Mayen]
-    en: [Svalbard and Jan Mayen]
-    de: [Spitzbergen und Jan Mayen]
-    es: [Svalbard y Jan Mayen]
-    pt: [Svalbard e Jan Mayen, Esvalbarde e Jan Mayen]
+    fr: [Svalbard et Jan Mayen, Svalbard]
+    en: [Svalbard and Jan Mayen, Svalbard]
+    de: [Spitzbergen und Jan Mayen, Spitzbergen, Svalbard]
+    es: [Svalbard y Jan Mayen, Svalbard]
+    pt: [Svalbard e Jan Mayen, Esvalbarde e Jan Mayen, Svalbard, Esvalbarde]
   capital:
     fr: [Longyearbyen]
     en: [Longyearbyen]
