@@ -128,8 +128,26 @@ jobs:
       - run: npm run build
       - name: Play full games on the built site
         run: npm run e2e
+      # The Ubuntu server is at times very slow: 23 minutes for these 140 MB on 2026-12-28.
+      - name: Tell which packages of WebKit to keep
+        id: webkit
+        run: echo "key=webkit-packages-$ImageOS-$(npx playwright --version | tr -d ' ')-$ImageVersion" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/webkit-packages
+          key: ${{ steps.webkit.outputs.key }}
+          # Those of another image are nearly the same: only the missing ones are downloaded.
+          restore-keys: webkit-packages-
+      - name: Install WebKit
+        run: |
+          mkdir -p ~/webkit-packages/partial
+          echo "Dir::Cache::archives \"$HOME/webkit-packages\";" | sudo tee /etc/apt/apt.conf.d/99-webkit-packages
+          npx playwright install --with-deps webkit
+          # Without the outdated packages, nor this folder that only root can read
+          sudo apt-get autoclean -qq
+          sudo rm -rf ~/webkit-packages/partial ~/webkit-packages/lock
       - name: Play a few games in WebKit, the engine of Safari
-        run: npx playwright install --with-deps webkit && npm run e2e:webkit
+        run: npm run e2e:webkit
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
