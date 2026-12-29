@@ -1,5 +1,6 @@
 import { Component, HostListener, Input, ChangeDetectionStrategy } from '@angular/core';
 import { SidenavService } from '../../data-access/sidenav.service';
+import { GENERATED_CLASS, inBrowser } from '../../../utils/window-width';
 
 @Component({
   selector: 'app-header',
@@ -13,6 +14,7 @@ export class HeaderComponent {
   /** Over the top of the page, which starts under it, instead of above the page. */
   @Input() overPage = false;
   isScrolled = false;
+  readonly generatedClass = inBrowser() ? '' : GENERATED_CLASS;
 
   constructor(public sidenavService : SidenavService) { }
 

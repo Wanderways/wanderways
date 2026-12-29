@@ -12,6 +12,11 @@
     display: flex;
     align-items: center;
 
+    // The open menu has its own logo and its own button.
+    .menu-is-open {
+      visibility: hidden;
+    }
+
     #open-sidenav-button-container {
       margin-right: 20px;
       padding: 5px;
@@ -108,6 +113,11 @@
   #header {
     #header-content {
       margin: 25px 23px;
+
+      // Until the site starts, the menu is not there.
+      &.generated .menu-is-open {
+        visibility: visible;
+      }
     }
   }
 }

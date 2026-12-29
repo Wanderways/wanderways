@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.26.1',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-phone-first-display:On a phone, the page has its whole width from the start: the menu no longer squeezes it while the site loads.`
+    ],
+    technical: []
+  },
+  {
     version: '0.26.0',
     date: '2026-12-29',
     changes: [

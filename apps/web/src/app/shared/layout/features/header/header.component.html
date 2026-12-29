@@ -1,12 +1,12 @@
 <header id="header" #nav [style.position]="overPage ? 'fixed' : 'sticky'" [class]="overPage ? 'fixed' : 'sticky'" [class.isScrolled]="isScrolled">
-  <div id="header-content">
+  <div id="header-content" [class]="generatedClass">
     <div id="open-sidenav-button-container">
-      <button type="button" [style.visibility]="(sidenavService.isDisplayed$ | async) ? 'hidden' : ''"
+      <button type="button" [class.menu-is-open]="sidenavService.isDisplayed$ | async"
         (click)="sidenavService.toggleDisplayed()" i18n-aria-label="@@open-menu" aria-label="Open the menu">
         <img id="open-sidenav-button" src="/assets/icons/menu.svg" alt="" class="svg-current-color header-button" />
       </button>
     </div>
-    <a matRipple class="logo-and-title" [routerLink]="['/']" [style.visibility]="(sidenavService.isDisplayed$ | async) ? 'hidden' : ''">
+    <a matRipple class="logo-and-title" [routerLink]="['/']" [class.menu-is-open]="sidenavService.isDisplayed$ | async">
       <img id="logo-with-brand" src="/assets/brand/logo_with_brand.svg" alt="Wanderways" />
     </a>
   </div>
