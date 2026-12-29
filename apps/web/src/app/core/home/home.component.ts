@@ -20,7 +20,7 @@ const SELECTION_SIZE = 4;
 })
 export class HomeComponent {
   readonly tinyWorld = `url(${TINY_WORLD})`;
-  /** The real picture lets the tiny one show through the seas: only one of them must stay. */
+  /** The real picture lets the tiny one show through the seas: it is removed then, or when the site starts if the picture came first. */
   isWorldLoaded = false;
 
   selection$: Observable<MapSummary[]> = this.mapCatalogService.getMaps$().pipe(
