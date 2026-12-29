@@ -56,15 +56,23 @@ describe('MapGroupPageComponent', () => {
     expect(page.querySelector('.flag')?.getAttribute('src')).toBe('/assets/flags/jp.svg');
     expect(pressed()).toEqual(['Prefectures']);
     expect(page.querySelector('.game-mode')?.getAttribute('href')).toBe('/maps/japan-prefectures');
-    expect(text('.explore p')).toBe('The 47 prefectures of Japan.');
+    expect(text('.about p')).toBe('The 47 prefectures of Japan.');
     expect(text('.sources a')).toBe('Statistics Bureau');
   });
 
-  it('should show the best result of the player on the chosen map only', () => {
-    expect(page.querySelector('.best-result')).toBeNull();
+  it('should show the best result of the player on the chosen map only, and keep its line on the others', () => {
+    expect(text('.best-result')).toBe('Your best result: –');
     page.querySelectorAll<HTMLButtonElement>('.maps button')[1].click();
     fixture.detectChanges();
     expect(text('.best-result')).toBe('Your best result: 31 / 47 · 04:42');
+  });
+
+  it('should not mention a best result where the player has none', () => {
+    localStorage.clear();
+    const fresh = TestBed.createComponent(MapGroupPageComponent);
+    fresh.detectChanges();
+    expect(fresh.nativeElement.querySelector('.game-mode')).not.toBeNull();
+    expect(fresh.nativeElement.querySelector('.best-result')).toBeNull();
   });
 
   it('should start a game on the chosen map, and show where its territories come from', () => {
