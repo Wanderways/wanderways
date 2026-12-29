@@ -140,6 +140,7 @@
     "changelog-angular":"Angular goes from version 15 to 22, and the number of each version is computed from its commits.",
     "changelog-beginnings":"The beginnings, from October 2021 to July 2023: the French departments, then Japan and the world, a timer, zoom and the first translations.",
     "changelog-api":"An API in Rust with a PostgreSQL database was started, then abandoned when the project came back.",
-    "changelog-phone-first-display":"On a phone, the page has its whole width from the start: the menu no longer squeezes it while the site loads."
+    "changelog-phone-first-display":"On a phone, the page has its whole width from the start: the menu no longer squeezes it while the site loads.",
+    "changelog-weekly-columns":"On a phone, the weekly selection is shown in two columns, without scrolling sideways."
   }
 }

@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.27.0',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-weekly-columns:On a phone, the weekly selection is shown in two columns, without scrolling sideways.`
+    ],
+    technical: []
+  },
+  {
     version: '0.26.1',
     date: '2026-12-29',
     changes: [
