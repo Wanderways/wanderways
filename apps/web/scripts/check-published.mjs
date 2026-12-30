@@ -20,8 +20,8 @@ const PAGES = {
   '/fr/credits': 'fr/credits.html'
 };
 const DATA = ['assets/geo-data/fr/maps.json', 'assets/geo-data/outlines/asia-un.svg.json'];
-/** Two of those that `prepare-hosting.mjs` asks for: search engines stay away as long as the first one is there. */
-const HEADERS = { 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff' };
+/** Two of those that `prepare-hosting.mjs` asks for: search engines must stay away from the addresses of the host, and from them only. */
+const HEADERS = { 'x-robots-tag': new URL(address).hostname.endsWith('.pages.dev') ? 'noindex' : null, 'x-content-type-options': 'nosniff' };
 /** Cloudflare can need a moment to give the new files everywhere. */
 const TRIES = 10;
 const BETWEEN_TRIES = 6000;
@@ -43,7 +43,7 @@ async function checkPage(path, file) {
   const response = await get(path);
   if (withoutMeasure(await response.text()) !== read(file).toString()) throw new Error(`${path} is not the page that was built`);
   for (const [header, value] of Object.entries(HEADERS)) {
-    if (response.headers.get(header) !== value) throw new Error(`${path} does not have the header ${header}: ${value}`);
+    if (response.headers.get(header) !== value) throw new Error(`${path} has the header ${header}: ${response.headers.get(header)} instead of ${value}`);
   }
 }
 

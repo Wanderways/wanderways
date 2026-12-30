@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.40.0',
+    date: '2026-12-30',
+    changes: [
+      $localize`:@@changelog-domain:Wanderways has its own address, wanderways.fr, and search engines can now find it. The results kept in your browser do not follow: they belong to the former address.`
+    ],
+    technical: []
+  },
+  {
     version: '0.39.1',
     date: '2026-12-30',
     changes: [

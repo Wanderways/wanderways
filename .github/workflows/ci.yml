@@ -169,10 +169,10 @@ jobs:
     timeout-minutes: 15
     environment:
       name: ${{ github.event_name != 'pull_request' && 'production' || 'preview' }}
-      url: https://${{ github.event_name == 'pull_request' && format('pr-{0}.', github.event.number) || '' }}wanderways.pages.dev
+      url: https://${{ github.event_name == 'pull_request' && format('pr-{0}.wanderways.pages.dev', github.event.number) || 'wanderways.fr' }}
     env:
       BRANCH: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}
-      SITE: https://${{ github.event_name == 'pull_request' && format('pr-{0}.', github.event.number) || '' }}wanderways.pages.dev
+      SITE: https://${{ github.event_name == 'pull_request' && format('pr-{0}.wanderways.pages.dev', github.event.number) || 'wanderways.fr' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

@@ -13,15 +13,15 @@ describe('PageMetaService', () => {
     expect(document.title).toBe('France · Wanderways');
     expect(head().querySelector('meta[name="description"]')!.getAttribute('content')).toBe('The French maps.');
     expect(head().querySelector('meta[property="og:title"]')!.getAttribute('content')).toBe('France · Wanderways');
-    expect(head().querySelector('meta[property="og:image"]')!.getAttribute('content')).toBe('https://wanderways.pages.dev/assets/thumbnails/FRANCE_DEPARTMENTS/preview.jpg');
+    expect(head().querySelector('meta[property="og:image"]')!.getAttribute('content')).toBe('https://wanderways.fr/assets/thumbnails/FRANCE_DEPARTMENTS/preview.jpg');
   });
 
   it('should give its address in each language, once', () => {
     TestBed.inject(PageMetaService).describe({ section: 'credits', title: 'Sources and credits', description: 'Where it comes from.' });
 
     expect(head().querySelectorAll('link[rel="canonical"]').length).toBe(1);
-    expect(head().querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe('https://wanderways.pages.dev/en/credits');
-    expect(head().querySelector('link[hreflang="de"]')!.getAttribute('href')).toBe('https://wanderways.pages.dev/de/quellen');
+    expect(head().querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe('https://wanderways.fr/en/credits');
+    expect(head().querySelector('link[hreflang="de"]')!.getAttribute('href')).toBe('https://wanderways.fr/de/quellen');
     expect(head().querySelectorAll('link[rel="alternate"][hreflang]').length).toBe(6);
   });
 });
