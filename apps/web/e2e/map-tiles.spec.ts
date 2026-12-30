@@ -46,6 +46,22 @@ test('the maps of the week come from four places, and change places every week',
   }
 });
 
+test('on a computer, the maps of the week are all in sight, four or two in a row', async ({ page }) => {
+  await page.goto('/fr/');
+  for (const [width, columns] of [[640, 2], [1024, 2], [1280, 2], [1440, 4], [1920, 4], [2560, 4]]) {
+    await page.setViewportSize({ width, height: 900 });
+    // The menu goes beside the page or above it.
+    await expect.poll(() => page.locator('article[app-map-tile]').evaluateAll(tiles => {
+      const tops = tiles.map(tile => Math.round(tile.getBoundingClientRect().top));
+      return tops.filter(top => top === tops[0]).length;
+    }), `${width} px`).toBe(columns);
+    const isScrolled = (selector: string) => page.locator(selector).evaluate(element => element.scrollWidth > element.clientWidth);
+    expect([await isScrolled('.map-cards'), await isScrolled('html')], `${width} px`).toEqual([false, false]);
+    const buttons = await page.locator('article[app-map-tile] a').evaluateAll(all => all.map(button => Math.round(button.getBoundingClientRect().top)));
+    expect(new Set(buttons).size, `${width} px`).toBe(4 / columns);
+  }
+});
+
 test('the tiles of the home page show their photos before the site starts, and never their colour in place of them', async ({ page }) => {
   // The site never starts: the page is only what was generated in advance.
   await page.route(/\.js$/, () => undefined);
