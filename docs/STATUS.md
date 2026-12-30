@@ -4,7 +4,7 @@
 
 ## En bref (30 décembre 2026)
 
-Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
+Étapes 1 à 7 du plan faites. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.fr, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui peuvent indexer le site depuis le 2026-12-30 (#26). Le jeu a pris le style V7.
 
 Les cartes ONU du monde et des six continents sont en ligne, pays et capitales (`adr/0008-cartes-des-continents.md`). L'Union européenne et l'espace Schengen aussi, sur la page Europe. Chaque continent a aussi sa liste ISO 3166 (#98). `UPCOMING_PLACES` est vide : y ajouter un lieu l'annonce « pas encore disponible » sur la page des cartes.
 
@@ -25,7 +25,7 @@ Rien de connu.
 
 ### En ligne
 
-- Le site : https://wanderways.pages.dev.
+- Le site : https://wanderways.fr. Domaine acheté chez OVH, géré par Cloudflare (`MISE-EN-LIGNE.md`).
 - L'ancienne version est retirée (#22) : `learn-your-maps.web.app` ne répond plus, Arno a supprimé les projets Google Cloud le 2026-12-23 (récupérables 30 jours), et les dépôts `wanderways-api` et `wanderways-doc` sont archivés sur GitHub, avec un renvoi vers celui-ci.
 - `wanderways.io` : domaine abandonné volontairement par Arno, par économie. Il n'est plus cité que dans les dépôts archivés et `docs/archive`.
 
@@ -50,7 +50,7 @@ Aucun travail important hors de `main`.
 4. ✅ Une partie complète sur les départements : [milestone 1](https://github.com/Wanderways/wanderways/milestone/1).
 5. Les 8 cartes, les crédits, la mise en ligne : [milestone 2](https://github.com/Wanderways/wanderways/milestone/2).
 6. Mise à jour d'Angular : [milestone 3](https://github.com/Wanderways/wanderways/milestone/3).
-7. Référencement et domaine : [milestone 4](https://github.com/Wanderways/wanderways/milestone/4). Pages générées au build (#24) et décrites (#25) ; le domaine (#26) est repoussé par Arno.
+7. ✅ Référencement et domaine : [milestone 4](https://github.com/Wanderways/wanderways/milestone/4). Pages générées au build (#24) et décrites (#25), domaine et indexation (#26).
 8. Après la V1 : cartes de régions, meilleur résultat, taux de connaissance, contenus préparés avec l'IA, page Cartes au style V3, versions automatiques : [milestone 5](https://github.com/Wanderways/wanderways/milestone/5).
 9. ✅ Cartes ONU des continents : Afrique, Amériques, Asie, Europe, Océanie : [milestone 6](https://github.com/Wanderways/wanderways/milestone/6).
 
@@ -223,5 +223,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
 - **2026-12-30** : régularité, accueil et domaine.
   - L'écran de fin dit combien de fois chaque territoire a été trouvé dans les 10 dernières parties (#216, version 0.39.0), cadré avec Arno : règles dans `REGLES.md`, mots dans `GLOSSARY.md`.
   - L'accueil montre les quatre cartes de la semaine sans défiler sur le côté, à toutes les largeurs (#220, version 0.39.1), demande d'Arno.
-  - Arno a acheté `wanderways.fr` chez OVH. La pull request #221 y déplace le site et ouvre l'indexation (#26). Elle attend que le domaine soit géré par Cloudflare et réponde.
-  - **À reprendre** : le domaine ; les trois points « À décider » de `ENTRETIEN.md` ; cadrer #217 (liste découpée par continent ou région).
+  - Arno a acheté `wanderways.fr` chez OVH. Le site y est et l'indexation est ouverte (#26, version 0.40.0). Les résultats gardés dans le navigateur n'ont pas suivi.
+  - **À reprendre** : renvoyer `www` et `wanderways.pages.dev` vers `wanderways.fr` dans Cloudflare ; les trois points « À décider » de `ENTRETIEN.md` ; cadrer #217 (liste découpée par continent ou région).
