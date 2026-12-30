@@ -10,7 +10,7 @@ import { resultText } from 'src/app/shared/utils/result-text';
 export interface FinishedGame {
   game: TimeTrial;
   territories: readonly ExportedTerritory[];
-  /** Those of a large map, in alphabetical order. */
+  /** Those of a large map, in the order of the game. */
   sectors?: readonly ExportedSector[];
   result: Result;
   /** The best result on this map before this game, if any. */
