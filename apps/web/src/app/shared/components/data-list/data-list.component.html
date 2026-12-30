@@ -8,10 +8,10 @@
     @for (part of parts; track part.sector?.id) {
       <tbody>
         @if (part.sector) {
-          <tr class="sector-row">
+          <tr #line class="sector-row">
             <th colspan="2" scope="rowgroup">
               <app-sector-line [name]="part.sector.name" [found]="part.foundCount" [total]="part.territories.length"
-                [open]="isOpen(part)" (toggled)="toggle(part)"></app-sector-line>
+                [open]="isOpen(part)" (toggled)="toggle(part, line)"></app-sector-line>
             </th>
           </tr>
         }

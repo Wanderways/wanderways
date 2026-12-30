@@ -39,8 +39,8 @@ Règles validées par Arno. Elles remplacent `archive/games-2023.md`. Vocabulair
 - La liste est découpée sur quatre listes de territoires, et sur celles de leurs capitales ou chefs-lieux : Monde (ONU) et Monde complet par continent, départements et préfectures par région. L'Union européenne ne l'est pas : Chypre y serait seule en Asie.
 - Les cinq départements d'outre-mer forment le secteur « Outre-mer ». L'Antarctique, Hokkaido et Okinawa sont seuls dans le leur.
 - Chaque secteur a une ligne avec son nom et son compte, « Océanie 3 / 14 », qui s'ouvre et se ferme d'un clic. Complet, son compte passe en vert avec une coche.
-- **Pendant la partie** : tous repliés au départ, un seul ouvert à la fois. Trouver un territoire, ou le choisir sur la carte, ouvre son secteur et ferme l'autre. Ordre alphabétique fixe, « Outre-mer » et « Antarctique » à la fin.
-- **À la fin** : ceux où il manque le plus de territoires d'abord, puis l'ordre alphabétique. Le premier est ouvert, sauf en cas de victoire. On peut en ouvrir plusieurs.
+- **Pendant la partie** : tous repliés au départ, un seul ouvert à la fois. Trouver un territoire, ou le choisir sur la carte, ouvre son secteur et ferme l'autre. Une réponse commune à deux secteurs (Kingston, sur Monde complet) n'ouvre que le premier. Ordre alphabétique fixe, « Outre-mer » et « Antarctique » à la fin.
+- **À la fin** : ceux où il manque le plus de territoires d'abord ; à égalité, l'ordre de la partie. Le premier est ouvert, sauf en cas de victoire. On peut en ouvrir plusieurs.
 - Pareil sur téléphone. Les meilleurs résultats d'avant cet indice restent valables.
 
 ## Meilleur résultat

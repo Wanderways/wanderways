@@ -132,6 +132,11 @@ for (const [device, viewport] of [['computer', { width: 1366, height: 650 }], ['
     await expect(page.locator('.data-row')).toHaveCount(0);
     await sector('Océanie').click();
     await expect(page.locator('.data-row')).toHaveCount(14);
+    // A long sector that closes above the one that opens does not push it out of sight.
+    await sector('Afrique').click();
+    await sector('Europe').click();
+    await expect(page.locator('.data-row')).toHaveCount(44);
+    await expect(sector('Europe')).toBeInViewport({ ratio: 0.9 });
     // The field is still ready, unless the drawer is over it.
     if (device === 'computer') await expect(field(page)).toBeFocused();
 

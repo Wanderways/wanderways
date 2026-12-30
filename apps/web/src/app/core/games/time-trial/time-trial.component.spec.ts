@@ -421,6 +421,19 @@ describe('TimeTrialComponent', () => {
       ]);
       afterEach(() => delete map.sectors);
 
+      it('should open the sector of a territory chosen again on the map', () => {
+        load();
+        enter('loire');
+        const names = () => [...page.querySelectorAll('.data-row .col-name')].map(cell => cell.textContent);
+        page.querySelectorAll<HTMLButtonElement>('app-sector-line button')[1].click();
+        fixture.detectChanges();
+        expect(names()).toEqual(['--']);
+        page.querySelector('path#FR-42')!.dispatchEvent(new Event('click'));
+        fixture.detectChanges();
+        expect(names()).toEqual(['Loire']);
+        discardPeriodicTasks();
+      });
+
       it('should start with the one where the most are missing, open', () => {
         giveUpAfterLoire();
         expect(lines()).toEqual(['North 0 / 1', 'Centre 1 / 1']);

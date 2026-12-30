@@ -37,20 +37,27 @@ export class DataListComponent implements OnChanges {
     }
     // A new game.
     if (found && this.found.length === 0) this.openSector = undefined;
-    if (selected && this.selected) {
-      const { id } = this.selected;
-      this.openSector = this.sectors?.find(sector => sector.territories.includes(id))?.id;
-      // Once the rows of the sector that closes are gone: they would be counted in the position.
-      afterNextRender({ read: () => this.scrollToRow(id) }, { injector: this.injector });
-    }
+    if (selected && this.selected) this.show(this.selected);
+  }
+
+  /** Opens the sector of a territory and scrolls to it, even if it was already selected. */
+  show({ id }: ExportedTerritory) {
+    this.openSector = this.sectors?.find(sector => sector.territories.includes(id))?.id;
+    // Once the rows of the sector that closes are gone: they would be counted in the position.
+    afterNextRender({ read: () => this.scrollToRow(id) }, { injector: this.injector });
   }
 
   isOpen({ sector }: Part): boolean {
     return !sector || sector.id === this.openSector;
   }
 
-  toggle(part: Part) {
+  /** The line stays where it was clicked, even when a long sector closes above it. */
+  toggle(part: Part, line: HTMLElement) {
     this.openSector = this.isOpen(part) ? undefined : part.sector?.id;
+    const container = this.dataContainer?.nativeElement;
+    if (!container) return;
+    const place = Math.max(0, line.offsetTop - container.scrollTop);
+    afterNextRender({ read: () => container.scrollTo({ top: line.offsetTop - place, behavior: 'instant' }) }, { injector: this.injector });
   }
 
   isRowDisplayable({ id }: ExportedTerritory): boolean {
