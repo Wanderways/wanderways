@@ -101,9 +101,9 @@
     div.map-cards {
       display: grid;
       // Two columns, or a single one when the letters are too large for them.
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 40%)), 1fr));
       gap: 15px;
-      // Each tile is then as wide as its photo.
+      // Four tiles as wide as their photos
       max-width: 1365px;
 
       @container (min-width: 56rem) {
@@ -156,6 +156,8 @@
     padding: 1.5rem 23px !important;
 
     div.map-cards {
+      // Smaller letters than on a computer
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr)) !important;
       gap: 0.75rem !important;
     }
 
