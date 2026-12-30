@@ -225,4 +225,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - L'accueil montre les quatre cartes de la semaine sans défiler sur le côté, à toutes les largeurs (#220, version 0.39.1), demande d'Arno.
   - Arno a acheté `wanderways.fr` chez OVH. Le site y est et l'indexation est ouverte (#26, version 0.40.0). Les résultats gardés dans le navigateur n'ont pas suivi.
   - Quitter une partie par la flèche garde son résultat, l'espagnol et l'allemand tutoient partout, photos nettes sur les petits portables (#223, version 0.40.1).
-  - **À reprendre** : renvoyer `www` et `wanderways.pages.dev` vers `wanderways.fr` dans Cloudflare ; cadrer #217 (liste découpée par continent ou région).
+  - `www.wanderways.fr` et `wanderways.pages.dev` renvoient vers `wanderways.fr`, réglé dans Cloudflare et vérifié ; les aperçus `pr-N` ne sont pas touchés.
+  - **À reprendre** : cadrer #217 (liste découpée par continent ou région).
