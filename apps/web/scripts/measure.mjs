@@ -8,6 +8,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath, URL } from 'node:url';
 import { promisify, stripVTControlCharacters } from 'node:util';
 import { chromium } from '@playwright/test';
+import { CHROME } from '../e2e/chrome.mjs';
 
 const PORT = 4301;
 const SITE = `http://127.0.0.1:${PORT}`;
@@ -104,7 +105,7 @@ async function measurePages() {
   let browser;
   try {
     await serverReady(server);
-    browser = await chromium.launch({ channel: 'chrome' });
+    browser = await chromium.launch({ channel: CHROME.channel });
     // The loads of a page are spread over the whole run, in case the computer is busy for a moment.
     const queue = Array.from({ length: LOADS }, () => PAGES).flat();
     const loads = Object.fromEntries(PAGES.map(address => [address, []]));
@@ -161,13 +162,18 @@ const former = existsSync(RECORDS) ? JSON.parse(readFileSync(RECORDS, 'utf8')) :
 const [pages, tests = former.tests] = await Promise.all([measurePages(), measureTests()]);
 
 const isSameComputer = !former.commit || former.processor === PROCESSOR;
+// The measures without a browser were all made in Google Chrome.
+const formerBrowser = former.browser ?? 'Google Chrome';
+const isSameBrowser = !former.commit || formerBrowser === CHROME.name;
+console.log(`Measured in ${CHROME.name}.`);
+if (!isSameBrowser) console.log(`The former figures were measured in ${formerBrowser}: the times are not compared.`);
 if (!isSameComputer) {
   console.log(`These figures come from another computer: ${former.processor ?? 'unknown'}. This one: ${PROCESSOR}.`);
   console.log('The times are not compared. To judge a change, measure both versions of the site on this computer.');
 }
 console.log(former.commit ? `Compared with ${former.commit}, on ${former.date}` : 'First measure');
 console.table(Object.fromEntries(Object.entries(pages).map(([address, figures]) => [address, Object.fromEntries(
-  Object.entries(FIGURES).map(([name, figure]) => [figure.label, compared(figures[name], figure.isTime && !isSameComputer ? undefined : former.pages[address]?.[name], figure)]))])));
+  Object.entries(FIGURES).map(([name, figure]) => [figure.label, compared(figures[name], figure.isTime && !(isSameComputer && isSameBrowser) ? undefined : former.pages[address]?.[name], figure)]))])));
 console.log('Slowest games in Chrome, then slowest files of unit tests, in the last CI run on main, in seconds:');
 for (const [name, duration] of Object.entries(tests ?? {})) {
   const isNew = former.tests && !(name in former.tests);
@@ -178,7 +184,7 @@ if (process.argv.includes('--save') && busy) {
   console.log('Not saved: run it again when the computer is at rest.');
   process.exitCode = 1;
 } else if (process.argv.includes('--save')) {
-  const record = { commit: git('rev-parse', '--short', 'HEAD'), date: new Date().toISOString().slice(0, 10), processor: PROCESSOR, pages, tests };
+  const record = { commit: git('rev-parse', '--short', 'HEAD'), date: new Date().toISOString().slice(0, 10), processor: PROCESSOR, browser: CHROME.name, pages, tests };
   writeFileSync(RECORDS, `${JSON.stringify(record, null, 2)}\n`);
   console.log('Saved in docs/mesures.json');
 }
