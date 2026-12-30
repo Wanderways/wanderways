@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const ORIGIN = 'https://wanderways.pages.dev';
+const ORIGIN = 'https://wanderways.fr';
 
 test('a page tells search engines what it is about, in its HTML', async ({ request }) => {
   const html = await (await request.get('/fr/cartes/departements-francais')).text();
