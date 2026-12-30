@@ -57,6 +57,9 @@ test('on a computer, the maps of the week are all in sight, four or two in a row
     }), `${width} px`).toBe(columns);
     const isScrolled = (selector: string) => page.locator(selector).evaluate(element => element.scrollWidth > element.clientWidth);
     expect([await isScrolled('.map-cards'), await isScrolled('html')], `${width} px`).toEqual([false, false]);
+    // As much room on the right as on the left
+    const right = await page.locator('article[app-map-tile]').nth(columns - 1).evaluate(tile => innerWidth - tile.getBoundingClientRect().right);
+    expect(right, `${width} px`).toBeGreaterThanOrEqual(45);
     const buttons = await page.locator('article[app-map-tile] a').evaluateAll(all => all.map(button => Math.round(button.getBoundingClientRect().top)));
     expect(new Set(buttons).size, `${width} px`).toBe(4 / columns);
   }

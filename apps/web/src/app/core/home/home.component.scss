@@ -106,13 +106,14 @@
       // Each tile is then as wide as its photo.
       max-width: 1365px;
 
-      @container (min-width: 60rem) {
+      @container (min-width: 56rem) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
     &#weekly-selection {
       container-type: inline-size;
+      padding-right: 70px;
 
       h1 {
         font-size: 2rem;
