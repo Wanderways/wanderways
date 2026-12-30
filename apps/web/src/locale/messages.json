@@ -174,6 +174,7 @@
     "changelog-last-games":"The end screen tells how often you found each territory in your last 10 games, on all maps together: you see what to learn, and what you never miss. A game you give up counts once a quarter of the territories is found: a mark on the progress bar lights up. All this stays in your browser.",
     "changelog-home-grid":"On a computer or a tablet, the four maps of the week are all in sight on the home page, without scrolling sideways.",
     "changelog-leave-counts":"Leaving a game for another page of the site now keeps your result, as when you give up. The photos of the home page are also sharper on small computers.",
+    "changelog-domain":"Wanderways has its own address, wanderways.fr, and search engines can now find it. The results kept in your browser do not follow: they belong to the former address.",
     "changelog-saint-martin":"On the ISO 3166 maps of North America, a second inset enlarges the islands around Saint Martin, easier to touch. The page of the World now opens on the UN list, like those of the continents.",
     "changelog-continents-iso":"Ten new maps: Africa, Asia, Oceania and the two Americas also have their ISO 3166 list, countries and capitals. They include Greenland, Hong Kong, French Polynesia and Bouvet Island.",
     "changelog-europe-iso":"Two new maps on the page of Europe: the 51 countries and territories of Europe in the ISO 3166 standard, Kosovo, and their capitals, with Jersey, the Faroe Islands or Svalbard, which the UN list does not count separately."

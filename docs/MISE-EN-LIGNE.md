@@ -1,6 +1,6 @@
 # Mise en ligne
 
-La CI publie le site sur Cloudflare Pages (`adr/0002-cloudflare-pages.md`) une fois les tests passés : `main` sur `wanderways.pages.dev`, chaque pull request sur `pr-<numéro>.wanderways.pages.dev`. Sans la variable `CLOUDFLARE_ACCOUNT_ID`, cette étape est sautée.
+La CI publie le site sur Cloudflare Pages (`adr/0002-cloudflare-pages.md`) une fois les tests passés : `main` sur `wanderways.fr`, chaque pull request sur `pr-<numéro>.wanderways.pages.dev`. Sans la variable `CLOUDFLARE_ACCOUNT_ID`, cette étape est sautée.
 
 Juste après, `apps/web/scripts/check-published.mjs` demande quelques pages et fichiers à l'adresse publiée, et les compare au site construit. Il réessaie pendant une minute environ, un peu plus si le site ne répond pas, le temps que Cloudflare les donne partout. S'il échoue sur `main`, la CI est rouge et la version n'est pas créée, mais le site est déjà en ligne : revenir au déploiement d'avant dans Cloudflare, *Workers & Pages > wanderways > Deployments > Rollback*.
 
@@ -15,8 +15,18 @@ Chaque lundi, peu après minuit UTC, la CI de `main` tourne d'elle-même et repu
    - `gh secret set CLOUDFLARE_API_TOKEN` (la commande demande le jeton, qui ne s'affiche pas)
    - `gh variable set CLOUDFLARE_ACCOUNT_ID` (l'identifiant s'affiche avec `npx wrangler@4 whoami`)
 
+## Le domaine
+
+`wanderways.fr` est acheté chez OVH et géré par Cloudflare (offre gratuite), réglé à la main :
+
+1. Cloudflare, *Add a domain* : `wanderways.fr`, puis les deux serveurs de noms donnés sont mis chez OVH à la place des siens. DNSSEC reste désactivé chez OVH pendant ce changement.
+2. *Workers & Pages > wanderways > Custom domains* : `wanderways.fr` seulement.
+3. *Bulk Redirects* : `www.wanderways.fr` et `wanderways.pages.dev` vers `https://wanderways.fr`, en 301, avec *Preserve query string*, *Subpath matching* et *Preserve path suffix*. Pas *Include subdomains* pour `pages.dev` : les aperçus des pull requests seraient redirigés aussi. `www` a besoin d'un enregistrement DNS `A` vers `192.0.2.1`, *Proxied*.
+
+Les résultats gardés dans le navigateur sont liés à l'adresse : en changer les fait perdre aux joueurs.
+
 ## Comment le site répond
 
-`apps/web/scripts/prepare-hosting.mjs` complète le site construit : les images et les données sont publiées une seule fois pour toutes les langues, la racine envoie vers la langue du navigateur, chaque adresse a sa page, et les moteurs de recherche sont tenus à l'écart. Les adresses viennent de deux endroits, à ne plus changer une fois publiés : `apps/web/src/app/shared/addresses/addresses.json` pour les rubriques, et le `slug` de chaque carte dans `packages/geo-data/data/maps`.
+`apps/web/scripts/prepare-hosting.mjs` complète le site construit : les images et les données sont publiées une seule fois pour toutes les langues, la racine envoie vers la langue du navigateur, chaque adresse a sa page, et les moteurs de recherche sont tenus à l'écart des adresses en `pages.dev`. Les adresses viennent de deux endroits, à ne plus changer une fois publiés : `apps/web/src/app/shared/addresses/addresses.json` pour les rubriques, et le `slug` de chaque carte dans `packages/geo-data/data/maps`.
 
-L'adresse du site lui-même n'est écrite que dans `.github/workflows/ci.yml` et dans le README.
+L'adresse du site lui-même est écrite dans `apps/web/src/app/shared/addresses/site.json`, `.github/workflows/ci.yml` et le README.

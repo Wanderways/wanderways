@@ -109,10 +109,15 @@ const root = `<!DOCTYPE html>
 writeFileSync(join(SITE, 'index.html'), root);
 writeFileSync(join(SITE, '404.html'), root);
 
-// Search engines stay away until the site has its own domain (docs/adr/0005-adresses-et-referencement.md).
+// Search engines only list the site at its own address, neither at that of the host nor the previews of pull requests.
 writeFileSync(join(SITE, '_headers'), `/*
-  X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
 `);

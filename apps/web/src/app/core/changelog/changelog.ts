@@ -15,10 +15,18 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
-    version: '0.39.2',
+    version: '0.40.1',
     date: '2026-12-30',
     changes: [
       $localize`:@@changelog-leave-counts:Leaving a game for another page of the site now keeps your result, as when you give up. The photos of the home page are also sharper on small computers.`
+    ],
+    technical: []
+  },
+  {
+    version: '0.40.0',
+    date: '2026-12-30',
+    changes: [
+      $localize`:@@changelog-domain:Wanderways has its own address, wanderways.fr, and search engines can now find it. The results kept in your browser do not follow: they belong to the former address.`
     ],
     technical: []
   },

@@ -4,4 +4,5 @@ Le site a une page par carte et par langue, comme `/fr/cartes/departements-franc
 
 ## Conséquences
 
-- Jusqu'à l'achat d'un domaine, prévu juste avant le travail de référencement, le site demande aux moteurs de ne pas l'indexer. Sans domaine à ce moment-là, l'indexation est ouverte sur `pages.dev`.
+- L'adresse du site est `https://wanderways.fr`, sans `www`, depuis le 2026-12-30. L'indexation y est ouverte, et reste fermée sur les adresses en `pages.dev` : sinon, le même contenu serait proposé deux fois.
+- Avant l'achat du domaine, le site demandait aux moteurs de ne pas l'indexer.

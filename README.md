@@ -4,7 +4,7 @@
 
 A free, open source game to learn maps: type the names of countries or departments from memory and watch the map fill up.
 
-**[Play Wanderways](https://wanderways.pages.dev)**, in English, French, German, Spanish or Portuguese.
+**[Play Wanderways](https://wanderways.fr)**, in English, French, German, Spanish or Portuguese.
 
 > **Status**: revived in December 2026 after a stop in 2023. The time trial can be played on 36 maps: the world, its continents, the European Union, the Schengen Area, France and Japan. Progress is tracked in [docs/STATUS.md](docs/STATUS.md) (in French).
 
@@ -38,4 +38,4 @@ Arno Bidet and Arthur Manneville (development), Chloé Bidet (design), Corentin 
 
 ## License
 
-[MIT](LICENSE) for the code. Photos, flags and map outlines keep their own licenses, listed on the [credits page](https://wanderways.pages.dev/en/credits).
+[MIT](LICENSE) for the code. Photos, flags and map outlines keep their own licenses, listed on the [credits page](https://wanderways.fr/en/credits).
