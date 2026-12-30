@@ -66,7 +66,7 @@
     "about-rules-time":"Tem 6 segundos por território, ou seja, 10 minutos e 6 segundos para os 101 departamentos franceses.",
     "about-rules-answers":"Uma resposta conta assim que está completa, sem premir Enter. As maiúsculas, os acentos e os hífenes não importam.",
     "about-rules-end":"No fim, o mapa mostra os lugares que lhe faltaram. Pode explorá-lo e tentar de novo.",
-    "about-rules-last-games":"O ecrã final também diz quantas vezes encontrou cada lugar nos seus últimos 10 jogos. Um jogo abandonado só conta com um quarto dos territórios encontrados: é a marca na barra de progresso.",
+    "about-rules-last-games":"O ecrã final também diz quantas vezes encontrou cada lugar nos seus últimos 10 jogos. Um jogo abandonado só conta com pelo menos um quarto dos territórios encontrados: é a marca na barra de progresso.",
     "about-privacy":"Os seus dados",
     "about-privacy-nothing":"Não há conta nem cookies.",
     "about-privacy-results":"O seu melhor resultado em cada mapa e os territórios encontrados nos seus últimos 10 jogos são guardados neste navegador, e só aí: nunca são enviados.",

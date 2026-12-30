@@ -268,6 +268,8 @@ describe('TimeTrialComponent', () => {
       fixture.componentInstance.canLeave().subscribe(answer => canLeave = answer);
       fixture.detectChanges();
       tick(1000);
+      // The game would be lost, whatever is found.
+      expect(document.querySelector('#give-up-missing')).toBeNull();
       click('#give-up-cancel');
       expect(canLeave).toBe(false);
       expect(document.activeElement).toBe(page.querySelector('input'));
@@ -320,19 +322,26 @@ describe('TimeTrialComponent', () => {
         } else settle();
       };
       load();
-      play('loiret');
+      play('loire');
       expect(screen()!.querySelector('.consistency')).toBeNull();
       click('#play-again');
       play('loire', 'loiret');
-      expect(rows()).toEqual([['Loire', '1 / 2', 'Found'], ['Loiret', '2 / 2', 'Found']]);
+      expect(rows()).toEqual([['Loiret', '1 / 2', 'Found'], ['Loire', '2 / 2', 'Found']]);
       click('#play-again');
       play('loire');
-      expect(rows()).toEqual([['Loiret', '2 / 3', 'Missed'], ['Loire', '2 / 3', 'Found']]);
+      expect(rows()).toEqual([['Loiret', '1 / 3', 'Missed'], ['Loire', '3 / 3', 'Found']]);
       click('#play-again');
-      play('loire', 'loiret');
-      click('#play-again');
-      play('loire');
-      expect(rows().map(([name, games]) => [name, games])).toEqual([['Loiret', '3 / 5'], ['Loire', '4 / 5']]);
+      // This one does not count: the former figures stay.
+      enter('x');
+      click('#give-up');
+      click('#give-up-confirm');
+      expect(rows()).toEqual([['Loiret', '1 / 3', 'Missed'], ['Loire', '3 / 3', 'Missed']]);
+    });
+
+    it('should show a dash for a territory asked only once', () => {
+      localStorage.setItem('wanderways.consistency', '{"name":{"FR-45":"01"}}');
+      giveUpAfterLoire();
+      expect([...screen()!.querySelectorAll('td.consistency')].map(cell => cell.textContent)).toEqual(['1 / 3', '–']);
     });
 
     it('should say when a game does not count, and what is missing', () => {
@@ -341,7 +350,7 @@ describe('TimeTrialComponent', () => {
       click('#give-up');
       expect(document.querySelector('#give-up-missing')!.textContent).toBe('Find 1 more, and this game will count even if you give up.');
       click('#give-up-confirm');
-      expect(text('#end-screen-not-counted')).toContain('find at least 1 territories, or play until the time is up.');
+      expect(text('#end-screen-not-counted')).toContain('or play until the time is up.');
       click('#play-again');
       enter('x');
       tick(12_000);

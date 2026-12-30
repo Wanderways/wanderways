@@ -66,7 +66,7 @@
     "about-rules-time":"You have 6 seconds per territory: 10 minutes and 6 seconds for the 101 French departments.",
     "about-rules-answers":"An answer counts as soon as it is complete, without pressing Enter. Capitals, accents and hyphens do not matter.",
     "about-rules-end":"At the end, the map shows the places you missed. You can explore it, then try again.",
-    "about-rules-last-games":"The end screen also tells how often you found each place in your last 10 games. A game you give up only counts with a quarter of the territories found: the mark on the progress bar.",
+    "about-rules-last-games":"The end screen also tells how often you found each place in your last 10 games. A game you give up only counts with at least a quarter of the territories found: the mark on the progress bar.",
     "about-privacy":"Your privacy",
     "about-privacy-nothing":"There is no account and no cookie.",
     "about-privacy-results":"Your best result on each map, and the territories you found in your last 10 games, are kept in this browser, and only there: they are never sent.",

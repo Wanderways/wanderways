@@ -16,11 +16,15 @@ export class ProgressBarComponent {
   @Input() mark = 0;
 
   get markPercentage(): number {
-    return this.objective > 0 ? (this.mark / this.objective) * 100 : 0;
+    return this.percentageOf(this.mark);
   }
 
   get currentPercentage(): number {
+    return this.percentageOf(this.currentFound);
+  }
+
+  private percentageOf(count: number): number {
     if (this.objective <= 0) return 0;
-    return Math.min(100, Math.floor((this.currentFound / this.objective) * 100));
+    return Math.min(100, Math.floor((count / this.objective) * 100));
   }
 }

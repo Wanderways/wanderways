@@ -181,7 +181,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   onGiveUp() {
-    this.confirmGiveUp().subscribe(confirmed => {
+    this.confirmGiveUp(this.foundToCount - this.timeTrial.game.found.length).subscribe(confirmed => {
       if (confirmed) this.timeTrial.giveUp();
       else this.returnToGame();
     });
@@ -192,10 +192,10 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.router.navigate(this.group ? mapLink(this.group.slug) : ["/", MAPS_PATH]);
   }
 
-  /** Leaving the page in the middle of a game means giving up. */
+  /** Leaving the page in the middle of a game loses it: nothing is kept, so the question does not say what is missing for it to count. */
   canLeave(): Observable<boolean> {
     if (this.timeTrial.game.status !== 'playing') return of(true);
-    return this.confirmGiveUp().pipe(tap(confirmed => !confirmed && this.returnToGame()));
+    return this.confirmGiveUp(0).pipe(tap(confirmed => !confirmed && this.returnToGame()));
   }
 
   /** Ready to type again, unless the results are open over the game: the focus stays in their drawer. */
@@ -204,9 +204,9 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   /** The time goes on during the question, which goes away if the game ends. */
-  private confirmGiveUp(): Observable<boolean> {
+  private confirmGiveUp(missingToCount: number): Observable<boolean> {
     const dialog = this.dialog.open<GiveUpDialogComponent, number, boolean>(GiveUpDialogComponent, {
-      data: this.foundToCount - this.timeTrial.game.found.length,
+      data: missingToCount,
       ariaLabelledBy: 'give-up-title',
       backdropClass: 'blurred-backdrop'
     });

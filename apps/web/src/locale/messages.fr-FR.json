@@ -66,7 +66,7 @@
     "about-rules-time":"Vous avez 6 secondes par territoire, soit 10 minutes et 6 secondes pour les 101 départements français.",
     "about-rules-answers":"Une réponse compte dès qu'elle est complète, sans appuyer sur Entrée. Les majuscules, les accents et les tirets n'ont pas d'importance.",
     "about-rules-end":"À la fin, la carte montre les lieux que vous avez manqués. Vous pouvez l'explorer, puis recommencer.",
-    "about-rules-last-games":"L'écran de fin dit aussi combien de fois vous avez trouvé chaque lieu dans vos 10 dernières parties. Une partie abandonnée ne compte qu'avec un quart des territoires trouvés : c'est le repère sur la barre de progression.",
+    "about-rules-last-games":"L'écran de fin dit aussi combien de fois vous avez trouvé chaque lieu dans vos 10 dernières parties. Une partie abandonnée ne compte qu'avec au moins un quart des territoires trouvés : c'est le repère sur la barre de progression.",
     "about-privacy":"Vos données",
     "about-privacy-nothing":"Il n'y a ni compte ni cookie.",
     "about-privacy-results":"Votre meilleur résultat sur chaque carte et les territoires trouvés dans vos 10 dernières parties sont gardés dans ce navigateur, et seulement là : ils ne sont jamais envoyés.",
