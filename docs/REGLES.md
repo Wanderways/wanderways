@@ -46,6 +46,6 @@ Règles validées par Arno. Elles remplacent `archive/games-2023.md`. Vocabulair
 - Le jeu retient, pour chaque territoire, s'il a été trouvé dans les dix dernières parties comptées où il était demandé. C'est partagé entre toutes les cartes : le Kenya trouvé sur la carte d'Afrique compte aussi sur celle du monde. Le nom et la capitale sont suivis à part.
 - Une partie est comptée si elle est gagnée, si le temps est écoulé avec au moins un territoire trouvé, ou si elle est abandonnée avec au moins un quart des territoires trouvés, arrondi au-dessus (49 sur 195).
 - Un repère sur la barre de progression montre ce quart et s'allume quand il est atteint. Avant lui, la fenêtre d'abandon dit combien de territoires il manque. L'écran de fin dit pourquoi une partie n'a pas compté.
-- Le tableau de l'écran de fin a une colonne « Tes 10 dernières parties » : « 7 / 10 », partie qui vient de finir comprise si elle compte. Avant deux parties, un tiret ; s'il n'y a que des tirets, pas de colonne.
+- Le tableau de l'écran de fin a une colonne « Vos 10 dernières parties » : « 7 / 10 », partie qui vient de finir comprise si elle compte. Avant deux parties, un tiret ; s'il n'y a que des tirets, pas de colonne.
 - Ordre du tableau : les manqués d'abord ; dans chaque groupe, les moins souvent trouvés en premier, les tirets à la fin.
 - La régularité reste dans le navigateur, comme le meilleur résultat, et le même bouton efface les deux.
