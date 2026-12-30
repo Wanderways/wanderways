@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.37.0',
+    date: '2026-12-29',
+    changes: [
+      $localize`:@@changelog-saint-martin:On the ISO 3166 maps of North America, a second inset enlarges the islands around Saint Martin, easier to touch. The page of the World now opens on the UN list, like those of the continents.`
+    ],
+    technical: []
+  },
+  {
     version: '0.36.0',
     date: '2026-12-29',
     changes: [

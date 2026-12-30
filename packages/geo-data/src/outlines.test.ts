@@ -105,7 +105,7 @@ describe.each([
   const [inset = [], place = []] = frames;
 
   it('shows its countries, enlarged and where they are', () => {
-    expect(frames).toHaveLength(2);
+    expect(frames).toHaveLength(name === 'north-america-iso' ? 4 : 2);
     const enlarged = outline.contentGroup.filter((group) => ringsOfClass(group, 'land').some((ring) => inside(ring, inset)));
     expect(enlarged.map(({ id }) => id).sort()).toEqual(ids);
     for (const group of tiny) {
@@ -148,6 +148,41 @@ describe.each([
       expect(owners.map(({ id }) => id)).toEqual([group.id]);
       expect(enlarged.every((ring) => inside(ring, ringsOfClass(group, 'zone'))), group.id).toBe(true);
     }
+  });
+});
+
+describe('second inset of the islands around Saint Martin', () => {
+  const outline: Outline = JSON.parse(readFileSync(new URL('../outlines/north-america-iso.svg.json', import.meta.url), 'utf8'));
+  const [, , inset = []] = outline.contentPath.filter((path) => path.class === 'separator').flatMap(({ d }) => ringsOf(d));
+  const ringsIn = (id: string, name: string) => outline.contentGroup.find((group) => group.id === id)!.contentPath
+    .filter((path) => path.class === name).flatMap(({ d }) => ringsOf(d)).filter((ring) => ring.every((point) => isInside(point, [inset])));
+
+  it.each(['AI', 'BL', 'BQ', 'MF', 'SX'])('gives %s a zone wide enough for a finger, in the inset', (id) => {
+    const [zone = [], ...others] = ringsIn(id, 'zone');
+    expect(others).toEqual([]);
+    expect(ringsIn(id, 'land').length).toBeGreaterThan(0);
+    for (const axis of [0, 1] as const) {
+      const values = zone.map((point) => point[axis]);
+      expect(Math.max(...values) - Math.min(...values)).toBeGreaterThan(14);
+    }
+  });
+
+  it.each(['AI', 'BL', 'BQ', 'MF', 'SX'])('answers %s wherever its land is touched', (id) => {
+    const land = ringsIn(id, 'land');
+    const [xs, ys] = [land.flat().map(([x]) => x), land.flat().map(([, y]) => y)];
+    const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const points = Array.from({ length: 3600 }, (_, i): Point =>
+      [left + ((i % 60) + 0.5) / 60 * (right - left), top + (Math.floor(i / 60) + 0.5) / 60 * (bottom - top)]).filter((point) => isInside(point, land));
+    // The last area drawn is above the others.
+    const touched = (point: Point) => outline.contentGroup.filter(({ contentPath }) => contentPath.some(({ d }) => isInside(point, ringsOf(d)))).at(-1)?.id;
+    expect(points.length).toBeGreaterThan(20);
+    // A few points on the border, simplified
+    expect(points.filter((point) => touched(point) !== id).length / points.length).toBeLessThan(0.01);
+  });
+
+  it('covers no other territory', () => {
+    const inside = outline.contentGroup.filter(({ contentPath }) => contentPath.flatMap(({ d }) => ringsOf(d)).flat().some((point) => isInside(point, [inset])));
+    expect(inside.map(({ id }) => id).sort()).toEqual(['AI', 'BL', 'BQ', 'MF', 'SX']);
   });
 });
 
