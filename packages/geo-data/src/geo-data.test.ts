@@ -20,8 +20,7 @@ const typeLetters = (game: TimeTrial, answer: string) =>
   [...answer].reduce(
     ({ game, field }, letter) => {
       const { game: next, reaction } = enterText(game, field + letter, 0);
-      if (reaction.type === 'none') return { game: next, field: field + letter };
-      return { game: next, field: reaction.type === 'completed' ? reaction.rest : '' };
+      return { game: next, field: reaction.type === 'none' ? field + letter : '' };
     },
     { game, field: '' },
   );
@@ -381,7 +380,8 @@ describe('published data', () => {
         const typed = typeLetters(game, answer);
         game = typed.game;
         const letters = spellingsOf(typed.field)[0]?.letters;
-        // "Guinée équatoriale" is not the end of "Guinée", another country: it is typed again in full.
+        // Another territory found on the way: "Guinée" in "Guinée équatoriale", which is typed again in full,
+        // and also "Jérusalem" or "Oranjestad" in the capitals of Palestine and of the Caribbean Netherlands.
         if (game.status !== 'playing' || game.found.at(-1) !== id || !letters) return [];
         return starts.some((start) => start.startsWith(letters)) ? [] : [`${answer}: ${typed.field}`];
       });

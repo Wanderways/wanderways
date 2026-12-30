@@ -33,8 +33,8 @@ export type Reaction =
   | { readonly type: 'none' }
   | { readonly type: 'found'; readonly territoryIds: readonly string[] }
   | { readonly type: 'already-found'; readonly territoryIds: readonly string[] }
-  /** The end of a longer answer of the territory just found: only `rest` stays in the field. */
-  | { readonly type: 'completed'; readonly rest: string };
+  /** The end of a longer answer of the territory just found: it leaves the field. */
+  | { readonly type: 'completed' };
 
 export interface Turn {
   readonly game: TimeTrial;
@@ -52,9 +52,9 @@ export function newTimeTrial(territories: readonly TerritoryToFind[]): TimeTrial
 export function enterText(current: TimeTrial, text: string, now: number): Turn {
   const typed = spell(text);
   if (!typed.letters) {
-    // The last sign of "D.C." or of a note in brackets
-    const leftOver = current.taken && current.status === 'playing' && text.trim();
-    return { game: current, reaction: leftOver ? { type: 'completed', rest: '' } : NO_REACTION };
+    // The last sign of "D.C." or of a note in brackets, but not an accent waiting for its letter
+    const leftOver = current.taken && current.status === 'playing' && /[^\s\p{Diacritic}~]/u.test(text);
+    return { game: current, reaction: leftOver ? { type: 'completed' } : NO_REACTION };
   }
 
   const game = start(tick(current, now), now);
@@ -93,14 +93,15 @@ function goOn(game: TimeTrial, text: string, now: number): Turn | undefined {
   if (progress === 'complete') {
     return startsAnAnswer
       ? { game: { ...game, taken: { ...taken, end: text } }, reaction: NO_REACTION }
-      : { game: { ...game, taken: { ...taken, text: taken.text + text, end: '' } }, reaction: { type: 'completed', rest: '' } };
+      : { game: { ...game, taken: { ...taken, text: taken.text + text, end: '' } }, reaction: { type: 'completed' } };
   }
 
-  // "Teerão", then "Madrid": no answer starts with "om", so the "o" was the end of "Teerão".
+  // "Teerão", then "Madrid": no answer starts with "om", so the "o" may be the end of "Teerão".
+  // It stays until "Madrid" is complete: the player may also be correcting a mistake in "Oslo".
   if (!taken.end || !text.startsWith(taken.end) || startsAnAnswer) return undefined;
   const rest = text.slice(taken.end.length);
   const next = enterText({ ...game, taken: { ...taken, text: taken.text + taken.end, end: '' } }, rest, now);
-  return next.reaction.type === 'none' ? { ...next, reaction: { type: 'completed', rest } } : next;
+  return next.reaction.type === 'none' ? undefined : next;
 }
 
 /** Ends the game once its time is over. */

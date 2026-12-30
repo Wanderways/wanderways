@@ -165,7 +165,7 @@
     "changelog-map-near-choices":"En la página de un lugar, el mapa está ahora justo debajo de las opciones: se ve cómo cambia al elegir. Las explicaciones pasan debajo.",
     "changelog-light-flags":"Las banderas aparecen enseguida y ya no desplazan el texto al llegar. Durante una partida, las del mapa se cargan por adelantado, salvo si su navegador ahorra datos.",
     "changelog-light-flags-technical":"Cada bandera tiene una versión ligera, de menos de 6 KB, para los tamaños pequeños: la de España pasa de 15 a 0,8 KB y la de Tarn y Garona, de 70 a 2,9 KB. El SVG solo se usa donde la bandera es grande.",
-    "changelog-long-names":"El final de un nombre largo ya no se queda en el campo: después de «Washington», desaparece una vez escrito «D.C.».",
+    "changelog-long-names":"El final de un nombre largo ya no se queda en el campo: después de «Washington», desaparece una vez escrito «D. C.».",
     "changelog-saint-martin":"En los mapas ISO 3166 de América del Norte, un segundo recuadro amplía las islas alrededor de San Martín, más fáciles de tocar. La página del Mundo se abre ahora con la lista de la ONU, como las de los continentes.",
     "changelog-continents-iso":"Diez nuevos mapas: África, Asia, Oceanía y las dos Américas también tienen su lista ISO 3166, países y capitales. Incluyen Groenlandia, Hong Kong, la Polinesia Francesa y la isla Bouvet.",
     "changelog-europe-iso":"Dos nuevos mapas en la página de Europa: los 51 países y territorios de Europa de la norma ISO 3166, Kosovo y sus capitales, con Jersey, las islas Feroe o Svalbard, que la lista de la ONU no cuenta por separado."

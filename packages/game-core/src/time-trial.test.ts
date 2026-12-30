@@ -115,17 +115,17 @@ describe('answers found again', () => {
 describe('the end of a longer answer', () => {
   const CAPITALS = territories(['Washington D.C.', 'Washington'], ['Teerão', 'Teera'], 'Copenhague', 'Oslo', 'Madrid', 'Sofia');
 
-  /** Types letter by letter, with the field emptied as the game does. */
+  /** Types letter by letter, with the field emptied as the game does. "⌫" deletes a letter. */
   function type(names: ReturnType<typeof territories>, text: string) {
     const reactions: string[] = [];
     let game = newTimeTrial(names);
     let field = '';
     for (const letter of text) {
-      const turn = enterText(game, field + letter, 0);
+      const typed = letter === '⌫' ? field.slice(0, -1) : field + letter;
+      const turn = enterText(game, typed, 0);
       game = turn.game;
       if (turn.reaction.type !== 'none') reactions.push(turn.reaction.type);
-      if (turn.reaction.type === 'none') field += letter;
-      else field = turn.reaction.type === 'completed' ? turn.reaction.rest : '';
+      field = turn.reaction.type === 'none' ? typed : '';
     }
     return { found: game.found, field, reactions };
   }
@@ -150,6 +150,13 @@ describe('the end of a longer answer', () => {
     for (const next of ['Oslo', 'Madrid', 'Sofia']) {
       expect(type(CAPITALS, `Teerão${next}`)).toMatchObject({ found: ['Teerão', next], field: '' });
     }
+  });
+
+  it('lets the player correct a mistake in the next answer', () => {
+    expect(type(CAPITALS, 'TeeraOl⌫slo').found).toEqual(['Teerão', 'Oslo']);
+    expect(type(CAPITALS, 'TeerãoMe⌫adrid').found).toEqual(['Teerão', 'Madrid']);
+    expect(type(CAPITALS, 'Washington D.X⌫C.Oslo').found).toEqual(['Washington D.C.', 'Oslo']);
+    expect(type(CAPITALS, 'Teera´').field).toBe('´');
   });
 
   it('gives no hint: the field is the same whatever remains to be found', () => {
