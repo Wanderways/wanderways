@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 /** Closes with true when the player confirms. */
 @Component({
@@ -8,4 +9,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class GiveUpDialogComponent { }
+export class GiveUpDialogComponent {
+  /** @param missingToCount How many more territories make the game count, none once below 1. */
+  constructor(@Inject(MAT_DIALOG_DATA) readonly missingToCount: number) { }
+}

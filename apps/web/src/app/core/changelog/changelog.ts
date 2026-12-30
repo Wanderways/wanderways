@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.39.0',
+    date: '2026-12-30',
+    changes: [
+      $localize`:@@changelog-last-games:The end screen tells how often you found each territory in your last 10 games, on all maps together: you see what to learn, and what you never miss. A game you give up counts once a quarter of the territories is found: a mark on the progress bar lights up. All this stays in your browser.`
+    ],
+    technical: []
+  },
+  {
     version: '0.38.0',
     date: '2026-12-30',
     changes: [

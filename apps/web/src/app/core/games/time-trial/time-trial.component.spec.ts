@@ -309,6 +309,52 @@ describe('TimeTrialComponent', () => {
       expect(text('#end-screen-best')).toBe('Your best result: 2 / 2 · 00:00');
     });
 
+    it('should tell how often each territory was found, the least often first', () => {
+      const rows = () => [...screen()!.querySelectorAll('tbody tr')].map(row => [...row.children].map(cell => cell.textContent!.trim()));
+      const play = (...names: string[]) => {
+        names.forEach(enter);
+        if (names.length < 2) {
+          click('#give-up');
+          expect(document.querySelector('#give-up-missing')).toBeNull();
+          click('#give-up-confirm');
+        } else settle();
+      };
+      load();
+      play('loiret');
+      expect(screen()!.querySelector('.consistency')).toBeNull();
+      click('#play-again');
+      play('loire', 'loiret');
+      expect(rows()).toEqual([['Loire', '1 / 2', 'Found'], ['Loiret', '2 / 2', 'Found']]);
+      click('#play-again');
+      play('loire');
+      expect(rows()).toEqual([['Loiret', '2 / 3', 'Missed'], ['Loire', '2 / 3', 'Found']]);
+      click('#play-again');
+      play('loire', 'loiret');
+      click('#play-again');
+      play('loire');
+      expect(rows().map(([name, games]) => [name, games])).toEqual([['Loiret', '3 / 5'], ['Loire', '4 / 5']]);
+    });
+
+    it('should say when a game does not count, and what is missing', () => {
+      load();
+      enter('x');
+      click('#give-up');
+      expect(document.querySelector('#give-up-missing')!.textContent).toBe('Find 1 more, and this game will count even if you give up.');
+      click('#give-up-confirm');
+      expect(text('#end-screen-not-counted')).toContain('find at least 1 territories, or play until the time is up.');
+      click('#play-again');
+      enter('x');
+      tick(12_000);
+      settle();
+      expect(text('#end-screen-not-counted')).toContain('find at least one territory.');
+      expect(localStorage.length).toBe(0);
+      click('#play-again');
+      enter('loire');
+      click('#give-up');
+      click('#give-up-confirm');
+      expect(screen()!.querySelector('#end-screen-not-counted')).toBeNull();
+    });
+
     it('should show a victory', () => {
       load();
       enter('loire');

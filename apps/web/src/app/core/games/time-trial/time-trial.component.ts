@@ -2,13 +2,14 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { resultOf, TimeTrial } from '@wanderways/game-core';
+import { foundToCount, isCounted, resultOf, TimeTrial } from '@wanderways/game-core';
 import { ExportedMap, ExportedMapGroup, ExportedTerritory } from '@wanderways/geo-data';
 import { BehaviorSubject, EMPTY, Observable, of, Subscription } from 'rxjs';
 import { catchError, map, switchMap, takeUntil, tap } from 'rxjs/operators';
 
 import { MAPS_PATH, mapLink } from 'src/app/shared/addresses/addresses';
 import { BestResultsService } from 'src/app/shared/services/best-results/best-results.service';
+import { ConsistencyService } from 'src/app/shared/services/consistency/consistency.service';
 import { TerritoriesState } from 'src/app/shared/components/map-generic/map-generic.component';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
@@ -70,7 +71,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router,
     private pageMeta: PageMetaService,
-    private bestResults: BestResultsService) { }
+    private bestResults: BestResultsService,
+    private consistency: ConsistencyService) { }
 
   ngOnInit(): void {
     this.subscriptions.add(this.timeTrial.ended$.subscribe(game => this.showEndScreen(game)));
@@ -124,6 +126,11 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     if (this.timeTrial.game.status !== 'playing') return;
     event.preventDefault();
     event.returnValue = true;
+  }
+
+  /** How many territories make the game count, even if the player gives up. */
+  get foundToCount(): number {
+    return foundToCount(this.timeTrial.game.answers.size);
   }
 
   get isOver(): boolean {
@@ -198,7 +205,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
 
   /** The time goes on during the question, which goes away if the game ends. */
   private confirmGiveUp(): Observable<boolean> {
-    const dialog = this.dialog.open<GiveUpDialogComponent, void, boolean>(GiveUpDialogComponent, {
+    const dialog = this.dialog.open<GiveUpDialogComponent, number, boolean>(GiveUpDialogComponent, {
+      data: this.foundToCount - this.timeTrial.game.found.length,
       ariaLabelledBy: 'give-up-title',
       backdropClass: 'blurred-backdrop'
     });
@@ -213,13 +221,17 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
 
   private showEndScreen(game: TimeTrial) {
     const territories = this.map?.territories ?? [];
-    this.missed = territories.map(({ id }) => id).filter(id => !game.found.includes(id));
+    const territoryIds = territories.map(({ id }) => id);
+    this.missed = territoryIds.filter(id => !game.found.includes(id));
     this.displaySideMenu = false;
     this.hideDetails();
     const result = resultOf(game, Date.now());
     const formerBest = this.map && this.bestResults.keep(this.map.id, result);
+    const answer = this.map?.answer ?? 'name';
+    if (isCounted(game)) this.consistency.add(answer, territoryIds, game.found);
+    const consistency = this.consistency.of(answer, territoryIds);
     this.dialog.open<EndScreenComponent, FinishedGame, EndScreenChoice>(EndScreenComponent, {
-      data: { game, territories, result, formerBest },
+      data: { game, territories, result, formerBest, consistency },
       ariaLabelledBy: 'end-screen-title',
       panelClass: 'end-screen-panel',
       backdropClass: 'end-screen-backdrop'

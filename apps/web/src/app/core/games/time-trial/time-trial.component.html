@@ -53,7 +53,8 @@
       <p class="label" i18n="@@found-territories">Territories found</p>
     </div>
     <app-timer [durationMs]="timeTrial.game.durationMs" [remainingMs]="timeTrial.remainingMs"></app-timer>
-    <app-progress-bar [currentFound]="timeTrial.game.found.length" [objective]="map?.territoryCount ?? 0"></app-progress-bar>
+    <app-progress-bar [currentFound]="timeTrial.game.found.length" [objective]="map?.territoryCount ?? 0"
+      [mark]="foundToCount"></app-progress-bar>
   </div>
 
   @if (!mobileDisplay) {
