@@ -226,4 +226,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Arno a acheté `wanderways.fr` chez OVH. Le site y est et l'indexation est ouverte (#26, version 0.40.0). Les résultats gardés dans le navigateur n'ont pas suivi.
   - Quitter une partie par la flèche garde son résultat, l'espagnol et l'allemand tutoient partout, photos nettes sur les petits portables (#223, version 0.40.1).
   - `www.wanderways.fr` et `wanderways.pages.dev` renvoient vers `wanderways.fr`, réglé dans Cloudflare et vérifié ; les aperçus `pr-N` ne sont pas touchés.
-  - **À reprendre** : cadrer #217 (liste découpée par continent ou région).
+  - Sur les grandes cartes, la liste est découpée par continent ou région, pendant la partie et à la fin (#217, version 0.41.0), cadré avec Arno : règles dans `REGLES.md`, section « Secteurs ».
+  - **À reprendre** : les questions laissées à Arno (capitales de l'UE et de Schengen, mode de jeu pour Schengen, îles Éparses).

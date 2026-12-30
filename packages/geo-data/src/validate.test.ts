@@ -126,6 +126,18 @@ describe('validate', () => {
     expect(validate(data({ maps: [map(), map({ id: 'OTHER', slug: everywhere('other'), photosFrom: 'MAP' })] })).join()).not.toContain('none of its own');
   });
 
+  it('reports territories without a sector, and sectors that do not exist', () => {
+    const territories = [territory('A', { parent: 'REGION' }), territory('B'), territory('REGION')];
+    const problems = (sectors: object) => validate(data({ territories, maps: [map({ sectors })] })).filter((problem) => problem.includes('sector'));
+    expect(problems({ others: everywhere('Others') })).toEqual([]);
+    expect(problems({ last: ['ELSEWHERE'] })).toEqual([
+      'MAP: B has no parent, so no sector',
+      'MAP: puts ELSEWHERE last, which is not one of its sectors',
+    ]);
+    territories[1] = territory('B', { parent: 'REGION' });
+    expect(problems({ others: everywhere('Others') })).toEqual(['MAP: names a sector for territories without a parent, but has none']);
+  });
+
   it('reports unknown territories, parents, tags and outlines', () => {
     const problems = validate(
       data({

@@ -35,6 +35,18 @@ function ambiguousAnswers(atlas: Atlas, map: MapDefinition): string[] {
   });
 }
 
+function sectorProblems(atlas: Atlas, owner: Extract<MapDefinition, { territories: string[] }>): string[] {
+  if (!owner.sectors) return [];
+  const { others, last = [] } = owner.sectors;
+  const territories = atlas.territoriesOf(owner);
+  const orphans = territories.filter(({ parent }) => !parent);
+  return [
+    ...(others ? [] : orphans.map(({ id }) => `${id} has no parent, so no sector`)),
+    ...(others && orphans.length === 0 ? ['names a sector for territories without a parent, but has none'] : []),
+    ...last.filter((id) => !territories.some(({ parent }) => parent === id)).map((id) => `puts ${id} last, which is not one of its sectors`),
+  ];
+}
+
 function mapProblems(atlas: Atlas, map: MapDefinition): string[] {
   const owner = atlas.listOwner(map);
   if (!owner) return ['reuses the territories of a map that does not list any'];
@@ -48,6 +60,7 @@ function mapProblems(atlas: Atlas, map: MapDefinition): string[] {
     ...map.tags.filter((tag) => !tagIds.includes(tag)).map((tag) => `unknown tag ${tag}`),
     ...ambiguousAnswers(atlas, map),
   ];
+  if (map === owner) problems.push(...sectorProblems(atlas, owner));
   const lender = atlas.data.maps.find(({ id }) => id === map.photosFrom);
   if (map.photosFrom && (!lender || lender.photosFrom)) problems.push(`has no photos: ${map.photosFrom} has none of its own`);
   if (!atlas.data.outlines[map.outline]) return [...problems, `unknown outline ${map.outline}`];

@@ -411,6 +411,48 @@ describe('TimeTrialComponent', () => {
       expect(rows).toEqual([['Loiret', 'Missed'], ['Loire', 'Found']]);
     });
 
+    describe('of a map split into sectors', () => {
+      const lines = () => [...screen()!.querySelectorAll('app-sector-line')].map(line => line.textContent!.trim().replace(/\s+/g, ' '));
+      const names = () => [...screen()!.querySelectorAll('tbody td:first-child')].map(cell => cell.textContent);
+
+      beforeEach(() => map.sectors = [
+        { id: 'A', name: 'Centre', territories: ['FR-42'] },
+        { id: 'B', name: 'North', territories: ['FR-45'] }
+      ]);
+      afterEach(() => delete map.sectors);
+
+      it('should open the sector of a territory chosen again on the map', () => {
+        load();
+        enter('loire');
+        const names = () => [...page.querySelectorAll('.data-row .col-name')].map(cell => cell.textContent);
+        page.querySelectorAll<HTMLButtonElement>('app-sector-line button')[1].click();
+        fixture.detectChanges();
+        expect(names()).toEqual(['--']);
+        page.querySelector('path#FR-42')!.dispatchEvent(new Event('click'));
+        fixture.detectChanges();
+        expect(names()).toEqual(['Loire']);
+        discardPeriodicTasks();
+      });
+
+      it('should start with the one where the most are missing, open', () => {
+        giveUpAfterLoire();
+        expect(lines()).toEqual(['North 0 / 1', 'Centre 1 / 1']);
+        expect(names()).toEqual(['Loiret']);
+        screen()!.querySelectorAll<HTMLButtonElement>('app-sector-line button')[1].click();
+        fixture.detectChanges();
+        expect(names()).toEqual(['Loiret', 'Loire']);
+      });
+
+      it('should close them all after a victory', () => {
+        load();
+        enter('loire');
+        enter('loiret');
+        settle();
+        expect(lines()).toEqual(['Centre 1 / 1', 'North 1 / 1']);
+        expect(names()).toEqual([]);
+      });
+    });
+
     it('should start again with an empty map and all the time', () => {
       giveUpAfterLoire();
       click('#play-again');

@@ -239,6 +239,18 @@ table {
     }
   }
 
+  .sector-row th {
+    position: static;
+    padding: 0;
+    border-bottom: 1px solid #ffffff1a;
+
+    // Lines up with the names of the columns.
+    app-sector-line {
+      display: block;
+      padding-inline: 0.75rem;
+    }
+  }
+
   tbody tr:first-child td {
     padding-top: 1rem;
   }

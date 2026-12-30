@@ -21,7 +21,7 @@ Règles validées par Arno. Elles remplacent `archive/games-2023.md`. Vocabulair
 
 ## Aide
 
-- Un seul indice, volontaire : la liste des résultats montre une ligne « -- » par territoire manquant, à sa place dans l'ordre de la carte.
+- Deux indices, volontaires, pour tout le monde et sans réglage : la liste des résultats montre une ligne « -- » par territoire manquant, à sa place dans l'ordre de la carte ; sur les grandes cartes, elle dit aussi combien il en manque par secteur (voir « Secteurs »).
 - Cliquer sur un territoire pas encore trouvé ne fait rien.
 - Un territoire trouvé affiche son nom, son drapeau et sa capitale ou son chef-lieu.
 
@@ -33,6 +33,15 @@ Règles validées par Arno. Elles remplacent `archive/games-2023.md`. Vocabulair
 - Trois boutons : « Recommencer », « Retour aux cartes », « Voir la carte ».
 - « Voir la carte » ferme l'écran : les territoires manqués ont leur propre couleur, et cliquer dessus affiche leurs informations. On peut recommencer depuis cette vue.
 - Recommencer relance tout de suite : carte vide, minuteur plein, champ prêt.
+
+## Secteurs
+
+- La liste est découpée sur quatre listes de territoires, et sur celles de leurs capitales ou chefs-lieux : Monde (ONU) et Monde complet par continent, départements et préfectures par région. L'Union européenne ne l'est pas : Chypre y serait seule en Asie.
+- Les cinq départements d'outre-mer forment le secteur « Outre-mer ». L'Antarctique, Hokkaido et Okinawa sont seuls dans le leur.
+- Chaque secteur a une ligne avec son nom et son compte, « Océanie 3 / 14 », qui s'ouvre et se ferme d'un clic. Complet, son compte passe en vert avec une coche.
+- **Pendant la partie** : tous repliés au départ, un seul ouvert à la fois. Trouver un territoire, ou le choisir sur la carte, ouvre son secteur et ferme l'autre. Une réponse commune à deux secteurs (Kingston ou Georgetown, sur les capitales de Monde complet) n'ouvre que le premier. Ordre alphabétique fixe, « Outre-mer » et « Antarctique » à la fin.
+- **À la fin** : ceux où il manque le plus de territoires d'abord ; à égalité, l'ordre de la partie. Le premier est ouvert, sauf en cas de victoire. On peut en ouvrir plusieurs.
+- Pareil sur téléphone. Les meilleurs résultats d'avant cet indice restent valables.
 
 ## Meilleur résultat
 
@@ -47,5 +56,5 @@ Règles validées par Arno. Elles remplacent `archive/games-2023.md`. Vocabulair
 - Une partie est comptée si elle est gagnée, si le temps est écoulé avec au moins un territoire trouvé, ou si elle est abandonnée avec au moins un quart des territoires trouvés, arrondi au-dessus (49 sur 195). Quitter pour une autre page du site vaut un abandon ; une partie dont l'onglet est fermé ou rechargé n'est pas comptée.
 - Un repère sur la barre de progression montre ce quart et s'allume quand il est atteint. Avant lui, la fenêtre d'abandon dit combien de territoires il manque. L'écran de fin dit pourquoi une partie n'a pas compté.
 - Le tableau de l'écran de fin a une colonne « Vos 10 dernières parties » : « 7 / 10 », partie qui vient de finir comprise si elle compte. Avant deux parties, un tiret ; s'il n'y a que des tirets, pas de colonne.
-- Ordre du tableau : les manqués d'abord ; dans chaque groupe, les moins souvent trouvés en premier, les tirets à la fin.
+- Ordre du tableau, ou de chaque secteur s'il est découpé : les manqués d'abord ; dans chaque groupe, les moins souvent trouvés en premier, les tirets à la fin.
 - La régularité reste dans le navigateur, comme le meilleur résultat, et le même bouton efface les deux.

@@ -10,6 +10,7 @@ import { catchError, map, switchMap, takeUntil, tap } from 'rxjs/operators';
 import { MAPS_PATH, mapLink } from 'src/app/shared/addresses/addresses';
 import { BestResultsService } from 'src/app/shared/services/best-results/best-results.service';
 import { ConsistencyService } from 'src/app/shared/services/consistency/consistency.service';
+import { DataListComponent } from 'src/app/shared/components/data-list/data-list.component';
 import { TerritoriesState } from 'src/app/shared/components/map-generic/map-generic.component';
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component';
@@ -41,6 +42,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   @ViewChild('playAgainButton') private playAgainButton?: ElementRef<HTMLButtonElement>;
+
+  @ViewChild(DataListComponent) private list?: DataListComponent;
 
   map?: ExportedMap;
   mapState: TerritoriesState = 'loading';
@@ -156,6 +159,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   /** Found just now, or chosen on the map or in the list. */
   select(territory: ExportedTerritory | undefined) {
     this.selected = territory;
+    // Without a change of selection, the list would not know that it was chosen again.
+    if (territory) this.list?.show(territory);
     this.details = territory;
     this.alreadyFound = undefined;
     this.hideDetailsLater();
@@ -228,7 +233,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.displaySideMenu = false;
     this.hideDetails();
     this.dialog.open<EndScreenComponent, FinishedGame, EndScreenChoice>(EndScreenComponent, {
-      data: { game, territories, ...this.keepResults(game) },
+      data: { game, territories, sectors: this.map?.sectors, ...this.keepResults(game) },
       ariaLabelledBy: 'end-screen-title',
       panelClass: 'end-screen-panel',
       backdropClass: 'end-screen-backdrop'

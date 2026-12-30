@@ -9,6 +9,7 @@ import { TimerComponent } from './timer/timer.component';
 import { MapGenericComponent } from './map-generic/map-generic.component';
 import { MapDisclaimerComponent } from './map-disclaimer/map-disclaimer.component';
 import { TerritoryLineComponent } from './territory-line/territory-line.component';
+import { SectorLineComponent } from './sector-line/sector-line.component';
 import { DataListComponent } from './data-list/data-list.component';
 
 const components = [
@@ -18,6 +19,7 @@ const components = [
   TimerComponent,
   MapGenericComponent,
   DataListComponent,
+  SectorLineComponent,
   TerritoryLineComponent,
   MapDisclaimerComponent
 ]

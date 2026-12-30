@@ -1,0 +1,11 @@
+<!-- The field of the game keeps the focus, whatever is clicked here. -->
+<button type="button" [attr.aria-expanded]="open" (mousedown)="$event.preventDefault()" (click)="toggled.emit()">
+  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+  <span class="name">{{ name }}</span>
+  <span class="count" [class.complete]="found === total">
+    @if (found === total) {
+      <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 5 5 9-11" /></svg>
+    }
+    {{ found }} / {{ total }}
+  </span>
+</button>

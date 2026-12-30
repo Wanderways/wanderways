@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.41.0',
+    date: '2026-12-30',
+    changes: [
+      $localize`:@@changelog-sectors:On the maps of the world, of the French departments and of the Japanese prefectures, the list is split by continent or region, during the game and at the end. Each one shows its count: you see at a glance where some are missing.`
+    ],
+    technical: []
+  },
+  {
     version: '0.40.1',
     date: '2026-12-30',
     changes: [
