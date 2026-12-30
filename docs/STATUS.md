@@ -2,7 +2,7 @@
 
 > À mettre à jour à chaque fin de session.
 
-## En bref (29 décembre 2026)
+## En bref (30 décembre 2026)
 
 Étapes 1 à 6 du plan faites, et la 7 sauf le domaine. **On peut jouer une partie du début à la fin** dans les 5 langues, sur https://wanderways.pages.dev, avec Angular 22. Les pages sont générées au build et se décrivent aux moteurs de recherche, qui restent priés de ne pas indexer le site tant que le domaine n'est pas choisi (#26, repoussé). Le jeu a pris le style V7.
 
@@ -13,7 +13,7 @@ Le projet s'était arrêté en 2023 au milieu de la migration du front vers une 
 ## Ce qui marche
 
 - `npm ci` et le build des 5 langues, avec Node 24 et Angular 22.
-- Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, meilleur résultat de chaque carte gardé dans le navigateur, confirmation avant de quitter la page.
+- Le contre la montre : règles de `REGLES.md` dans `packages/game-core`, minuteur, saisie, couleurs, liste, fiche avec drapeau, abandon, écran de fin, meilleur résultat de chaque carte et régularité de chaque territoire gardés dans le navigateur, confirmation avant de quitter la page.
 - Les données (`packages/geo-data`) : 40 cartes, dont 36 proposées sur le site, et 427 territoires valides, un JSON par carte et par langue.
 - La CI sur chaque pull request : lint du code et de l'architecture, contrôle des données, tests, build, parties complètes dans Chrome, quelques-unes dans WebKit (le moteur de Safari), puis contrôle du site publié.
 
@@ -220,3 +220,8 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Parties et mesures sans Google Chrome (#208), petits ménages (#209) : rien ne change pour les joueurs.
   - Les temps de `mesures.json` datent encore du lot 9 : à enregistrer sur un ordinateur au repos. Le poids n'a changé que sur la partie du monde (497 à 686 Ko), à cause des drapeaux légers, voulus.
   - **À reprendre** : les petites lignes encore ouvertes de `ENTRETIEN.md`, et les questions laissées à Arno (capitales de l'UE et de Schengen, mode de jeu pour Schengen, îles Éparses).
+- **2026-12-30** : régularité, accueil et domaine.
+  - L'écran de fin dit combien de fois chaque territoire a été trouvé dans les 10 dernières parties (#216, version 0.39.0), cadré avec Arno : règles dans `REGLES.md`, mots dans `GLOSSARY.md`.
+  - L'accueil montre les quatre cartes de la semaine sans défiler sur le côté, à toutes les largeurs (#220, version 0.39.1), demande d'Arno.
+  - Arno a acheté `wanderways.fr` chez OVH. La pull request #221 y déplace le site et ouvre l'indexation (#26). Elle attend que le domaine soit géré par Cloudflare et réponde.
+  - **À reprendre** : le domaine ; les trois points « À décider » de `ENTRETIEN.md` ; cadrer #217 (liste découpée par continent ou région).

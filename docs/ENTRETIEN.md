@@ -25,6 +25,7 @@ Comment les lire :
 | 2026-12-29 | `4aadd26` | Ce que le lot 8 a changé (#166, #168, #170), avec #153, #155, #162 et #164 ; vitesse comparée à la 0.25.1, couleurs forcées, en-têtes du site publié |
 | 2026-12-29 | `c36f367` | Ce que le lot 9 a changé (#178 à #181, #184 à #186) : pannes de réseau sur chaque page, sélection avec 24 cartes, page Europe sur téléphone, lenteur de l'installation de WebKit |
 | 2026-12-29 | `4f8a401` | Ce que le lot 10 a changé (#195, #198, #201, #202, #204, #205) : drapeaux légers, cartes ISO 3166 des six continents, page d'un lieu sur téléphone, frappe pendant le chargement des drapeaux, noms longs validés avant la fin |
+| 2026-12-30 | `77c8138` | Ce que le lot 11 a changé (#211 à #214, #219, #220) : régularité, fenêtre d'abandon, accueil en grille, durée des nouveaux tests, tutoiement. Lecture du code et des journaux de la CI seulement, sans mesure de vitesse |
 
 ## Vérifié et sain
 
@@ -33,7 +34,7 @@ Comment les lire :
 | Sujet | Constat | Fichiers |
 |---|---|---|
 | Fluidité en jeu | Processeur ralenti 4 fois : une lettre est traitée en 28 ms au plus, l'affichage suit en 92 ms au plus. Revérifié au lot 10 pendant le chargement des drapeaux, sur l'autre ordinateur et dans Chromium : 16 et 32 ms | `core/games/time-trial`, `map-generic`, `preload-flags.ts` |
-| Traductions | Mêmes 166 textes dans les 5 langues, tous utilisés (revérifié au lot 10) | `src/locale` |
+| Traductions | Mêmes 175 textes dans les 5 langues, tous utilisés (revérifié au lot 11) | `src/locale` |
 | Données écrites dans la page (#134) | Pages plus légères : 54 Ko de moins pour l'Asie, 97 Ko pour une partie du monde | `page-data.ts` |
 | Caractères affichés | Pages et données des 5 langues : tout tient dans `latin` et `latin-ext`, sauf la flèche « → » de la page Cartes | `geo-data`, `src/locale` |
 | Droits de la CI | Lecture seule par défaut, écriture pour `version` et `release` seulement ; les forks n'ont pas les secrets | `.github/workflows/ci.yml` |
@@ -47,7 +48,8 @@ Comment les lire :
 | axe pendant une partie | Rien à signaler : territoire trouvé, déjà trouvé, résultats sur téléphone, question d'abandon, carte après la partie | `core/games/time-trial` |
 | Vitesse depuis la 0.25.1 | Trois versions du site mesurées en alternance, 4 fois chacune : premier affichage inchangé. Affichage principal : 3,5 à 2,5 s sur l'Asie, 3,1 à 0,5 s sur les crédits (#166). Aux crédits, c'est surtout le chiffre qui change : le texte était déjà visible à 0,5 s | `side-menu`, `header` |
 | Page Changelog (#168) | 5 à 6 Ko de plus sur chaque page, dont 1,7 Ko de textes. Chargée avec le site exprès : un fichier à part disparaîtrait à la publication suivante. Dates conformes aux releases | `changelog.ts`, `app-routing.module.ts` |
-| Tests des deux colonnes (#170) | 5 tests de 5 à 6 s ; toutes les parties dans Chrome : 3,1 min | `map-tiles.spec.ts` |
+| Tests de l'accueil | Deux colonnes sur téléphone : 5 tests de 7 à 9 s. Grandes lettres (#220) : 10 tests de 7 à 8 s, environ 25 s de plus par CI. Toutes les parties dans Chrome : 3,0 min avant #220, 4,9 au premier passage avec, sur une machine lente | `map-tiles.spec.ts` |
+| Régularité (#219) | Lu dans le code : données abîmées ou refusées par le navigateur ignorées, clé du meilleur résultat inchangée, un seul bouton efface les deux, règles de `REGLES.md` couvertes par des tests | `consistency.ts`, `consistency.service.ts`, `kept-in-browser.ts` |
 | En-têtes du site publié | `nosniff`, `X-Frame-Options`, `Referrer-Policy` et `noindex` présents ; une adresse inconnue répond 404 | `_headers` |
 | Largeur de 320 px | Aucune page ne défile de côté (accueil, Cartes, Asie, crédits, à propos, une partie) | styles des pages |
 | Sélection de la semaine avec 24 cartes | Quatre lieux différents chaque semaine, toutes les cartes en 6 semaines. Une carte d'Europe par semaine : normal, elle en a 6 sur 24 | `weekly-selection.ts`, `map-groups.yaml` |
@@ -96,6 +98,9 @@ Comment les lire :
 | Le test « gives no zone to other countries on the UN map » ne vérifie rien sur la carte ISO | Fait (#213) |
 | `photosFrom ?? id` écrit quatre fois ; `check:flags` ne vérifie pas `unusual-flag-widths.json` | Fait (#213) |
 | La validation ne vérifie pas qu'une carte qui prête ses photos en a. Les 12 prêteuses actuelles en ont | Priorité très basse, à revoir avec #27 |
+| Quitter une partie par la flèche : même fenêtre et même bouton « Abandonner », mais ni le meilleur résultat ni la régularité ne sont gardés, et rien ne le dit | À décider par Arno |
+| Espagnol et allemand : tutoiement et vouvoiement mélangés, jusque sur l'écran de fin. 5 textes à changer en espagnol, 13 en allemand dont 4 du changelog | À décider par Arno |
+| Accueil en deux colonnes (fenêtre de 601 à environ 1 360 px) : photo de 330 px agrandie jusqu'à 1,33 fois sur un écran ordinaire | À décider par Arno |
 
 ## Écarté ou en attente
 
