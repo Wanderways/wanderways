@@ -66,19 +66,22 @@ test('on a computer, the maps of the week are all in sight, four or two in a row
 });
 
 for (const language of ['en', 'fr', 'de', 'es', 'pt']) {
-  test(`on a computer, large letters do not cut the names of the maps of the week in ${language}`, async ({ page }) => {
-    for (let week = 0; week < 6; week++) {
-      await page.clock.setFixedTime(Date.parse('2026-12-28T12:00:00Z') + week * WEEK_MS);
-      await page.goto(`/${language}/`, { waitUntil: 'networkidle' });
-      for (const [width, letters] of [[601, 24], [1024, 24], [1024, 32]]) {
-        await page.setViewportSize({ width, height: 900 });
-        await page.evaluate(size => { document.documentElement.style.fontSize = `${size}px`; }, letters);
-        const cut = await page.locator('article[app-map-tile] h1').evaluateAll(titles =>
-          titles.filter(title => title.scrollWidth > title.clientWidth).map(title => title.textContent!.trim()));
-        expect(cut, `week ${week}, ${width} px, letters of ${letters} px`).toEqual([]);
+  for (const [width, sizes] of [[601, [24]], [1024, [24, 32]]] as const) {
+    test(`at ${width} px, large letters do not cut the names of the maps of the week in ${language}`, async ({ page }) => {
+      // Before the page opens: the menu takes a moment to follow the window.
+      await page.setViewportSize({ width, height: 900 });
+      for (let week = 0; week < 6; week++) {
+        await page.clock.setFixedTime(Date.parse('2026-12-28T12:00:00Z') + week * WEEK_MS);
+        await page.goto(`/${language}/`, { waitUntil: 'networkidle' });
+        for (const letters of sizes) {
+          await page.evaluate(size => { document.documentElement.style.fontSize = `${size}px`; }, letters);
+          const cut = await page.locator('article[app-map-tile] h1').evaluateAll(titles =>
+            titles.filter(title => title.scrollWidth > title.clientWidth).map(title => title.textContent!.trim()));
+          expect(cut, `week ${week}, letters of ${letters} px`).toEqual([]);
+        }
       }
-    }
-  });
+    });
+  }
 }
 
 test('the tiles of the home page show their photos before the site starts, and never their colour in place of them', async ({ page }) => {
