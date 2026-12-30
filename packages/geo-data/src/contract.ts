@@ -36,6 +36,16 @@ export interface ExportedMap extends MapSummary {
   /** The slug of the map in each language. */
   slugs: Record<string, string>;
   territories: ExportedTerritory[];
+  /** Only on the large maps, whose list is split into continents or regions. In the order shown to the player. */
+  sectors?: ExportedSector[];
+}
+
+/** A continent or a region that splits the territories of a large map. */
+export interface ExportedSector {
+  id: string;
+  name: string;
+  /** Ids of its territories, in the order of the map. */
+  territories: string[];
 }
 
 /** The maps about the same place, presented together on one page. */

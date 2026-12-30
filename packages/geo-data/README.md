@@ -19,4 +19,6 @@ The `slug` of a map is its address on the site, in each language, such as `/fr/c
 
 When a group has several lists of territories, such as the UN and the European Union, the map that owns each list gives it a short name, `list`: the page of the group asks for the list, then for countries or capitals. These two words are written in the page: a group with several lists of something else, such as departments and regions, needs others. A map can borrow the photos of another one with `photosFrom`: it then has no tile on the home page, and its list comes last.
 
+On a long list, `sectors` splits what the player reads during and after a game by the `parent` of each territory, such as the countries by continent.
+
 Validation rejects duplicates, unknown references, territories that cannot be drawn, and answers designating two territories of the same map. When two places really share a name, like the two Kingstons, declare it in `sharedAnswers`.

@@ -96,6 +96,23 @@ describe('published data', () => {
     expect(exported('fr', 'WORLD_COUNTRIES_ISO3166').territories.every(({ id, areas }) => areas.join() === id)).toBe(true);
   });
 
+  it('splits the lists of the world, the departments and the prefectures, and no other', () => {
+    const sectors = (language: Language, id: string) => exported(language, id).sectors?.map(({ name, territories }) => `${name} ${territories.length}`);
+    expect(data.maps.map(({ id }) => id).filter((id) => sectors('fr', id)).sort()).toEqual(
+      ['FRANCE_DEPARTMENTS', 'JAPAN_PREFECTURES', 'WORLD_COUNTRIES_ISO3166', 'WORLD_COUNTRIES_UN'].flatMap((id) => [id, `${id}_CAPITAL`]),
+    );
+    expect(sectors('fr', 'WORLD_COUNTRIES_UN')).toEqual(['Afrique 54', 'Amérique du Nord 23', 'Amérique du Sud 12', 'Asie 48', 'Europe 44', 'Océanie 14']);
+    expect(sectors('en', 'WORLD_COUNTRIES_ISO3166')?.map((sector) => sector.replace(/ \d+$/, ''))).toEqual(
+      ['Africa', 'Asia', 'Europe', 'North America', 'Oceania', 'South America', 'Antarctica']);
+    // Alphabetical, whatever the accents.
+    expect(sectors('fr', 'FRANCE_DEPARTMENTS')?.slice(-7)).toEqual(
+      ['Île-de-France 8', 'Normandie 5', 'Nouvelle-Aquitaine 12', 'Occitanie 13', 'Pays de la Loire 5', "Provence-Alpes-Côte d'Azur 6", 'Outre-mer 5']);
+    for (const { id } of data.maps) {
+      const map = exported('fr', id);
+      if (map.sectors) expect(map.sectors.flatMap(({ territories }) => territories).sort()).toEqual(map.territories.map((territory) => territory.id).sort());
+    }
+  });
+
   it.each(['EUROPE', 'AFRICA', 'SOUTH_AMERICA', 'ASIA', 'NORTH_AMERICA', 'OCEANIA'])('lists all the UN countries of %s', (continent) => {
     const world = exported('fr', 'WORLD_COUNTRIES_UN').territories.filter(({ parent }) => parent === continent);
     const countries = exported('fr', `${continent}_COUNTRIES_UN`).territories;

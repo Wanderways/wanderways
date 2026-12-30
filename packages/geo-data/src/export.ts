@@ -1,6 +1,25 @@
 import { Atlas } from './atlas.js';
-import type { ExportedMap, ExportedMapGroup, MapSummary } from './contract.js';
+import type { ExportedMap, ExportedMapGroup, ExportedSector, MapSummary } from './contract.js';
 import { LANGUAGES, type GeoData, type Language, type MapDefinition } from './schema.js';
+
+/** The sector of the territories without a parent. */
+const OTHERS = 'OTHERS';
+
+/** In alphabetical order, except those that the map puts at the end. */
+function exportSectors(atlas: Atlas, map: MapDefinition, language: Language): ExportedSector[] | undefined {
+  const definition = atlas.listOwner(map)?.sectors;
+  if (!definition) return undefined;
+  const sectors = new Map<string, ExportedSector>();
+  for (const { id, parent } of atlas.territoriesOf(map)) {
+    const sectorId = parent ?? OTHERS;
+    const name = (parent ? atlas.territory(parent)?.name[language][0] : definition.others?.[language]) ?? sectorId;
+    const sector = sectors.get(sectorId) ?? { id: sectorId, name, territories: [] };
+    sector.territories.push(id);
+    sectors.set(sectorId, sector);
+  }
+  const isLast = ({ id }: ExportedSector) => Number(id === OTHERS || !!definition.last?.includes(id));
+  return [...sectors.values()].sort((a, b) => isLast(a) - isLast(b) || a.name.localeCompare(b.name, language));
+}
 
 function exportMap(atlas: Atlas, map: MapDefinition, language: Language): ExportedMap {
   const territories = atlas.territoriesOf(map).map((territory) => ({
@@ -27,6 +46,7 @@ function exportMap(atlas: Atlas, map: MapDefinition, language: Language): Export
     list: owner?.list && { id: owner.id, name: owner.list[language] },
     photosFrom: map.photosFrom,
     territories,
+    sectors: exportSectors(atlas, map, language),
   };
 }
 
@@ -66,7 +86,7 @@ export function exportFiles(data: GeoData): Record<string, unknown> {
     for (const map of data.maps) {
       const exported = exportMap(atlas, map, language);
       files[`${language}/maps/${exported.slug}.json`] = exported;
-      const { territories, slugs, ...summary } = exported;
+      const { territories, slugs, sectors, ...summary } = exported;
       if (map.listed) catalogue.push(summary);
     }
     files[`${language}/maps.json`] = catalogue;

@@ -1,17 +1,31 @@
 <!-- Can take the focus, to scroll with the keyboard. -->
 <div #dataContainer class="data-container custom-scrollbar" tabindex="0" role="region" i18n-aria-label="@@results" aria-label="Results">
   <table #dataTable>
-    <tr class="table-header">
+    <thead><tr class="table-header">
       <th class="col-id" i18n="@@territory-code">Code</th>
       <th class="col-name" i18n="@@name">Name</th>
-    </tr>
-    @for (territory of territories; track territory.id) {
-      <tr id="data-list-row-{{territory.id}}" class="data-row"
-        [class.displayed-row]="isRowDisplayable(territory)" [class.selected]="territory.id === selected?.id"
-        (click)="isRowDisplayable(territory) && selectedChange.emit(territory)">
-        <td class="col-id">{{isRowDisplayable(territory) ? territory.id : '--'}}</td>
-        <td class="col-name">{{isRowDisplayable(territory) ? territory.answers[0] : '--'}}</td>
-      </tr>
+    </tr></thead>
+    @for (part of parts; track part.sector?.id) {
+      <tbody>
+        @if (part.sector) {
+          <tr class="sector-row">
+            <th colspan="2" scope="rowgroup">
+              <app-sector-line [name]="part.sector.name" [found]="part.foundCount" [total]="part.territories.length"
+                [open]="isOpen(part)" (toggled)="toggle(part)"></app-sector-line>
+            </th>
+          </tr>
+        }
+        @if (isOpen(part)) {
+          @for (territory of part.territories; track territory.id) {
+            <tr id="data-list-row-{{territory.id}}" class="data-row"
+              [class.displayed-row]="isRowDisplayable(territory)" [class.selected]="territory.id === selected?.id"
+              (click)="isRowDisplayable(territory) && selectedChange.emit(territory)">
+              <td class="col-id">{{isRowDisplayable(territory) ? territory.id : '--'}}</td>
+              <td class="col-name">{{isRowDisplayable(territory) ? territory.answers[0] : '--'}}</td>
+            </tr>
+          }
+        }
+      </tbody>
     }
   </table>
 </div>

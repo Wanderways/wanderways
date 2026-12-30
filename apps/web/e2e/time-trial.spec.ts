@@ -106,6 +106,44 @@ for (const [device, viewport] of [['computer', { width: 1512, height: 982 }], ['
   });
 }
 
+for (const [device, viewport] of [['computer', { width: 1366, height: 650 }], ['phone', { width: 360, height: 640 }]] as const) {
+  test(`on a ${device}, the list of a large map tells where territories are missing`, async ({ page }) => {
+    const openList = async () => {
+      if (device === 'phone') await page.getByRole('button', { name: 'Afficher les résultats' }).click();
+    };
+    const sector = (name: string) => page.getByRole('button', { name });
+    await page.setViewportSize(viewport);
+    await page.goto('/fr/cartes/pays-du-monde-onu');
+    await expect(field(page)).toBeFocused();
+    await enter(page, 'zimbabwe');
+    await openList();
+    await expect(page.locator('app-sector-line')).toHaveText([/Afrique\s*1 \/ 54/, /Amérique du Nord\s*0 \/ 23/, /Amérique du Sud\s*0 \/ 12/, /Asie\s*0 \/ 48/, /Europe\s*0 \/ 44/, /Océanie\s*0 \/ 14/]);
+    // The last country of the longest sector, which has just opened.
+    await expect(page.locator('#data-list-row-ZW')).toBeInViewport({ ratio: 0.9 });
+    // Then from a long sector to one below it.
+    if (device === 'phone') await page.getByRole('button', { name: 'Masquer les résultats' }).click();
+    await enter(page, 'japon');
+    await openList();
+    await expect(page.locator('#data-list-row-JP')).toBeInViewport({ ratio: 0.9 });
+    await expect(page.locator('#data-list-row-ZW')).toHaveCount(0);
+    await sector('Afrique').click();
+    await expect(page.locator('.data-row')).toHaveCount(54);
+    await sector('Afrique').click();
+    await expect(page.locator('.data-row')).toHaveCount(0);
+    await sector('Océanie').click();
+    await expect(page.locator('.data-row')).toHaveCount(14);
+    // The field is still ready, unless the drawer is over it.
+    if (device === 'computer') await expect(field(page)).toBeFocused();
+
+    await page.locator('#give-up').click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Abandonner' }).click();
+    const lines = endScreen(page).locator('app-sector-line');
+    await expect(lines.first()).toHaveText(/Afrique\s*1 \/ 54/);
+    await expect(lines.last()).toHaveText(/Amérique du Sud\s*0 \/ 12/);
+    await expect(endScreen(page).locator('td.result')).toHaveCount(54);
+  });
+}
+
 test('the list shows the last territory found', async ({ page }) => {
   await page.goto(DEPARTMENTS);
   await enter(page, 'lozere');

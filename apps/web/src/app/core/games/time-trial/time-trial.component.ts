@@ -228,7 +228,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.displaySideMenu = false;
     this.hideDetails();
     this.dialog.open<EndScreenComponent, FinishedGame, EndScreenChoice>(EndScreenComponent, {
-      data: { game, territories, ...this.keepResults(game) },
+      data: { game, territories, sectors: this.map?.sectors, ...this.keepResults(game) },
       ariaLabelledBy: 'end-screen-title',
       panelClass: 'end-screen-panel',
       backdropClass: 'end-screen-backdrop'

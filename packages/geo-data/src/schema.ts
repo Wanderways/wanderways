@@ -54,6 +54,16 @@ export const mapSchema = z.union([
       territories: z.array(text).nonempty(),
       /** Other areas of the outline to colour with a territory, such as Greenland with Denmark. */
       attached: z.record(text, z.array(text).nonempty()).optional(),
+      /** Splits the list by parent, such as the countries by continent, for a list too long to be read at a glance. */
+      sectors: z
+        .object({
+          /** Names the sector of the territories without a parent. It comes last. */
+          others: translation.optional(),
+          /** The parents that come after the others, instead of in alphabetical order. */
+          last: z.array(text).nonempty().optional(),
+        })
+        .strict()
+        .optional(),
     })
     .strict(),
   z.object({ ...mapBase, territoriesFrom: text }).strict(),

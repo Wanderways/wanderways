@@ -24,6 +24,10 @@ _Avoid_: carte (pour parler du lieu entier), page
 Une région du monde au sens du classement M49 de l'ONU : Afrique, Amérique du Nord, Amérique du Sud, Asie, Europe ou Océanie. Un pays n'a qu'un continent : la Russie est en Europe, Chypre en Asie.
 _Avoid_: région (réservé aux régions d'un pays)
 
+**Secteur** (`sector`):
+Un continent ou une région qui découpe les territoires d'une grande carte, comme « Afrique » sur celle du monde ou « Bretagne » sur celle des départements. « Outre-mer » en est un aussi.
+_Avoid_: partie (un essai du joueur), zone, groupe (réservé aux groupes de cartes)
+
 **Réponse** (`answer`):
 Le nom attendu pour un territoire sur une carte donnée. Pour le territoire Creuse, c'est « Creuse » sur la carte des départements et « Guéret » sur celle des chefs-lieux.
 _Avoid_: label, data, territoire (pour parler d'une capitale)

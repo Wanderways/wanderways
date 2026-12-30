@@ -76,7 +76,7 @@
 <ng-template #results>
   <div class="results">
     <h2 i18n="@@results">Results</h2>
-    <app-data-list [territories]="map?.territories ?? []" [found]="timeTrial.game.found" [inGame]="!isOver"
+    <app-data-list [territories]="map?.territories ?? []" [sectors]="map?.sectors" [found]="timeTrial.game.found" [inGame]="!isOver"
       [selected]="selected" (selectedChange)="select($event)"></app-data-list>
     @if (!isOver) {
       <button type="button" class="button-outline" id="give-up"
