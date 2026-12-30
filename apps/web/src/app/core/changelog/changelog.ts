@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.39.1',
+    date: '2026-12-30',
+    changes: [
+      $localize`:@@changelog-home-grid:On a computer or a tablet, the four maps of the week are all in sight on the home page, without scrolling sideways.`
+    ],
+    technical: []
+  },
+  {
     version: '0.39.0',
     date: '2026-12-30',
     changes: [

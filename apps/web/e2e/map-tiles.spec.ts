@@ -46,6 +46,44 @@ test('the maps of the week come from four places, and change places every week',
   }
 });
 
+test('on a computer, the maps of the week are all in sight, four or two in a row', { tag: '@webkit' }, async ({ page }) => {
+  await page.goto('/fr/');
+  for (const [width, columns] of [[640, 2], [1024, 2], [1280, 2], [1440, 4], [1920, 4], [2560, 4]]) {
+    await page.setViewportSize({ width, height: 900 });
+    // The menu goes beside the page or above it.
+    await expect.poll(() => page.locator('article[app-map-tile]').evaluateAll(tiles => {
+      const tops = tiles.map(tile => Math.round(tile.getBoundingClientRect().top));
+      return tops.filter(top => top === tops[0]).length;
+    }), `${width} px`).toBe(columns);
+    const isScrolled = (selector: string) => page.locator(selector).evaluate(element => element.scrollWidth > element.clientWidth);
+    expect([await isScrolled('.map-cards'), await isScrolled('html')], `${width} px`).toEqual([false, false]);
+    // The last tile does not touch the edge of the window.
+    const right = await page.locator('article[app-map-tile]').nth(columns - 1).evaluate(tile => innerWidth - tile.getBoundingClientRect().right);
+    expect(right, `${width} px`).toBeGreaterThanOrEqual(45);
+    const buttons = await page.locator('article[app-map-tile] a').evaluateAll(all => all.map(button => Math.round(button.getBoundingClientRect().top)));
+    expect(new Set(buttons).size, `${width} px`).toBe(4 / columns);
+  }
+});
+
+for (const language of ['en', 'fr', 'de', 'es', 'pt']) {
+  for (const [width, sizes] of [[601, [24]], [1024, [24, 32]]] as const) {
+    test(`at ${width} px, large letters do not cut the names of the maps of the week in ${language}`, async ({ page }) => {
+      // Before the page opens: the menu takes a moment to follow the window.
+      await page.setViewportSize({ width, height: 900 });
+      for (let week = 0; week < 6; week++) {
+        await page.clock.setFixedTime(Date.parse('2026-12-28T12:00:00Z') + week * WEEK_MS);
+        await page.goto(`/${language}/`, { waitUntil: 'networkidle' });
+        for (const letters of sizes) {
+          await page.evaluate(size => { document.documentElement.style.fontSize = `${size}px`; }, letters);
+          const cut = await page.locator('article[app-map-tile] h1').evaluateAll(titles =>
+            titles.filter(title => title.scrollWidth > title.clientWidth).map(title => title.textContent!.trim()));
+          expect(cut, `week ${week}, letters of ${letters} px`).toEqual([]);
+        }
+      }
+    });
+  }
+}
+
 test('the tiles of the home page show their photos before the site starts, and never their colour in place of them', async ({ page }) => {
   // The site never starts: the page is only what was generated in advance.
   await page.route(/\.js$/, () => undefined);

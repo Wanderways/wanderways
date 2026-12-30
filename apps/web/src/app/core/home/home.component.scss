@@ -1,4 +1,3 @@
-@use "/src/app/theming/customMixins" as customMixins;
 @import "/src/app/theming/breakpoints";
 @import "/src/app/theming/gradients";
 
@@ -98,15 +97,24 @@
       }
     }
 
-
-  @include customMixins.scrollbar('.map-cards', false);
+    // Four tiles: all side by side when each has enough room, otherwise two by two, never three and one.
     div.map-cards {
-      display: flex;
-      overflow-x: auto;
+      display: grid;
+      // Two columns, or a single one when the letters are too large for them.
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 40%)), 1fr));
       gap: 15px;
+      // Four tiles as wide as their photos
+      max-width: 1365px;
+
+      @container (min-width: 56rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
 
     &#weekly-selection {
+      container-type: inline-size;
+      padding-right: 70px;
+
       h1 {
         font-size: 2rem;
         margin-bottom: 1.5rem;
@@ -148,9 +156,8 @@
     padding: 1.5rem 23px !important;
 
     div.map-cards {
-      display: grid !important;
-      // Two columns, or a single one when the letters are too large for them.
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr));
+      // Smaller letters than on a computer
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr)) !important;
       gap: 0.75rem !important;
     }
 

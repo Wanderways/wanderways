@@ -2,10 +2,12 @@
 @import "../../../theming/gradients";
 
 :host {
+  // It takes the width of its column.
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  flex-shrink: 0;
 
-  width: 330px;
+  min-width: 0;
   min-height: 160px;
 
   border-radius: 10px;
@@ -67,6 +69,7 @@
     // Room for two lines, so that the buttons of neighbouring tiles stay aligned.
     min-height: 2.75rem;
     margin-right: 0.8rem;
+    margin-bottom: 0.6rem;
 
     span {
       flex: 1;
@@ -85,8 +88,11 @@
     font-size: 1.15rem;
     line-height: 1.3rem;
 
+    // At the bottom, so that the buttons of a row stay aligned under names of different lengths.
     display: inline-flex;
+    align-self: flex-start;
 
+    margin-top: auto;
     margin-bottom: 0.6rem;
     padding: 4px 25px;
 
@@ -123,14 +129,9 @@
   }
 }
 
-// On a phone, two tiles side by side: each takes the width of its column.
+// On a phone, the columns are narrow.
 @media screen and (max-width: $small-screen) {
   :host {
-    display: flex;
-    flex-direction: column;
-    width: auto;
-    min-width: 0;
-
     // The name goes on under the flag, to have the whole width for its long words.
     h1 {
       display: block;
@@ -146,8 +147,8 @@
       }
     }
 
-    // At the bottom, so that the buttons of a row stay aligned under names of different lengths.
     a {
+      align-self: stretch;
       justify-content: center;
       margin: auto 8px 8px;
       padding: 4px;
