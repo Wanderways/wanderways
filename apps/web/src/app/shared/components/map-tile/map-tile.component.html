@@ -1,6 +1,9 @@
 <!-- From back to front: a dark shade, the tiny blurred photo, a light that passes, then the real photo. -->
+<!-- Two in a row on a small computer, a tile is up to 440 px wide: a little more is asked for, since browsers accept a photo slightly too small. -->
 <div class="photo" [style.background-image]="tinyPhoto">
-  <img src="/assets/thumbnails/{{map?.id}}/S.webp" srcset="/assets/thumbnails/{{map?.id}}/M.webp 2x" width="330" height="80" alt="" loading="lazy">
+  <img src="/assets/thumbnails/{{map?.id}}/S.webp"
+    srcset="/assets/thumbnails/{{map?.id}}/S.webp 330w, /assets/thumbnails/{{map?.id}}/M.webp 660w"
+    sizes="(min-width: 601px) and (max-width: 1365px) 500px, 330px" width="330" height="80" alt="" loading="lazy">
 </div>
 <h1>
   <img [src]="flagUrl" alt="">

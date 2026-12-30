@@ -65,6 +65,18 @@ test('on a computer, the maps of the week are all in sight, four or two in a row
   }
 });
 
+for (const [device, width, density, photo] of [['a small computer', 1280, 1, 'M'], ['a large screen', 1920, 1, 'S'], ['a phone', 390, 3, 'M']] as const) {
+  test.describe(`on ${device}`, () => {
+    test.use({ viewport: { width, height: 900 }, deviceScaleFactor: density });
+
+    test('the photos of the maps of the week are as sharp as they need to be', async ({ page }) => {
+      await page.goto('/fr/');
+      const image = page.locator('.map-cards .photo img').first();
+      await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.currentSrc)).toMatch(new RegExp(`/${photo}\\.webp$`));
+    });
+  });
+}
+
 for (const language of ['en', 'fr', 'de', 'es', 'pt']) {
   for (const [width, sizes] of [[601, [24]], [1024, [24, 32]]] as const) {
     test(`at ${width} px, large letters do not cut the names of the maps of the week in ${language}`, async ({ page }) => {

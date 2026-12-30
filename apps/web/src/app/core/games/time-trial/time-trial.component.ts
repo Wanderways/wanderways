@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { foundToCount, isCounted, resultOf, TimeTrial } from '@wanderways/game-core';
+import { foundToCount, giveUp, isCounted, resultOf, TimeTrial } from '@wanderways/game-core';
 import { ExportedMap, ExportedMapGroup, ExportedTerritory } from '@wanderways/geo-data';
 import { BehaviorSubject, EMPTY, Observable, of, Subscription } from 'rxjs';
 import { catchError, map, switchMap, takeUntil, tap } from 'rxjs/operators';
@@ -181,7 +181,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   onGiveUp() {
-    this.confirmGiveUp(this.foundToCount - this.timeTrial.game.found.length).subscribe(confirmed => {
+    this.confirmGiveUp().subscribe(confirmed => {
       if (confirmed) this.timeTrial.giveUp();
       else this.returnToGame();
     });
@@ -192,10 +192,13 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     this.router.navigate(this.group ? mapLink(this.group.slug) : ["/", MAPS_PATH]);
   }
 
-  /** Leaving the page in the middle of a game loses it: nothing is kept, so the question does not say what is missing for it to count. */
+  /** Leaving the page in the middle of a game means giving up: its results are kept, without the end screen. */
   canLeave(): Observable<boolean> {
     if (this.timeTrial.game.status !== 'playing') return of(true);
-    return this.confirmGiveUp(0).pipe(tap(confirmed => !confirmed && this.returnToGame()));
+    return this.confirmGiveUp().pipe(tap(confirmed => {
+      if (confirmed) this.keepResults(giveUp(this.timeTrial.game, Date.now()));
+      else this.returnToGame();
+    }));
   }
 
   /** Ready to type again, unless the results are open over the game: the focus stays in their drawer. */
@@ -204,9 +207,9 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   /** The time goes on during the question, which goes away if the game ends. */
-  private confirmGiveUp(missingToCount: number): Observable<boolean> {
+  private confirmGiveUp(): Observable<boolean> {
     const dialog = this.dialog.open<GiveUpDialogComponent, number, boolean>(GiveUpDialogComponent, {
-      data: missingToCount,
+      data: this.foundToCount - this.timeTrial.game.found.length,
       ariaLabelledBy: 'give-up-title',
       backdropClass: 'blurred-backdrop'
     });
@@ -221,17 +224,11 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
 
   private showEndScreen(game: TimeTrial) {
     const territories = this.map?.territories ?? [];
-    const territoryIds = territories.map(({ id }) => id);
-    this.missed = territoryIds.filter(id => !game.found.includes(id));
+    this.missed = territories.map(({ id }) => id).filter(id => !game.found.includes(id));
     this.displaySideMenu = false;
     this.hideDetails();
-    const result = resultOf(game, Date.now());
-    const formerBest = this.map && this.bestResults.keep(this.map.id, result);
-    const answer = this.map?.answer ?? 'name';
-    if (isCounted(game)) this.consistency.add(answer, territoryIds, game.found);
-    const consistency = this.consistency.of(answer, territoryIds);
     this.dialog.open<EndScreenComponent, FinishedGame, EndScreenChoice>(EndScreenComponent, {
-      data: { game, territories, result, formerBest, consistency },
+      data: { game, territories, ...this.keepResults(game) },
       ariaLabelledBy: 'end-screen-title',
       panelClass: 'end-screen-panel',
       backdropClass: 'end-screen-backdrop'
@@ -241,6 +238,16 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
       // The field that had the focus is gone.
       else this.playAgainButton?.nativeElement.focus();
     });
+  }
+
+  /** What the end screen says of a finished game, and of those before. */
+  private keepResults(game: TimeTrial): Pick<FinishedGame, 'result' | 'formerBest' | 'consistency'> {
+    const result = resultOf(game, Date.now());
+    const formerBest = this.map && this.bestResults.keep(this.map.id, result);
+    const answer = this.map?.answer ?? 'name';
+    const territoryIds = (this.map?.territories ?? []).map(({ id }) => id);
+    if (isCounted(game)) this.consistency.add(answer, territoryIds, game.found);
+    return { result, formerBest, consistency: this.consistency.of(answer, territoryIds) };
   }
 
   private backToMaps() {
