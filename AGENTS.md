@@ -38,9 +38,9 @@ npm run validate    # contrôle des données géographiques
 npm run check:changelog # numéro de version écrit dans la page Changelog, à lancer après le commit
 npm run check:flags # version légère de chaque drapeau, à refaire par `npm run flags -w @wanderways/web` quand un drapeau change
 npm run build       # données, puis les 5 langues dans apps/web/dist/wanderways
-npm run e2e         # parties complètes dans Chrome, sur le site construit
+npm run e2e         # parties complètes dans Chrome (sinon dans le Chromium de Playwright, sauf dans la CI), sur le site construit
 npm run e2e:webkit  # quelques-unes de ces parties dans le moteur de Safari ; tourne surtout dans la CI
-npm run measure     # poids et vitesse du site construit sur un téléphone lent simulé, comparés au dernier lot
+npm run measure     # poids et vitesse du site construit sur un téléphone lent simulé, comparés au dernier lot ; même navigateur que `npm run e2e`
 ```
 
 ## Pièges

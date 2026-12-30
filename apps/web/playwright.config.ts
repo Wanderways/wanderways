@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { CHROME } from './e2e/chrome.mjs';
 
 const PORT = 4300;
 
@@ -18,7 +19,7 @@ export default defineConfig({
     reuseExistingServer: false
   },
   projects: [
-    { name: 'chrome', use: { channel: 'chrome' } },
+    { name: 'chrome', use: { channel: CHROME.channel } },
     // The engine of Safari, for a few tests only. Playwright has no version of it for every Linux: the CI runs it.
     { name: 'webkit', use: { browserName: 'webkit' }, grep: /@webkit/, outputDir: './test-results/webkit' }
   ]
