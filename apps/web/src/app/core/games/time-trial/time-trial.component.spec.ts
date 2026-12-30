@@ -128,6 +128,16 @@ describe('TimeTrialComponent', () => {
     expect(page.querySelectorAll('path.found').length).toBe(2);
   });
 
+  it('should empty the field at the end of a longer name of the territory just found', () => {
+    map.territories[0].answers.push('Loire (42)');
+    load();
+    enter('Loire');
+    expect(enter(' (4').value).toBe(' (4');
+    expect(enter(' (42').value).toBe('');
+    map.territories[0].answers.pop();
+    discardPeriodicTasks();
+  });
+
   it('should reveal nothing about a territory that is not found', () => {
     load();
     enter('loire');

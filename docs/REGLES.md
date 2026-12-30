@@ -14,6 +14,7 @@ Règles validées par Arno. Elles remplacent `archive/games-2023.md`. Vocabulair
 - Une réponse est acceptée dès sa dernière lettre, sans Entrée. Une saisie fausse n'est ni signalée ni pénalisée.
 - Majuscules et accents sont ignorés, et « St » vaut « Saint ». Espaces, tirets et apostrophes peuvent manquer (« cotedor »), mais pas être ajoutés : sans cela, « Loir et Cher » validerait « Loiret » en chemin. Les fautes d'orthographe ne passent pas.
 - Une nouvelle réponse vide toujours le champ : après « Loire », il faut retaper « Loiret » en entier. Garder le texte serait un indice.
+- Fin d'un nom long : après « Washington », la suite « D.C. » reste dans le champ le temps d'être tapée, puis s'efface sans message. Si elle commence comme une autre réponse de la carte, trouvée ou non (« Teerã », puis « o », comme « Oslo »), elle ne s'efface qu'au nom suivant, sans qu'une lettre soit perdue. Cela ne vaut que pour le territoire tout juste trouvé : après « Loire », « t » reste, car « Loiret » est un autre territoire.
 - Une réponse commune à plusieurs territoires (Kingston) les trouve tous d'un coup.
 - Si un territoire a plusieurs capitales, une seule suffit ; toutes s'affichent ensuite avec leur rôle.
 - Réponse déjà trouvée : si un nom plus long qui commence pareil reste à trouver (« Loire », puis « Loiret »), le jeu ne réagit pas et laisse taper. Sinon, le champ se vide et le territoire clignote, avec un message discret et neutre.
