@@ -268,6 +268,7 @@ describe('TimeTrialComponent', () => {
       fixture.componentInstance.canLeave().subscribe(answer => canLeave = answer);
       fixture.detectChanges();
       tick(1000);
+      expect(document.querySelector('#give-up-missing')).not.toBeNull();
       click('#give-up-cancel');
       expect(canLeave).toBe(false);
       expect(localStorage.length).toBe(0);
@@ -286,6 +287,8 @@ describe('TimeTrialComponent', () => {
     tick(1000);
     click('#give-up-confirm');
     expect(canLeave).toBe(true);
+    // The game is over: it cannot end and count again.
+    tick(20_000);
     expect(document.querySelector('app-end-screen')).toBeNull();
     expect(JSON.parse(localStorage.getItem('wanderways.best-results')!)).toEqual({ LOIRES: { found: 1, total: 2, seconds: expect.any(Number) } });
     expect(JSON.parse(localStorage.getItem('wanderways.consistency')!)).toEqual({ name: { 'FR-42': '1', 'FR-45': '0' } });

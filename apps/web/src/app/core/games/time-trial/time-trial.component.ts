@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { foundToCount, giveUp, isCounted, resultOf, TimeTrial } from '@wanderways/game-core';
+import { foundToCount, isCounted, resultOf, TimeTrial } from '@wanderways/game-core';
 import { ExportedMap, ExportedMapGroup, ExportedTerritory } from '@wanderways/geo-data';
 import { BehaviorSubject, EMPTY, Observable, of, Subscription } from 'rxjs';
 import { catchError, map, switchMap, takeUntil, tap } from 'rxjs/operators';
@@ -196,7 +196,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   canLeave(): Observable<boolean> {
     if (this.timeTrial.game.status !== 'playing') return of(true);
     return this.confirmGiveUp().pipe(tap(confirmed => {
-      if (confirmed) this.keepResults(giveUp(this.timeTrial.game, Date.now()));
+      if (confirmed) this.keepResults(this.timeTrial.leave());
       else this.returnToGame();
     }));
   }
