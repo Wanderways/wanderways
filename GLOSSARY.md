@@ -36,6 +36,10 @@ _Avoid_: against the clock
 Un essai d'un joueur sur une carte dans un mode de jeu, du départ à la victoire, au temps écoulé ou à l'abandon.
 _Avoid_: session
 
+**Partie comptée** (`counted game`):
+Une partie qui renseigne sur ce que le joueur connaît : gagnée, finie au temps écoulé, ou abandonnée avec au moins un quart des territoires trouvés.
+_Avoid_: partie valide, partie sérieuse
+
 **Territoire manqué** (`missed territory`):
 Un territoire que le joueur n'a pas trouvé quand la partie se termine.
 _Avoid_: erreur, échec
@@ -47,6 +51,10 @@ _Avoid_: pause, quitter
 **Meilleur résultat** (`best result`):
 Le plus de territoires trouvés sur une carte, puis le temps le plus court. Gardé dans le navigateur du joueur.
 _Avoid_: score, high score
+
+**Régularité** (`consistency`):
+Le nombre de fois où le joueur a trouvé un territoire, sur ses dix dernières parties comptées où il était demandé. Le nom et la capitale ont chacun la leur. Gardée dans le navigateur du joueur.
+_Avoid_: taux de connaissance (qui porte sur tous les joueurs), maîtrise, statistiques
 
 **Taux de connaissance** (`average awareness`):
 Part des parties d'une carte où un territoire donné a été trouvé.
