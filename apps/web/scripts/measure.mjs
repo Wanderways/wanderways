@@ -165,7 +165,6 @@ const isSameComputer = !former.commit || former.processor === PROCESSOR;
 // The measures without a browser were all made in Google Chrome.
 const formerBrowser = former.browser ?? 'Google Chrome';
 const isSameBrowser = !former.commit || formerBrowser === CHROME.name;
-console.log(`Measured in ${CHROME.name}.`);
 if (!isSameBrowser) console.log(`The former figures were measured in ${formerBrowser}: the times are not compared.`);
 if (!isSameComputer) {
   console.log(`These figures come from another computer: ${former.processor ?? 'unknown'}. This one: ${PROCESSOR}.`);

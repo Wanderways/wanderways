@@ -3,9 +3,6 @@ import { CHROME } from './e2e/chrome.mjs';
 
 const PORT = 4300;
 
-// Each worker reads this file again.
-if (!process.env['TEST_WORKER_INDEX']) console.log(`The project "chrome" plays in ${CHROME.name}.`);
-
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,

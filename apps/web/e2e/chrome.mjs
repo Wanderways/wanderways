@@ -15,3 +15,6 @@ const PLACES = {
 const hasChrome = !!process.env.CI || (PLACES[process.platform] ?? []).some(place => existsSync(place));
 
 export const CHROME = hasChrome ? { channel: 'chrome', name: 'Google Chrome' } : { channel: 'chromium', name: 'Chromium' };
+
+// The workers of Playwright read this file again.
+if (!process.env.TEST_WORKER_INDEX) console.log(`Browser: ${CHROME.name}`);
