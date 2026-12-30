@@ -15,6 +15,7 @@ import { GiveUpDialogComponent } from './give-up-dialog/give-up-dialog.component
 import { EndScreenChoice, EndScreenComponent, FinishedGame } from './end-screen/end-screen.component';
 import { isOver, TimeTrialService } from './time-trial.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
+import { photosOf } from 'src/app/shared/utils/photos';
 import { preloadFlags } from 'src/app/shared/utils/preload-flags';
 import { inBrowser, isBelowLargeScreen } from 'src/app/shared/utils/window-width';
 
@@ -235,7 +236,7 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
   }
 
   private startOn(loaded: ExportedMap) {
-    this.pageMeta.describe({ section: 'maps', title: loaded.name, description: describeGame(loaded), slugs: loaded.slugs, mapId: loaded.photosFrom ?? loaded.id });
+    this.pageMeta.describe({ section: 'maps', title: loaded.name, description: describeGame(loaded), slugs: loaded.slugs, mapId: photosOf(loaded) });
     this.map = loaded;
     this.mapState = 'ready';
     this.selected = undefined;

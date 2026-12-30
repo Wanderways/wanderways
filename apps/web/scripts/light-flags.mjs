@@ -35,7 +35,27 @@ function check() {
     console.error(`Light flags missing or out of date: ${wrong.join(', ')}. Run: npm run flags -w @wanderways/web`);
     process.exit(1);
   }
+  const reserved = JSON.parse(readFileSync(UNUSUAL_WIDTHS, 'utf8'));
+  const widths = Object.fromEntries([...light].map(name => [name, widthOf(readFileSync(join(LIGHT, `${name}.webp`)))]));
+  const misplaced = [...new Set([...light, ...Object.keys(reserved)])].filter(name => (reserved[name] ?? usualWidth(name)) !== widths[name]);
+  if (misplaced.length > 0) {
+    console.error(`Wrong widths in unusual-flag-widths.json: ${misplaced.join(', ')}. Run: npm run flags -w @wanderways/web`);
+    process.exit(1);
+  }
   console.log(`The ${light.size} light flags are up to date.`);
+}
+
+/** 4:3 for a country, 3:2 inside a country. */
+function usualWidth(name) {
+  return HEIGHT * (name.includes('-') && name === name.toUpperCase() ? 3 / 2 : 4 / 3);
+}
+
+/** The width written at the start of a WebP picture, in one of its three formats. */
+function widthOf(webp) {
+  const format = webp.toString('latin1', 12, 16);
+  if (format === 'VP8X') return webp.readUIntLE(24, 3) + 1;
+  if (format === 'VP8L') return (webp.readUInt16LE(21) & 0x3fff) + 1;
+  return webp.readUInt16LE(26) & 0x3fff;
 }
 
 async function draw() {
@@ -50,7 +70,7 @@ async function draw() {
   for (const [name, svg] of flags) {
     const { width, pictures } = await page.evaluate(drawInPage, { address: `data:image/svg+xml;base64,${svg.toString('base64')}`, height: HEIGHT, qualities: QUALITIES });
     const [lightest] = pictures.map(picture => withoutProfile(Buffer.from(picture.split(',')[1], 'base64'))).sort((a, b) => a.length - b.length);
-    if (width !== HEIGHT * (name.includes('-') && name === name.toUpperCase() ? 3 / 2 : 4 / 3)) widths[name] = width;
+    if (width !== usualWidth(name)) widths[name] = width;
     writeFileSync(join(LIGHT, `${name}.webp`), lightest);
     total += lightest.length;
   }
