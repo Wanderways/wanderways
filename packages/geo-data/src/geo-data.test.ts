@@ -1,4 +1,4 @@
-import { enterText, newTimeTrial, type TimeTrial } from '@wanderways/game-core';
+import { enterText, newTimeTrial, spellingsOf, type TimeTrial } from '@wanderways/game-core';
 import { describe, expect, it } from 'vitest';
 import type { ExportedMap, ExportedMapGroup, MapSummary } from './contract.js';
 import { exportFiles } from './export.js';
@@ -14,6 +14,16 @@ const exported = (language: Language, id: string) => {
   return files[`${language}/maps/${slug}.json`] as ExportedMap;
 };
 const find = (map: ExportedMap, id: string) => map.territories.find((territory) => territory.id === id);
+
+/** Types an answer letter by letter, in a field that empties as in the game. */
+const typeLetters = (game: TimeTrial, answer: string) =>
+  [...answer].reduce(
+    ({ game, field }, letter) => {
+      const { game: next, reaction } = enterText(game, field + letter, 0);
+      return { game: next, field: reaction.type === 'none' ? field + letter : '' };
+    },
+    { game, field: '' },
+  );
 
 describe('published data', () => {
   it('is valid', () => {
@@ -349,15 +359,8 @@ describe('published data', () => {
   });
 
   it.each(LANGUAGES)('lets a player win every listed map in %s, typing letter by letter', (language) => {
-    // The game empties the field as soon as a territory is found, so "Loiret" may need to be typed again after "Loire".
-    const type = (game: TimeTrial, answer: string) =>
-      [...answer].reduce(
-        ({ game, field }, letter) => {
-          const turn = enterText(game, field + letter, 0);
-          return { game: turn.game, field: turn.reaction.type === 'none' ? field + letter : '' };
-        },
-        { game, field: '' },
-      ).game;
+    // "Loiret" may need to be typed again after "Loire".
+    const type = (game: TimeTrial, answer: string) => typeLetters(game, answer).game;
 
     for (const { slug } of files[`${language}/maps.json`] as MapSummary[]) {
       const { territories } = files[`${language}/maps/${slug}.json`] as ExportedMap;
@@ -367,6 +370,24 @@ describe('published data', () => {
       expect(game.status, slug).toBe('won');
     }
   });
+
+  it.each(LANGUAGES)('leaves nothing in the field after a long name in %s, except the start of another answer', (language) => {
+    for (const { slug } of files[`${language}/maps.json`] as MapSummary[]) {
+      const { territories } = files[`${language}/maps/${slug}.json`] as ExportedMap;
+      const starts = territories.flatMap(({ answers }) => answers.flatMap(spellingsOf)).map(({ letters }) => letters);
+      let game = newTimeTrial(territories);
+      const left = territories.flatMap(({ id, answers: [answer = ''] }) => {
+        const typed = typeLetters(game, answer);
+        game = typed.game;
+        const letters = spellingsOf(typed.field)[0]?.letters;
+        // Another territory found on the way: "Guinée" in "Guinée équatoriale", which is typed again in full,
+        // and also "Jérusalem" or "Oranjestad" in the capitals of Palestine and of the Caribbean Netherlands.
+        if (game.status !== 'playing' || game.found.at(-1) !== id || !letters) return [];
+        return starts.some((start) => start.startsWith(letters)) ? [] : [`${answer}: ${typed.field}`];
+      });
+      expect(left, slug).toEqual([]);
+    }
+  }, 20_000);
 
   it('expects the capital on capital maps, for the same territory', () => {
     expect(find(exported('fr', 'FRANCE_DEPARTMENTS'), 'FR-23')?.answers).toEqual(['Creuse']);

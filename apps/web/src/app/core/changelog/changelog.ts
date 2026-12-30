@@ -15,6 +15,14 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.38.0',
+    date: '2026-12-30',
+    changes: [
+      $localize`:@@changelog-long-names:The end of a long name no longer stays in the field: after “Washington”, it goes away once “D.C.” is typed.`
+    ],
+    technical: []
+  },
+  {
     version: '0.37.0',
     date: '2026-12-29',
     changes: [

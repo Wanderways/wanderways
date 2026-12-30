@@ -134,6 +134,8 @@ export class TimeTrialComponent implements OnInit, OnDestroy {
     if (reaction.type === 'none') return;
 
     field.value = "";
+    if (reaction.type === 'completed') return;
+
     const territory = this.map?.territories.find(({ id }) => id === reaction.territoryIds[0]);
     if (reaction.type === 'found') {
       this.select(territory);

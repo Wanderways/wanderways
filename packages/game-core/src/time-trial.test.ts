@@ -112,6 +112,73 @@ describe('answers found again', () => {
   });
 });
 
+describe('the end of a longer answer', () => {
+  const CAPITALS = territories(['Washington D.C.', 'Washington'], ['Teerão', 'Teera'], 'Copenhague', 'Oslo', 'Madrid', 'Sofia');
+
+  /** Types letter by letter, with the field emptied as the game does. "⌫" deletes a letter. */
+  function type(names: ReturnType<typeof territories>, text: string) {
+    const reactions: string[] = [];
+    let game = newTimeTrial(names);
+    let field = '';
+    for (const letter of text) {
+      const typed = letter === '⌫' ? field.slice(0, -1) : field + letter;
+      const turn = enterText(game, typed, 0);
+      game = turn.game;
+      if (turn.reaction.type !== 'none') reactions.push(turn.reaction.type);
+      field = turn.reaction.type === 'none' ? typed : '';
+    }
+    return { found: game.found, field, reactions };
+  }
+
+  it('does not stay in the field', () => {
+    expect(type(CAPITALS, 'Washington D.C.').field).toBe('');
+    expect(type(CAPITALS, 'washingtondc').field).toBe('');
+    expect(type(CAPITALS, 'Washington D.C.Washington D.C.').field).toBe('');
+    expect(type(territories(['Wake (base militaire, aucune ville)', 'Wake'], 'Ain'), 'Wake (base militaire, aucune ville)').field).toBe('');
+    expect(type(territories(['Saint-Martin (France)', 'Saint-Martin'], 'Ain'), 'st martin france').field).toBe('');
+  });
+
+  it('takes no letter from the next answer', () => {
+    const names = territories(['Washington D.C.', 'Washington'], 'Danemark', 'Dcity');
+    expect(type(names, 'WashingtonDanemark').found).toEqual(['Washington D.C.', 'Danemark']);
+    expect(type(names, 'WashingtonDcity').found).toEqual(['Washington D.C.', 'Dcity']);
+    expect(type(names, 'Washington D.C.Dcity').found).toEqual(['Washington D.C.', 'Dcity']);
+  });
+
+  it('gives way to the next answer when another one starts like it', () => {
+    expect(type(CAPITALS, 'TeeraOslo').found).toEqual(['Teerão', 'Oslo']);
+    for (const next of ['Oslo', 'Madrid', 'Sofia']) {
+      expect(type(CAPITALS, `Teerão${next}`)).toMatchObject({ found: ['Teerão', next], field: '' });
+    }
+  });
+
+  it('lets the player correct a mistake in the next answer', () => {
+    expect(type(CAPITALS, 'TeeraOl⌫slo').found).toEqual(['Teerão', 'Oslo']);
+    expect(type(CAPITALS, 'TeerãoMe⌫adrid').found).toEqual(['Teerão', 'Madrid']);
+    expect(type(CAPITALS, 'Washington D.X⌫C.Oslo').found).toEqual(['Washington D.C.', 'Oslo']);
+    expect(type(CAPITALS, 'Teera´').field).toBe('´');
+  });
+
+  it('gives no hint: the field is the same whatever remains to be found', () => {
+    expect(type(LOIRES, 'Loiret').field).toBe('t');
+    expect(type(CAPITALS, 'Teerão').field).toBe('o');
+    expect(type(CAPITALS, 'OsloTeerão').field).toBe('o');
+  });
+
+  it('is not reported as already found on the way', () => {
+    const island = territories(['Sainte-Hélène, Ascension et Tristan da Cunha', 'Sainte-Hélène', 'Ascension'], 'Ain');
+    expect(type(island, 'Sainte-Hélène, Ascension et Tristan da Cunha')).toEqual({
+      found: ['Sainte-Hélène, Ascension et Tristan da Cunha'],
+      field: '',
+      reactions: ['found', 'completed', 'completed'], // The comma, then the end
+    });
+  });
+
+  it('still finds another territory named in it', () => {
+    expect(type(territories(['Svalbard et Jan Mayen', 'Svalbard'], 'Jan Mayen'), 'Svalbard Jan Mayen').found).toHaveLength(2);
+  });
+});
+
 describe('end of the game', () => {
   it('is won once everything is found', () => {
     const { game } = play(territories('Ain', 'Aisne'), 'Ain', 'Aisne');
