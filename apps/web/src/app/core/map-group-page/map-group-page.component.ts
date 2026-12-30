@@ -10,6 +10,7 @@ import { BestResultsService } from 'src/app/shared/services/best-results/best-re
 import { MapCatalogService } from 'src/app/shared/services/map-catalog/map-catalog.service';
 import { PageMetaService } from 'src/app/shared/services/page-meta.service';
 import { groupFlagUrl, lightGroupFlagUrl } from 'src/app/shared/utils/flag-url';
+import { photosOf } from 'src/app/shared/utils/photos';
 import { resultText } from 'src/app/shared/utils/result-text';
 import { inBrowser } from 'src/app/shared/utils/window-width';
 
@@ -40,6 +41,8 @@ export class MapGroupPageComponent {
     tap(group => group && this.pageMeta.describe({ section: 'maps', title: group.name, description: group.description, slugs: group.slugs, mapId: group.maps[0]?.id })),
     shareReplay(1)
   );
+
+  readonly photosOf = photosOf;
 
   /** The slug of the map chosen by the player, if any: otherwise, the first map of the group. */
   readonly chosenSlug$ = new BehaviorSubject<string | undefined>(undefined);

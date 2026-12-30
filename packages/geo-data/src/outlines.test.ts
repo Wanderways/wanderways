@@ -115,8 +115,8 @@ describe.each([
     }
   });
 
-  it('gives no zone to other countries on the UN map', () => {
-    if (name === 'north-america-un') expect(outline.contentGroup.map(({ id }) => id).sort()).toEqual(ids);
+  it.runIf(name === 'north-america-un')('gives no zone to other countries on the UN map', () => {
+    expect(outline.contentGroup.map(({ id }) => id).sort()).toEqual(ids);
   });
 
   it.runIf(ids.includes('MF'))('leaves each half of Saint Martin a place to touch', () => {

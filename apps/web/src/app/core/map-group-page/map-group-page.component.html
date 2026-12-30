@@ -1,9 +1,10 @@
 @if (group$ | async; as group) {
   @if (chosenMap$ | async; as chosen) {
+    @let photos = '/assets/thumbnails/' + photosOf(chosen);
     <div class="hero">
-      <div class="banner" [style.--large-photo]="'url(/assets/thumbnails/' + (chosen.photosFrom ?? chosen.id) + '/XL.webp)'"
-        [style.--light-photo]="'url(/assets/thumbnails/' + (chosen.photosFrom ?? chosen.id) + '/L.webp)'"
-        [style.--tiny-photo]="'url(/assets/thumbnails/' + (chosen.photosFrom ?? chosen.id) + '/XS.webp)'"></div>
+      <div class="banner" [style.--large-photo]="'url(' + photos + '/XL.webp)'"
+        [style.--light-photo]="'url(' + photos + '/L.webp)'"
+        [style.--tiny-photo]="'url(' + photos + '/XS.webp)'"></div>
       <header class="page-flow">
         <img class="flag" [src]="flagOf(group)" [style.background-image]="lightFlagOf(group)" alt="">
         <div>
