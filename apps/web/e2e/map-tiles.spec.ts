@@ -65,7 +65,7 @@ test('on a computer, the maps of the week are all in sight, four or two in a row
   }
 });
 
-for (const [device, width, density, photo] of [['a small computer', 1280, 1, 'M'], ['a large screen', 1920, 1, 'S'], ['a phone', 390, 3, 'M']] as const) {
+for (const [device, width, density, photo] of [['a small computer', 1366, 1, 'M'], ['a large screen', 1920, 1, 'S'], ['a phone', 390, 3, 'M']] as const) {
   test.describe(`on ${device}`, () => {
     test.use({ viewport: { width, height: 900 }, deviceScaleFactor: density });
 
