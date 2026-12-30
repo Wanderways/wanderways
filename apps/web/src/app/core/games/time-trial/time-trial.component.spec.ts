@@ -268,6 +268,8 @@ describe('TimeTrialComponent', () => {
       fixture.componentInstance.canLeave().subscribe(answer => canLeave = answer);
       fixture.detectChanges();
       tick(1000);
+      // The game would be lost, whatever is found.
+      expect(document.querySelector('#give-up-missing')).toBeNull();
       click('#give-up-cancel');
       expect(canLeave).toBe(false);
       expect(document.activeElement).toBe(page.querySelector('input'));
@@ -307,6 +309,59 @@ describe('TimeTrialComponent', () => {
       enter('loire');
       giveUp();
       expect(text('#end-screen-best')).toBe('Your best result: 2 / 2 · 00:00');
+    });
+
+    it('should tell how often each territory was found, the least often first', () => {
+      const rows = () => [...screen()!.querySelectorAll('tbody tr')].map(row => [...row.children].map(cell => cell.textContent!.trim()));
+      const play = (...names: string[]) => {
+        names.forEach(enter);
+        if (names.length < 2) {
+          click('#give-up');
+          expect(document.querySelector('#give-up-missing')).toBeNull();
+          click('#give-up-confirm');
+        } else settle();
+      };
+      load();
+      play('loire');
+      expect(screen()!.querySelector('.consistency')).toBeNull();
+      click('#play-again');
+      play('loire', 'loiret');
+      expect(rows()).toEqual([['Loiret', '1 / 2', 'Found'], ['Loire', '2 / 2', 'Found']]);
+      click('#play-again');
+      play('loire');
+      expect(rows()).toEqual([['Loiret', '1 / 3', 'Missed'], ['Loire', '3 / 3', 'Found']]);
+      click('#play-again');
+      // This one does not count: the former figures stay.
+      enter('x');
+      click('#give-up');
+      click('#give-up-confirm');
+      expect(rows()).toEqual([['Loiret', '1 / 3', 'Missed'], ['Loire', '3 / 3', 'Missed']]);
+    });
+
+    it('should show a dash for a territory asked only once', () => {
+      localStorage.setItem('wanderways.consistency', '{"name":{"FR-45":"01"}}');
+      giveUpAfterLoire();
+      expect([...screen()!.querySelectorAll('td.consistency')].map(cell => cell.textContent)).toEqual(['1 / 3', '–']);
+    });
+
+    it('should say when a game does not count, and what is missing', () => {
+      load();
+      enter('x');
+      click('#give-up');
+      expect(document.querySelector('#give-up-missing')!.textContent).toBe('Find 1 more, and this game will count even if you give up.');
+      click('#give-up-confirm');
+      expect(text('#end-screen-not-counted')).toContain('or play until the time is up.');
+      click('#play-again');
+      enter('x');
+      tick(12_000);
+      settle();
+      expect(text('#end-screen-not-counted')).toContain('find at least one territory.');
+      expect(localStorage.length).toBe(0);
+      click('#play-again');
+      enter('loire');
+      click('#give-up');
+      click('#give-up-confirm');
+      expect(screen()!.querySelector('#end-screen-not-counted')).toBeNull();
     });
 
     it('should show a victory', () => {

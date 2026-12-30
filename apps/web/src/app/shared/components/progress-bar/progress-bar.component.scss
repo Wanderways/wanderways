@@ -1,5 +1,6 @@
 :host {
   display: block;
+  position: relative;
 }
 
 .bar {
@@ -16,4 +17,20 @@
   border-radius: inherit;
   background-color: var(--progress-color);
   transition: width 0.2s ease-in;
+}
+
+// Taller than the bar, so that it shows on both sides.
+.mark {
+  position: absolute;
+  inset-block: -4px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background-color: #a9b7c8;
+  transition: background-color 0.3s, box-shadow 0.3s;
+
+  &.reached {
+    background-color: var(--candy-secondary);
+    box-shadow: 0 0 8px 1px var(--candy-secondary);
+  }
 }

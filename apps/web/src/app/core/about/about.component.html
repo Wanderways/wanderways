@@ -12,6 +12,7 @@
     <li i18n="@@about-rules-time">You have 6 seconds per territory: 10 minutes and 6 seconds for the 101 French departments.</li>
     <li i18n="@@about-rules-answers">An answer counts as soon as it is complete, without pressing Enter. Capitals, accents and hyphens do not matter.</li>
     <li i18n="@@about-rules-end">At the end, the map shows the places you missed. You can explore it, then try again.</li>
+    <li i18n="@@about-rules-last-games">The end screen also tells how often you found each place in your last 10 games. A game you give up only counts with at least a quarter of the territories found: the mark on the progress bar.</li>
   </ul>
 </section>
 
@@ -26,10 +27,10 @@
   <ul>
     <li i18n="@@about-privacy-nothing">There is no account and no cookie.</li>
     <li>
-      <ng-container i18n="@@about-privacy-best-results">Your best result on each map is kept in this browser, and only there: it is never sent.</ng-container>
-      @if (hasBestResults) {
-        <button type="button" id="erase-best-results" (click)="eraseBestResults()" i18n="@@erase-best-results">Erase my best results</button>
-        <span role="status">@if (areErased) {<ng-container i18n="@@best-results-erased">Your best results are erased.</ng-container>}</span>
+      <ng-container i18n="@@about-privacy-results">Your best result on each map, and the territories you found in your last 10 games, are kept in this browser, and only there: they are never sent.</ng-container>
+      @if (hasResults) {
+        <button type="button" id="erase-results" (click)="eraseResults()" i18n="@@erase-results">Erase my results</button>
+        <span role="status">@if (areErased) {<ng-container i18n="@@results-erased">Your results are erased.</ng-container>}</span>
       }
     </li>
     <li i18n="@@about-privacy-audience">The number of visits is measured with Cloudflare Web Analytics: pages viewed, previous site, country, browser and device type, and loading speed. It is not used to identify you.</li>

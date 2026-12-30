@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('only the best results are kept, in every language, until the player erases them', { tag: '@webkit' }, async ({ page, context }) => {
+test('only the results are kept, in every language, until the player erases them', { tag: '@webkit' }, async ({ page, context }) => {
   const field = page.getByRole('textbox');
   const best = page.locator('#end-screen-best');
   const giveUp = async () => {
@@ -26,9 +26,22 @@ test('only the best results are kept, in every language, until the player erases
   expect(await page.evaluate(() => [Object.keys(localStorage), sessionStorage.length])).toEqual([['wanderways.best-results'], 0]);
   expect(await context.cookies()).toEqual([]);
 
+  // Above, too few departments were found for a game given up to count.
+  await page.goto('/fr/cartes/regions-francaises');
+  for (const names of [['bretagne', 'corse', 'normandie', 'occitanie'], ['corse', 'normandie', 'occitanie', 'grand est']]) {
+    for (const name of names) await field.pressSequentially(name);
+    await giveUp();
+    await expect(best).toBeVisible();
+    if (names[0] === 'bretagne') await page.locator('#play-again').click();
+  }
+  const rows = page.locator('app-end-screen tbody tr');
+  await expect(rows.filter({ hasText: 'Bretagne' })).toHaveText(/1 \/ 2\s*Manqué/);
+  await expect(rows.filter({ hasText: 'Corse' })).toHaveText(/2 \/ 2\s*Trouvé/);
+  expect(await page.evaluate(() => Object.keys(localStorage).sort())).toEqual(['wanderways.best-results', 'wanderways.consistency']);
+
   await page.goto('/fr/a-propos');
-  await page.getByRole('button', { name: 'Effacer mes meilleurs résultats' }).click();
-  await expect(page.getByText('Vos meilleurs résultats sont effacés.')).toBeVisible();
+  await page.getByRole('button', { name: 'Effacer mes résultats' }).click();
+  await expect(page.getByText('Vos résultats sont effacés.')).toBeVisible();
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
   await page.goto('/fr/cartes/france');
   await expect(page.getByRole('link', { name: 'Contre-la-montre' })).toBeVisible();

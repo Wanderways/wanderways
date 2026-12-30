@@ -1,5 +1,8 @@
 <h2 id="give-up-title" i18n="@@give-up-question">Are you sure you want to stop?</h2>
 <p i18n="@@give-up-warning">The time goes on, and this game will be over.</p>
+@if (missingToCount > 0) {
+  <p id="give-up-missing" i18n="@@give-up-missing">Find {{ missingToCount }} more, and this game will count even if you give up.</p>
+}
 <div class="actions">
   <button type="button" id="give-up-confirm" class="button-secondary" [mat-dialog-close]="true"
     i18n="@@give-up">Give up</button>
