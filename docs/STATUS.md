@@ -227,4 +227,6 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - Quitter une partie par la flèche garde son résultat, l'espagnol et l'allemand tutoient partout, photos nettes sur les petits portables (#223, version 0.40.1).
   - `www.wanderways.fr` et `wanderways.pages.dev` renvoient vers `wanderways.fr`, réglé dans Cloudflare et vérifié ; les aperçus `pr-N` ne sont pas touchés.
   - Sur les grandes cartes, la liste est découpée par continent ou région, pendant la partie et à la fin (#217, version 0.41.0), cadré avec Arno : règles dans `REGLES.md`, section « Secteurs ».
-  - **À reprendre** : les questions laissées à Arno (capitales de l'UE et de Schengen, mode de jeu pour Schengen, îles Éparses).
+  - En partie, un long secteur ouvert pousse les comptes hors de l'écran : ticket #226, accepté par Arno, pas commencé.
+  - Étude d'un back pour les statistiques, puis les comptes et les badges : options et chiffres dans un commentaire de #29. Piste préférée : le Raspberry Pi d'Arno, avec SQLite. **Rien n'est décidé**, Arno reprend le sujet en 2027 ; ne rien coder avant le cadrage.
+  - **À reprendre** : #226, le cadrage de #29, et les questions laissées à Arno (capitales de l'UE et de Schengen, mode de jeu pour Schengen, îles Éparses).
