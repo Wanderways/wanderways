@@ -233,6 +233,10 @@ table {
     td {
       padding-inline: 1rem;
     }
+
+    th {
+      font-size: 0.875rem;
+    }
   }
 
   tbody tr:first-child td {
@@ -248,6 +252,12 @@ table {
   .consistency {
     text-align: center;
     font-variant-numeric: tabular-nums;
+
+    // Leaves the width to the names.
+    @media screen and (max-width: $small-screen) {
+      width: 5rem;
+      padding-inline: 0;
+    }
   }
 
   .result {
