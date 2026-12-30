@@ -224,4 +224,5 @@ Le détail de ce qui reste à faire vit dans les [issues](https://github.com/Wan
   - L'écran de fin dit combien de fois chaque territoire a été trouvé dans les 10 dernières parties (#216, version 0.39.0), cadré avec Arno : règles dans `REGLES.md`, mots dans `GLOSSARY.md`.
   - L'accueil montre les quatre cartes de la semaine sans défiler sur le côté, à toutes les largeurs (#220, version 0.39.1), demande d'Arno.
   - Arno a acheté `wanderways.fr` chez OVH. Le site y est et l'indexation est ouverte (#26, version 0.40.0). Les résultats gardés dans le navigateur n'ont pas suivi.
-  - **À reprendre** : renvoyer `www` et `wanderways.pages.dev` vers `wanderways.fr` dans Cloudflare ; les trois points « À décider » de `ENTRETIEN.md` ; cadrer #217 (liste découpée par continent ou région).
+  - Quitter une partie par la flèche garde son résultat, l'espagnol et l'allemand tutoient partout, photos nettes sur les petits portables (#223, version 0.40.1).
+  - **À reprendre** : renvoyer `www` et `wanderways.pages.dev` vers `wanderways.fr` dans Cloudflare ; cadrer #217 (liste découpée par continent ou région).

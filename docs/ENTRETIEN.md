@@ -50,7 +50,7 @@ Comment les lire :
 | Page Changelog (#168) | 5 à 6 Ko de plus sur chaque page, dont 1,7 Ko de textes. Chargée avec le site exprès : un fichier à part disparaîtrait à la publication suivante. Dates conformes aux releases | `changelog.ts`, `app-routing.module.ts` |
 | Tests de l'accueil | Deux colonnes sur téléphone : 5 tests de 7 à 9 s. Grandes lettres (#220) : 10 tests de 7 à 8 s, environ 25 s de plus par CI. Toutes les parties dans Chrome : 3,0 min avant #220, 4,9 au premier passage avec, sur une machine lente | `map-tiles.spec.ts` |
 | Régularité (#219) | Lu dans le code : données abîmées ou refusées par le navigateur ignorées, clé du meilleur résultat inchangée, un seul bouton efface les deux, règles de `REGLES.md` couvertes par des tests | `consistency.ts`, `consistency.service.ts`, `kept-in-browser.ts` |
-| En-têtes du site publié | `nosniff`, `X-Frame-Options`, `Referrer-Policy` et `noindex` présents ; une adresse inconnue répond 404 | `_headers` |
+| En-têtes du site publié | `nosniff`, `X-Frame-Options`, `Referrer-Policy` présents ; `noindex` sur `pages.dev` seulement, depuis #221 ; une adresse inconnue répond 404 | `_headers` |
 | Largeur de 320 px | Aucune page ne défile de côté (accueil, Cartes, Asie, crédits, à propos, une partie) | styles des pages |
 | Sélection de la semaine avec 24 cartes | Quatre lieux différents chaque semaine, toutes les cartes en 6 semaines. Une carte d'Europe par semaine : normal, elle en a 6 sur 24 | `weekly-selection.ts`, `map-groups.yaml` |
 | Changer de carte sur un même tracé | Le tracé n'est pas rechargé : seulement la liste et la photo. Chypre est cliquable sur la carte de l'Union | `map-group-page`, `map-generic` |
@@ -98,9 +98,9 @@ Comment les lire :
 | Le test « gives no zone to other countries on the UN map » ne vérifie rien sur la carte ISO | Fait (#213) |
 | `photosFrom ?? id` écrit quatre fois ; `check:flags` ne vérifie pas `unusual-flag-widths.json` | Fait (#213) |
 | La validation ne vérifie pas qu'une carte qui prête ses photos en a. Les 12 prêteuses actuelles en ont | Priorité très basse, à revoir avec #27 |
-| Quitter une partie par la flèche : même fenêtre et même bouton « Abandonner », mais ni le meilleur résultat ni la régularité ne sont gardés, et rien ne le dit | À décider par Arno |
-| Espagnol et allemand : tutoiement et vouvoiement mélangés, jusque sur l'écran de fin. 5 textes à changer en espagnol, 13 en allemand dont 4 du changelog | À décider par Arno |
-| Accueil en deux colonnes (fenêtre de 601 à environ 1 360 px) : photo de 330 px agrandie jusqu'à 1,33 fois sur un écran ordinaire | À décider par Arno |
+| Quitter une partie par la flèche : même fenêtre et même bouton « Abandonner », mais ni le meilleur résultat ni la régularité ne sont gardés, et rien ne le dit | Corrigé (#223), choix d'Arno |
+| Espagnol et allemand : tutoiement et vouvoiement mélangés, jusque sur l'écran de fin. 5 textes à changer en espagnol, 13 en allemand dont 4 du changelog | Corrigé (#223), choix d'Arno |
+| Accueil en deux colonnes (fenêtre de 601 à environ 1 360 px) : photo de 330 px agrandie jusqu'à 1,33 fois sur un écran ordinaire | Corrigé (#223), choix d'Arno |
 
 ## Écarté ou en attente
 

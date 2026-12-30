@@ -268,14 +268,31 @@ describe('TimeTrialComponent', () => {
       fixture.componentInstance.canLeave().subscribe(answer => canLeave = answer);
       fixture.detectChanges();
       tick(1000);
-      // The game would be lost, whatever is found.
-      expect(document.querySelector('#give-up-missing')).toBeNull();
+      expect(document.querySelector('#give-up-missing')).not.toBeNull();
       click('#give-up-cancel');
       expect(canLeave).toBe(false);
+      expect(localStorage.length).toBe(0);
       expect(document.activeElement).toBe(page.querySelector('input'));
       expect(fixture.componentInstance.timeTrial.game.status).toBe('playing');
       discardPeriodicTasks();
     });
+  });
+
+  it('should keep the results of a game left in the middle, without the end screen', () => {
+    load();
+    enter('loire');
+    let canLeave: boolean | undefined;
+    fixture.componentInstance.canLeave().subscribe(answer => canLeave = answer);
+    fixture.detectChanges();
+    tick(1000);
+    click('#give-up-confirm');
+    expect(canLeave).toBe(true);
+    // The game is over: it cannot end and count again.
+    tick(20_000);
+    expect(document.querySelector('app-end-screen')).toBeNull();
+    expect(JSON.parse(localStorage.getItem('wanderways.best-results')!)).toEqual({ LOIRES: { found: 1, total: 2, seconds: expect.any(Number) } });
+    expect(JSON.parse(localStorage.getItem('wanderways.consistency')!)).toEqual({ name: { 'FR-42': '1', 'FR-45': '0' } });
+    discardPeriodicTasks();
   });
 
   describe('the end screen', () => {

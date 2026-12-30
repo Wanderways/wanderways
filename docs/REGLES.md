@@ -7,7 +7,7 @@ Règles validées par Arno. Elles remplacent `archive/games-2023.md`. Vocabulair
 - Le minuteur affiche la durée complète et part à la première lettre tapée.
 - Durée : exactement 6 s par territoire, sans arrondi (départements : 10 min 06 s). Une carte pourra avoir sa propre durée si les essais le justifient.
 - Pas de pause. Le temps continue quand on change d'onglet.
-- Quitter ou recharger la page en cours de partie : le navigateur demande confirmation, puis la partie est perdue. Rien n'est sauvegardé.
+- Quitter ou recharger la page en cours de partie : une confirmation est demandée, puis la partie est finie et ne reprend pas. Quitter pour une autre page du site vaut un abandon : le résultat est gardé, sans écran de fin (Arno, 2026-12-30). Fermer ou recharger l'onglet perd tout.
 
 ## Réponses
 
@@ -44,7 +44,7 @@ Règles validées par Arno. Elles remplacent `archive/games-2023.md`. Vocabulair
 ## Régularité
 
 - Le jeu retient, pour chaque territoire, s'il a été trouvé dans les dix dernières parties comptées où il était demandé. C'est partagé entre toutes les cartes : le Kenya trouvé sur la carte d'Afrique compte aussi sur celle du monde. Le nom et la capitale sont suivis à part.
-- Une partie est comptée si elle est gagnée, si le temps est écoulé avec au moins un territoire trouvé, ou si elle est abandonnée avec au moins un quart des territoires trouvés, arrondi au-dessus (49 sur 195). Quitter la page en cours de partie la perd toujours : elle n'est pas comptée.
+- Une partie est comptée si elle est gagnée, si le temps est écoulé avec au moins un territoire trouvé, ou si elle est abandonnée avec au moins un quart des territoires trouvés, arrondi au-dessus (49 sur 195). Quitter pour une autre page du site vaut un abandon ; une partie dont l'onglet est fermé ou rechargé n'est pas comptée.
 - Un repère sur la barre de progression montre ce quart et s'allume quand il est atteint. Avant lui, la fenêtre d'abandon dit combien de territoires il manque. L'écran de fin dit pourquoi une partie n'a pas compté.
 - Le tableau de l'écran de fin a une colonne « Vos 10 dernières parties » : « 7 / 10 », partie qui vient de finir comprise si elle compte. Avant deux parties, un tiret ; s'il n'y a que des tirets, pas de colonne.
 - Ordre du tableau : les manqués d'abord ; dans chaque groupe, les moins souvent trouvés en premier, les tirets à la fin.

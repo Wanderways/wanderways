@@ -34,6 +34,14 @@ export class TimeTrialService implements OnDestroy {
     this.update(giveUp(this.game, now), now);
   }
 
+  /** Gives up without emitting: the player is leaving the page. */
+  leave(): TimeTrial {
+    this.clock?.unsubscribe();
+    this.clock = undefined;
+    this.game = giveUp(this.game, Date.now());
+    return this.game;
+  }
+
   ngOnDestroy(): void {
     this.clock?.unsubscribe();
     this.ended$.complete();
